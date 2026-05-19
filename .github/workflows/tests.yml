@@ -25,6 +25,8 @@ jobs:
         with:
           bun-version: latest
 
+      - uses: mymindstorm/setup-emsdk@v14
+
       - name: Install Rust
         uses: actions-rs/toolchain@v1
         with:
