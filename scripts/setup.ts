@@ -83,6 +83,20 @@ const runTask = async (taskId: TaskId) => {
   }
 
   s.stop(`✅ ${task.label}`);
+
+  if (taskId === 'parser') {
+    const parserWasmDir = `${root}/src/mate-parser/wasm`;
+    const runtimeDir = `${root}/packages/mate`;
+    const artifacts = ['mate.js', 'mate.wasm'];
+
+    for (const file of artifacts) {
+      const source = Bun.file(`${parserWasmDir}/${file}`);
+      if (!(await source.exists())) {
+        throw new Error(`Missing parser artifact: ${parserWasmDir}/${file}`);
+      }
+      await Bun.write(`${runtimeDir}/${file}`, source);
+    }
+  }
 };
 
 const chooseTasks = async (): Promise<TaskId[]> => {
