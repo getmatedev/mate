@@ -1,0 +1,39 @@
+{
+  "name": "@getmate/highlighter",
+  "version": "1.0.0",
+  "main": "highlight.js",
+  "scripts": {
+    "test": "bun x jest",
+    "mate": "bun ./src/cli.js",
+    "mate:test": "bun ./src/cli.js ./src/test.mate",
+    "mate:capture:node": "bun scripts/get-captures-node.js",
+    "mate:capture:browser": "bun scripts/get-captures-browser.js",
+    "mate:capture:compare": "bun scripts/compare-captures.js",
+    "mate:capture:verify": "bun scripts/verify-captures.js"
+  },
+  "keywords": [],
+  "author": "Walter Zalazar (https://github.com/wzalazar)",
+  "license": "Apache-2.0",
+  "description": "",
+  "dependencies": {
+    "kleur": "^4.1.5",
+    "tree-sitter": "^0.22.4",
+    "tree-sitter-highlight": "^1.0.1",
+    "tree-sitter-html": "^0.23.2",
+    "tree-sitter-javascript": "^0.23.1",
+    "@getmate/tree-sitter-mate": "*",
+    "web-tree-sitter": "^0.25.3"
+  },
+  "exports": {
+    ".": "./src/core.node.js",
+    "./browser": "./src/core.browser.js",
+    "./monaco": "./src/monaco.js",
+    "./monaco-browser": "./src/monaco.browser.js",
+    "./theme": "./src/themes/monaco-dark.css"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "puppeteer": "^24.8.2",
+    "serve-static": "^2.2.0"
+  }
+}

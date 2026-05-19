@@ -1,0 +1,7 @@
+let count = 0;
+
+<div class="container">
+  {#if count}
+    <p>{count}</p>
+  {/if}
+</div>

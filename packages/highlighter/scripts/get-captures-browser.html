@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Get Captures in Browser</title>
+</head>
+<body>
+  <h1>🧪 Mate Browser Capture</h1>
+  <pre id="output">Running...</pre>
+
+  <script type="module">
+    import { getCaptures } from '../src/core.browser.js';
+
+    const INPUT_PATH = '/tests/fixtures/test.mate';
+
+    function normalize(captures) {
+      return captures.map(({ name, text, start, end, line, column }) => ({
+        name,
+        text,
+        start,
+        end,
+        line,
+        column
+      }));
+    }
+
+    function downloadJSON(data, filename = 'browser-captures.json') {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    try {
+      const res = await fetch(INPUT_PATH);
+      const code = await res.text();
+      const captures = normalize(await getCaptures(code));
+
+      document.getElementById('output').textContent =
+        `✅ Captures generated: ${captures.length}`;
+
+      // downloadJSON(captures);
+      window.__CAPTURES__ = captures;
+    } catch (err) {
+      document.getElementById('output').textContent = `❌ ${err.message}`;
+      console.error(err);
+    }
+  </script>
+</body>
+</html>
