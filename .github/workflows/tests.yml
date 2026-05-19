@@ -25,17 +25,12 @@ jobs:
         with:
           bun-version: latest
 
-      - uses: mymindstorm/setup-emsdk@v14
-
       - name: Install Rust
         uses: actions-rs/toolchain@v1
         with:
           toolchain: stable
           profile: minimal
           override: true
-
-      - name: Install Rust target
-        run: rustup target add wasm32-unknown-emscripten
       
       - name: Setup Puppeteer dependencies
         run: |
@@ -59,7 +54,7 @@ jobs:
         run: bun run --filter @getmate/tree-sitter-mate test:grammar
 
       - name: Run Tests
-        run: bunx playwright install && bun run test:ci
+        run: bun run test:ci
 
       - name: Run Tests captures compare
         run: bun run --filter @getmate/highlighter mate:capture:verify

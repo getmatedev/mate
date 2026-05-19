@@ -17,8 +17,8 @@ const isMac = platform === 'darwin';
 const isLinux = platform === 'linux';
 const isWindows = platform === 'win32';
 const args = new Set(process.argv.slice(2));
-const autoInstall = args.has('--install-missing');
 const yes = args.has('--yes');
+const autoInstall = args.has('--install-missing') || yes;
 const debug = args.has('--debug');
 const help = args.has('--help') || args.has('-h');
 
@@ -163,7 +163,7 @@ if (help) {
   console.log('Usage:');
   console.log('  bun run doctor');
   console.log('  bun run doctor -- --debug');
-  console.log('  bun run doctor -- --yes');
+  console.log('  bun run doctor -- --yes (implies --install-missing)');
   console.log('  bun run doctor -- --install-missing');
   console.log('  bun run doctor -- --install-missing --yes');
   process.exit(0);
