@@ -1,0 +1,17 @@
+let toggle = false
+let elseIf = true
+
+<div>
+  <button onclick={!toggle}>
+    Change toggle
+  </button>
+
+  {#if toggle}
+    <p>Toggle is true - block 1</p>
+    <p>Toggle is true - block 2</p>
+  {else if elseIf}
+    <p>Else-if condition is true</p>
+  {else}
+    <p>All conditions are false</p>
+  {/if}
+</div>

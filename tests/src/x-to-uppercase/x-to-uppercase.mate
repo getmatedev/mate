@@ -1,0 +1,3 @@
+import _ from 'https://esm.sh/lodash'
+
+<p>{_.toUpper('Hello, World!')}</p>

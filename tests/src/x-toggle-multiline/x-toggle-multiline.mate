@@ -1,0 +1,12 @@
+let toggle = false
+
+<div>
+	<button onclick={!toggle}>Change toggle</button>
+	{#if toggle}
+		<p>toggle is true 1</p>
+		<p>toggle is true 2</p>
+	{else}
+		<p>toggle is false 1</p>
+		<p>toggle is false 2</p>
+	{/if}
+</div>

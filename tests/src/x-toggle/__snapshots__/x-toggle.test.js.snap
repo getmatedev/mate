@@ -1,0 +1,40 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`x-toggle snapshot 1`] = `
+"import { html, LitElement } from 'lit';
+
+class XToggle extends LitElement {
+    static get properties() {
+        return {
+            toggle: { type: Object, attribute: false },
+
+        };
+    }
+
+    constructor() {
+        super();
+        this.toggle = false
+
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        
+    }
+
+    updated(changedProperties) {
+       
+    }
+
+    
+
+    render() {
+        return html\`
+            <div><button @click=\${() => this.toggle = !this.toggle}>Change toggle</button>\${this.toggle ? html\`<p>toggle is true</p>\` : html\`<p>toggle is false</p>\`}</div>
+        \`;
+    }
+}
+
+customElements.define('x-toggle', XToggle);
+          "
+`;

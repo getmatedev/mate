@@ -1,0 +1,44 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`pokemon-ditto snapshot 1`] = `
+"import { html, LitElement } from 'lit';
+
+class PokemonDitto extends LitElement {
+    static get properties() {
+        return {
+            ditto: { type: Object, attribute: false },
+
+        };
+    }
+
+    constructor() {
+        super();
+        this.ditto = null
+
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        this.getditto()
+
+    }
+
+    updated(changedProperties) {
+       
+    }
+
+    async getditto() {
+this.ditto = await fetch('https://pokeapi.co/api/v2/pokemon/ditto').then(x=>x.json())
+}
+
+
+    render() {
+        return html\`
+            <div><p>Name: \${this.ditto?.name}</p><img src=\${this.ditto?.sprites?.other?.dream_world?.front_default}/></div>
+        \`;
+    }
+}
+
+customElements.define('pokemon-ditto', PokemonDitto);
+          "
+`;

@@ -1,0 +1,38 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`hero-section snapshot 1`] = `
+"import { html, LitElement } from 'lit';
+
+class HeroSection extends LitElement {
+    static get properties() {
+        return {
+            
+        };
+    }
+
+    constructor() {
+        super();
+        
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        
+    }
+
+    updated(changedProperties) {
+       
+    }
+
+    
+
+    render() {
+        return html\`
+            <section class="hero"><div class="container"><h1>Welcome to Mate</h1><p>Your journey to building better Web Components starts here.</p><button>Get Started</button></div></section>
+        \`;
+    }
+}
+
+customElements.define('hero-section', HeroSection);
+          "
+`;

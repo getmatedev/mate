@@ -1,0 +1,6 @@
+let count = 0
+
+<div>
+	<h1>{count}</h1>
+	<button onclick={count++}>Click</button>
+</div>

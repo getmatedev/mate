@@ -1,0 +1,38 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`form-login snapshot 1`] = `
+"import { html, LitElement } from 'lit';
+
+class FormLogin extends LitElement {
+    static get properties() {
+        return {
+            
+        };
+    }
+
+    constructor() {
+        super();
+        
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        
+    }
+
+    updated(changedProperties) {
+       
+    }
+
+    
+
+    render() {
+        return html\`
+            <section class="login-container"><h2>Login</h2><form id="login-form"><label for="email">Email</label><input type="email" id="email" name="email" required /><label for="password">Password</label><input type="password" id="password" name="password" required /><button type="submit">Login</button></form><p class="register-link">Don't have an account? <a href="#">Sign up</a></p></section>
+        \`;
+    }
+}
+
+customElements.define('form-login', FormLogin);
+          "
+`;
