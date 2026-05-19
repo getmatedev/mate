@@ -27,13 +27,6 @@ jobs:
 
       - uses: mymindstorm/setup-emsdk@v14
 
-      - name: Install Rust
-        uses: actions-rs/toolchain@v1
-        with:
-          toolchain: stable
-          profile: minimal
-          override: true
-      
       - name: Setup Puppeteer dependencies
         run: |
           sudo apt-get update
