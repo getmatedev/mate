@@ -1,6 +1,5 @@
 import { createServer } from 'vite';
 import { spawn } from 'child_process';
-import path from 'path';
 import process from 'process';
 
 const run = (cmd, args = [], options = {}) => {
@@ -10,14 +9,6 @@ const run = (cmd, args = [], options = {}) => {
       if (code !== 0) reject(new Error(`${cmd} exited with code ${code}`));
       else resolve();
     });
-  });
-};
-
-const startVite = () => {
-  return spawn('bunx', ['vite', '--port', '4173'], {
-    stdio: 'inherit',
-    cwd: path.resolve('.'),
-    env: { ...process.env, NODE_ENV: 'development' }
   });
 };
 
@@ -47,9 +38,9 @@ const main = async () => {
     await waitForServer('http://localhost:4173');
     console.log('✅ Vite is running\n');
 
-    await run('npm', ['run', 'mate:capture:node']);
-    await run('npm', ['run', 'mate:capture:browser']);
-    await run('npm', ['run', 'mate:capture:compare']);
+    await run('bun', ['run', 'mate:capture:node']);
+    await run('bun', ['run', 'mate:capture:browser']);
+    await run('bun', ['run', 'mate:capture:compare']);
 
     console.log('\n✅ All capture tests completed successfully. \n');
   } catch (e) {
