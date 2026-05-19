@@ -1,0 +1,38 @@
+{
+  "grammars": [
+    {
+      "name": "mate",
+      "camelcase": "Mate",
+      "scope": "source.mate",
+      "path": ".",
+      "file-types": [
+        "mate"
+      ],
+      "injection-regex": "^(mate|mate)$",
+      "highlights": [
+        "queries/highlights.scm"
+      ]
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Mate Language",
+    "authors": [
+      {
+        "name": "Walter Zalazar"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/tree-sitter/tree-sitter-mate"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

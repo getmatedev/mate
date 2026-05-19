@@ -1,0 +1,1694 @@
+============================================
+Assignments
+============================================
+
+a = 0;
+var b = 0;
+const c = 0;
+let d = 0;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (number)))
+          (variable_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+'undefined' is a variable
+============================================
+
+undefined = 42;
+var undefined = 42;
+const undefined = 42;
+let undefined = 42;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (assignment_expression
+              (undefined)
+              (number)))
+          (variable_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Imports
+============================================
+
+import defaultMember from "module-name";
+import * as name from "module-name";
+import { member } from "module-name";
+import { member1 , member2 } from "module-name";
+import { member1 , member2 as alias2 } from "module-name";
+import { "string name" as alias } from "module-name";
+import defaultMember, { member1, member2 as alias2 } from "module-name";
+import defaultMember, * as name from "module-name";
+import "module-name";
+import { member1 , member2 as alias2, } from "module-name";
+import pkg from "./package.json" with { type: "json" };
+import("a");
+import("a").then((m) => {});
+import.meta.url;
+import { b } from
+'b'; /* comment */ import
+ { a } from 'a';
+
+
+ <p>Hello World</p>
+
+----
+
+(program
+      (client_block
+        (javascript_block
+          (import_statement
+            (import_clause
+              (identifier))
+            (string
+              (string_fragment)))
+          (import_statement
+            (import_clause
+              (namespace_import
+                (identifier)))
+            (string
+              (string_fragment)))
+          (import_statement
+            (import_clause
+              (named_imports
+                (import_specifier
+                  (identifier))))
+            (string
+              (string_fragment)))
+          (import_statement
+            (import_clause
+              (named_imports
+                (import_specifier
+                  (identifier))
+                (import_specifier
+                  (identifier))))
+            (string
+              (string_fragment)))
+          (import_statement
+            (import_clause
+              (named_imports
+                (import_specifier
+                  (identifier))
+                (import_specifier
+                  (identifier)
+                  (identifier))))
+            (string
+              (string_fragment)))
+          (import_statement
+            (import_clause
+              (named_imports
+                (import_specifier
+                  (string
+                    (string_fragment))
+                  (identifier))))
+            (string
+              (string_fragment)))
+          (import_statement
+            (import_clause
+              (identifier)
+              (named_imports
+                (import_specifier
+                  (identifier))
+                (import_specifier
+                  (identifier)
+                  (identifier))))
+            (string
+              (string_fragment)))
+          (import_statement
+            (import_clause
+              (identifier)
+              (namespace_import
+                (identifier)))
+            (string
+              (string_fragment)))
+          (import_statement
+            (string
+              (string_fragment)))
+          (import_statement
+            (import_clause
+              (named_imports
+                (import_specifier
+                  (identifier))
+                (import_specifier
+                  (identifier)
+                  (identifier))))
+            (string
+              (string_fragment)))
+          (import_statement
+            (import_clause
+              (identifier))
+            (string
+              (string_fragment))
+            (import_attribute
+              (object
+                (pair
+                  (property_identifier)
+                  (string
+                    (string_fragment))))))
+          (expression_statement
+            (call_expression
+              (import)
+              (arguments
+                (string
+                  (string_fragment)))))
+          (expression_statement
+            (call_expression
+              (member_expression
+                (call_expression
+                  (import)
+                  (arguments
+                    (string
+                      (string_fragment))))
+                (property_identifier))
+              (arguments
+                (arrow_function
+                  (formal_parameters
+                    (identifier))
+                  (statement_block)))))
+          (expression_statement
+            (member_expression
+              (meta_property)
+              (property_identifier)))
+          (import_statement
+            (import_clause
+              (named_imports
+                (import_specifier
+                  (identifier))))
+            (string
+              (string_fragment)))
+          (comment)
+          (import_statement
+            (import_clause
+              (named_imports
+                (import_specifier
+                  (identifier))))
+            (string
+              (string_fragment))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Exports
+============================================
+
+export { name1, name2, name3, nameN };
+export { variable1 as name1, variable2 as name2, nameN };
+export { variable1 as "string name" };
+export let name1, name2, nameN;
+export let name1 = value1, name2 = value2, name3, nameN;
+
+export default expression;
+export default { field1: 42, field2: [] }
+export default function () { }
+export default function name1() { }
+export { name1 as default };
+
+export * from 'foo';
+export * as someIdentifier from "someModule";
+export * as "string name" from "someModule";
+export { name1, name2, nameN } from 'foo';
+export { import1 as name1, import2 as name2, nameN } from 'foo';
+export { import1 as "string name" } from 'foo';
+export { "string import" as "string export" } from 'foo';
+
+ <p>Hello World</p>
+
+----
+
+(program
+      (client_block
+        (javascript_block
+          (export_statement
+            (export_clause
+              (export_specifier
+                (identifier))
+              (export_specifier
+                (identifier))
+              (export_specifier
+                (identifier))
+              (export_specifier
+                (identifier))))
+          (export_statement
+            (export_clause
+              (export_specifier
+                (identifier)
+                (identifier))
+              (export_specifier
+                (identifier)
+                (identifier))
+              (export_specifier
+                (identifier))))
+          (export_statement
+            (export_clause
+              (export_specifier
+                (identifier)
+                (string
+                  (string_fragment)))))
+          (export_statement
+            (lexical_declaration
+              (variable_declarator
+                (identifier))
+              (variable_declarator
+                (identifier))
+              (variable_declarator
+                (identifier))))
+          (export_statement
+            (lexical_declaration
+              (variable_declarator
+                (identifier)
+                (identifier))
+              (variable_declarator
+                (identifier)
+                (identifier))
+              (variable_declarator
+                (identifier))
+              (variable_declarator
+                (identifier))))
+          (export_statement
+            (identifier))
+          (export_statement
+            (object
+              (pair
+                (property_identifier)
+                (number))
+              (pair
+                (property_identifier)
+                (array))))
+          (export_statement
+            (function_expression
+              (formal_parameters)
+              (statement_block)))
+          (export_statement
+            (function_declaration
+              (identifier)
+              (formal_parameters)
+              (statement_block)))
+          (export_statement
+            (export_clause
+              (export_specifier
+                (identifier)
+                (identifier))))
+          (export_statement
+            (string
+              (string_fragment)))
+          (export_statement
+            (namespace_export
+              (identifier))
+            (string
+              (string_fragment)))
+          (export_statement
+            (namespace_export
+              (string
+                (string_fragment)))
+            (string
+              (string_fragment)))
+          (export_statement
+            (export_clause
+              (export_specifier
+                (identifier))
+              (export_specifier
+                (identifier))
+              (export_specifier
+                (identifier)))
+            (string
+              (string_fragment)))
+          (export_statement
+            (export_clause
+              (export_specifier
+                (identifier)
+                (identifier))
+              (export_specifier
+                (identifier)
+                (identifier))
+              (export_specifier
+                (identifier)))
+            (string
+              (string_fragment)))
+          (export_statement
+            (export_clause
+              (export_specifier
+                (identifier)
+                (string
+                  (string_fragment))))
+            (string
+              (string_fragment)))
+          (export_statement
+            (export_clause
+              (export_specifier
+                (string
+                  (string_fragment))
+                (string
+                  (string_fragment))))
+            (string
+              (string_fragment))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Decorators before exports
+============================================
+
+@injectable()
+export class Foo {
+}
+
+ <p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (export_statement
+            (decorator
+              (call_expression
+                (identifier)
+                (arguments)))
+            (class_declaration
+              (identifier)
+              (class_body))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+If statements
+============================================
+
+if (x)
+  log(y);
+
+if (a.b) {
+  log(c);
+  d;
+}
+
+if (n-->0){}
+
+<p>Hello World</p>
+
+----
+
+(program
+      (client_block
+        (javascript_block
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments
+                  (identifier)))))
+          (if_statement
+            (parenthesized_expression
+              (member_expression
+                (identifier)
+                (property_identifier)))
+            (statement_block
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (arguments
+                    (identifier))))
+              (expression_statement
+                (identifier))))
+          (if_statement
+            (parenthesized_expression
+              (binary_expression
+                (update_expression
+                  (identifier)
+                  (update_expression_operator))
+                (binary_operator)
+                (number)))
+            (statement_block)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+If-else statements
+============================================
+
+if (x)
+  y;
+else if (a)
+  b;
+
+if (a) {
+  c;
+  d;
+} else {
+  e;
+}
+
+<p>Hello World</p>
+
+----
+
+(program
+      (client_block
+        (javascript_block
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (expression_statement
+              (identifier))
+            (else_clause
+              (if_statement
+                (parenthesized_expression
+                  (identifier))
+                (expression_statement
+                  (identifier)))))
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (expression_statement
+                (identifier))
+              (expression_statement
+                (identifier)))
+            (else_clause
+              (statement_block
+                (expression_statement
+                  (identifier))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+For statements
+============================================
+
+for (var a, b; c; d)
+  e;
+
+for (i = 0, init(); i < 10; i++)
+  log(y);
+
+for (;;) {
+  z;
+  continue;
+}
+
+for (var i = 0
+  ; i < l
+  ; i++) {
+}
+
+for (let in {});
+
+for (let j 
+  of k);
+
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (for_statement
+            (variable_declaration
+              (variable_declarator
+                (identifier))
+              (variable_declarator
+                (identifier)))
+            (identifier)
+            (identifier)
+            (expression_statement
+              (identifier)))
+          (for_statement
+            (sequence_expression
+              (assignment_expression
+                (identifier)
+                (number))
+              (call_expression
+                (identifier)
+                (arguments)))
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (number))
+            (update_expression
+              (identifier)
+              (update_expression_operator))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments
+                  (identifier)))))
+          (for_statement
+            (empty_statement)
+            (empty_statement)
+            (statement_block
+              (expression_statement
+                (identifier))
+              (continue_statement)))
+          (for_statement
+            (variable_declaration
+              (variable_declarator
+                (identifier)
+                (number)))
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier))
+            (update_expression
+              (identifier)
+              (update_expression_operator))
+            (statement_block))
+          (for_in_statement
+            (identifier)
+            (object)
+            (empty_statement))
+          (for_in_statement
+            (identifier)
+            (identifier)
+            (empty_statement)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+For-in statements
+============================================
+
+for (item in items)
+  item();
+
+for (var item in items || {})
+  item();
+
+for (const {thing} in things)
+  thing();
+
+for (x in a, b, c)
+  foo();
+
+for (x[i] in a) {}
+
+for (x.y in a) {}
+
+for ([a, b] in c) {}
+
+for ((a) in b) {}
+
+for (var foo = bar in baz) {}
+
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (for_in_statement
+            (identifier)
+            (identifier)
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments))))
+          (for_in_statement
+            (identifier)
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (object))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments))))
+          (for_in_statement
+            (object_pattern
+              (shorthand_property_identifier_pattern))
+            (identifier)
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments))))
+          (for_in_statement
+            (identifier)
+            (sequence_expression
+              (identifier)
+              (identifier)
+              (identifier))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments))))
+          (for_in_statement
+            (subscript_expression
+              (identifier)
+              (identifier))
+            (identifier)
+            (statement_block))
+          (for_in_statement
+            (member_expression
+              (identifier)
+              (property_identifier))
+            (identifier)
+            (statement_block))
+          (for_in_statement
+            (array_pattern
+              (identifier)
+              (identifier))
+            (identifier)
+            (statement_block))
+          (for_in_statement
+            (parenthesized_expression
+              (identifier))
+            (identifier)
+            (statement_block))
+          (for_in_statement
+            (identifier)
+            (identifier)
+            (identifier)
+            (statement_block)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==========================================
+For loops beginning with an in-expression
+==========================================
+
+for (key in something && i = 0; i < n; i++) {
+  doSomething();
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (for_statement
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))
+              (binary_operator)
+              (assignment_expression
+                (identifier)
+                (number)))
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier))
+            (update_expression
+              (identifier)
+              (update_expression_operator))
+            (statement_block
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (arguments))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+For-of statements
+============================================
+
+for (a of b)
+  process(a);
+
+for (let {a, b} of items || [])
+  process(a, b);
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (for_in_statement
+            (identifier)
+            (identifier)
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments
+                  (identifier)))))
+          (for_in_statement
+            (object_pattern
+              (shorthand_property_identifier_pattern)
+              (shorthand_property_identifier_pattern))
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (array))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments
+                  (identifier)
+                  (identifier))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+For-await-of statements
+============================================
+
+for await (const chunk of stream) {
+  str += chunk;
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (for_in_statement
+            (identifier)
+            (identifier)
+            (statement_block
+              (expression_statement
+                (augmented_assignment_expression
+                  (identifier)
+                  (identifier))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+While statements
+============================================
+
+while (a)
+  b();
+
+while (a) {
+
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (while_statement
+            (parenthesized_expression
+              (identifier))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments))))
+          (while_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+============================================
+Do statements
+============================================
+
+do {
+  a;
+} while (b)
+
+do a; while (b)
+
+do {} while (b)
+
+do do; while (a) while (a)
+
+for (a in b) { do ; while (a) break; }
+
+do
+  if (true)
+    do {
+    } while (false);
+while (0);
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (do_statement
+            (statement_block
+              (expression_statement
+                (identifier)))
+            (parenthesized_expression
+              (identifier)))
+          (do_statement
+            (expression_statement
+              (identifier))
+            (parenthesized_expression
+              (identifier)))
+          (do_statement
+            (statement_block)
+            (parenthesized_expression
+              (identifier)))
+          (do_statement
+            (do_statement
+              (empty_statement)
+              (parenthesized_expression
+                (identifier)))
+            (parenthesized_expression
+              (identifier)))
+          (for_in_statement
+            (identifier)
+            (identifier)
+            (statement_block
+              (do_statement
+                (empty_statement)
+                (parenthesized_expression
+                  (identifier)))
+              (break_statement)))
+          (do_statement
+            (if_statement
+              (parenthesized_expression
+                (true))
+              (do_statement
+                (statement_block)
+                (parenthesized_expression
+                  (false))))
+            (parenthesized_expression
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Return statements
+============================================
+
+return;
+return 5;
+return 1,2;
+return async;
+return a;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (return_statement)
+          (return_statement
+            (number))
+          (return_statement
+            (sequence_expression
+              (number)
+              (number)))
+          (return_statement
+            (identifier))
+          (return_statement
+            (identifier)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Variable declarations
+============================================
+
+var x = 1;
+var x, y = {}, z;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (variable_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (variable_declaration
+            (variable_declarator
+              (identifier))
+            (variable_declarator
+              (identifier)
+              (object))
+            (variable_declarator
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Comments
+============================================
+
+{
+
+  // This is a property
+  aProperty: 1,
+
+  /*
+   * This is a method
+   */
+  aMethod: function() {}
+};
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (object
+              (comment)
+              (pair
+                (property_identifier)
+                (number))
+              (comment)
+              (pair
+                (property_identifier)
+                (function_expression
+                  (formal_parameters)
+                  (statement_block))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+==========================================
+Comments between statements
+==========================================
+
+// this is the beginning of the script.
+// here we go.
+var thing = {
+
+  // this is a property.
+  // its value is a function.
+  key: function(x /* this is a parameter */) {
+    // this is one statement
+    one();
+    // this is another statement
+    two();
+  }
+};
+
+let foo = bar
+  // this is a comment
+  ? 'baz' : 'thud';
+
+let a /* >_< */ = 1
+
+
+<p>Hello World</p>
+
+---
+
+(program
+      (comment)
+      (comment)
+      (client_block
+        (javascript_block
+          (variable_declaration
+            (variable_declarator
+              (identifier)
+              (object
+                (comment)
+                (comment)
+                (pair
+                  (property_identifier)
+                  (function_expression
+                    (formal_parameters
+                      (identifier)
+                      (comment))
+                    (statement_block
+                      (comment)
+                      (expression_statement
+                        (call_expression
+                          (identifier)
+                          (arguments)))
+                      (comment)
+                      (expression_statement
+                        (call_expression
+                          (identifier)
+                          (arguments)))))))))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (ternary_expression
+                (identifier)
+                (comment)
+                (string
+                  (string_fragment))
+                (string
+                  (string_fragment)))))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (comment)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Comments with asterisks
+============================================
+
+/* a */
+const a = 1;
+
+/* b **/
+const b = 1;
+
+/* c ***/
+const c = 1;
+
+/* d
+
+***/
+const d = 1;
+
+class E {
+    f() {
+    } /*** com
+    ment ***/
+    g() {
+    }
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (comment)
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (comment)
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (comment)
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (comment)
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (class_declaration
+            (identifier)
+            (class_body
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block))
+              (comment)
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+ 
+==========================================
+Comments within expressions
+==========================================
+
+y * z; // comment
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier))))
+        (comment)
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==========================================
+HTML Comments
+==========================================
+
+<p>Hello World <!-- comment --> </p>
+
+---
+
+  (ERROR
+      (ERROR
+        (start_tag
+          (tag_name))
+        (text))
+      (binary_expression
+        (unary_expression
+          (update_expression
+            (update_expression
+              (update_expression_operator)
+              (identifier))
+            (update_expression_operator)))
+        (binary_operator)
+        (MISSING identifier))
+      (regex_pattern))
+
+============================================
+Switch statements
+============================================
+
+switch (x) {
+  case 1:
+  case 2:
+    something();
+    break;
+  case "three":
+    somethingElse();
+    break;
+  default:
+    return 4;
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (switch_statement
+            (parenthesized_expression
+              (identifier))
+            (switch_body
+              (switch_case
+                (number))
+              (switch_case
+                (number)
+                (expression_statement
+                  (call_expression
+                    (identifier)
+                    (arguments)))
+                (break_statement))
+              (switch_case
+                (string
+                  (string_fragment))
+                (expression_statement
+                  (call_expression
+                    (identifier)
+                    (arguments)))
+                (break_statement))
+              (switch_default
+                (return_statement
+                  (number))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Throw statements
+============================================
+
+throw new Error("uh oh");
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (throw_statement
+            (new_expression
+              (identifier)
+              (arguments
+                (string
+                  (string_fragment))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Throw statements with sequence expressions
+============================================
+
+throw f = 1, f;
+throw g = 2, g;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (throw_statement
+            (sequence_expression
+              (assignment_expression
+                (identifier)
+                (number))
+              (identifier)))
+          (throw_statement
+            (sequence_expression
+              (assignment_expression
+                (identifier)
+                (number))
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Try catch finally statements
+============================================
+
+try { a; } catch (b) { c; }
+try { d; } finally { e; }
+try { f; } catch { g; } finally { h; }
+try { throw [a, b] } catch ([c, d]) { }
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (try_statement
+            (statement_block
+              (expression_statement
+                (identifier)))
+            (catch_clause
+              (identifier)
+              (statement_block
+                (expression_statement
+                  (identifier)))))
+          (try_statement
+            (statement_block
+              (expression_statement
+                (identifier)))
+            (finally_clause
+              (statement_block
+                (expression_statement
+                  (identifier)))))
+          (try_statement
+            (statement_block
+              (expression_statement
+                (identifier)))
+            (catch_clause
+              (statement_block
+                (expression_statement
+                  (identifier))))
+            (finally_clause
+              (statement_block
+                (expression_statement
+                  (identifier)))))
+          (try_statement
+            (statement_block
+              (throw_statement
+                (array
+                  (identifier)
+                  (identifier))))
+            (catch_clause
+              (array_pattern
+                (identifier)
+                (identifier))
+              (statement_block))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Empty statements
+============================================
+
+if (true) { ; };;;
+if (true) {} else {}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (if_statement
+            (parenthesized_expression
+              (true))
+            (statement_block
+              (empty_statement)))
+          (empty_statement)
+          (empty_statement)
+          (empty_statement)
+          (if_statement
+            (parenthesized_expression
+              (true))
+            (statement_block)
+            (else_clause
+              (statement_block))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Labeled statements
+============================================
+
+theLoop:
+for (;;) {
+  if (a) {
+    break theLoop;
+  } else {
+    continue theLoop;
+  }
+}
+
+label
+: {
+  break label;
+}
+
+async:
+while (true) {
+  continue async;
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (labeled_statement
+            (statement_identifier)
+            (for_statement
+              (empty_statement)
+              (empty_statement)
+              (statement_block
+                (if_statement
+                  (parenthesized_expression
+                    (identifier))
+                  (statement_block
+                    (break_statement
+                      (statement_identifier)))
+                  (else_clause
+                    (statement_block
+                      (continue_statement
+                        (statement_identifier))))))))
+          (labeled_statement
+            (statement_identifier)
+            (statement_block
+              (break_statement
+                (statement_identifier))))
+          (labeled_statement
+            (statement_identifier)
+            (while_statement
+              (parenthesized_expression
+                (true))
+              (statement_block
+                (continue_statement
+                  (statement_identifier))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Debugger statements
+============================================
+
+debugger;
+debugger;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (debugger_statement)
+          (debugger_statement))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+With statements
+============================================
+
+with (x) { i; }
+
+with (x) { }
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (with_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (expression_statement
+                (identifier))))
+          (with_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==========================================
+Hash bang lines
+==========================================
+
+#!/usr/bin/env node;
+
+console.log("HI");
+
+<p>Hello World</p>
+
+---
+
+(program
+      (ERROR
+        (UNEXPECTED '!'))
+      (client_block
+        (javascript_block
+          (expression_statement
+            (binary_expression
+              (unary_expression
+                (regex
+                  (regex_pattern)
+                  (regex_flags)))
+              (binary_operator)
+              (ERROR
+                (identifier))
+              (identifier)))
+          (expression_statement
+            (call_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (arguments
+                (string
+                  (string_fragment))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+==========================================
+U+2028 as a line terminator
+==========================================
+
+let x = { a: //  3
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (object
+                (pair
+                  (property_identifier)
+                  (comment)
+                  (number))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))

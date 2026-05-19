@@ -1,0 +1,25 @@
+{
+  "name": "@getmate/mate-parser",
+  "version": "1.0.0",
+  "description": "## Create was compiler",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "install": "cargo update",
+    "build-cli": "cargo build --release --bin mate && cargo install --path . --force",
+    "build-wasm":  "make wasm",
+    "build": "bun run build-cli && bun run build-wasm",
+    "test": "",
+    "dev": "bun scripts/watch.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wzalazar/mate-lang.git"
+  },
+  "author": "Walter Zalazar (https://github.com/wzalazar)",
+  "license": "Apache-2.0",
+  "bugs": {
+    "url": "https://github.com/wzalazar/mate-lang/issues"
+  },
+  "homepage": "https://github.com/wzalazar/mate-lang#readme"
+}

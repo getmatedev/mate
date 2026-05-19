@@ -1,0 +1,21 @@
+==================
+Allow only one root HTML tag
+==================
+
+<p>Hello World</p>
+<p>Hello World</p>
+
+---
+
+(ERROR
+      (start_tag
+        (tag_name))
+      (text)
+      (ERROR
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name))))

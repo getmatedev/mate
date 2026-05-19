@@ -1,0 +1,11 @@
+const count = 0
+
+function onclick() {
+  this.count++
+}
+
+<div>
+  <h1>Welcome to the Mate Playground!</h1>
+  <p>You have clicked the button {{count}} times.</p>
+  <button onclick={{onclick}}>Click</button>
+</div>

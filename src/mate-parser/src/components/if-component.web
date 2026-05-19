@@ -1,0 +1,15 @@
+const username = "d"
+const lastname = "dddd"
+
+<div>
+	{{#if username}}
+    	<p>username: {{username}}</p>
+      {{#if lastname}}
+        <p>{{lastname}}</p>
+      {{else}}
+        <p>lastname not found</p>
+      {{/if}}
+  {{else}}
+    <p>user not found</p>
+  {{/if}}
+ </div>

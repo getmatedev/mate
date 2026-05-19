@@ -1,0 +1,9 @@
+const users = ['1', '2', '3']
+
+<div>
+  <ul>
+    {{#each users}}
+      <li>{{user}}</li>
+    {{/each}}
+  </ul>
+ </p>

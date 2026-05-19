@@ -1,0 +1,59 @@
+==================
+Text Content
+==================
+<div>
+  Foo
+</div>
+---
+
+(program
+  (client_block
+    (html_block
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))))
+
+==================
+Element Contents
+==================
+<div>
+  <div></div>
+</div>
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (element
+            (start_tag
+              (tag_name))
+            (end_tag
+              (tag_name)))
+          (end_tag
+            (tag_name)))))
+
+
+==================
+Mustache Contents
+==================
+
+<div>
+  {foo}
+</div>
+
+---
+
+(program
+    (client_block
+      (html_block
+        (start_tag
+          (tag_name))
+        (mustache_statement
+          (mustache_javascript_expression
+            (identifier)))
+        (end_tag
+          (tag_name)))))

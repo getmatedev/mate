@@ -1,0 +1,211 @@
+============================================
+Numbers
+============================================
+
+04000
+400
+100n
+0xffffffffn
+0b00111n
+0o1234n
+0xa_b_c
+0o1_1
+0b1_000_000
+1_2_3
+12_3.4_5e6_7
+.4_5e6_7
+0b1_000_000n
+01
+00000123;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Unicode identifiers
+============================================
+
+const últimaVez = 1
+{ 県: '大阪府', '': '' };
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number)))
+          (expression_statement
+            (object
+              (pair
+                (property_identifier)
+                (string
+                  (string_fragment)))
+              (pair
+                (string)
+                (string)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==========================================
+Strings containing comment-like content
+==========================================
+
+"//ok\n//what";
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (string
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+==========================================
+Quote escaping
+==========================================
+
+"";
+'';
+"\"";
+"a\"b";
+'\'';
+'a\'b';
+"it's a tiny tiny world";
+'"hello"';
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (string))
+          (expression_statement
+            (string))
+          (expression_statement
+            (string
+              (escape_sequence)))
+          (expression_statement
+            (string
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment)))
+          (expression_statement
+            (string
+              (escape_sequence)))
+          (expression_statement
+            (string
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment)))
+          (expression_statement
+            (string
+              (string_fragment)))
+          (expression_statement
+            (string
+              (string_fragment))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+==========================================
+Line continuations
+==========================================
+
+"hello\
+world";
+
+'hello\
+world';
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (string
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment)))
+          (expression_statement
+            (string
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))

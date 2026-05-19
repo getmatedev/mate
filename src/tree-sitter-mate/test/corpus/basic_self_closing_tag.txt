@@ -1,0 +1,161 @@
+==================
+Self closing tags
+==================
+
+<div>
+  <area />
+  <base />
+  <br />
+  <col />
+  <embed />
+  <hr />
+  <img />
+  <input />
+  <link />
+  <meta />
+  <param />
+  <source />
+  <track />
+  <wbr />
+</div>
+
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (end_tag
+            (tag_name)))))
+
+
+==================
+<area />
+==================
+
+<area />
+
+---
+
+(program
+      (client_block
+        (html_block
+          (self_closing_tag
+            (tag_name)))))
+
+
+==================
+<area /> with javascript
+==================
+
+const a = "a"
+
+<area />
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (string
+                (string_fragment)))))
+        (html_block
+          (self_closing_tag
+            (tag_name)))))
+
+
+==================
+<img /> with javascript witouth semicolon
+==================
+
+const a = "a"
+
+<img src="" />
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (string
+                (string_fragment)))))
+        (html_block
+          (self_closing_tag
+            (tag_name)
+            (attribute
+              (attribute_name)
+              (quoted_attribute_value))))))
+
+==================
+<img /> with javascript with semicolon
+==================
+
+const a = "a";
+
+<img src="" />
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (string
+                (string_fragment)))))
+        (html_block
+          (self_closing_tag
+            (tag_name)
+            (attribute
+              (attribute_name)
+              (quoted_attribute_value))))))

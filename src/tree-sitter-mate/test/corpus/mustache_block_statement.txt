@@ -1,0 +1,86 @@
+==================
+If Statement
+==================
+<div>
+  {#if condition}
+    Content!
+  {/if}
+</div>
+
+---
+
+(program
+  (client_block
+    (html_block
+      (start_tag
+        (tag_name))
+      (mustache_block_if
+        (mustache_block_if_start
+          (mustache_if_open_block)
+          (mustache_javascript_expression
+            (identifier))
+          (mustache_close_block))
+        (text)
+        (mustache_block_if_end))
+      (end_tag
+        (tag_name)))))
+
+
+==================
+For Statement
+==================
+
+<div>
+{#for user of users}
+  {item}
+  {index}
+{/for}
+</div>
+
+---
+
+(program
+    (client_block
+      (html_block
+        (start_tag
+          (tag_name))
+        (mustache_block_for_of
+          (mustache_block_for_of_start
+            (mustache_for_open_block)
+            (mustache_javascript_variable
+              (identifier))
+            (mustache_javascript_iterable
+              (identifier))
+            (mustache_close_block))
+          (mustache_statement
+            (mustache_javascript_expression
+              (identifier)))
+          (mustache_statement
+            (mustache_javascript_expression
+              (identifier)))
+          (mustache_block_for_of_end))
+        (end_tag
+          (tag_name)))))
+
+==================
+Consuming Whitespace
+==================
+
+<div>
+  {~#if condition~}
+    Content!
+  {~/if~}
+</div>
+
+---
+
+  (ERROR
+      (start_tag
+        (tag_name))
+      (ERROR
+        (private_property_identifier)
+        (identifier)
+        (identifier))
+      (ERROR)
+      (regex_pattern)
+      (identifier))

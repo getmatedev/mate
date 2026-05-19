@@ -1,0 +1,567 @@
+============================================
+Automatic semicolon insertion
+============================================
+
+if (a) {
+  var b = c
+  d()
+  e()
+  return f
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (variable_declaration
+                (variable_declarator
+                  (identifier)
+                  (identifier)))
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (arguments)))
+              (expression_statement
+                (call_expression
+                  (identifier)
+                  (arguments)))
+              (return_statement
+                (identifier)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Semicolon insertion before update expressions
+============================================
+
+if (a)
+  d()
+++b
+
+if (a)
+  d()
+--b;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments))))
+          (expression_statement
+            (update_expression
+              (update_expression_operator)
+              (identifier)))
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (expression_statement
+              (call_expression
+                (identifier)
+                (arguments))))
+          (expression_statement
+            (update_expression
+              (update_expression_operator)
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==========================================
+property access across lines
+==========================================
+
+object
+  .someProperty
+  .otherProperty;
+
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (member_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (property_identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+===========================================
+indented code after blocks
+===========================================
+
+  function x() {}
+  return z;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (function_declaration
+            (identifier)
+            (formal_parameters)
+            (statement_block))
+          (return_statement
+            (identifier)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+================================================
+operator expressions split across lines
+================================================
+
+a
+  ? b
+  : c
+
+a
+  || b
+
+a
+  ^ b
+
+a
+  !== b
+
+a
+  !b; // standalone statement
+
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (ternary_expression
+              (identifier)
+              (identifier)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (unary_expression
+              (identifier))))
+        (comment)
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+================================================
+Alphabetical infix operators split across lines
+================================================
+
+a
+  i;
+
+a
+  in b;
+
+a
+  ins;
+
+a
+  inst;
+
+a
+  instanceof b;
+
+a
+  instanceofX;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (identifier)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+===========================================
+Single-line if/else statements
+===========================================
+
+if (a) {b} else {c}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (expression_statement
+                (identifier)))
+            (else_clause
+              (statement_block
+                (expression_statement
+                  (identifier))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+===========================================
+single-line blocks without semicolons
+===========================================
+
+function a() {b}
+function c() {return d}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (function_declaration
+            (identifier)
+            (formal_parameters)
+            (statement_block
+              (expression_statement
+                (identifier))))
+          (function_declaration
+            (identifier)
+            (formal_parameters)
+            (statement_block
+              (return_statement
+                (identifier)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+Multi-line chained expressions in var declarations
+==============================================
+
+var a = new A()
+  .b({c: 'd'})
+  .e()
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (variable_declaration
+            (variable_declarator
+              (identifier)
+              (call_expression
+                (member_expression
+                  (call_expression
+                    (member_expression
+                      (new_expression
+                        (identifier)
+                        (arguments))
+                      (property_identifier))
+                    (arguments
+                      (object
+                        (pair
+                          (property_identifier)
+                          (string
+                            (string_fragment))))))
+                  (property_identifier))
+                (arguments)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+if/for/while/do statements without semicolons
+==============================================
+
+if (a) { if (b) return c }
+if (d) { for (;;) break }
+if (e) { for (f in g) break }
+if (h) { for (i of j) continue }
+if (k) { while (l) break }
+if (m) { do { n; } while (o) }
+if (p) { var q }
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (if_statement
+                (parenthesized_expression
+                  (identifier))
+                (return_statement
+                  (identifier)))))
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (for_statement
+                (empty_statement)
+                (empty_statement)
+                (break_statement))))
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (for_in_statement
+                (identifier)
+                (identifier)
+                (break_statement))))
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (for_in_statement
+                (identifier)
+                (identifier)
+                (continue_statement))))
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (while_statement
+                (parenthesized_expression
+                  (identifier))
+                (break_statement))))
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (do_statement
+                (statement_block
+                  (expression_statement
+                    (identifier)))
+                (parenthesized_expression
+                  (identifier)))))
+          (if_statement
+            (parenthesized_expression
+              (identifier))
+            (statement_block
+              (variable_declaration
+                (variable_declarator
+                  (identifier))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+=====================================================
+Single-line declarations without semicolons
+=====================================================
+
+function a () { function b () {} function *c () {} class D {} return }
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (function_declaration
+            (identifier)
+            (formal_parameters)
+            (statement_block
+              (function_declaration
+                (identifier)
+                (formal_parameters)
+                (statement_block))
+              (generator_function_declaration
+                (identifier)
+                (formal_parameters)
+                (statement_block))
+              (class_declaration
+                (identifier)
+                (class_body))
+              (return_statement))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+=====================================================
+Comments after statements without semicolons
+=====================================================
+
+let a // comment at end of declaration
+
+// comment outside of declaration
+let b /* comment between declarators */, c
+
+/** comment with *stars* **/ /* comment with /slashes/ */
+/* third comment in a row */
+
+let d
+
+let e
+/* back to back *//* comments */
+
+class C {
+  method/*comment*/() {}
+}
+
+b
+/* interleaved non-semi-insertion */
+  .c;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)))
+          (comment)
+          (comment)
+          (lexical_declaration
+            (variable_declarator
+              (identifier))
+            (comment)
+            (variable_declarator
+              (identifier)))
+          (comment)
+          (comment)
+          (comment)
+          (lexical_declaration
+            (variable_declarator
+              (identifier)))
+          (lexical_declaration
+            (variable_declarator
+              (identifier)))
+          (comment)
+          (comment)
+          (class_declaration
+            (identifier)
+            (class_body
+              (method_definition
+                (property_identifier)
+                (comment)
+                (formal_parameters)
+                (statement_block))))
+          (expression_statement
+            (member_expression
+              (identifier)
+              (comment)
+              (property_identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))

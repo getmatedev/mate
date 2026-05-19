@@ -1,0 +1,27 @@
+{
+  "name": "mate-lang",
+  "workspaces": [
+    "packages/*",
+    "tests",
+    "src/tree-sitter-mate",
+    "src/mate-parser"
+  ],
+  "scripts": {
+    "doctor": "bun run scripts/doctor.ts",
+    "setup": "bun run scripts/setup.ts",
+    "dev": "bun run scripts/dev.ts",
+    "test:unit": "bun run --filter tests test:unit",
+    "test:e2e": "bun run --filter tests test:e2e",
+    "test": "bun run --filter tests test",
+    "test:ci": "bun run --filter tests test:ci",
+    "storybook": "bun run --filter tests storybook"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.4.0",
+    "chalk": "^5.4.1",
+    "chokidar": "^4.0.3",
+    "concurrently": "^9.1.2",
+    "execa": "^9.5.2",
+    "log-update": "^6.1.0"
+  }
+}

@@ -1,0 +1,175 @@
+==================
+String Value
+==================
+<div class="foo" data-attr="bar"></div>
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name)
+            (attribute
+              (attribute_name)
+              (quoted_attribute_value
+                (attribute_value)))
+            (attribute
+              (attribute_name)
+              (quoted_attribute_value
+                (attribute_value))))
+          (end_tag
+            (tag_name)))))
+
+==================
+Number Value
+==================
+
+<div tabindex=1></div>
+
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name)
+            (attribute
+              (attribute_name)
+              (attribute_value)))
+          (end_tag
+            (tag_name)))))
+
+==================
+Variable Value in Attribute
+==================
+<div class={someValue}></div>
+
+---
+
+(program
+    (client_block
+      (html_block
+        (start_tag
+          (tag_name)
+          (attribute
+            (attribute_name)
+            (mustache_statement
+              (mustache_javascript_expression
+                (identifier)))))
+        (end_tag
+          (tag_name)))))
+
+==================
+No Value
+==================
+<div boolean-attr></div>
+---
+
+(program
+  (client_block
+    (html_block
+      (start_tag
+        (tag_name)
+        (attribute
+          (attribute_name)))
+      (end_tag
+        (tag_name)))))
+
+==================
+Concat Statement Value
+==================
+
+<div>
+  <div class="{bar}"></div>
+  <div class="prefix {bar}"></div>
+  <div class="prefix {bar} suffix"></div>
+  <div class="prefix {bar} suffix {bar}"></div>
+  <div class="prefix {foo}"></div>
+</div>
+
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (element
+            (start_tag
+              (tag_name)
+              (attribute
+                (attribute_name)
+                (quoted_attribute_value
+                  (attribute_value))))
+            (end_tag
+              (tag_name)))
+          (element
+            (start_tag
+              (tag_name)
+              (attribute
+                (attribute_name)
+                (quoted_attribute_value
+                  (attribute_value))))
+            (end_tag
+              (tag_name)))
+          (element
+            (start_tag
+              (tag_name)
+              (attribute
+                (attribute_name)
+                (quoted_attribute_value
+                  (attribute_value))))
+            (end_tag
+              (tag_name)))
+          (element
+            (start_tag
+              (tag_name)
+              (attribute
+                (attribute_name)
+                (quoted_attribute_value
+                  (attribute_value))))
+            (end_tag
+              (tag_name)))
+          (element
+            (start_tag
+              (tag_name)
+              (attribute
+                (attribute_name)
+                (quoted_attribute_value
+                  (attribute_value))))
+            (end_tag
+              (tag_name)))
+          (end_tag
+            (tag_name)))))
+
+==================
+On a Void Element
+==================
+<div class="foo" />
+---
+
+(program
+      (client_block
+        (html_block
+          (self_closing_tag
+            (tag_name)
+            (attribute
+              (attribute_name)
+              (quoted_attribute_value
+                (attribute_value)))))))
+
+==================
+Splattributes
+==================
+<div ...attributes></div>
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name)
+            (attribute
+              (attribute_name)))
+          (end_tag
+            (tag_name)))))

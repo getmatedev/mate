@@ -1,0 +1,49 @@
+==================
+Lexical declaration with semicolon
+==================
+
+const a = "a";
+
+<template>
+</template>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (string
+                (string_fragment)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (end_tag
+            (tag_name)))))
+
+==================
+Lexical declaration without semicolon
+==================
+
+const a = "a"
+
+<template>
+</template>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (string
+                (string_fragment)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (end_tag
+            (tag_name)))))

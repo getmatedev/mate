@@ -1,0 +1,114 @@
+==================
+HTML Comments disallowed
+==================
+<!-- This is the comment -->
+
+<div></div>
+---
+
+    (program
+      (ERROR
+        (unary_expression
+          (update_expression
+            (update_expression
+              (update_expression_operator)
+              (ERROR
+                (identifier)
+                (identifier)
+                (identifier))
+              (identifier))
+            (update_expression_operator))))
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (end_tag
+            (tag_name)))))
+
+==================
+HBS Multi-Line Comments
+==================
+<div>
+{!-- This is a
+      multi-line comment --}
+</div>
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (mustache_comment)
+          (end_tag
+            (tag_name)))))
+
+==================
+HBS Single-Line Comments
+==================
+<div>
+{! This is a multi-line comment }
+</div>
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (mustache_comment)
+          (end_tag
+            (tag_name)))))
+
+==================
+HBS Single-Line Comments with Line Break
+==================
+<div
+{! This
+    breaks }
+</div>
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name)
+            (mustache_comment)
+            (MISSING ">"))
+          (end_tag
+            (tag_name)))))
+
+==================
+Comment as element child
+==================
+
+<div>{! Comment }</div>
+
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (mustache_comment)
+          (end_tag
+            (tag_name)))))
+
+==================
+Comment inside element declaration
+==================
+
+<div {! Comment }></div>
+
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name)
+            (mustache_comment))
+          (end_tag
+            (tag_name)))))

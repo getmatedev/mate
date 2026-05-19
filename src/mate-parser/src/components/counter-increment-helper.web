@@ -1,0 +1,7 @@
+  const count = 0
+
+  <div>
+    <h1>Welcome to the Mate Playground!</h1>
+    <p>You have clicked the button {{count}} times.</p>
+    <button onclick={{count++}}>Click</button>
+  </div>

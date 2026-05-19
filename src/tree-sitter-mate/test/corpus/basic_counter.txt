@@ -1,0 +1,43 @@
+==================
+Counter
+==================
+
+const count = 0
+
+<div>
+	<h1>{count}</h1>
+	<button click="{() => count++}">Increment</button>
+</div>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (element
+            (start_tag
+              (tag_name))
+            (mustache_statement
+              (mustache_javascript_expression
+                (identifier)))
+            (end_tag
+              (tag_name)))
+          (element
+            (start_tag
+              (tag_name)
+              (attribute
+                (attribute_name)
+                (quoted_attribute_value
+                  (attribute_value))))
+            (text)
+            (end_tag
+              (tag_name)))
+          (end_tag
+            (tag_name)))))

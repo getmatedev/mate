@@ -1,0 +1,18 @@
+==================
+Disallow <script> tags
+==================
+
+<script>
+  console.log('Hello, world!');
+</script>
+
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))

@@ -1,0 +1,2597 @@
+============================================
+Strings
+============================================
+
+"A string with \"double\" and 'single' quotes";
+'A string with "double" and \'single\' quotes';
+'\\'
+"\\"
+
+'A string with new \
+line';
+
+<p>Hello World</p>
+
+----
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (string
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment)))
+          (expression_statement
+            (string
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment)))
+          (expression_statement
+            (string
+              (escape_sequence)))
+          (expression_statement
+            (string
+              (escape_sequence)))
+          (expression_statement
+            (string
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Template strings
+============================================
+
+`one line`;
+`multi
+  line`;
+
+`multi
+  ${2 + 2}
+  hello
+  ${1 + 1, 2 + 2}
+  line`;
+
+`$$$$`;
+`$$$$${ 1 }`;
+
+`(a|b)$`;
+
+`$`;
+
+`$${'$'}$$${'$'}$$$$`;
+
+`\ `;
+
+`The command \`git ${args.join(' ')}\` exited with an unexpected code: ${exitCode}. The caller should either handle this error, or expect that exit code.`;
+
+`\\`;
+
+`//`;
+
+<p>Hello World</p>
+
+----
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (template_string
+              (string_fragment)))
+          (expression_statement
+            (template_string
+              (string_fragment)))
+          (expression_statement
+            (template_string
+              (string_fragment)
+              (template_substitution
+                (binary_expression
+                  (number)
+                  (binary_operator)
+                  (number)))
+              (string_fragment)
+              (template_substitution
+                (sequence_expression
+                  (binary_expression
+                    (number)
+                    (binary_operator)
+                    (number))
+                  (binary_expression
+                    (number)
+                    (binary_operator)
+                    (number))))
+              (string_fragment)))
+          (expression_statement
+            (template_string
+              (string_fragment)))
+          (expression_statement
+            (template_string
+              (string_fragment)
+              (template_substitution
+                (number))))
+          (expression_statement
+            (template_string
+              (string_fragment)))
+          (expression_statement
+            (template_string
+              (string_fragment)))
+          (expression_statement
+            (template_string
+              (string_fragment)
+              (template_substitution
+                (string
+                  (string_fragment)))
+              (string_fragment)
+              (template_substitution
+                (string
+                  (string_fragment)))
+              (string_fragment)))
+          (expression_statement
+            (template_string
+              (escape_sequence)))
+          (expression_statement
+            (template_string
+              (string_fragment)
+              (escape_sequence)
+              (string_fragment)
+              (template_substitution
+                (call_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (arguments
+                    (string
+                      (string_fragment)))))
+              (escape_sequence)
+              (string_fragment)
+              (template_substitution
+                (identifier))
+              (string_fragment)))
+          (expression_statement
+            (template_string
+              (escape_sequence)))
+          (expression_statement
+            (template_string
+              (string_fragment))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Complex function calls with template strings
+============================================
+new f()`hello`;
+new f`hello`;
+arr[0]`hello`;
+f`hello``goodbye`;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (call_expression
+              (new_expression
+                (identifier)
+                (arguments))
+              (template_string
+                (string_fragment))))
+          (expression_statement
+            (new_expression
+              (call_expression
+                (identifier)
+                (template_string
+                  (string_fragment)))))
+          (expression_statement
+            (call_expression
+              (subscript_expression
+                (identifier)
+                (number))
+              (template_string
+                (string_fragment))))
+          (expression_statement
+            (call_expression
+              (call_expression
+                (identifier)
+                (template_string
+                  (string_fragment)))
+              (template_string
+                (string_fragment)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Function calls with template strings
+============================================
+
+f `hello`;
+f 
+`hello`;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (template_string
+                (string_fragment))))
+          (expression_statement
+            (call_expression
+              (identifier)
+              (template_string
+                (string_fragment)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Numbers
+============================================
+
+101;
+3.14;
+3.14e+1;
+0x1ABCDEFabcdef;
+0o7632157312;
+0b1010101001;
+1e+3;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number))
+          (expression_statement
+            (number)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Variables
+============================================
+
+theVar;
+theVar2;
+$_;
+\u0061\u{62}cd;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (identifier))
+          (expression_statement
+            (identifier)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Multi-line variable declarations
+============================================
+
+var a = b
+  , c = d
+  , e = f;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (variable_declaration
+            (variable_declarator
+              (identifier)
+              (identifier))
+            (variable_declarator
+              (identifier)
+              (identifier))
+            (variable_declarator
+              (identifier)
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Booleans
+============================================
+
+this;
+null;
+undefined;
+true;
+false;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (this))
+          (expression_statement
+            (null))
+          (expression_statement
+            (undefined))
+          (expression_statement
+            (true))
+          (expression_statement
+            (false)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Regexps
+============================================
+
+/one\\/;
+/one/g;
+/one/i;
+/one/gim;
+/on\/e/gim;
+/on[^/]afe/gim;
+/[\]/]/;
+/<!--/;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (regex
+              (regex_pattern)))
+          (expression_statement
+            (regex
+              (regex_pattern)
+              (regex_flags)))
+          (expression_statement
+            (regex
+              (regex_pattern)
+              (regex_flags)))
+          (expression_statement
+            (regex
+              (regex_pattern)
+              (regex_flags)))
+          (expression_statement
+            (regex
+              (regex_pattern)
+              (regex_flags)))
+          (expression_statement
+            (regex
+              (regex_pattern)
+              (regex_flags)))
+          (expression_statement
+            (regex
+              (regex_pattern)))
+          (expression_statement
+            (regex
+              (regex_pattern))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Comments take precedence over regexes
+============================================
+
+  foo
+    ? /* comment */bar
+    : baz;
+
+
+  <p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (ternary_expression
+              (identifier)
+              (comment)
+              (identifier)
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Objects
+============================================
+
+{};
+{ a: "b" };
+{ c: "d", "e": f, 1: 2 };
+{
+  g: h
+}
+
+{
+  [methodName]() {
+  }
+};
+
+
+ <p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (statement_block)
+          (empty_statement)
+          (expression_statement
+            (object
+              (pair
+                (property_identifier)
+                (string
+                  (string_fragment)))))
+          (expression_statement
+            (object
+              (pair
+                (property_identifier)
+                (string
+                  (string_fragment)))
+              (pair
+                (string
+                  (string_fragment))
+                (identifier))
+              (pair
+                (number)
+                (number))))
+          (expression_statement
+            (object
+              (pair
+                (property_identifier)
+                (identifier))))
+          (expression_statement
+            (object
+              (method_definition
+                (computed_property_name
+                  (identifier))
+                (formal_parameters)
+                (statement_block)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Objects with shorthand properties
+============================================
+
+x = {a, b, get};
+y = {a,};
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (object
+                (shorthand_property_identifier)
+                (shorthand_property_identifier)
+                (shorthand_property_identifier))))
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (object
+                (shorthand_property_identifier)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Objects with method definitions
+============================================
+
+{
+  foo: true,
+
+  add(a, b) {
+    return a + b;
+  },
+
+  get bar() { return c; },
+
+  set bar(a) { c = a; },
+
+  *barGenerator() { yield c; },
+
+  get() { return 1; }
+};
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (object
+              (pair
+                (property_identifier)
+                (true))
+              (method_definition
+                (property_identifier)
+                (formal_parameters
+                  (identifier)
+                  (identifier))
+                (statement_block
+                  (return_statement
+                    (binary_expression
+                      (identifier)
+                      (binary_operator)
+                      (identifier)))))
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block
+                  (return_statement
+                    (identifier))))
+              (method_definition
+                (property_identifier)
+                (formal_parameters
+                  (identifier))
+                (statement_block
+                  (expression_statement
+                    (assignment_expression
+                      (identifier)
+                      (identifier)))))
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block
+                  (expression_statement
+                    (yield_expression
+                      (identifier)))))
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block
+                  (return_statement
+                    (number)))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Objects with reserved words for keys
+============================================
+
+{
+  finally() {},
+  catch() {},
+  get: function () {},
+  set: function () {},
+  static: true,
+  async: true,
+};
+
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (object
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block))
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block))
+              (pair
+                (property_identifier)
+                (function_expression
+                  (formal_parameters)
+                  (statement_block)))
+              (pair
+                (property_identifier)
+                (function_expression
+                  (formal_parameters)
+                  (statement_block)))
+              (pair
+                (property_identifier)
+                (true))
+              (pair
+                (property_identifier)
+                (true)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Classes
+============================================
+
+class Foo {
+  #e
+
+  static one(a) { return a; };
+  two(b) { return b; }
+  three(c) { return c; }
+  #four(d) { return this.#e; }
+}
+
+class Foo extends require('another-class') {
+  constructor() {
+    super()
+  }
+
+  static
+  {
+    this.#foo = 'bar';
+  }
+
+  bar() {
+    super.a()
+    this.#baz()
+  }
+
+  #baz() {
+    super.a()
+  }
+}
+
+class A{;}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (class_declaration
+            (identifier)
+            (class_body
+              (field_definition
+                (private_property_identifier))
+              (method_definition
+                (property_identifier)
+                (formal_parameters
+                  (identifier))
+                (statement_block
+                  (return_statement
+                    (identifier))))
+              (method_definition
+                (property_identifier)
+                (formal_parameters
+                  (identifier))
+                (statement_block
+                  (return_statement
+                    (identifier))))
+              (method_definition
+                (property_identifier)
+                (formal_parameters
+                  (identifier))
+                (statement_block
+                  (return_statement
+                    (identifier))))
+              (method_definition
+                (private_property_identifier)
+                (formal_parameters
+                  (identifier))
+                (statement_block
+                  (return_statement
+                    (member_expression
+                      (this)
+                      (private_property_identifier)))))))
+          (class_declaration
+            (identifier)
+            (class_heritage
+              (call_expression
+                (identifier)
+                (arguments
+                  (string
+                    (string_fragment)))))
+            (class_body
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block
+                  (expression_statement
+                    (call_expression
+                      (super)
+                      (arguments)))))
+              (class_static_block
+                (statement_block
+                  (expression_statement
+                    (assignment_expression
+                      (member_expression
+                        (this)
+                        (private_property_identifier))
+                      (string
+                        (string_fragment))))))
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block
+                  (expression_statement
+                    (call_expression
+                      (member_expression
+                        (super)
+                        (property_identifier))
+                      (arguments)))
+                  (expression_statement
+                    (call_expression
+                      (member_expression
+                        (this)
+                        (private_property_identifier))
+                      (arguments)))))
+              (method_definition
+                (private_property_identifier)
+                (formal_parameters)
+                (statement_block
+                  (expression_statement
+                    (call_expression
+                      (member_expression
+                        (super)
+                        (property_identifier))
+                      (arguments)))))))
+          (class_declaration
+            (identifier)
+            (class_body)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Classes with reserved words as methods
+============================================
+
+class Foo {
+  catch() {}
+  finally() {}
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (class_declaration
+            (identifier)
+            (class_body
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block))
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Class Property Fields
+============================================
+
+class Foo {
+	static foo = 2
+}
+
+class Bar {
+  static get
+  baz() { return 1; }
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (class_declaration
+            (identifier)
+            (class_body
+              (field_definition
+                (property_identifier)
+                (number))))
+          (class_declaration
+            (identifier)
+            (class_body
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block
+                  (return_statement
+                    (number)))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Private Class Property Fields
+============================================
+
+class Foo {
+	static #FOO = 2
+}
+
+class Bar {
+  #BAZ; static foo(quux) { return #BAZ in quux; }
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (class_declaration
+            (identifier)
+            (class_body
+              (field_definition
+                (private_property_identifier)
+                (number))))
+          (class_declaration
+            (identifier)
+            (class_body
+              (field_definition
+                (private_property_identifier))
+              (method_definition
+                (property_identifier)
+                (formal_parameters
+                  (identifier))
+                (statement_block
+                  (return_statement
+                    (binary_expression
+                      (private_property_identifier)
+                      (binary_operator)
+                      (identifier))))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Class Decorators
+============================================
+
+@reload
+@eval
+class Foo {
+	@foo.bar(baz) static foo() {
+
+	}
+
+	@foo bar = 'baz';
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (class_declaration
+            (decorator
+              (identifier))
+            (decorator
+              (identifier))
+            (identifier)
+            (class_body
+              (method_definition
+                (decorator
+                  (call_expression
+                    (member_expression
+                      (identifier)
+                      (property_identifier))
+                    (arguments
+                      (identifier))))
+                (property_identifier)
+                (formal_parameters)
+                (statement_block))
+              (field_definition
+                (decorator
+                  (identifier))
+                (property_identifier)
+                (string
+                  (string_fragment))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Arrays
+============================================
+
+[];
+[ "item1" ];
+[ "item1", ];
+[ "item1", item2 ];
+[ , item2 ];
+[ item2 = 5 ];
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (array))
+          (expression_statement
+            (array
+              (string
+                (string_fragment))))
+          (expression_statement
+            (array
+              (string
+                (string_fragment))))
+          (expression_statement
+            (array
+              (string
+                (string_fragment))
+              (identifier)))
+          (expression_statement
+            (array
+              (identifier)))
+          (expression_statement
+            (array
+              (assignment_expression
+                (identifier)
+                (number)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Functions
+============================================
+
+[
+  function() {},
+  function(arg1, ...arg2) {
+    arg2;
+  },
+  function stuff() {},
+  function trailing(a,) {},
+  function trailing(a,b,) {},
+  function reserved(async) {},
+  function rest(...[_ = x]) {}
+];
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (array
+              (function_expression
+                (formal_parameters)
+                (statement_block))
+              (function_expression
+                (formal_parameters
+                  (identifier)
+                  (rest_pattern
+                    (identifier)))
+                (statement_block
+                  (expression_statement
+                    (identifier))))
+              (function_expression
+                (identifier)
+                (formal_parameters)
+                (statement_block))
+              (function_expression
+                (identifier)
+                (formal_parameters
+                  (identifier))
+                (statement_block))
+              (function_expression
+                (identifier)
+                (formal_parameters
+                  (identifier)
+                  (identifier))
+                (statement_block))
+              (function_expression
+                (identifier)
+                (formal_parameters
+                  (identifier))
+                (statement_block))
+              (function_expression
+                (identifier)
+                (formal_parameters
+                  (rest_pattern
+                    (array_pattern
+                      (assignment_pattern
+                        (identifier)
+                        (identifier)))))
+                (statement_block)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+===================================================
+Arrow functions
+===================================================
+
+a => 1;
+() => 2;
+(d, e) => 3;
+(f, g) => {
+  return h;
+};
+(trailing,) => 4;
+(h, trailing,) => 5;
+(set, kv) => 2;
+async => async + 1;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (arrow_function
+              (identifier)
+              (number)))
+          (expression_statement
+            (arrow_function
+              (formal_parameters)
+              (number)))
+          (expression_statement
+            (arrow_function
+              (formal_parameters
+                (identifier)
+                (identifier))
+              (number)))
+          (expression_statement
+            (arrow_function
+              (formal_parameters
+                (identifier)
+                (identifier))
+              (statement_block
+                (return_statement
+                  (identifier)))))
+          (expression_statement
+            (arrow_function
+              (formal_parameters
+                (identifier))
+              (number)))
+          (expression_statement
+            (arrow_function
+              (formal_parameters
+                (identifier)
+                (identifier))
+              (number)))
+          (expression_statement
+            (arrow_function
+              (formal_parameters
+                (identifier)
+                (identifier))
+              (number)))
+          (expression_statement
+            (arrow_function
+              (identifier)
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (number)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Generator Functions
+============================================
+
+[
+  function *() {},
+  function *generateStuff(arg1, arg2) {
+    yield;
+    yield arg2;
+    yield * foo();
+  }
+];
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (array
+              (generator_function
+                (formal_parameters)
+                (statement_block))
+              (generator_function
+                (identifier)
+                (formal_parameters
+                  (identifier)
+                  (identifier))
+                (statement_block
+                  (expression_statement
+                    (yield_expression))
+                  (expression_statement
+                    (yield_expression
+                      (identifier)))
+                  (expression_statement
+                    (yield_expression
+                      (call_expression
+                        (identifier)
+                        (arguments)))))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+============================================
+Function parameters with default values
+============================================
+
+function a({b}, c = d, e = f, async = true) {
+}
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (function_declaration
+            (identifier)
+            (formal_parameters
+              (object_pattern
+                (shorthand_property_identifier_pattern))
+              (assignment_pattern
+                (identifier)
+                (identifier))
+              (assignment_pattern
+                (identifier)
+                (identifier))
+              (assignment_pattern
+                (identifier)
+                (true)))
+            (statement_block)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Property access
+============================================
+
+x.someProperty;
+x[someVariable];
+x["some-string"];
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (member_expression
+              (identifier)
+              (property_identifier)))
+          (expression_statement
+            (subscript_expression
+              (identifier)
+              (identifier)))
+          (expression_statement
+            (subscript_expression
+              (identifier)
+              (string
+                (string_fragment)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+============================================
+Chained Property access
+============================================
+
+return returned.promise()
+  .done( newDefer.resolve )
+  .fail( newDefer.reject );
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (return_statement
+            (call_expression
+              (member_expression
+                (call_expression
+                  (member_expression
+                    (call_expression
+                      (member_expression
+                        (identifier)
+                        (property_identifier))
+                      (arguments))
+                    (property_identifier))
+                  (arguments
+                    (member_expression
+                      (identifier)
+                      (property_identifier))))
+                (property_identifier))
+              (arguments
+                (member_expression
+                  (identifier)
+                  (property_identifier))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+============================================
+Chained callbacks
+============================================
+
+return this.map(function (a) {
+  return a.b;
+})
+
+// a comment
+
+.filter(function (c) {
+  return c.d;
+});
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (return_statement
+            (call_expression
+              (member_expression
+                (call_expression
+                  (member_expression
+                    (this)
+                    (property_identifier))
+                  (arguments
+                    (function_expression
+                      (formal_parameters
+                        (identifier))
+                      (statement_block
+                        (return_statement
+                          (member_expression
+                            (identifier)
+                            (property_identifier)))))))
+                (comment)
+                (property_identifier))
+              (arguments
+                (function_expression
+                  (formal_parameters
+                    (identifier))
+                  (statement_block
+                    (return_statement
+                      (member_expression
+                        (identifier)
+                        (property_identifier)))))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+============================================
+Function calls
+============================================
+
+x.someMethod(arg1, "arg2");
+function(x, y) {
+
+}(a, b);
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (call_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (arguments
+                (identifier)
+                (string
+                  (string_fragment)))))
+          (expression_statement
+            (call_expression
+              (function_expression
+                (formal_parameters
+                  (identifier)
+                  (identifier))
+                (statement_block))
+              (arguments
+                (identifier)
+                (identifier)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+============================================
+Optional chaining property access
+============================================
+
+a . b;
+a ?. b;
+
+<p>Hello World</p>
+
+---
+
+ (program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (member_expression
+              (identifier)
+              (property_identifier)))
+          (expression_statement
+            (member_expression
+              (identifier)
+              (optional_chain)
+              (property_identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Optional chaining array access
+============================================
+
+a [b];
+a ?. [b];
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (subscript_expression
+              (identifier)
+              (identifier)))
+          (expression_statement
+            (subscript_expression
+              (identifier)
+              (optional_chain)
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Optional function calls
+============================================
+
+a?.(b);
+a[b]?.(c);
+d.e?.(f);
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (optional_chain)
+              (arguments
+                (identifier))))
+          (expression_statement
+            (call_expression
+              (subscript_expression
+                (identifier)
+                (identifier))
+              (optional_chain)
+              (arguments
+                (identifier))))
+          (expression_statement
+            (call_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (optional_chain)
+              (arguments
+                (identifier)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Constructor calls
+============================================
+
+new module.Klass(1, "two");
+new Thing;
+new new module.Klass(1)("two");
+new new Thing;
+
+<p>Hello World</p>
+
+---
+
+ (program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (new_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (arguments
+                (number)
+                (string
+                  (string_fragment)))))
+          (expression_statement
+            (new_expression
+              (identifier)))
+          (expression_statement
+            (new_expression
+              (new_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (arguments
+                  (number)))
+              (arguments
+                (string
+                  (string_fragment)))))
+          (expression_statement
+            (new_expression
+              (new_expression
+                (identifier)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+============================================
+Await Expressions
+============================================
+
+await asyncFunction();
+await asyncPromise;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (await_expression
+              (call_expression
+                (identifier)
+                (arguments))))
+          (expression_statement
+            (await_expression
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Async Functions and Methods
+============================================
+
+async function foo() {}
+
+{
+  async bar() {
+  }
+}
+
+class Foo {
+  async bar() {}
+}
+
+async (a) => { return foo; };
+
+async function* foo() { yield 1; }
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (function_declaration
+            (identifier)
+            (formal_parameters)
+            (statement_block))
+          (expression_statement
+            (object
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block))))
+          (class_declaration
+            (identifier)
+            (class_body
+              (method_definition
+                (property_identifier)
+                (formal_parameters)
+                (statement_block))))
+          (expression_statement
+            (arrow_function
+              (formal_parameters
+                (identifier))
+              (statement_block
+                (return_statement
+                  (identifier)))))
+          (generator_function_declaration
+            (identifier)
+            (formal_parameters)
+            (statement_block
+              (expression_statement
+                (yield_expression
+                  (number))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Math operators
+============================================
+
+i++;
+i--;
+i + j * 3 - j % 5;
+2 ** i * 3;
+2 * i ** 3;
+2 ** i ** 3;
++x;
+-x;
+let + 5;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (update_expression
+              (identifier)
+              (update_expression_operator)))
+          (expression_statement
+            (update_expression
+              (identifier)
+              (update_expression_operator)))
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (binary_expression
+                  (identifier)
+                  (binary_operator)
+                  (number)))
+              (binary_operator)
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (number))))
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (number)
+                (binary_operator)
+                (identifier))
+              (binary_operator)
+              (number)))
+          (expression_statement
+            (binary_expression
+              (number)
+              (binary_operator)
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (number))))
+          (expression_statement
+            (binary_expression
+              (number)
+              (binary_operator)
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (number))))
+          (expression_statement
+            (unary_expression
+              (identifier)))
+          (expression_statement
+            (unary_expression
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Boolean operators
+============================================
+
+i || j;
+i && j;
+!a && !b || !c && !d;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (unary_expression
+                  (identifier))
+                (binary_operator)
+                (unary_expression
+                  (identifier)))
+              (binary_operator)
+              (binary_expression
+                (unary_expression
+                  (identifier))
+                (binary_operator)
+                (unary_expression
+                  (identifier))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+The null-coalescing operator
+============================================
+
+x = b ?? c();
+
+<p>Hello World</p>
+
+---
+
+ (program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (call_expression
+                  (identifier)
+                  (arguments))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Bitwise operators
+============================================
+
+i >> j;
+i >>> j;
+i << j;
+i & j;
+i | j;
+~i ^ ~j;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (unary_expression
+                (identifier))
+              (binary_operator)
+              (unary_expression
+                (identifier)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+============================================
+Relational operators
+============================================
+
+x < y;
+x <= y;
+x == y;
+x === y;
+x != y;
+x !== y;
+x >= y;
+x > y;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+Assignments
+==============================================
+
+x = 0;
+x.y = 0;
+x["y"] = 0;
+async = 0;
+(x) = 1;
+(x) += 1;
+x &&= 0;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (number)))
+          (expression_statement
+            (assignment_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (number)))
+          (expression_statement
+            (assignment_expression
+              (subscript_expression
+                (identifier)
+                (string
+                  (string_fragment)))
+              (number)))
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (number)))
+          (expression_statement
+            (assignment_expression
+              (parenthesized_expression
+                (identifier))
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (parenthesized_expression
+                (identifier))
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (identifier)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+The comma operator
+==============================================
+
+a = 1, b = 2;
+c = {d: (3, 4 + 5, 6)};
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (sequence_expression
+              (assignment_expression
+                (identifier)
+                (number))
+              (assignment_expression
+                (identifier)
+                (number))))
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (object
+                (pair
+                  (property_identifier)
+                  (parenthesized_expression
+                    (sequence_expression
+                      (number)
+                      (binary_expression
+                        (number)
+                        (binary_operator)
+                        (number))
+                      (number))))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+Ternaries
+==============================================
+
+condition ? case1 : case2;
+
+x.y = some.condition ?
+  some.case :
+  some.other.case;
+
+a?.1:.2;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (ternary_expression
+              (identifier)
+              (identifier)
+              (identifier)))
+          (expression_statement
+            (assignment_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (ternary_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (member_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (property_identifier)))))
+          (expression_statement
+            (ternary_expression
+              (identifier)
+              (number)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+==============================================
+Type operators
+==============================================
+
+typeof x;
+x instanceof String;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (unary_expression
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+The delete operator
+============================================
+
+delete thing['prop'];
+true ? delete thing.prop : null;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (unary_expression
+              (subscript_expression
+                (identifier)
+                (string
+                  (string_fragment)))))
+          (expression_statement
+            (ternary_expression
+              (true)
+              (unary_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier)))
+              (null))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+
+============================================
+The void operator
+============================================
+
+a = void b();
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (unary_expression
+                (call_expression
+                  (identifier)
+                  (arguments))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+Augmented assignments
+==============================================
+
+s |= 1;
+t %= 2;
+w ^= 3;
+x += 4;
+y.z *= 5;
+async += 1;
+a >>= 1;
+b >>>= 1;
+c <<= 1;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (augmented_assignment_expression
+              (identifier)
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (identifier)
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (identifier)
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (identifier)
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (identifier)
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (identifier)
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (identifier)
+              (number)))
+          (expression_statement
+            (augmented_assignment_expression
+              (identifier)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+Operator precedence
+==============================================
+
+a <= b && c >= d;
+a.b = c ? d : e;
+a && b(c) && d;
+a && new b(c) && d;
+typeof a == b && c instanceof d
+a && b | c;
+a - b << c;
+a in b != c in d;
+await a || b;
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))
+              (binary_operator)
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))))
+          (expression_statement
+            (assignment_expression
+              (member_expression
+                (identifier)
+                (property_identifier))
+              (ternary_expression
+                (identifier)
+                (identifier)
+                (identifier))))
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (call_expression
+                  (identifier)
+                  (arguments
+                    (identifier))))
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (new_expression
+                  (identifier)
+                  (arguments
+                    (identifier))))
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (unary_expression
+                  (identifier))
+                (binary_operator)
+                (identifier))
+              (binary_operator)
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))))
+          (expression_statement
+            (binary_expression
+              (identifier)
+              (binary_operator)
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))))
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))
+              (binary_operator)
+              (identifier)))
+          (expression_statement
+            (binary_expression
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))
+              (binary_operator)
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier))))
+          (expression_statement
+            (binary_expression
+              (await_expression
+                (identifier))
+              (binary_operator)
+              (identifier))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+Expressions with rest elements
+==============================================
+
+foo(...rest)
+foo = [...[bar] = [baz]];
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (call_expression
+              (identifier)
+              (arguments
+                (spread_element
+                  (identifier)))))
+          (expression_statement
+            (assignment_expression
+              (identifier)
+              (array
+                (spread_element
+                  (assignment_expression
+                    (array_pattern
+                      (identifier))
+                    (array
+                      (identifier))))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+Forward slashes after parenthesized expressions
+==============================================
+
+(foo - bar) / baz
+if (foo - bar) /baz/;
+(this.a() / this.b() - 1) / 2;
+
+<p>Hello World</p>
+
+---
+
+ (program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (binary_expression
+              (parenthesized_expression
+                (binary_expression
+                  (identifier)
+                  (binary_operator)
+                  (identifier)))
+              (binary_operator)
+              (identifier)))
+          (if_statement
+            (parenthesized_expression
+              (binary_expression
+                (identifier)
+                (binary_operator)
+                (identifier)))
+            (expression_statement
+              (regex
+                (regex_pattern))))
+          (expression_statement
+            (binary_expression
+              (parenthesized_expression
+                (binary_expression
+                  (binary_expression
+                    (call_expression
+                      (member_expression
+                        (this)
+                        (property_identifier))
+                      (arguments))
+                    (binary_operator)
+                    (call_expression
+                      (member_expression
+                        (this)
+                        (property_identifier))
+                      (arguments)))
+                  (binary_operator)
+                  (number)))
+              (binary_operator)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+Non-breaking spaces as whitespace
+==============================================
+
+⁠// Type definitions for Dexie v1.4.1
+﻿// Project: https://github.com/dfahlander/Dexie.js
+​// Definitions by: David Fahlander <http://github.com/dfahlander>
+// Definitions: https://github.com/DefinitelyTyped/DefinitelyTyped
+
+<p>Hello World</p>
+
+---
+
+(program
+      (comment)
+      (comment)
+      (comment)
+      (comment)
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+==============================================
+Yield expressions
+==============================================
+
+yield db.users.where('[endpoint+email]');
+
+<p>Hello World</p>
+
+---
+
+(program
+      (client_block
+        (javascript_block
+          (expression_statement
+            (yield_expression
+              (call_expression
+                (member_expression
+                  (member_expression
+                    (identifier)
+                    (property_identifier))
+                  (property_identifier))
+                (arguments
+                  (string
+                    (string_fragment)))))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))

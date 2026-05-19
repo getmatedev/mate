@@ -1,0 +1,10 @@
+const count = 0
+
+function onClick() {
+	count++
+}
+
+<div>
+	<h1>{{count}}</h1>
+	<button alt="ff" onclick={{onClick}}>Increment</button>
+</div>

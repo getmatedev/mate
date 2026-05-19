@@ -1,0 +1,143 @@
+const username = ""
+
+<div>
+	{#if isTrue}
+      <p>La condición es verdadera.</p>
+    {/if}
+
+    {#if d == 3}
+      <p>d es igual a 3.</p>
+    {/if}
+
+    {#if s > d}
+      <p>s es mayor que d.</p>
+    {/if}
+
+    {#if user.isLoggedIn}
+      <p>El usuario ha iniciado sesión.</p>
+    {/if}
+    
+    {#if d == 3 && s > d}
+      <p>d es igual a 3 y s es mayor que d.</p>
+    {/if}
+
+    {#if age >= 18 && country == "US"}
+      <p>Es mayor de edad y vive en los Estados Unidos.</p>
+    {/if}
+
+    {#if temperature < 30 || weather == "sunny"}
+      <p>La temperatura es baja o el clima es soleado.</p>
+    {/if}
+
+    {#if active && !disabled}
+      <p>El usuario está activo y no está deshabilitado.</p>
+    {/if}
+    
+    {#if isTrue}
+      <p>Es verdadero.</p>
+    {else}
+      <p>Es falso.</p>
+    {/if}
+
+    {#if d == 3 && s > d}
+      <p>d es igual a 3 y s es mayor que d.</p>
+    {else}
+      <p>d no es igual a 3 o s no es mayor que d.</p>
+    {/if}
+
+    {#if age >= 18}
+      <p>Es mayor de edad.</p>
+    {else}
+      <p>Es menor de edad.</p>
+    {/if}
+    
+    {#if isTrue}
+      {#if d == 3}
+        <p>d es igual a 3 dentro de otra condición.</p>
+      {/if}
+    {else}
+      <p>Es falso.</p>
+    {/if}
+
+    {#if user.isLoggedIn}
+      {#if user.isAdmin}
+        <p>El usuario es administrador.</p>
+      {else}
+        <p>El usuario es normal.</p>
+      {/if}
+    {else}
+      <p>El usuario no ha iniciado sesión.</p>
+    {/if}
+
+	{#if (d == 3 && s > d) || (t == 5 && u < 7)}
+      <p>Condición compleja con múltiples operadores.</p>
+    {/if}
+
+    {#if (x == 10 || y == 20) && z != 0}
+      <p>x es 10 o y es 20, y z no es 0.</p>
+    {/if}
+
+    {#if a > 1 && b < 5 && c == 10}
+      <p>a es mayor que 1, b es menor que 5, y c es igual a 10.</p>
+    {/if}
+
+	{#if (price * discount) > 100}
+      <p>El precio con descuento es mayor a 100.</p>
+    {/if}
+
+    {#if total == (subtotal + tax)}
+      <p>El total es igual a la suma del subtotal y los impuestos.</p>
+    {/if}
+
+    {#if (items.length > 0 && !isEmpty)}
+      <p>Hay elementos en la lista y no está vacía.</p>
+    {/if}
+
+	{#if name == "John"}
+      <p>El nombre es John.</p>
+    {/if}
+
+    {#if city == "New York" && country == "US"}
+      <p>Vive en Nueva York, Estados Unidos.</p>
+    {/if}
+
+	{#if total == 100}
+      <p>El total es 100.</p>
+    {/if}
+
+    {#if balance > 0}
+      <p>El balance es positivo.</p>
+    {/if}
+
+    {#if stock <= 10}
+      <p>El stock es menor o igual a 10.</p>
+    {/if}
+
+    {#if cart.length == 0}
+      <p>El carrito está vacío.</p>
+    {/if}
+
+	{#if !isLoggedIn}
+      <p>El usuario no ha iniciado sesión.</p>
+    {/if}
+
+    {#if !(a > 1 && b < 5)}
+      <p>a no es mayor que 1 o b no es menor que 5.</p>
+    {/if}
+
+	{#if age < 18}
+      <p>Es menor de edad.</p>
+    {else if age == 18}
+      <p>Tiene exactamente 18 años.</p>
+    {else}
+      <p>Es mayor de edad.</p>
+    {/if}
+
+    {#if score >= 90}
+      <p>Calificación A</p>
+    {else if score >= 80}
+      <p>Calificación B</p>
+    {else}
+      <p>Calificación C o inferior</p>
+    {/if}
+ </di>

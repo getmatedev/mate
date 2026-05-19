@@ -1,0 +1,9 @@
+<div>
+  <p>Firstname: {{firstname}}</p>
+
+  <form onsubmit={{onSubmit}}>
+    <input name="firstname" type="text" />
+    <input name="lasttname" type="text" />
+    <button type="submit">Save</button>
+  </form>
+</div>

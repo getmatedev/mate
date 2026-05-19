@@ -1,0 +1,97 @@
+==================
+Double-Quote String
+==================
+
+<div>
+{"foo"}
+{""}
+</div>
+
+---
+
+(program
+    (client_block
+      (html_block
+        (start_tag
+          (tag_name))
+        (mustache_statement
+          (mustache_javascript_expression
+            (string
+              (string_fragment))))
+        (mustache_statement
+          (mustache_javascript_expression
+            (string)))
+        (end_tag
+          (tag_name)))))
+
+==================
+Single-Quote String
+==================
+
+<div>
+{'foo'}
+{''}
+</div>
+
+---
+
+(program
+    (client_block
+      (html_block
+        (start_tag
+          (tag_name))
+        (mustache_statement
+          (mustache_javascript_expression
+            (string
+              (string_fragment))))
+        (mustache_statement
+          (mustache_javascript_expression
+            (string)))
+        (end_tag
+          (tag_name)))))
+
+==================
+Number
+==================
+
+<div>
+{12}
+</div>
+
+---
+
+(program
+    (client_block
+      (html_block
+        (start_tag
+          (tag_name))
+        (mustache_statement
+          (mustache_javascript_expression
+            (number)))
+        (end_tag
+          (tag_name)))))
+
+==================
+Boolean
+==================
+
+<div>
+{true}
+{false}
+</div>
+
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (mustache_statement
+            (mustache_javascript_expression
+              (true)))
+          (mustache_statement
+            (mustache_javascript_expression
+              (false)))
+          (end_tag
+            (tag_name)))))

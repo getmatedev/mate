@@ -1,0 +1,44 @@
+==================
+Variable Access
+==================
+
+<div>
+{someVariable.nestedProperty.anotherNestedProperty}
+</div>
+---
+
+ (program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (mustache_statement
+            (mustache_javascript_expression
+              (member_expression
+                (member_expression
+                  (identifier)
+                  (property_identifier))
+                (property_identifier))))
+          (end_tag
+            (tag_name)))))
+
+==================
+Consuming Whitespace
+==================
+<div>
+{~ someValue ~}
+</div>
+---
+
+(program
+      (client_block
+        (html_block
+          (start_tag
+            (tag_name))
+          (mustache_statement
+            (mustache_javascript_expression
+              (unary_expression
+                (identifier)))
+            (ERROR))
+          (end_tag
+            (tag_name)))))

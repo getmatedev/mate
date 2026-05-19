@@ -1,0 +1,14 @@
+node_modules
+.DS_Store
+packages/mate/mate.js
+packages/mate/mate.wasm
+packages/tree-sitter-mate/tree-sitter-mate.wasm
+src/grammar/tree-sitter-mate.wasm
+src/parser/wasm
+dist
+!packages/website/dist/
+!packages/website/dist/**
+
+# Parser generated files
+*.tmp.*
+tesis-typst/main.pdf

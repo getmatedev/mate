@@ -1,0 +1,24 @@
+==================
+Allow JS with semicolon
+==================
+
+const a = "a";
+
+<p>Hello World</p>
+
+---
+
+ (program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (string
+                (string_fragment)))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))

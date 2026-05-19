@@ -1,0 +1,32 @@
+let count = 0
+let user = { name: "Alice" }
+let items = ["🍕", "🍔", "🥗"]
+
+fetch("/api/user")
+  .then(res => res.json())
+  .then(data => user = data)
+
+<div class="container" id="main">
+  {! Welcome message block }
+  {#if user}
+    <h1>Hello, {user.name}!</h1>
+  {else}
+    <p>Please login</p>
+  {/if}
+
+  <p>You have clicked {count} times.</p>
+
+  <button onclick={() => count++}>
+    Click
+  </button>
+
+  {#for item of items}
+    <li data-value="{item}">{item}</li>
+  {/for}
+
+  <input type="text" placeholder="Type here..." disabled={!user} />
+
+  <img src="/logo.png" alt="Mate logo" />
+
+  <pre>{JSON.stringify(user, null, 2)}</pre>
+</div>

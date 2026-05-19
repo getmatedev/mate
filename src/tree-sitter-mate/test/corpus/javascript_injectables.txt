@@ -1,0 +1,51 @@
+============================================
+JSDoc
+============================================
+
+/*
+ * @return {void}
+ */
+function foo() {}
+
+<p>Hello World</p>
+
+----
+
+(program
+      (comment)
+      (client_block
+        (javascript_block
+          (function_declaration
+            (identifier)
+            (formal_parameters)
+            (statement_block)))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+
+============================================
+Support HTML
+============================================
+
+const foo = 2;
+
+<div>foo</div>
+
+----
+
+ (program
+      (client_block
+        (javascript_block
+          (lexical_declaration
+            (variable_declarator
+              (identifier)
+              (number))))
+        (html_block
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
