@@ -283,6 +283,26 @@ const configureEmsdkPathForGitHubActions = async () => {
   await Bun.write(githubPath, `${Array.from(lines).join('\n')}\n`);
 };
 
+const configureEmsdkEnvForCurrentProcess = () => {
+  const emsdk = `${homeDir}/tools/emsdk`;
+  process.env.EMSDK = emsdk;
+  process.env.EM_CONFIG = `${homeDir}/.emscripten`;
+  process.env.EM_CACHE = `${homeDir}/.emscripten_cache`;
+};
+
+const configureEmsdkEnvForGitHubActions = async () => {
+  const githubEnv = process.env.GITHUB_ENV;
+  if (!githubEnv) return;
+  const emsdk = `${homeDir}/tools/emsdk`;
+  const file = Bun.file(githubEnv);
+  const current = (await file.exists()) ? await file.text() : '';
+  const lines = new Set(current.split(/\r?\n/).filter(Boolean));
+  lines.add(`EMSDK=${emsdk}`);
+  lines.add(`EM_CONFIG=${homeDir}/.emscripten`);
+  lines.add(`EM_CACHE=${homeDir}/.emscripten_cache`);
+  await Bun.write(githubEnv, `${Array.from(lines).join('\n')}\n`);
+};
+
 const installEmsdk = async () => {
   if (!homeDir) throw new Error('HOME is not set');
   const toolsDir = `${homeDir}/tools`;
@@ -294,7 +314,9 @@ const installEmsdk = async () => {
   const install = await runShell(`cd ${quoteForShell(emsdkDir)} && ./emsdk install latest && ./emsdk activate latest`);
   if (install.exitCode !== 0) throw new Error(install.stderr || install.stdout || 'failed to install emsdk');
   configureEmsdkPathForCurrentProcess();
+  configureEmsdkEnvForCurrentProcess();
   await configureEmsdkPathForGitHubActions();
+  await configureEmsdkEnvForGitHubActions();
 };
 
 const installEmscripten = async () => {
@@ -377,7 +399,11 @@ const deps: Dep[] = [
     required: true,
     use: 'wasm32-unknown-emscripten toolchain',
     link: 'https://emscripten.org/docs/getting_started/downloads.html',
-    check: async () => ({ ok: await commandExists('emcc'), detail: 'emcc' }),
+    check: async () => {
+      const commandOk = await commandExists('emcc');
+      const fallback = await Bun.file(`${homeDir}/tools/emsdk/upstream/emscripten/emcc`).exists();
+      return { ok: commandOk || fallback, detail: 'emcc' };
+    },
     install: installEmscripten,
   },
   {
