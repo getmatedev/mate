@@ -1,0 +1,56 @@
+
+
+.mtk1.ts-keyword {
+  color: #569CD6 !important;
+  font-weight: bold;
+}
+.mtk1.ts-function,
+.mtk1.ts-function-call,
+.mtk1.ts-function-method {
+  color: #4EC9B0 !important;
+}
+.mtk1.ts-variable {
+  color: #C586C0 !important;
+}
+.mtk1.ts-variable-parameter {
+  color: #C586C0 !important;
+  font-style: italic;
+}
+.mtk1.ts-tag {
+  color: #D7BA7D !important;
+}
+.mtk1.ts-attribute {
+  color: #9CDCFE !important;
+}
+.mtk1.ts-string {
+  color: #CE9178 !important;
+}
+.mtk1.ts-number {
+  color: #B5CEA8 !important;
+}
+.mtk1.ts-operator {
+  color: #FFFFFF !important;
+}
+.mtk1.ts-comment {
+  color: #6A9955 !important;
+  font-style: italic;
+}
+.mtk1.ts-property,
+.mtk1.ts-property-name {
+  color: #9CDCFE !important;
+}
+.mtk1.ts-constant,
+.mtk1.ts-constant-builtin {
+  color: #D16969 !important;
+}
+.mtk1.ts-variable-builtin {
+  color: #C586C0 !important;
+}
+.mtk1.ts-punctuation-bracket,
+.mtk1.ts-punctuation-delimiter,
+.mtk1.ts-punctuation-special {
+  color: #DCDCAA !important;
+}
+.mtk1.ts-embedded {
+  color: #FFD700 !important;
+}

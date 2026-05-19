@@ -1,0 +1,35 @@
+let count = 0
+let user = { name: "Alice", loggedIn: true }
+let items = ["🍕", "🍔", "🥗"]
+
+function greet(name) {
+  return `Hello ${name}`
+}
+
+<div class="container">
+  <h1>{greet(user.name)}</h1>
+
+  {#if user === "wally"}
+    <p>Welcome back, {user.name}!</p>
+  {else if user === "wally"}
+    <p>Please log in.</p>
+  {/if}
+
+  <p>You clicked {count} times.</p>
+
+  <button onclick={() => count++}>
+    Click
+  </button>
+
+  {#for item of items}
+    <div data-value="{item}">{item}</div>
+  {/for}
+
+  <input
+    type="text"
+    placeholder="Type here..."
+    disabled={!user.loggedIn}
+  />
+
+  <pre>{JSON.stringify(user, null, 2)}</pre>
+</div>

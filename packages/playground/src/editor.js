@@ -1,0 +1,55 @@
+import * as monaco from 'monaco-editor';
+import { Mate } from '@getmate/mate';
+
+export const updateLayout = (monacoEditor, editor) => {
+  const lineHeight = monacoEditor.getOptions().get(monaco.editor.EditorOption.lineHeight);
+  const lineCount = monacoEditor.getModel().getLineCount();
+  const contentHeight = lineHeight * lineCount + 12;
+
+  editor.style.height = `${contentHeight}px`;
+  monacoEditor.layout();
+};
+
+export const compileCode = async (mateCode) => {
+  const { compile } = await Mate();
+  const componentName = 'custom-component'
+  const componentNameTimestamp = `${componentName}-${Date.now()}`;
+  const parsedCodeTimestamp = compile(mateCode, componentNameTimestamp);
+  const parsedCode = compile(mateCode, componentName);
+
+  return {
+    current: {
+      componentName,
+      webComponentCode: parsedCode.replace(
+        `from 'lit'`,
+        `from 'https://esm.sh/lit'`
+      ),
+    },
+    timestamped: {
+      componentName: componentNameTimestamp,
+      webComponentCode: parsedCodeTimestamp.replace(
+        `from 'lit'`,
+        `from 'https://esm.sh/lit'`
+      ),
+    }
+  }
+}
+
+export const showPreview = async (monacoEditor, doc, sandbox) => {
+  const { compile } = await Mate();
+  const componentName = `custom-component-${Date.now()}`;
+  const code = monacoEditor.getValue();
+  const parsedCode = compile(code, componentName);
+
+  const script = doc.createElement('script');
+  script.type = 'module';
+  script.textContent = parsedCode.replace(
+    `from 'lit'`,
+    `from 'https://esm.sh/lit'`
+  );
+
+  doc.body.appendChild(script);
+
+  sandbox.innerHTML = '';
+  sandbox.appendChild(doc.createElement(componentName));
+};
