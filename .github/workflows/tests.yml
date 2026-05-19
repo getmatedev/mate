@@ -27,9 +27,6 @@ jobs:
 
       - uses: mymindstorm/setup-emsdk@v14
 
-      - name: Verify
-        run: emcc -v
-
       - name: Install Rust
         uses: actions-rs/toolchain@v1
         with:
@@ -51,6 +48,9 @@ jobs:
 
       - name: Bootstrap workspace
         run: bun install --frozen-lockfile && bun run setup -- --yes
+
+      - name: Run doctor checks
+        run: bun run doctor -- --yes
 
       - name: Add cargo bin to PATH
         run: echo "$HOME/.cargo/bin" >> $GITHUB_PATH
