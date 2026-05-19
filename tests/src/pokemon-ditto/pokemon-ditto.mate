@@ -1,0 +1,6 @@
+let ditto = await fetch('https://pokeapi.co/api/v2/pokemon/ditto').then(x => x.json())
+
+<div>
+	<p>Name: {ditto?.name}</p>
+	<img src={ditto?.sprites?.other?.dream_world?.front_default} />
+</div>

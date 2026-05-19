@@ -1,0 +1,65 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  test:
+    name: Run Tree-sitter Grammar Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Use Node.js version from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: mymindstorm/setup-emsdk@v14
+
+      - name: Verify
+        run: emcc -v
+
+      - name: Install Rust
+        uses: actions-rs/toolchain@v1
+        with:
+          toolchain: stable
+          profile: minimal
+          override: true
+
+      - name: Install Rust target
+        run: rustup target add wasm32-unknown-emscripten
+      
+      - name: Setup Puppeteer dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libatk-bridge2.0-0 libxss1 libatk1.0-0 libcups2 \
+            libdrm2 libgbm1 libxcomposite1 libxdamage1 libxrandr2 \
+            libxshmfence1 libpango-1.0-0 libpangocairo-1.0-0 libgtk-3-0 \
+            libasound2-data libasound2-plugins
+
+      - name: Run Install
+        run: bun install --frozen-lockfile
+
+      - name: Add cargo bin to PATH
+        run: echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+
+      - name: Run Grammar Tests
+        run: bun run --filter @getmate/tree-sitter-mate test
+
+      - name: Run Tests
+        run: bunx playwright install && bun run test:ci
+
+      - name: Run Tests captures compare
+        run: bun run --filter @getmate/highlighter mate:capture:verify

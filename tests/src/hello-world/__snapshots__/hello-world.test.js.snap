@@ -1,0 +1,38 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`hello-world snapshot 1`] = `
+"import { html, LitElement } from 'lit';
+
+class HelloWorld extends LitElement {
+    static get properties() {
+        return {
+            
+        };
+    }
+
+    constructor() {
+        super();
+        
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        
+    }
+
+    updated(changedProperties) {
+       
+    }
+
+    
+
+    render() {
+        return html\`
+            <p>Hello, World!</p>
+        \`;
+    }
+}
+
+customElements.define('hello-world', HelloWorld);
+          "
+`;

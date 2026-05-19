@@ -1,0 +1,43 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`x-toggle-multiline-else-if snapshot 1`] = `
+"import { html, LitElement } from 'lit';
+
+class XToggleMultilineElseIf extends LitElement {
+    static get properties() {
+        return {
+            toggle: { type: Object, attribute: false },
+elseIf: { type: Object, attribute: false },
+
+        };
+    }
+
+    constructor() {
+        super();
+        this.toggle = false
+this.elseIf = true
+
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        
+    }
+
+    updated(changedProperties) {
+       
+    }
+
+    
+
+    render() {
+        return html\`
+            <div><button @click=\${() => this.toggle = !this.toggle}>Change toggle
+  </button>\${this.toggle ? html\`<p>Toggle is true - block 1</p><p>Toggle is true - block 2</p>\` : this.elseIf ?  html\`<p>Else-if condition is true</p>\` : html\`<p>All conditions are false</p>\`}</div>
+        \`;
+    }
+}
+
+customElements.define('x-toggle-multiline-else-if', XToggleMultilineElseIf);
+          "
+`;

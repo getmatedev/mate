@@ -1,0 +1,44 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`if-multiple snapshot 1`] = `
+"import { html, LitElement } from 'lit';
+
+class IfMultiple extends LitElement {
+    static get properties() {
+        return {
+            user: { type: Object, attribute: false },
+isLoggedIn: { type: Object, attribute: false },
+showDetails: { type: Object, attribute: false },
+
+        };
+    }
+
+    constructor() {
+        super();
+        this.user = 'walter'
+this.isLoggedIn = true
+this.showDetails = false
+
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        
+    }
+
+    updated(changedProperties) {
+       
+    }
+
+    
+
+    render() {
+        return html\`
+            <div><button @click=\${() => this.showDetails = !this.showDetails}>show details</button>\${this.isLoggedIn ? html\`<p>Welcome, \${this.user}!</p>\${this.user ? html\`<p>You have administrative privileges.</p>\${this.showDetails ? html\`<p>Showing detailed logs...</p>\` : html\`<p>Details are hidden.</p>\`}\` : this.user ?  html\`<p>You can edit content.</p>\` : html\`<p>You are a regular user.</p>\`}\` : html\`<p>Please log in to continue.</p>\`}</div>
+        \`;
+    }
+}
+
+customElements.define('if-multiple', IfMultiple);
+          "
+`;

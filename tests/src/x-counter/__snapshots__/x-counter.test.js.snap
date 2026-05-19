@@ -1,0 +1,40 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`x-counter snapshot 1`] = `
+"import { html, LitElement } from 'lit';
+
+class XCounter extends LitElement {
+    static get properties() {
+        return {
+            count: { type: Number, attribute: false },
+
+        };
+    }
+
+    constructor() {
+        super();
+        this.count = 0
+
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        
+    }
+
+    updated(changedProperties) {
+       
+    }
+
+    
+
+    render() {
+        return html\`
+            <div><h1>\${this.count}</h1><button @click=\${() => this.count++}>Click</button></div>
+        \`;
+    }
+}
+
+customElements.define('x-counter', XCounter);
+          "
+`;

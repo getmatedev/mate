@@ -1,0 +1,29 @@
+let user = 'walter'
+let isLoggedIn = true
+let showDetails = false
+
+<div>
+	<button onclick={!showDetails}>show details</button>
+  {#if isLoggedIn}
+    <p>Welcome, {user}!</p>
+
+    {#if user}
+      <p>You have administrative privileges.</p>
+
+      {#if showDetails}
+        <p>Showing detailed logs...</p>
+      {else}
+        <p>Details are hidden.</p>
+      {/if}
+
+    {else if user}
+      <p>You can edit content.</p>
+
+    {else}
+      <p>You are a regular user.</p>
+    {/if}
+
+  {else}
+    <p>Please log in to continue.</p>
+  {/if}
+</div>

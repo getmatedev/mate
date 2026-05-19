@@ -1,0 +1,49 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`pokemon-toggle snapshot 1`] = `
+"import { html, LitElement } from 'lit';
+
+class PokemonToggle extends LitElement {
+    static get properties() {
+        return {
+            pokemonSelected: { type: Object, attribute: false },
+pokemon: { type: Object, attribute: false },
+
+        };
+    }
+
+    constructor() {
+        super();
+        this.pokemonSelected = 'ditto'
+this.pokemon = null
+
+    }
+
+    connectedCallback() {
+        super.connectedCallback();
+        this.getpokemon()
+
+    }
+
+    updated(changedProperties) {
+       if (changedProperties.has('pokemonSelected')) {
+this.getpokemon();
+}
+
+    }
+
+    async getpokemon() {
+this.pokemon = await fetch(\`https://pokeapi.co/api/v2/pokemon/\${this.pokemonSelected}\`).then(x=>x.json())
+}
+
+
+    render() {
+        return html\`
+            <div><button @click=\${()=>this.pokemonSelected='clefairy'}>Show Clefairy</button><button @click=\${(event)=>this.pokemonSelected='ditto'}>Show Ditto</button><img src=\${this.pokemon?.sprites?.other?.dream_world?.front_default}/><p>\${this.pokemonSelected}</p></div>
+        \`;
+    }
+}
+
+customElements.define('pokemon-toggle', PokemonToggle);
+          "
+`;

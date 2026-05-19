@@ -1,0 +1,9 @@
+let pokemonSelected = 'ditto'
+let pokemon = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokemonSelected}`).then(x => x.json())
+
+<div>
+  <button onclick={() => pokemonSelected='clefairy'}>Show Clefairy</button>
+  <button onclick={(event) => pokemonSelected='ditto'}>Show Ditto</button>
+  <img src={pokemon?.sprites?.other?.dream_world?.front_default} />
+  <p>{pokemonSelected}</p>
+</div>
