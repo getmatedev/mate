@@ -52,6 +52,9 @@ jobs:
       - name: Run Install
         run: bun install --frozen-lockfile
 
+      - name: Build required generated artifacts
+        run: bun run setup -- --yes
+
       - name: Add cargo bin to PATH
         run: echo "$HOME/.cargo/bin" >> $GITHUB_PATH
 
