@@ -1,5 +1,8 @@
 {
-  "name": "mate-lang",
+  "name": "@getmate/workspace",
+  "private": true,
+  "author": "Walter Zalazar (https://github.com/wzalazar)",
+  "license": "Apache-2.0",
   "workspaces": [
     "packages/*",
     "tests",
