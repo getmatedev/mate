@@ -25,8 +25,6 @@ jobs:
         with:
           bun-version: latest
 
-      - uses: mymindstorm/setup-emsdk@v14
-
       - name: Setup Puppeteer dependencies
         run: |
           sudo apt-get update
