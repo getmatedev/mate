@@ -96,6 +96,13 @@ const runTask = async (taskId: TaskId) => {
       }
       await Bun.write(`${runtimeDir}/${file}`, source);
     }
+
+    for (const file of artifacts) {
+      const destination = Bun.file(`${runtimeDir}/${file}`);
+      if (!(await destination.exists())) {
+        throw new Error(`Missing runtime artifact after setup: ${runtimeDir}/${file}`);
+      }
+    }
   }
 };
 
