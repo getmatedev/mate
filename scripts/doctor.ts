@@ -260,35 +260,56 @@ const installPlaywrightBrowsers = async () => {
   if (out.exitCode !== 0) throw new Error(out.stderr || out.stdout || 'playwright browser install failed');
 };
 
+const configureEmsdkPathForCurrentProcess = () => {
+  const emsdk = `${homeDir}/tools/emsdk`;
+  const emsdkUpstream = `${emsdk}/upstream/emscripten`;
+  const delimiter = isWindows ? ';' : ':';
+  const currentPath = process.env.PATH ?? '';
+  const entries = currentPath.split(delimiter).filter(Boolean);
+  const merged = [emsdkUpstream, emsdk, ...entries];
+  process.env.PATH = Array.from(new Set(merged)).join(delimiter);
+};
+
+const configureEmsdkPathForGitHubActions = async () => {
+  const githubPath = process.env.GITHUB_PATH;
+  if (!githubPath) return;
+  const emsdk = `${homeDir}/tools/emsdk`;
+  const emsdkUpstream = `${emsdk}/upstream/emscripten`;
+  const file = Bun.file(githubPath);
+  const current = (await file.exists()) ? await file.text() : '';
+  const lines = new Set(current.split(/\r?\n/).filter(Boolean));
+  lines.add(emsdkUpstream);
+  lines.add(emsdk);
+  await Bun.write(githubPath, `${Array.from(lines).join('\n')}\n`);
+};
+
+const installEmsdk = async () => {
+  if (!homeDir) throw new Error('HOME is not set');
+  const toolsDir = `${homeDir}/tools`;
+  const emsdkDir = `${toolsDir}/emsdk`;
+  const mkTools = await runShell(`mkdir -p ${quoteForShell(toolsDir)}`);
+  if (mkTools.exitCode !== 0) throw new Error(mkTools.stderr || mkTools.stdout || 'failed to create ~/tools directory');
+  const clone = await runShell(`[ -d ${quoteForShell(emsdkDir)} ] || git clone https://github.com/emscripten-core/emsdk.git ${quoteForShell(emsdkDir)}`);
+  if (clone.exitCode !== 0) throw new Error(clone.stderr || clone.stdout || 'failed to clone emsdk');
+  const install = await runShell(`cd ${quoteForShell(emsdkDir)} && ./emsdk install latest && ./emsdk activate latest`);
+  if (install.exitCode !== 0) throw new Error(install.stderr || install.stdout || 'failed to install emsdk');
+  configureEmsdkPathForCurrentProcess();
+  await configureEmsdkPathForGitHubActions();
+};
+
 const installEmscripten = async () => {
   if (isMac) {
-    const out = await runShell('mkdir -p "$HOME/tools"');
-    if (out.exitCode !== 0) throw new Error(out.stderr || out.stdout || 'failed to create ~/tools directory');
-    const clone = await runShell('[ -d "$HOME/tools/emsdk" ] || git clone https://github.com/emscripten-core/emsdk.git "$HOME/tools/emsdk"');
-    if (clone.exitCode !== 0) throw new Error(clone.stderr || clone.stdout || 'failed to clone emsdk');
-    const install = await runShell('cd "$HOME/tools/emsdk" && ./emsdk install latest && ./emsdk activate latest');
-    if (install.exitCode !== 0) throw new Error(install.stderr || install.stdout || 'failed to install emsdk');
+    await installEmsdk();
     log.info('Run: source ~/tools/emsdk/emsdk_env.sh');
     return;
   }
 
   if (isLinux) {
-    if (await commandExists('apt-get')) {
-      const out = await runShell('sudo apt-get update && sudo apt-get install -y emscripten');
-      if (out.exitCode !== 0) throw new Error(out.stderr || out.stdout || 'apt install emscripten failed');
-      return;
+    await installEmsdk();
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      log.info('Configured emsdk paths for subsequent CI steps via GITHUB_PATH.');
     }
-    if (await commandExists('dnf')) {
-      const out = await runShell('sudo dnf install -y emscripten');
-      if (out.exitCode !== 0) throw new Error(out.stderr || out.stdout || 'dnf install emscripten failed');
-      return;
-    }
-    if (await commandExists('pacman')) {
-      const out = await runShell('sudo pacman -Sy --noconfirm emscripten');
-      if (out.exitCode !== 0) throw new Error(out.stderr || out.stdout || 'pacman install emscripten failed');
-      return;
-    }
-    throw new Error('No supported Linux package manager found (apt-get/dnf/pacman)');
+    return;
   }
 
   if (isWindows) {
