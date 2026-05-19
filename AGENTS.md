@@ -1,0 +1,60 @@
+# AGENTS
+
+Guidance for coding agents working in this repository.
+
+## Repo Overview
+- Monorepo managed with Bun workspaces.
+- Workspaces: `packages/*`, `tests`, `src/tree-sitter-mate`, `src/mate-parser`.
+- Main stacks: JS/TS, Rust, Tree-sitter grammar.
+
+## Source of Truth Commands
+Use root scripts from `package.json`:
+
+```bash
+bun run doctor
+bun run setup
+bun run dev
+bun run test:unit
+bun run test:e2e
+bun run test
+bun run test:ci
+bun run storybook
+```
+
+## Workspace Commands
+- Tests: `bun run --filter tests test:unit`
+- Grammar tests: `bun run --filter @getmate/tree-sitter-mate test`
+- Highlighter tests: `bun run --filter @getmate/highlighter test`
+- Playground build: `bun run --filter @getmate/playground build`
+- Storybook addon build: `bun run --filter @getmate/storybook-playground-addon build`
+- Parser build: `bun run --filter @getmate/mate-parser build`
+
+## Build Notes
+- `bun run setup` orchestrates grammar/parser/playground setup.
+- Rust parser direct builds still available:
+  - `make cli -C src/mate-parser`
+  - `make wasm -C src/mate-parser`
+- Tree-sitter grammar lives in `src/tree-sitter-mate`.
+
+## Code Style
+- Follow local style in each file; avoid unrelated reformatting.
+- JS/TS mostly uses ESM imports, single quotes, and 2-space indentation.
+- Keep CommonJS where files are already CommonJS (example: node-specific highlighter internals).
+- Rust follows standard formatting and naming conventions.
+
+## Key Paths
+- Compiler runtime package: `packages/mate`
+- Highlighter: `packages/highlighter`
+- Vite plugin: `packages/vite-mate-plugin`
+- Jest transformer: `packages/jest-transformer`
+- Playground: `packages/playground`
+- Storybook addon: `packages/storybook-playground-addon`
+- Rust parser sources: `src/mate-parser/src`
+- Tree-sitter grammar: `src/tree-sitter-mate/grammar.js`, `src/tree-sitter-mate/queries`
+- Tests: `tests/src`, Storybook config in `tests/.storybook`
+
+## Guardrails
+- Do not modify generated artifacts unless you intentionally ran required build/setup commands.
+- Keep changes scoped to the relevant package/workspace.
+- Keep docs in sync when package names, commands, or public APIs change.
+- Use Bun commands in docs/scripts; do not reintroduce npm-only workflows.
