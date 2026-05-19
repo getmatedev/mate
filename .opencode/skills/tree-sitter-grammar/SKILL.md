@@ -1,0 +1,13 @@
+---
+name: tree-sitter-grammar
+description: Edit and validate the Mate tree-sitter grammar
+---
+
+## What I do
+- Update `src/tree-sitter-mate/grammar.js` and `src/tree-sitter-mate/queries/*`
+- Keep rule composition consistent with existing JavaScript/Mustache mixing
+- Avoid touching generated artifacts unless the build/sync steps are run
+
+## When to use me
+Use this for any changes to the grammar or queries. Recommend running:
+- `bun run --filter @getmate/tree-sitter-mate test`
