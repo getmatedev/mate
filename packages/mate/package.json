@@ -1,6 +1,6 @@
 {
   "name": "@getmate/mate",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Mate CLI bootstrap package",
   "main": "index.js",
   "type": "module",

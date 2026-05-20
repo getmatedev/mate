@@ -1,3 +1,10 @@
+## [0.1.6](https://github.com/getmatedev/mate/compare/v0.1.5...v0.1.6) (2026-05-20)
+
+
+### Bug Fixes
+
+* **playground:** publish dist artifacts to npm ([816cdd3](https://github.com/getmatedev/mate/commit/816cdd325d74aaebd54aad3897025206c9fce029))
+
 ## [0.1.5](https://github.com/getmatedev/mate/compare/v0.1.4...v0.1.5) (2026-05-20)
 
 
