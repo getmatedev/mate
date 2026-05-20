@@ -3,6 +3,8 @@ name: Release
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -103,4 +105,4 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: ${{ inputs.dry_run && 'bun run release:dry-run' || 'bun run release' }}
+        run: ${{ github.event_name == 'pull_request' && 'bun run release:dry-run' || (inputs.dry_run && 'bun run release:dry-run' || 'bun run release') }}
