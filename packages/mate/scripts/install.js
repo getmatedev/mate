@@ -11,6 +11,25 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const packageRoot = path.resolve(__dirname, '..');
 const packageJson = JSON.parse(readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
 
+function shouldSkipInstall() {
+  if (process.env.MATE_SKIP_INSTALL === '1') {
+    return true;
+  }
+
+  const workspaceRootPackageJsonPath = path.resolve(packageRoot, '..', '..', 'package.json');
+  if (!existsSync(workspaceRootPackageJsonPath)) {
+    return false;
+  }
+
+  try {
+    const workspaceRoot = JSON.parse(readFileSync(workspaceRootPackageJsonPath, 'utf8'));
+    const workspaces = Array.isArray(workspaceRoot.workspaces) ? workspaceRoot.workspaces : [];
+    return workspaces.includes('packages/*');
+  } catch {
+    return false;
+  }
+}
+
 function detectTarget() {
   const platform = process.platform;
   const arch = process.arch;
@@ -103,6 +122,11 @@ function parseChecksums(content) {
 }
 
 async function install() {
+  if (shouldSkipInstall()) {
+    console.log('[mate install] Skipping bootstrap install in workspace context.');
+    return;
+  }
+
   const target = detectTarget();
   if (!target) {
     throw new Error(`Unsupported platform: ${process.platform}-${process.arch}`);
