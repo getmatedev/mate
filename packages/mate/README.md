@@ -1,37 +1,37 @@
 # @getmate/mate
 
-Paquete de distribucion de Mate con instalador estilo bootstrap.
+Mate distribution package with a bootstrap-style installer.
 
-## Instalacion
+## Installation
 
 ```bash
 npm install -D @getmate/mate
 ```
 
-Durante `install`, el paquete descarga el artefacto precompilado para tu plataforma.
+During `install`, the package downloads the precompiled artifact for your platform.
 
-## Uso
+## Usage
 
 ```bash
 npx mate --version
 ```
 
-## Targets soportados (v1)
+## Supported Targets (v1)
 
 - `darwin-arm64` (Apple Silicon)
 - `darwin-x64`
 - `linux-x64-gnu`
 - `win32-x64-msvc`
 
-## Variables opcionales
+## Optional Environment Variables
 
-- `MATE_DIST_BASE_URL`: URL base para descargar releases.
-- `MATE_DIST_TAG`: tag de release a usar (por defecto `v<version del paquete>`).
-- `MATE_GITHUB_TOKEN` (o `GITHUB_TOKEN`): token para descargar assets desde releases privadas.
+- `MATE_DIST_BASE_URL`: Base URL used to download release assets.
+- `MATE_DIST_TAG`: Release tag to use (defaults to `v<package-version>`).
+- `MATE_GITHUB_TOKEN` (or `GITHUB_TOKEN`): Token used to download assets from private releases.
 
-## Flujo de release
+## Release Flow
 
-- `semantic-release` calcula la version desde commits convencionales.
-- CI compila binarios por target y los combina con `mate.wasm` y `tree-sitter-mate.wasm`.
-- Se publican assets en GitHub Release con formato `mate-v<version>-<target>.<ext>` y `checksums.txt`.
-- Luego se publica `@getmate/mate` en npm con la misma version.
+- `semantic-release` calculates the next version from conventional commits.
+- CI builds binaries per target and combines them with `mate.wasm` and `tree-sitter-mate.wasm`.
+- Assets are published in GitHub Releases as `mate-v<version>-<target>.<ext>` plus `checksums.txt`.
+- `@getmate/mate` is then published to npm using the same version.
