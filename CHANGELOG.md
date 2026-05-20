@@ -1,3 +1,10 @@
+## [0.1.2](https://github.com/getmatedev/mate/compare/v0.1.1...v0.1.2) (2026-05-20)
+
+
+### Bug Fixes
+
+* **release:** disable npm provenance for private repository ([ab7ade2](https://github.com/getmatedev/mate/commit/ab7ade24608e75ddc7d44291e0297c93113925ad))
+
 ## [0.1.1](https://github.com/getmatedev/mate/compare/v0.1.0...v0.1.1) (2026-05-20)
 
 
