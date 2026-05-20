@@ -15,10 +15,7 @@
       "@semantic-release/github",
       {
         "assets": [
-          {
-            "path": ".release-assets/publish/*",
-            "label": "Mate release assets"
-          }
+          ".release-assets/publish/*"
         ]
       }
     ],
