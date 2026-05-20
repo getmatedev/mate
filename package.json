@@ -3,6 +3,14 @@
   "private": true,
   "author": "Walter Zalazar (https://github.com/wzalazar)",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getmatedev/mate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/getmatedev/mate/issues"
+  },
+  "homepage": "https://github.com/getmatedev/mate#readme",
   "workspaces": [
     "packages/*",
     "tests",

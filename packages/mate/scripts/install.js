@@ -35,7 +35,6 @@ function detectTarget() {
   const arch = process.arch;
 
   if (platform === 'darwin' && arch === 'arm64') return 'darwin-arm64';
-  if (platform === 'darwin' && arch === 'x64') return 'darwin-x64';
   if (platform === 'linux' && arch === 'x64') return 'linux-x64-gnu';
   if (platform === 'win32' && arch === 'x64') return 'win32-x64-msvc';
 
@@ -47,7 +46,7 @@ function artifactExtension(target) {
 }
 
 function defaultBaseUrl() {
-  return 'https://github.com/wzalazar/mate-lang/releases/download';
+  return 'https://github.com/getmatedev/mate/releases/download';
 }
 
 function requestHeaders() {
@@ -135,7 +134,7 @@ async function install() {
   const version = packageJson.version;
   const ext = artifactExtension(target);
   const artifactName = `mate-v${version}-${target}.${ext}`;
-  const baseUrl = process.env.MATE_DIST_BASE_URL || defaultBaseUrl();
+  const baseUrl = defaultBaseUrl();
   const releaseTag = process.env.MATE_DIST_TAG || `v${version}`;
   const headers = requestHeaders();
 

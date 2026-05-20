@@ -19,13 +19,11 @@ npx mate --version
 ## Supported Targets (v1)
 
 - `darwin-arm64` (Apple Silicon)
-- `darwin-x64`
 - `linux-x64-gnu`
 - `win32-x64-msvc`
 
 ## Optional Environment Variables
 
-- `MATE_DIST_BASE_URL`: Base URL used to download release assets.
 - `MATE_DIST_TAG`: Release tag to use (defaults to `v<package-version>`).
 - `MATE_GITHUB_TOKEN` (or `GITHUB_TOKEN`): Token used to download assets from private releases.
 
