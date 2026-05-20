@@ -10,6 +10,7 @@
   "files": [
     "bin",
     "scripts",
+    "vendor",
     "index.js",
     "README.md"
   ],
