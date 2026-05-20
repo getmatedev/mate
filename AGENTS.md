@@ -58,3 +58,11 @@ bun run storybook
 - Keep changes scoped to the relevant package/workspace.
 - Keep docs in sync when package names, commands, or public APIs change.
 - Use Bun commands in docs/scripts; do not reintroduce npm-only workflows.
+
+## PR Rules
+- Rule: every pull request must follow repository PR governance.
+- See `@rules/01-pr-governance.md`.
+
+## Local Skills
+- `pr-angular`: draft PR titles/bodies using Angular commit convention.
+- `pr-governance`: enforce PR metadata (issue linkage, labels, and validation checklist).
