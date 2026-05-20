@@ -16,6 +16,11 @@ During `install`, the package downloads the precompiled artifact for your platfo
 npx mate --version
 ```
 
+```js
+import { version } from '@getmate/mate';
+console.log(version);
+```
+
 ## Supported Targets (v1)
 
 - `darwin-arm64` (Apple Silicon)

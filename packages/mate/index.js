@@ -1,4 +1,7 @@
 import MateModule from './mate.js';
+import packageJson from './package.json' with { type: 'json' };
+
+export const version = packageJson.version;
 
 export async function Mate() {
   const module = await MateModule();
