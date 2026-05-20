@@ -5,7 +5,7 @@ Mate distribution package with a bootstrap-style installer.
 ## Installation
 
 ```bash
-npm install -D @getmate/mate
+bun add -d @getmate/mate
 ```
 
 During `install`, the package downloads the precompiled artifact for your platform.
