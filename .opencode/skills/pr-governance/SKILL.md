@@ -5,7 +5,7 @@ description: >
   Trigger: When creating or updating a pull request, preparing branch-for-review, or validating PR metadata.
 license: Apache-2.0
 metadata:
-  author: gentleman-programming
+  author: Walter Zalazar
   version: "1.0"
 ---
 
