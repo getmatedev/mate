@@ -30,6 +30,6 @@
   "homepage": "https://github.com/getmatedev/mate#readme",
   "publishConfig": {
     "access": "public",
-    "provenance": true
+    "provenance": false
   }
 }

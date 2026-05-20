@@ -8,7 +8,7 @@
       {
         "verifyConditionsCmd": "npm whoami",
         "prepareCmd": "bun scripts/release/sync-workspace-versions.ts ${nextRelease.version} && bun scripts/release/prepare-release-assets.ts ${nextRelease.version}",
-        "publishCmd": "npm publish ./packages/mate --access public --provenance"
+        "publishCmd": "npm publish ./packages/mate --access public"
       }
     ],
     [
