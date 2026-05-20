@@ -1,3 +1,10 @@
+## [0.1.1](https://github.com/getmatedev/mate/compare/v0.1.0...v0.1.1) (2026-05-20)
+
+
+### Bug Fixes
+
+* **release:** publish local package path for npm ([74b9e9e](https://github.com/getmatedev/mate/commit/74b9e9eee4f4692249667676ff0426ee9475ecf0))
+
 # [0.1.0](https://github.com/getmatedev/mate/compare/v0.0.0...v0.1.0) (2026-05-20)
 
 
