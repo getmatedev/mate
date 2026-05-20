@@ -1,3 +1,10 @@
+## [0.1.5](https://github.com/getmatedev/mate/compare/v0.1.4...v0.1.5) (2026-05-20)
+
+
+### Bug Fixes
+
+* **release:** publish @getmate/playground dependency chain ([37c97f4](https://github.com/getmatedev/mate/commit/37c97f4d33683c1e178ae5813507e7fc72541725))
+
 ## [0.1.4](https://github.com/getmatedev/mate/compare/v0.1.3...v0.1.4) (2026-05-20)
 
 
