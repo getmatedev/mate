@@ -1,0 +1,16 @@
+# [0.1.0](https://github.com/getmatedev/mate/compare/v0.0.0...v0.1.0) (2026-05-20)
+
+
+### Bug Fixes
+
+* **mate:** restore js api compatibility for workspace builds ([9b6831b](https://github.com/getmatedev/mate/commit/9b6831bd24fcdf97d10c9a58298c1de480b271c1))
+* **mate:** skip bootstrap install inside workspace ([a3e5b3c](https://github.com/getmatedev/mate/commit/a3e5b3c41cd10894587114a05a70ea8b6ec63435))
+* **release:** auto-discover wasm artifact paths ([4506b0c](https://github.com/getmatedev/mate/commit/4506b0caa8ac1840a0c672ca8b03c3ab0ce4779b))
+* **release:** publish npm via exec to avoid npm version bug ([e5c305d](https://github.com/getmatedev/mate/commit/e5c305d40949078d1ebb17827163f2c9ce3d649e))
+* **release:** use downloaded wasm artifact paths ([32657d8](https://github.com/getmatedev/mate/commit/32657d8e3535c2043635a31e8681a0f07cd85717))
+* **tree-sitter:** use msvc warning flag on windows ([cec3636](https://github.com/getmatedev/mate/commit/cec3636fb671dfd522e2ffd4353d1f1af69ff434))
+
+
+### Features
+
+* **mate:** expose package version in cli and js api ([1c848fc](https://github.com/getmatedev/mate/commit/1c848fc6d92d5a27cde83a9833483e4503296e3c))
