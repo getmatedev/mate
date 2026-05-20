@@ -1,3 +1,10 @@
+## [0.1.4](https://github.com/getmatedev/mate/compare/v0.1.3...v0.1.4) (2026-05-20)
+
+
+### Bug Fixes
+
+* **mate:** bundle darwin-arm64 vendor in npm package ([61849a1](https://github.com/getmatedev/mate/commit/61849a1dbc879f30ba416b55d64cf4e98a6eccfc))
+
 ## [0.1.3](https://github.com/getmatedev/mate/compare/v0.1.2...v0.1.3) (2026-05-20)
 
 
