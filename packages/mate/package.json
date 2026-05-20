@@ -27,5 +27,9 @@
   "bugs": {
     "url": "https://github.com/getmatedev/mate/issues"
   },
-  "homepage": "https://github.com/getmatedev/mate#readme"
+  "homepage": "https://github.com/getmatedev/mate#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

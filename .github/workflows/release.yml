@@ -116,6 +116,9 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
 
+      - name: Verify npm trusted publishing context
+        run: npm whoami || true
+
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
@@ -145,5 +148,4 @@ jobs:
       - name: Run semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: ${{ github.event_name == 'workflow_run' && 'bun run release' || (inputs.dry_run && 'bun run release:dry-run' || 'bun run release') }}
