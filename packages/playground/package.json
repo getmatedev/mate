@@ -1,6 +1,5 @@
 {
   "name": "@getmate/playground",
-  "private": true,
   "version": "0.1.4",
   "type": "module",
   "scripts": {
@@ -29,5 +28,8 @@
     ".": {
       "import": "./dist/playground.js"
     }
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

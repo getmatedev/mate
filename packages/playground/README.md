@@ -1,8 +1,6 @@
 # @getmate/playground
 
-Playground embebible para editar y previsualizar codigo Mate con Monaco.
-
-> Estado actual: paquete privado del monorepo (`"private": true`).
+Embeddable playground to edit and preview Mate code with Monaco.
 
 ## Desarrollo local
 

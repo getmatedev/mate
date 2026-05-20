@@ -155,6 +155,9 @@ jobs:
           mkdir -p packages/mate/vendor
           cp -R .release-assets/raw/darwin-arm64 packages/mate/vendor/darwin-arm64
 
+      - name: Build playground package
+        run: bun run --filter @getmate/playground build
+
       - name: Run semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
