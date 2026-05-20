@@ -53,7 +53,16 @@ Closes #123
 
 ```bash
 # Create PR
-gh pr create --base main --head <branch> --title "chore(scope): summary" --body-file .github/PULL_REQUEST_TEMPLATE.md
+gh pr create --base main --head <branch> --title "chore(scope): summary" --body "$(cat <<'EOF'
+Closes #123
+
+## Summary
+- ...
+
+## Test Plan
+- [x] ...
+EOF
+)"
 
 # Add label
 gh pr edit <pr-number> --add-label "enhancement"
