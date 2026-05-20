@@ -1,13 +1,23 @@
 {
   "name": "@getmate/mate",
   "version": "1.0.0",
+  "description": "Mate CLI bootstrap package",
   "main": "index.js",
   "type": "module",
+  "bin": {
+    "mate": "bin/mate.js"
+  },
+  "files": [
+    "bin",
+    "scripts",
+    "index.js",
+    "README.md"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "install": "node scripts/install.js",
+    "test": "node -e \"console.log('no tests')\""
   },
   "keywords": [],
   "author": "Walter Zalazar (https://github.com/wzalazar)",
-  "license": "Apache-2.0",
-  "description": ""
+  "license": "Apache-2.0"
 }
