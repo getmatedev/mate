@@ -6,7 +6,9 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "bun scripts/release/sync-workspace-versions.ts ${nextRelease.version} && bun scripts/release/prepare-release-assets.ts ${nextRelease.version}"
+        "verifyConditionsCmd": "npm whoami",
+        "prepareCmd": "bun scripts/release/sync-workspace-versions.ts ${nextRelease.version} && bun scripts/release/prepare-release-assets.ts ${nextRelease.version}",
+        "publishCmd": "npm publish packages/mate --access public --provenance"
       }
     ],
     [
@@ -21,12 +23,6 @@
       }
     ],
     [
-      "@semantic-release/npm",
-      {
-        "pkgRoot": "packages/mate"
-      }
-    ],
-    [
       "@semantic-release/changelog",
       {
         "changelogFile": "CHANGELOG.md"
@@ -36,7 +32,15 @@
       "@semantic-release/git",
       {
         "assets": [
+          "packages/highlighter/package.json",
+          "packages/jest-transformer/package.json",
           "packages/mate/package.json",
+          "packages/playground/package.json",
+          "packages/storybook-playground-addon/package.json",
+          "packages/vite-mate-plugin/package.json",
+          "src/mate-parser/package.json",
+          "src/tree-sitter-mate/package.json",
+          "tests/package.json",
           "CHANGELOG.md"
         ],
         "message": "chore(release): ${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
