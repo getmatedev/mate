@@ -1,3 +1,10 @@
+## [0.1.3](https://github.com/getmatedev/mate/compare/v0.1.2...v0.1.3) (2026-05-20)
+
+
+### Bug Fixes
+
+* **release:** preserve artifact filenames in github release ([934acd4](https://github.com/getmatedev/mate/commit/934acd4f87f4a38bd6861397ee0e3cae1e9299e5))
+
 ## [0.1.2](https://github.com/getmatedev/mate/compare/v0.1.1...v0.1.2) (2026-05-20)
 
 
