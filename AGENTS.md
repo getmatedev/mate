@@ -63,6 +63,10 @@ bun run storybook
 - Rule: every pull request must follow repository PR governance.
 - See `@rules/01-pr-governance.md`.
 
+## Language Rules
+- Rule: all repository-facing content must be in English.
+- See `@rules/02-language-policy.md`.
+
 ## Local Skills
 - `pr-angular`: draft PR titles/bodies using Angular commit convention.
 - `pr-governance`: enforce PR metadata (issue linkage, labels, and validation checklist).
