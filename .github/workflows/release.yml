@@ -55,7 +55,7 @@ jobs:
           path: ${{ matrix.binary_path }}
 
   build-wasm-assets:
-    name: Build shared WASM assets
+    name: Build WASM assets
     runs-on: ubuntu-latest
 
     steps:
@@ -131,9 +131,9 @@ jobs:
 
       - name: Package target files
         run: |
-          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/mate .release-assets/wasm/mate.wasm .release-assets/wasm/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/mate .release-assets/wasm/mate.wasm .release-assets/wasm/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/mate.exe .release-assets/wasm/mate.wasm .release-assets/wasm/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/mate .release-assets/wasm/src/mate-parser/wasm/mate.wasm .release-assets/wasm/src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/mate .release-assets/wasm/src/mate-parser/wasm/mate.wasm .release-assets/wasm/src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/mate.exe .release-assets/wasm/src/mate-parser/wasm/mate.wasm .release-assets/wasm/src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
 
       - name: Run semantic-release
         env:
