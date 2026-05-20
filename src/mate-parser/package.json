@@ -1,13 +1,13 @@
 {
   "name": "@getmate/mate-parser",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "description": "## Create was compiler",
   "main": "index.js",
   "devDependencies": {},
   "scripts": {
     "install": "cargo update",
     "build-cli": "cargo build --release --bin mate && cargo install --path . --force",
-    "build-wasm":  "make wasm",
+    "build-wasm": "make wasm",
     "build": "bun run build-cli && bun run build-wasm",
     "test": "",
     "dev": "bun scripts/watch.js"
