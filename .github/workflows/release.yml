@@ -149,6 +149,12 @@ jobs:
           bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/mate .release-assets/wasm/src/mate-parser/wasm/mate.wasm .release-assets/wasm/src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
           bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/mate.exe .release-assets/wasm/src/mate-parser/wasm/mate.wasm .release-assets/wasm/src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
 
+      - name: Bundle darwin-arm64 binary in npm package
+        run: |
+          rm -rf packages/mate/vendor/darwin-arm64
+          mkdir -p packages/mate/vendor
+          cp -R .release-assets/raw/darwin-arm64 packages/mate/vendor/darwin-arm64
+
       - name: Run semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
