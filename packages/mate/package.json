@@ -12,6 +12,8 @@
     "scripts",
     "vendor",
     "index.js",
+    "mate.js",
+    "mate.wasm",
     "README.md"
   ],
   "scripts": {
