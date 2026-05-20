@@ -29,9 +29,6 @@ jobs:
           - target: darwin-arm64
             os: macos-latest
             binary_path: src/mate-parser/target/release/mate
-          - target: darwin-x64
-            os: macos-13
-            binary_path: src/mate-parser/target/release/mate
           - target: linux-x64-gnu
             os: ubuntu-latest
             binary_path: src/mate-parser/target/release/mate
@@ -97,7 +94,6 @@ jobs:
       - name: Package target files
         run: |
           bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/mate src/mate-parser/wasm/mate.wasm src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts darwin-x64 .release-assets/bin/bin-darwin-x64/mate src/mate-parser/wasm/mate.wasm src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
           bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/mate src/mate-parser/wasm/mate.wasm src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
           bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/mate.exe src/mate-parser/wasm/mate.wasm src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
 
