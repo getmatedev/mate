@@ -5,8 +5,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepublishOnly": "bun run build"
   },
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "devDependencies": {
     "typescript": "~5.7.2",
     "vite": "^6.3.1",
