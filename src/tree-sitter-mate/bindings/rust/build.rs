@@ -17,6 +17,11 @@ fn main() {
     c_config.file(&scanner_path);
     println!("cargo:rerun-if-changed={}", scanner_path.to_str().unwrap());
     
+    #[cfg(target_env = "msvc")]
+    c_config.flag("/wd4100");
+
+    #[cfg(not(target_env = "msvc"))]
     c_config.flag("-Wno-unused-parameter");
+
     c_config.compile("tree-sitter-mate");
 }
