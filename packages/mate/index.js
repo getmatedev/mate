@@ -1,3 +1,30 @@
-export function Mate() {
-  throw new Error('JS API is not included in this distribution yet. Use the `mate` CLI binary.');
+import MateModule from './mate.js';
+
+export async function Mate() {
+  const module = await MateModule();
+
+  const parseVariable = (variable) => {
+    const len = module.lengthBytesUTF8(variable) + 1;
+    const ptr = module._malloc(len);
+    module.stringToUTF8(variable, ptr, len);
+    return ptr;
+  };
+
+  const compile = (source, name) => {
+    const sourcePtr = parseVariable(source);
+    const namePtr = parseVariable(name);
+
+    const resultPtr = module._parse_component(sourcePtr, namePtr);
+    const result = module.UTF8ToString(resultPtr);
+
+    module._free(sourcePtr);
+    module._free(namePtr);
+    module._free_string(resultPtr);
+
+    return result;
+  };
+
+  return {
+    compile,
+  };
 }
