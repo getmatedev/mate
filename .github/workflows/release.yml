@@ -94,6 +94,7 @@ jobs:
         with:
           name: wasm-assets
           path: |
+            src/mate-parser/wasm/mate.js
             src/mate-parser/wasm/mate.wasm
             src/tree-sitter-mate/tree-sitter-mate.wasm
 
@@ -154,6 +155,11 @@ jobs:
           rm -rf packages/mate/vendor/darwin-arm64
           mkdir -p packages/mate/vendor
           cp -R .release-assets/raw/darwin-arm64 packages/mate/vendor/darwin-arm64
+
+      - name: Bundle Mate JS/WASM runtime in npm package
+        run: |
+          cp .release-assets/wasm/src/mate-parser/wasm/mate.js packages/mate/mate.js
+          cp .release-assets/wasm/src/mate-parser/wasm/mate.wasm packages/mate/mate.wasm
 
       - name: Build playground package
         run: bun run --filter @getmate/playground build
