@@ -1,3 +1,10 @@
+## [0.1.9](https://github.com/getmatedev/mate/compare/v0.1.8...v0.1.9) (2026-05-21)
+
+
+### Bug Fixes
+
+* **mate:** resolve wasm url through locateFile hook ([8fc38c5](https://github.com/getmatedev/mate/commit/8fc38c5e2e83f7c1528e1fba3f017f26c4ec988e))
+
 ## [0.1.8](https://github.com/getmatedev/mate/compare/v0.1.7...v0.1.8) (2026-05-21)
 
 
