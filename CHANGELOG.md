@@ -1,3 +1,12 @@
+## [0.1.8](https://github.com/getmatedev/mate/compare/v0.1.7...v0.1.8) (2026-05-21)
+
+
+### Bug Fixes
+
+* **packages:** set english descriptions for npm metadata ([#18](https://github.com/getmatedev/mate/issues/18)) ([a6efa9e](https://github.com/getmatedev/mate/commit/a6efa9eb3341a3aa3d0f93f87d742c3436a3841c))
+* **release:** bundle mate runtime artifacts before publish ([5b416cb](https://github.com/getmatedev/mate/commit/5b416cbb12ab4ee360068ac455308f58d114d3d2))
+* **release:** support both wasm artifact directory layouts ([a62d968](https://github.com/getmatedev/mate/commit/a62d968e723db14ddd20918cde2307ac7ff50442))
+
 ## [0.1.7](https://github.com/getmatedev/mate/compare/v0.1.6...v0.1.7) (2026-05-20)
 
 
