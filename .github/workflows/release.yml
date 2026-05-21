@@ -158,8 +158,13 @@ jobs:
 
       - name: Bundle Mate JS/WASM runtime in npm package
         run: |
-          cp .release-assets/wasm/src/mate-parser/wasm/mate.js packages/mate/mate.js
-          cp .release-assets/wasm/src/mate-parser/wasm/mate.wasm packages/mate/mate.wasm
+          if [ -f .release-assets/wasm/src/mate-parser/wasm/mate.js ]; then
+            MATE_WASM_DIR=.release-assets/wasm/src/mate-parser/wasm
+          else
+            MATE_WASM_DIR=.release-assets/wasm/mate-parser/wasm
+          fi
+          cp "$MATE_WASM_DIR/mate.js" packages/mate/mate.js
+          cp "$MATE_WASM_DIR/mate.wasm" packages/mate/mate.wasm
 
       - name: Build playground package
         run: bun run --filter @getmate/playground build
