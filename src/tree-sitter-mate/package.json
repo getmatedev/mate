@@ -1,6 +1,7 @@
 {
   "name": "@getmate/tree-sitter-mate",
   "version": "0.1.7",
+  "description": "Tree-sitter grammar and queries for the Mate language.",
   "main": "bindings/node",
   "author": {
     "name": "Walter Zalazar"

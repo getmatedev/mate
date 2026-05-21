@@ -14,7 +14,7 @@
   "keywords": [],
   "author": "Walter Zalazar (https://github.com/wzalazar)",
   "license": "Apache-2.0",
-  "description": "",
+  "description": "Semantic syntax highlighter for Mate powered by Tree-sitter.",
   "dependencies": {
     "kleur": "^4.1.5",
     "tree-sitter": "^0.22.4",
