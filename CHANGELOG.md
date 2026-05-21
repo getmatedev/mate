@@ -1,3 +1,10 @@
+## [0.1.7](https://github.com/getmatedev/mate/compare/v0.1.6...v0.1.7) (2026-05-20)
+
+
+### Bug Fixes
+
+* **mate:** include wasm runtime artifacts in npm package ([e7aaf67](https://github.com/getmatedev/mate/commit/e7aaf67eab8664021d19ab3cf98f8b55d6405992))
+
 ## [0.1.6](https://github.com/getmatedev/mate/compare/v0.1.5...v0.1.6) (2026-05-20)
 
 

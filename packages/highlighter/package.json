@@ -1,6 +1,6 @@
 {
   "name": "@getmate/highlighter",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "main": "highlight.js",
   "scripts": {
     "test": "bun x jest",
