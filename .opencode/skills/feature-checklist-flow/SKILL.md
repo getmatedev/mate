@@ -47,8 +47,15 @@ metadata:
   - all checklist items are `[x]`,
   - every `[x]` item includes a `Commits:` reference line,
   - required tests are green,
+  - feature tests are included in CI (or a checklist task is added to include them),
   - progress log entries include commit SHAs.
 - When all checklist items are complete, create the GitHub pull request for the feature branch.
+
+## CI Coverage Rule
+
+- For every new test added in a feature, verify whether it runs in CI workflows.
+- If tests are not covered by CI, add an explicit checklist task to wire them into CI before closing the feature.
+- In the final report, state exactly which commands are executed by CI for this feature.
 
 ## Pull Request Rule
 
@@ -160,7 +167,8 @@ Baseline commit footers:
 9. Run tests until all planned tests pass (green).
 10. Commit with clean subject and include `Feature` + `Checklist` footers.
 11. Mark item `[x]` and append progress log entry.
-12. Repeat until checklist is complete.
+12. Verify that newly added tests are executed in CI (or add CI wiring task and implement it).
+13. Repeat until checklist is complete.
 
 ## Progress Log Footer
 

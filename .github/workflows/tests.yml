@@ -49,5 +49,17 @@ jobs:
       - name: Run Tests
         run: bun run test:ci
 
+      - name: Run Mate CLI tests
+        run: bun run --filter @getmate/mate test
+
+      - name: Run Vite plugin tests
+        run: bun run --filter @getmate/vite-plugin test
+
+      - name: Install Playwright browser
+        run: bunx playwright install chromium
+
+      - name: Run Playwright tests
+        run: bun run --filter tests test:playwright
+
       - name: Run Tests captures compare
         run: bun run --filter @getmate/highlighter mate:capture:verify
