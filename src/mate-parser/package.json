@@ -1,6 +1,6 @@
 {
   "name": "@getmate/mate-parser",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "## Create was compiler",
   "main": "index.js",
   "devDependencies": {},
