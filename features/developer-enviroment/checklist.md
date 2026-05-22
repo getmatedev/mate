@@ -1,0 +1,90 @@
+# Developer Enviroment Checklist
+
+## Recommended Execution Order
+- [ ] O1. F0 Git setup.
+- [ ] O2. F1-F4 command contract and architecture boundaries.
+- [ ] O3. F14 test harness baseline (parser/routing/errors) to enable TDD loop for all commands.
+- [ ] O4. F2 version command aliases (`version`, `--version`, `-V`) as smallest green path.
+- [ ] O5. F5-F8 `mate run` vertical slice (`run` -> stdout -> `--out` -> `--watch`).
+- [ ] O6. F12 `mate build` command routing and exit propagation.
+- [ ] O7. F9 `mate dev` routing and startup behavior.
+- [ ] O8. F10 preview command baseline (`--open`, `--port`).
+- [ ] O9. F11 HMR patch path (unit first, then e2e, then border fallback).
+- [ ] O10. F13 scaffold (`mate create`) after dev/build paths are stable.
+- [ ] O11. F15 Playwright validation of dev environment and rendered components.
+- [ ] O12. F16 docs sync and F17 final validation/close.
+
+## Git Setup
+- [ ] F0. Create feature branch `feature/developer-enviroment` before starting implementation.
+
+## CLI Command Surface
+- [ ] F1. Define command contract for `mate create`, `mate dev`, `mate build`, `mate run`, `mate preview`, `mate version`.
+- [ ] F2. Add `mate version` command and keep `--version` and `-V` aliases.
+
+## Architecture
+- [ ] F3. Route project commands in Node CLI layer and keep Rust as compilation engine.
+- [ ] F4. Keep explicit component imports in v1 (no auto-discovery).
+
+## Run Command
+- [ ] F5. Implement `mate run <file.mate>` with validation and compiler invocation.
+  - [ ] F5.1 Unit (red): add failing tests for file validation, extension validation, and compile invocation contract.
+  - [ ] F5.2 Border (red): add failing tests for missing file, invalid path, and compile error propagation.
+  - [ ] F5.3 Green: implement minimal code to pass F5.1 and F5.2.
+- [ ] F6. Print compiled JS to `stdout` by default.
+  - [ ] F6.1 Unit (red): add failing tests asserting stdout output when `--out` is absent.
+  - [ ] F6.2 Border (red): add failing tests for empty output and stderr/stdout separation.
+  - [ ] F6.3 Green: implement minimal code to pass F6.1 and F6.2.
+- [ ] F7. Write output file only when `--out <file.js>` is provided.
+  - [ ] F7.1 Unit (red): add failing tests asserting writes only with `--out`.
+  - [ ] F7.2 Border (red): add failing tests for unwritable directories and invalid output path.
+  - [ ] F7.3 Green: implement minimal code to pass F7.1 and F7.2.
+- [ ] F8. Add `--watch` mode for incremental recompilation.
+  - [ ] F8.1 Unit (red): add failing tests for file-watch trigger and recompilation flow.
+  - [ ] F8.2 Border (red): add failing tests for rapid consecutive changes and deleted input file.
+  - [ ] F8.3 Green: implement minimal code to pass F8.1 and F8.2.
+
+## Dev and Preview
+- [ ] F9. Implement `mate dev` using Vite + Mate plugin.
+  - [ ] F9.1 Unit (red): add failing tests for command routing and Vite spawn arguments.
+  - [ ] F9.2 Border (red): add failing tests for missing config and Vite startup failure handling.
+  - [ ] F9.3 Green: implement minimal code to pass F9.1 and F9.2.
+- [ ] F10. Implement `mate preview <file.mate>` with `--open` and `--port`.
+  - [ ] F10.1 Unit (red): add failing tests for argument parsing (`--open`, `--port`) and preview routing.
+  - [ ] F10.2 Border (red): add failing tests for invalid port, in-use port, and invalid file extension.
+  - [ ] F10.3 Green: implement minimal code to pass F10.1 and F10.2.
+- [ ] F11. Implement HMR for `.mate` without full page reload when patchable.
+  - [ ] F11.1 Unit (red): add failing tests for patchable update path without tag redefinition.
+  - [ ] F11.2 E2E (red): add failing browser test asserting component updates without full page reload.
+  - [ ] F11.3 Border (red): add failing tests for non-patchable updates and component-level fallback behavior.
+  - [ ] F11.4 Green: implement minimal code to pass F11.1, F11.2, and F11.3.
+
+## Build
+- [ ] F12. Implement `mate build` using Vite build pipeline.
+  - [ ] F12.1 Unit (red): add failing tests for build command routing.
+  - [ ] F12.2 Border (red): add failing tests for build failures and non-zero exit code propagation.
+  - [ ] F12.3 Green: implement minimal code to pass F12.1 and F12.2.
+
+## Create
+- [ ] F13. Implement `mate create <app>` scaffold using Vite.
+  - [ ] F13.1 Unit (red): add failing tests for app name parsing and template command generation.
+  - [ ] F13.2 Border (red): add failing tests for existing directory, invalid app name, and install failure.
+  - [ ] F13.3 E2E (red): add failing scaffold smoke test validating generated project boots.
+  - [ ] F13.4 Green: implement minimal code to pass F13.1, F13.2, and F13.3.
+
+## Tests and Docs
+- [ ] F14. Add CLI tests for parsing, routing, and `run` output behavior.
+  - [ ] F14.1 Unit (red): create initial failing parser/routing suite.
+  - [ ] F14.2 Border (red): include unknown command, missing args, and invalid flag permutations.
+  - [ ] F14.3 Green: finalize CLI test harness and make suite pass.
+- [ ] F15. Validate dev environment starts and renders Mate components using Playwright.
+  - [ ] F15.1 E2E (red): start `mate dev` and wait for dev server ready.
+  - [ ] F15.2 E2E (red): open app URL with Playwright and assert target custom element is defined.
+  - [ ] F15.3 E2E (red): assert rendered output is visible (including shadow DOM content when applicable).
+  - [ ] F15.4 Green: implement missing runtime/integration behavior so Playwright checks pass.
+- [ ] F16. Document CLI usage and clarify that `tsc` does not compile `.mate`.
+
+## Completion
+- [ ] F17. Final validation pass and checklist close.
+
+## Progress Log
+- YYYY-MM-DD — F# — <commit-sha> — <result>
