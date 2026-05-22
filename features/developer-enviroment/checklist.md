@@ -9,10 +9,10 @@
 - [x] O6. F12 `mate build` command routing and exit propagation.
 - [x] O7. F9 `mate dev` routing and startup behavior.
 - [x] O8. F10 preview command baseline (`--open`, `--port`).
-- [ ] O9. F11 HMR patch path (unit first, then e2e, then border fallback).
+- [x] O9. F11 HMR patch path (unit first, then e2e, then border fallback).
 - [x] O10. F13 scaffold (`mate create`) after dev/build paths are stable.
 - [x] O11. F15 Playwright validation of dev environment and rendered components.
-- [~] O12. F16 docs sync and F17 final validation/close.
+- [x] O12. F16 docs sync and F17 final validation/close.
 
 ## Git Setup
 - [x] F0. Create feature branch `feature/developer-enviroment` before starting implementation.
@@ -52,11 +52,11 @@
   - [x] F10.1 Unit (red): add failing tests for argument parsing (`--open`, `--port`) and preview routing.
   - [x] F10.2 Border (red): add failing tests for invalid port, in-use port, and invalid file extension.
   - [x] F10.3 Green: implement minimal code to pass F10.1 and F10.2.
-- [~] F11. Implement HMR for `.mate` without full page reload when patchable.
-  - [ ] F11.1 Unit (red): add failing tests for patchable update path without tag redefinition.
-  - [ ] F11.2 E2E (red): add failing browser test asserting component updates without full page reload.
-  - [ ] F11.3 Border (red): add failing tests for non-patchable updates and component-level fallback behavior.
-  - [ ] F11.4 Green: implement minimal code to pass F11.1, F11.2, and F11.3.
+- [x] F11. Implement HMR for `.mate` without full page reload when patchable.
+  - [x] F11.1 Unit (red): add failing tests for patchable update path without tag redefinition.
+  - [x] F11.2 E2E (red): add failing browser test asserting component updates without full page reload.
+  - [x] F11.3 Border (red): add failing tests for non-patchable updates and component-level fallback behavior.
+  - [x] F11.4 Green: implement minimal code to pass F11.1, F11.2, and F11.3.
   - [x] F11.5 Refactor compiler output to stop emitting `customElements.define(...)` directly.
   - [x] F11.6 Emit component module exports (`tagName`, component class) for runtime registration.
   - [x] F11.7 Add runtime `defineComponent`/`registerOrPatch` helper with idempotent define behavior.
@@ -89,7 +89,7 @@
 - [x] F16. Document CLI usage and clarify that `tsc` does not compile `.mate`.
 
 ## Completion
-- [ ] F17. Final validation pass and checklist close.
+- [x] F17. Final validation pass and checklist close.
 
 ## Progress Log
 - 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
@@ -103,3 +103,4 @@
 - 2026-05-22 — F16 — fc2d92d — Updated CLI docs and clarified `.mate` compilation path is not `tsc`.
 - 2026-05-22 — F15 — e426d6c — Added Playwright dev-environment validation for Mate component rendering.
 - 2026-05-22 — F11.5/F11.6/F11.7/F11.8/F11.9 — 64b5fd9 — Switched `.mate` runtime registration to plugin-managed define/patch with compatibility tests.
+- 2026-05-22 — F11.1/F11.2/F11.3/F11.4/F17 — <commit-sha> — Added runtime patch tests, HMR acceptance wiring, and browser verification without full reload.

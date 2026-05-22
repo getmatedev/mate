@@ -1,10 +1,12 @@
 import { Mate } from '@getmate/mate';
 import path from 'path';
 import fs from 'fs';
+import { fileURLToPath } from 'node:url';
 
 export default function matePlugin() {
   const runtimeVirtualId = 'virtual:mate-runtime';
   const resolvedRuntimeVirtualId = '\0virtual:mate-runtime';
+  const runtimeModulePath = fileURLToPath(new URL('./runtime.js', import.meta.url));
 
   return {
     name: 'vite:mate',
@@ -18,74 +20,7 @@ export default function matePlugin() {
         return;
       }
 
-      return `
-const RESERVED_STATIC_KEYS = new Set(['length', 'name', 'prototype']);
-
-function patchPrototype(currentCtor, nextCtor) {
-  const currentPrototype = currentCtor.prototype;
-  const nextPrototype = nextCtor.prototype;
-  const keys = Reflect.ownKeys(nextPrototype);
-
-  for (const key of keys) {
-    if (key === 'constructor') continue;
-    const descriptor = Object.getOwnPropertyDescriptor(nextPrototype, key);
-    if (!descriptor) continue;
-    Object.defineProperty(currentPrototype, key, descriptor);
-  }
-}
-
-function patchStatics(currentCtor, nextCtor) {
-  const keys = Reflect.ownKeys(nextCtor);
-
-  for (const key of keys) {
-    if (RESERVED_STATIC_KEYS.has(String(key))) continue;
-    const descriptor = Object.getOwnPropertyDescriptor(nextCtor, key);
-    if (!descriptor) continue;
-    Object.defineProperty(currentCtor, key, descriptor);
-  }
-}
-
-function refreshInstances(tagName) {
-  if (typeof document === 'undefined') return;
-  const instances = document.querySelectorAll(tagName);
-
-  for (const instance of instances) {
-    if (typeof instance.requestUpdate === 'function') {
-      instance.requestUpdate();
-      continue;
-    }
-
-    if (typeof instance.connectedCallback === 'function') {
-      instance.connectedCallback();
-    }
-  }
-}
-
-export function registerOrPatch(tagName, componentClass) {
-  if (typeof window === 'undefined' || typeof customElements === 'undefined') {
-    return;
-  }
-
-  const currentCtor = customElements.get(tagName);
-
-  if (!currentCtor) {
-    customElements.define(tagName, componentClass);
-    return;
-  }
-
-  if (currentCtor === componentClass) {
-    return;
-  }
-
-  patchPrototype(currentCtor, componentClass);
-  patchStatics(currentCtor, componentClass);
-  refreshInstances(tagName);
-}
-
-export function defineComponent(tagName, componentClass) {
-  registerOrPatch(tagName, componentClass);
-}
-      `;
+      return `export { defineComponent, registerOrPatch } from ${JSON.stringify(runtimeModulePath)};`;
     },
     async transform(code, id) {
       if (!id.endsWith('.mate')) return;
@@ -117,10 +52,20 @@ export function rewriteCompiledComponent(code) {
   return `${withoutDefine}
 
 export const tagName = '${tagName}';
-export { ${className} as componentClass };
+export const componentClass = ${className};
 
 import { defineComponent } from 'virtual:mate-runtime';
-defineComponent(tagName, componentClass);
+defineComponent(tagName, ${className});
+
+if (import.meta.hot) {
+  import.meta.hot.accept((nextModule) => {
+    if (!nextModule?.componentClass) {
+      return;
+    }
+
+    defineComponent(tagName, nextModule.componentClass);
+  });
+}
 `;
 }
 

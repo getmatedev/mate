@@ -1,0 +1,96 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { registerOrPatch } from '../runtime.js';
+
+class BaseComponent {
+  render() {
+    return 'base';
+  }
+}
+
+test('registerOrPatch defines component when tag is unknown', () => {
+  const calls = [];
+  const api = {
+    get() {
+      return undefined;
+    },
+    define(tag, ctor) {
+      calls.push({ tag, ctor });
+    },
+  };
+
+  global.window = {};
+  registerOrPatch('x-base', BaseComponent, api);
+
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].tag, 'x-base');
+  assert.equal(calls[0].ctor, BaseComponent);
+  delete global.window;
+});
+
+test('registerOrPatch patches existing constructor without redefining', () => {
+  class CurrentComponent {
+    render() {
+      return 'current';
+    }
+  }
+
+  class NextComponent {
+    static get properties() {
+      return { label: { type: String } };
+    }
+
+    render() {
+      return 'patched';
+    }
+  }
+
+  let defineCount = 0;
+  const instances = [{
+    updates: 0,
+    requestUpdate() {
+      this.updates += 1;
+    },
+  }];
+
+  const api = {
+    get() {
+      return CurrentComponent;
+    },
+    define() {
+      defineCount += 1;
+    },
+  };
+
+  const previousDocument = global.document;
+  global.document = {
+    querySelectorAll() {
+      return instances;
+    },
+  };
+  global.window = {};
+
+  registerOrPatch('x-base', NextComponent, api);
+
+  const patchedInstance = new CurrentComponent();
+  assert.equal(patchedInstance.render(), 'patched');
+  assert.deepEqual(CurrentComponent.properties, { label: { type: String } });
+  assert.equal(defineCount, 0);
+  assert.equal(instances[0].updates, 1);
+
+  global.document = previousDocument;
+  delete global.window;
+});
+
+test('registerOrPatch no-ops when no browser globals are available', () => {
+  const api = {
+    get() {
+      throw new Error('should not be called');
+    },
+    define() {
+      throw new Error('should not be called');
+    },
+  };
+
+  registerOrPatch('x-base', BaseComponent, api);
+});
