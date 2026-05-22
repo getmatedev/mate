@@ -1,13 +1,18 @@
 import { Counter } from './counter.mate'
 
 <main class="app">
+  <div class="mesh mesh-a"></div>
+  <div class="mesh mesh-b"></div>
   <div class="glow glow-a"></div>
   <div class="glow glow-b"></div>
-  <img class="logo" src="/mate-logo.png" alt="Mate logo" />
+  <header class="hero">
+    <img class="logo" src="/mate-logo.png" alt="Mate logo" />
+    <span class="badge">v0.1</span>
+  </header>
 
   <p class="eyebrow">Web Components language</p>
-  <h1>Build UI with Mate</h1>
-  <p class="lead">A tiny language for reusable Web Components, powered by Rust + Vite.</p>
+  <h1>Build fast interfaces with Mate</h1>
+  <p class="lead">Write expressive component templates, ship standards-based Web Components, and keep your dev loop blazing with Rust + Vite.</p>
 
   <section class="links">
     <a class="link-card" href="https://getmate.dev" target="_blank" rel="noreferrer">
@@ -24,6 +29,17 @@ import { Counter } from './counter.mate'
         <small>github.com/getmatedev</small>
       </span>
     </a>
+  </section>
+
+  <section class="feature-row">
+    <article>
+      <h2>Zero framework lock-in</h2>
+      <p>Output standard custom elements and drop them into any stack.</p>
+    </article>
+    <article>
+      <h2>Fast local feedback</h2>
+      <p>Use Vite HMR with Mate-aware patching for smooth iteration.</p>
+    </article>
   </section>
 
   <p class="counter-title">Counter component imported explicitly:</p>
