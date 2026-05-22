@@ -4,7 +4,9 @@ import { accessSync, constants } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import packageJson from '../package.json' with { type: 'json' };
+import { Mate } from '../index.js';
 import { parseCliArgs } from './cli-router.js';
+import { runCommand } from './commands/run.js';
 
 function detectTarget() {
   const platform = process.platform;
@@ -28,6 +30,12 @@ if (parsedArgs.type === 'version') {
 }
 
 if (parsedArgs.type === 'js-command') {
+  if (parsedArgs.command === 'run') {
+    const { compile } = await Mate();
+    const exitCode = await runCommand(parsedArgs.args, { compile });
+    process.exit(exitCode);
+  }
+
   console.error(`Command '${parsedArgs.command}' is not implemented yet.`);
   process.exit(1);
 }

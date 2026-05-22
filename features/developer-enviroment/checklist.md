@@ -5,7 +5,7 @@
 - [x] O2. F1-F4 command contract and architecture boundaries.
 - [x] O3. F14 test harness baseline (parser/routing/errors) to enable TDD loop for all commands.
 - [x] O4. F2 version command aliases (`version`, `--version`, `-V`) as smallest green path.
-- [ ] O5. F5-F8 `mate run` vertical slice (`run` -> stdout -> `--out` -> `--watch`).
+- [~] O5. F5-F8 `mate run` vertical slice (`run` -> stdout -> `--out` -> `--watch`).
 - [ ] O6. F12 `mate build` command routing and exit propagation.
 - [ ] O7. F9 `mate dev` routing and startup behavior.
 - [ ] O8. F10 preview command baseline (`--open`, `--port`).
@@ -26,18 +26,18 @@
 - [x] F4. Keep explicit component imports in v1 (no auto-discovery).
 
 ## Run Command
-- [ ] F5. Implement `mate run <file.mate>` with validation and compiler invocation.
-  - [ ] F5.1 Unit (red): add failing tests for file validation, extension validation, and compile invocation contract.
-  - [ ] F5.2 Border (red): add failing tests for missing file, invalid path, and compile error propagation.
-  - [ ] F5.3 Green: implement minimal code to pass F5.1 and F5.2.
-- [ ] F6. Print compiled JS to `stdout` by default.
-  - [ ] F6.1 Unit (red): add failing tests asserting stdout output when `--out` is absent.
-  - [ ] F6.2 Border (red): add failing tests for empty output and stderr/stdout separation.
-  - [ ] F6.3 Green: implement minimal code to pass F6.1 and F6.2.
-- [ ] F7. Write output file only when `--out <file.js>` is provided.
-  - [ ] F7.1 Unit (red): add failing tests asserting writes only with `--out`.
-  - [ ] F7.2 Border (red): add failing tests for unwritable directories and invalid output path.
-  - [ ] F7.3 Green: implement minimal code to pass F7.1 and F7.2.
+- [x] F5. Implement `mate run <file.mate>` with validation and compiler invocation.
+  - [x] F5.1 Unit (red): add failing tests for file validation, extension validation, and compile invocation contract.
+  - [x] F5.2 Border (red): add failing tests for missing file, invalid path, and compile error propagation.
+  - [x] F5.3 Green: implement minimal code to pass F5.1 and F5.2.
+- [x] F6. Print compiled JS to `stdout` by default.
+  - [x] F6.1 Unit (red): add failing tests asserting stdout output when `--out` is absent.
+  - [x] F6.2 Border (red): add failing tests for empty output and stderr/stdout separation.
+  - [x] F6.3 Green: implement minimal code to pass F6.1 and F6.2.
+- [x] F7. Write output file only when `--out <file.js>` is provided.
+  - [x] F7.1 Unit (red): add failing tests asserting writes only with `--out`.
+  - [x] F7.2 Border (red): add failing tests for unwritable directories and invalid output path.
+  - [x] F7.3 Green: implement minimal code to pass F7.1 and F7.2.
 - [ ] F8. Add `--watch` mode for incremental recompilation.
   - [ ] F8.1 Unit (red): add failing tests for file-watch trigger and recompilation flow.
   - [ ] F8.2 Border (red): add failing tests for rapid consecutive changes and deleted input file.
@@ -90,3 +90,4 @@
 - 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
 - 2026-05-22 — F1/F3/F4 — 761e102 — Defined CLI contract and architecture boundaries for v1.
 - 2026-05-22 — F2/F14.1/F14.2/F14.3 — e247208 — Added CLI parser/routing tests and version command aliases.
+- 2026-05-22 — F5/F6/F7 — <commit-sha> — Implemented `mate run` with stdout default and explicit `--out` writes.
