@@ -90,4 +90,4 @@
 - 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
 - 2026-05-22 — F1/F3/F4 — 761e102 — Defined CLI contract and architecture boundaries for v1.
 - 2026-05-22 — F2/F14.1/F14.2/F14.3 — e247208 — Added CLI parser/routing tests and version command aliases.
-- 2026-05-22 — F5/F6/F7 — <commit-sha> — Implemented `mate run` with stdout default and explicit `--out` writes.
+- 2026-05-22 — F5/F6/F7 — d71d165 — Implemented `mate run` with stdout default and explicit `--out` writes.
