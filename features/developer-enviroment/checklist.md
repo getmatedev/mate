@@ -93,4 +93,4 @@
 - 2026-05-22 — F5/F6/F7 — d71d165 — Implemented `mate run` with stdout default and explicit `--out` writes.
 - 2026-05-22 — F8/F9/F12/F14 — e494fa4 — Added run watch mode and routed dev/build commands through Vite with tests.
 - 2026-05-22 — F10 — 7790ace — Implemented `mate preview` routing with `--open` and `--port` validation/tests.
-- 2026-05-22 — F13 — <commit-sha> — Implemented `mate create` scaffolding command with validation and tests.
+- 2026-05-22 — F13.1/F13.2/F13.4 — 34e88ba — Implemented `mate create` scaffolding command with validation and tests.
