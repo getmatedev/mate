@@ -45,6 +45,7 @@ metadata:
 
 - A feature is done only when:
   - all checklist items are `[x]`,
+  - every `[x]` item includes a `Commits:` reference line,
   - required tests are green,
   - progress log entries include commit SHAs.
 
@@ -76,6 +77,25 @@ Status semantics:
 - `[ ]` pending
 - `[~]` in progress
 - `[x]` done
+
+Commit traceability per completed item:
+
+- Every `[x]` item must include commit references.
+- Add a `Commits:` line directly under the checklist item.
+- Preferred format:
+
+```md
+- [x] F14. Add CLI tests for parsing, routing, and run output behavior.
+  - Commits: e247208, e494fa4, e426d6c
+```
+
+- Range format is allowed when it is clearer:
+
+```md
+  - Commits: c13b5b0..e426d6c
+```
+
+- Do not mark an item as done unless its `Commits:` references are present.
 
 If IDs are missing, add `F1..Fn` before starting work and do not renumber later.
 

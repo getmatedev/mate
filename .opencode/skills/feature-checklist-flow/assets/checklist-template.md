@@ -6,6 +6,7 @@
 
 ## Scope
 - [ ] F1. Define scope and acceptance criteria
+  - Commits: <sha1>, <sha2>
 
 ## Implementation
 - [ ] F2. Implement core command(s)
@@ -25,3 +26,6 @@
 
 ## Progress Log
 - YYYY-MM-DD — F1 — <commit-sha> — <result>
+
+## Notes
+- For each `[x]` item, add a `Commits:` line under the item.

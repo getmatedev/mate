@@ -2,57 +2,81 @@
 
 ## Recommended Execution Order
 - [x] O1. F0 Git setup.
+  - Commits: c13b5b0, 34394fe
 - [x] O2. F1-F4 command contract and architecture boundaries.
+  - Commits: 761e102
 - [x] O3. F14 test harness baseline (parser/routing/errors) to enable TDD loop for all commands.
+  - Commits: e247208, e494fa4
 - [x] O4. F2 version command aliases (`version`, `--version`, `-V`) as smallest green path.
+  - Commits: e247208
 - [x] O5. F5-F8 `mate run` vertical slice (`run` -> stdout -> `--out` -> `--watch`).
+  - Commits: d71d165, e494fa4
 - [x] O6. F12 `mate build` command routing and exit propagation.
+  - Commits: e494fa4
 - [x] O7. F9 `mate dev` routing and startup behavior.
+  - Commits: e494fa4
 - [x] O8. F10 preview command baseline (`--open`, `--port`).
+  - Commits: 7790ace
 - [x] O9. F11 HMR patch path (unit first, then e2e, then border fallback).
+  - Commits: 64b5fd9, d3d54c0
 - [x] O10. F13 scaffold (`mate create`) after dev/build paths are stable.
+  - Commits: 34e88ba, bafc19b
 - [x] O11. F15 Playwright validation of dev environment and rendered components.
+  - Commits: e426d6c, d3d54c0
 - [x] O12. F16 docs sync and F17 final validation/close.
+  - Commits: fc2d92d, d3d54c0, 73ccde1
 
 ## Git Setup
 - [x] F0. Create feature branch `feature/developer-enviroment` before starting implementation.
+  - Commits: c13b5b0, 34394fe
 
 ## CLI Command Surface
 - [x] F1. Define command contract for `mate create`, `mate dev`, `mate build`, `mate run`, `mate preview`, `mate version`.
+  - Commits: 761e102
 - [x] F2. Add `mate version` command and keep `--version` and `-V` aliases.
+  - Commits: e247208
 
 ## Architecture
 - [x] F3. Route project commands in Node CLI layer and keep Rust as compilation engine.
+  - Commits: 761e102
 - [x] F4. Keep explicit component imports in v1 (no auto-discovery).
+  - Commits: 761e102
 
 ## Run Command
 - [x] F5. Implement `mate run <file.mate>` with validation and compiler invocation.
+  - Commits: d71d165
   - [x] F5.1 Unit (red): add failing tests for file validation, extension validation, and compile invocation contract.
   - [x] F5.2 Border (red): add failing tests for missing file, invalid path, and compile error propagation.
   - [x] F5.3 Green: implement minimal code to pass F5.1 and F5.2.
 - [x] F6. Print compiled JS to `stdout` by default.
+  - Commits: d71d165
   - [x] F6.1 Unit (red): add failing tests asserting stdout output when `--out` is absent.
   - [x] F6.2 Border (red): add failing tests for empty output and stderr/stdout separation.
   - [x] F6.3 Green: implement minimal code to pass F6.1 and F6.2.
 - [x] F7. Write output file only when `--out <file.js>` is provided.
+  - Commits: d71d165
   - [x] F7.1 Unit (red): add failing tests asserting writes only with `--out`.
   - [x] F7.2 Border (red): add failing tests for unwritable directories and invalid output path.
   - [x] F7.3 Green: implement minimal code to pass F7.1 and F7.2.
 - [x] F8. Add `--watch` mode for incremental recompilation.
+  - Commits: e494fa4
   - [x] F8.1 Unit (red): add failing tests for file-watch trigger and recompilation flow.
   - [x] F8.2 Border (red): add failing tests for rapid consecutive changes and deleted input file.
   - [x] F8.3 Green: implement minimal code to pass F8.1 and F8.2.
 
 ## Dev and Preview
 - [x] F9. Implement `mate dev` using Vite + Mate plugin.
+  - Commits: e494fa4
   - [x] F9.1 Unit (red): add failing tests for command routing and Vite spawn arguments.
   - [x] F9.2 Border (red): add failing tests for missing config and Vite startup failure handling.
   - [x] F9.3 Green: implement minimal code to pass F9.1 and F9.2.
 - [x] F10. Implement `mate preview <file.mate>` with `--open` and `--port`.
+  - Commits: 7790ace
   - [x] F10.1 Unit (red): add failing tests for argument parsing (`--open`, `--port`) and preview routing.
   - [x] F10.2 Border (red): add failing tests for invalid port, in-use port, and invalid file extension.
   - [x] F10.3 Green: implement minimal code to pass F10.1 and F10.2.
 - [x] F11. Implement HMR for `.mate` without full page reload when patchable.
+  - Commits: 64b5fd9, d3d54c0
   - [x] F11.1 Unit (red): add failing tests for patchable update path without tag redefinition.
   - [x] F11.2 E2E (red): add failing browser test asserting component updates without full page reload.
   - [x] F11.3 Border (red): add failing tests for non-patchable updates and component-level fallback behavior.
@@ -65,12 +89,14 @@
 
 ## Build
 - [x] F12. Implement `mate build` using Vite build pipeline.
+  - Commits: e494fa4
   - [x] F12.1 Unit (red): add failing tests for build command routing.
   - [x] F12.2 Border (red): add failing tests for build failures and non-zero exit code propagation.
   - [x] F12.3 Green: implement minimal code to pass F12.1 and F12.2.
 
 ## Create
 - [x] F13. Implement `mate create <app>` scaffold using Vite.
+  - Commits: 34e88ba, bafc19b
   - [x] F13.1 Unit (red): add failing tests for app name parsing and template command generation.
   - [x] F13.2 Border (red): add failing tests for existing directory, invalid app name, and install failure.
   - [x] F13.3 E2E (red): add failing scaffold smoke test validating generated project boots.
@@ -78,18 +104,22 @@
 
 ## Tests and Docs
 - [x] F14. Add CLI tests for parsing, routing, and `run` output behavior.
+  - Commits: e247208, e494fa4
   - [x] F14.1 Unit (red): create initial failing parser/routing suite.
   - [x] F14.2 Border (red): include unknown command, missing args, and invalid flag permutations.
   - [x] F14.3 Green: finalize CLI test harness and make suite pass.
 - [x] F15. Validate dev environment starts and renders Mate components using Playwright.
+  - Commits: e426d6c, d3d54c0
   - [x] F15.1 E2E (red): start `mate dev` and wait for dev server ready.
   - [x] F15.2 E2E (red): open app URL with Playwright and assert target custom element is defined.
   - [x] F15.3 E2E (red): assert rendered output is visible (including shadow DOM content when applicable).
   - [x] F15.4 Green: implement missing runtime/integration behavior so Playwright checks pass.
 - [x] F16. Document CLI usage and clarify that `tsc` does not compile `.mate`.
+  - Commits: fc2d92d
 
 ## Completion
 - [x] F17. Final validation pass and checklist close.
+  - Commits: d3d54c0, 73ccde1
 
 ## Progress Log
 - 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
