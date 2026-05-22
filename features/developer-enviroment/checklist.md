@@ -52,11 +52,16 @@
   - [x] F10.1 Unit (red): add failing tests for argument parsing (`--open`, `--port`) and preview routing.
   - [x] F10.2 Border (red): add failing tests for invalid port, in-use port, and invalid file extension.
   - [x] F10.3 Green: implement minimal code to pass F10.1 and F10.2.
-- [ ] F11. Implement HMR for `.mate` without full page reload when patchable.
+- [~] F11. Implement HMR for `.mate` without full page reload when patchable.
   - [ ] F11.1 Unit (red): add failing tests for patchable update path without tag redefinition.
   - [ ] F11.2 E2E (red): add failing browser test asserting component updates without full page reload.
   - [ ] F11.3 Border (red): add failing tests for non-patchable updates and component-level fallback behavior.
   - [ ] F11.4 Green: implement minimal code to pass F11.1, F11.2, and F11.3.
+  - [x] F11.5 Refactor compiler output to stop emitting `customElements.define(...)` directly.
+  - [x] F11.6 Emit component module exports (`tagName`, component class) for runtime registration.
+  - [x] F11.7 Add runtime `defineComponent`/`registerOrPatch` helper with idempotent define behavior.
+  - [x] F11.8 Integrate runtime registration into `mate dev`, `mate preview`, and build pipeline.
+  - [x] F11.9 Add compatibility tests to verify production registration still works without compile-time define.
 
 ## Build
 - [x] F12. Implement `mate build` using Vite build pipeline.
@@ -97,3 +102,4 @@
 - 2026-05-22 — F13.3 — bafc19b — Added e2e scaffold smoke test validating generated Vite project files.
 - 2026-05-22 — F16 — fc2d92d — Updated CLI docs and clarified `.mate` compilation path is not `tsc`.
 - 2026-05-22 — F15 — e426d6c — Added Playwright dev-environment validation for Mate component rendering.
+- 2026-05-22 — F11.5/F11.6/F11.7/F11.8/F11.9 — <commit-sha> — Switched `.mate` runtime registration to plugin-managed define/patch with compatibility tests.
