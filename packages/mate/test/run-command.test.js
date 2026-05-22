@@ -96,3 +96,47 @@ test('run propagates compile failures as non-zero exit', async () => {
   assert.equal(stdout.value(), '');
   assert.match(stderr.value(), /Compilation failed/);
 });
+
+test('run with --watch registers watcher and recompiles on change', async () => {
+  const dir = await mkdtemp(path.join(tmpdir(), 'mate-run-'));
+  const inputPath = path.join(dir, 'watchable.mate');
+  await writeFile(inputPath, '<p>Hello</p>', 'utf8');
+
+  const stdout = createStreamCapture();
+  const stderr = createStreamCapture();
+
+  const handlers = {};
+  let compileCalls = 0;
+
+  const watchStub = (filePath, onChange) => {
+    assert.equal(filePath, inputPath);
+    handlers.change = onChange;
+    return {
+      on(eventName, callback) {
+        handlers[eventName] = callback;
+      },
+    };
+  };
+
+  const runPromise = runCommand([inputPath, '--watch'], {
+    compile: () => {
+      compileCalls += 1;
+      return `compiled-${compileCalls}`;
+    },
+    stdout: stdout.stream,
+    stderr: stderr.stream,
+    watchImpl: watchStub,
+  });
+
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  await handlers.change('change');
+  handlers.close();
+
+  const exitCode = await runPromise;
+
+  assert.equal(exitCode, 0);
+  assert.equal(compileCalls, 2);
+  assert.match(stdout.value(), /compiled-1/);
+  assert.match(stdout.value(), /compiled-2/);
+  assert.match(stderr.value(), /Watching/);
+});

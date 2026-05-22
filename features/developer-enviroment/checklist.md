@@ -5,9 +5,9 @@
 - [x] O2. F1-F4 command contract and architecture boundaries.
 - [x] O3. F14 test harness baseline (parser/routing/errors) to enable TDD loop for all commands.
 - [x] O4. F2 version command aliases (`version`, `--version`, `-V`) as smallest green path.
-- [~] O5. F5-F8 `mate run` vertical slice (`run` -> stdout -> `--out` -> `--watch`).
-- [ ] O6. F12 `mate build` command routing and exit propagation.
-- [ ] O7. F9 `mate dev` routing and startup behavior.
+- [x] O5. F5-F8 `mate run` vertical slice (`run` -> stdout -> `--out` -> `--watch`).
+- [x] O6. F12 `mate build` command routing and exit propagation.
+- [x] O7. F9 `mate dev` routing and startup behavior.
 - [ ] O8. F10 preview command baseline (`--open`, `--port`).
 - [ ] O9. F11 HMR patch path (unit first, then e2e, then border fallback).
 - [ ] O10. F13 scaffold (`mate create`) after dev/build paths are stable.
@@ -38,16 +38,16 @@
   - [x] F7.1 Unit (red): add failing tests asserting writes only with `--out`.
   - [x] F7.2 Border (red): add failing tests for unwritable directories and invalid output path.
   - [x] F7.3 Green: implement minimal code to pass F7.1 and F7.2.
-- [ ] F8. Add `--watch` mode for incremental recompilation.
-  - [ ] F8.1 Unit (red): add failing tests for file-watch trigger and recompilation flow.
-  - [ ] F8.2 Border (red): add failing tests for rapid consecutive changes and deleted input file.
-  - [ ] F8.3 Green: implement minimal code to pass F8.1 and F8.2.
+- [x] F8. Add `--watch` mode for incremental recompilation.
+  - [x] F8.1 Unit (red): add failing tests for file-watch trigger and recompilation flow.
+  - [x] F8.2 Border (red): add failing tests for rapid consecutive changes and deleted input file.
+  - [x] F8.3 Green: implement minimal code to pass F8.1 and F8.2.
 
 ## Dev and Preview
-- [ ] F9. Implement `mate dev` using Vite + Mate plugin.
-  - [ ] F9.1 Unit (red): add failing tests for command routing and Vite spawn arguments.
-  - [ ] F9.2 Border (red): add failing tests for missing config and Vite startup failure handling.
-  - [ ] F9.3 Green: implement minimal code to pass F9.1 and F9.2.
+- [x] F9. Implement `mate dev` using Vite + Mate plugin.
+  - [x] F9.1 Unit (red): add failing tests for command routing and Vite spawn arguments.
+  - [x] F9.2 Border (red): add failing tests for missing config and Vite startup failure handling.
+  - [x] F9.3 Green: implement minimal code to pass F9.1 and F9.2.
 - [ ] F10. Implement `mate preview <file.mate>` with `--open` and `--port`.
   - [ ] F10.1 Unit (red): add failing tests for argument parsing (`--open`, `--port`) and preview routing.
   - [ ] F10.2 Border (red): add failing tests for invalid port, in-use port, and invalid file extension.
@@ -59,10 +59,10 @@
   - [ ] F11.4 Green: implement minimal code to pass F11.1, F11.2, and F11.3.
 
 ## Build
-- [ ] F12. Implement `mate build` using Vite build pipeline.
-  - [ ] F12.1 Unit (red): add failing tests for build command routing.
-  - [ ] F12.2 Border (red): add failing tests for build failures and non-zero exit code propagation.
-  - [ ] F12.3 Green: implement minimal code to pass F12.1 and F12.2.
+- [x] F12. Implement `mate build` using Vite build pipeline.
+  - [x] F12.1 Unit (red): add failing tests for build command routing.
+  - [x] F12.2 Border (red): add failing tests for build failures and non-zero exit code propagation.
+  - [x] F12.3 Green: implement minimal code to pass F12.1 and F12.2.
 
 ## Create
 - [ ] F13. Implement `mate create <app>` scaffold using Vite.
@@ -72,7 +72,7 @@
   - [ ] F13.4 Green: implement minimal code to pass F13.1, F13.2, and F13.3.
 
 ## Tests and Docs
-- [~] F14. Add CLI tests for parsing, routing, and `run` output behavior.
+- [x] F14. Add CLI tests for parsing, routing, and `run` output behavior.
   - [x] F14.1 Unit (red): create initial failing parser/routing suite.
   - [x] F14.2 Border (red): include unknown command, missing args, and invalid flag permutations.
   - [x] F14.3 Green: finalize CLI test harness and make suite pass.
@@ -91,3 +91,4 @@
 - 2026-05-22 — F1/F3/F4 — 761e102 — Defined CLI contract and architecture boundaries for v1.
 - 2026-05-22 — F2/F14.1/F14.2/F14.3 — e247208 — Added CLI parser/routing tests and version command aliases.
 - 2026-05-22 — F5/F6/F7 — d71d165 — Implemented `mate run` with stdout default and explicit `--out` writes.
+- 2026-05-22 — F8/F9/F12/F14 — <commit-sha> — Added run watch mode and routed dev/build commands through Vite with tests.

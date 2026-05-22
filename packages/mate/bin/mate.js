@@ -7,6 +7,8 @@ import packageJson from '../package.json' with { type: 'json' };
 import { Mate } from '../index.js';
 import { parseCliArgs } from './cli-router.js';
 import { runCommand } from './commands/run.js';
+import { devCommand } from './commands/dev.js';
+import { buildCommand } from './commands/build.js';
 
 function detectTarget() {
   const platform = process.platform;
@@ -22,6 +24,18 @@ function detectTarget() {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const packageRoot = path.resolve(__dirname, '..');
 
+function waitForProcess(child) {
+  return new Promise((resolve) => {
+    child.on('exit', (code, signal) => {
+      if (signal) {
+        process.kill(process.pid, signal);
+        return;
+      }
+      resolve(code ?? 1);
+    });
+  });
+}
+
 const parsedArgs = parseCliArgs(process.argv.slice(2));
 
 if (parsedArgs.type === 'version') {
@@ -33,6 +47,18 @@ if (parsedArgs.type === 'js-command') {
   if (parsedArgs.command === 'run') {
     const { compile } = await Mate();
     const exitCode = await runCommand(parsedArgs.args, { compile });
+    process.exit(exitCode);
+  }
+
+  if (parsedArgs.command === 'dev') {
+    const child = devCommand(parsedArgs.args, { spawnProcess: spawn });
+    const exitCode = await waitForProcess(child);
+    process.exit(exitCode);
+  }
+
+  if (parsedArgs.command === 'build') {
+    const child = buildCommand(parsedArgs.args, { spawnProcess: spawn });
+    const exitCode = await waitForProcess(child);
     process.exit(exitCode);
   }
 
@@ -62,10 +88,5 @@ const child = spawn(exePath, process.argv.slice(2), {
   stdio: 'inherit',
 });
 
-child.on('exit', (code, signal) => {
-  if (signal) {
-    process.kill(process.pid, signal);
-    return;
-  }
-  process.exit(code ?? 1);
-});
+const exitCode = await waitForProcess(child);
+process.exit(exitCode);
