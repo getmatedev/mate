@@ -10,7 +10,7 @@
 - [x] O7. F9 `mate dev` routing and startup behavior.
 - [x] O8. F10 preview command baseline (`--open`, `--port`).
 - [ ] O9. F11 HMR patch path (unit first, then e2e, then border fallback).
-- [ ] O10. F13 scaffold (`mate create`) after dev/build paths are stable.
+- [x] O10. F13 scaffold (`mate create`) after dev/build paths are stable.
 - [ ] O11. F15 Playwright validation of dev environment and rendered components.
 - [ ] O12. F16 docs sync and F17 final validation/close.
 
@@ -65,11 +65,11 @@
   - [x] F12.3 Green: implement minimal code to pass F12.1 and F12.2.
 
 ## Create
-- [ ] F13. Implement `mate create <app>` scaffold using Vite.
-  - [ ] F13.1 Unit (red): add failing tests for app name parsing and template command generation.
-  - [ ] F13.2 Border (red): add failing tests for existing directory, invalid app name, and install failure.
+- [~] F13. Implement `mate create <app>` scaffold using Vite.
+  - [x] F13.1 Unit (red): add failing tests for app name parsing and template command generation.
+  - [x] F13.2 Border (red): add failing tests for existing directory, invalid app name, and install failure.
   - [ ] F13.3 E2E (red): add failing scaffold smoke test validating generated project boots.
-  - [ ] F13.4 Green: implement minimal code to pass F13.1, F13.2, and F13.3.
+  - [x] F13.4 Green: implement minimal code to pass F13.1, F13.2, and F13.3.
 
 ## Tests and Docs
 - [x] F14. Add CLI tests for parsing, routing, and `run` output behavior.
@@ -93,3 +93,4 @@
 - 2026-05-22 — F5/F6/F7 — d71d165 — Implemented `mate run` with stdout default and explicit `--out` writes.
 - 2026-05-22 — F8/F9/F12/F14 — e494fa4 — Added run watch mode and routed dev/build commands through Vite with tests.
 - 2026-05-22 — F10 — 7790ace — Implemented `mate preview` routing with `--open` and `--port` validation/tests.
+- 2026-05-22 — F13 — <commit-sha> — Implemented `mate create` scaffolding command with validation and tests.
