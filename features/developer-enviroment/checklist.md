@@ -12,7 +12,7 @@
 - [ ] O9. F11 HMR patch path (unit first, then e2e, then border fallback).
 - [x] O10. F13 scaffold (`mate create`) after dev/build paths are stable.
 - [ ] O11. F15 Playwright validation of dev environment and rendered components.
-- [ ] O12. F16 docs sync and F17 final validation/close.
+- [~] O12. F16 docs sync and F17 final validation/close.
 
 ## Git Setup
 - [x] F0. Create feature branch `feature/developer-enviroment` before starting implementation.
@@ -81,7 +81,7 @@
   - [ ] F15.2 E2E (red): open app URL with Playwright and assert target custom element is defined.
   - [ ] F15.3 E2E (red): assert rendered output is visible (including shadow DOM content when applicable).
   - [ ] F15.4 Green: implement missing runtime/integration behavior so Playwright checks pass.
-- [ ] F16. Document CLI usage and clarify that `tsc` does not compile `.mate`.
+- [x] F16. Document CLI usage and clarify that `tsc` does not compile `.mate`.
 
 ## Completion
 - [ ] F17. Final validation pass and checklist close.
@@ -95,3 +95,4 @@
 - 2026-05-22 — F10 — 7790ace — Implemented `mate preview` routing with `--open` and `--port` validation/tests.
 - 2026-05-22 — F13.1/F13.2/F13.4 — 34e88ba — Implemented `mate create` scaffolding command with validation and tests.
 - 2026-05-22 — F13.3 — bafc19b — Added e2e scaffold smoke test validating generated Vite project files.
+- 2026-05-22 — F16 — <commit-sha> — Updated CLI docs and clarified `.mate` compilation path is not `tsc`.
