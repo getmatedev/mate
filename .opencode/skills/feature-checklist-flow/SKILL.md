@@ -20,6 +20,8 @@ metadata:
 - `features/<feature>/checklist.md` is the source of truth.
 - Create a dedicated git branch before starting checklist execution.
 - Commit the checklist as the first commit on that branch (`F0` baseline commit).
+- Continue execution automatically until the checklist is fully completed.
+- Do not pause after each commit unless a real blocker appears or the user explicitly asks to stop.
 - Plan tests before implementation for each checklist item.
 - Include border/edge cases when behavior has boundaries, parsing, limits, or error branches.
 - Apply TDD by default: start with failing tests (red), implement minimal code, then pass tests (green).
@@ -27,6 +29,24 @@ metadata:
 - Mark an item done only after implementation and commit succeed.
 - Every implementation commit must reference the checklist item ID.
 - Never batch-mark incomplete items as done.
+
+## Execution Policy
+
+- Run in autopilot mode: continue item-by-item until all checklist items are `[x]`.
+- Stop only when one of these conditions is met:
+  1. Hard blocker (missing secret/credential, destructive decision requiring user approval, or critical ambiguity).
+  2. User explicitly asks to stop.
+- If blocked, report:
+  - exact blocker,
+  - workaround attempts already made,
+  - recommended default path to resume.
+
+## Done Criteria
+
+- A feature is done only when:
+  - all checklist items are `[x]`,
+  - required tests are green,
+  - progress log entries include commit SHAs.
 
 ## Test Planning Contract
 
