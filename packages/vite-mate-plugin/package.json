@@ -1,16 +1,36 @@
 {
   "name": "@getmate/vite-plugin",
   "version": "0.1.9",
+  "description": "Vite plugin for compiling Mate components",
   "main": "index.js",
   "type": "module",
+  "files": [
+    "index.js",
+    "runtime.js"
+  ],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": [
+    "mate",
+    "vite",
+    "web-components"
+  ],
   "author": "Walter Zalazar (https://github.com/wzalazar)",
   "license": "Apache-2.0",
-  "description": "",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getmatedev/mate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/getmatedev/mate/issues"
+  },
+  "homepage": "https://github.com/getmatedev/mate#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  },
   "dependencies": {
-    "@getmate/mate": "*"
+    "@getmate/mate": "^0.1.9"
   }
 }
