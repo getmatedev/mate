@@ -121,7 +121,7 @@
 - [x] F17. Final validation pass and checklist close.
   - Commits: d3d54c0, 73ccde1
 - [x] F18. Create GitHub pull request after checklist completion.
-  - Commits: <sha>
+  - Commits: 4458fc8
 
 ## Progress Log
 - 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
