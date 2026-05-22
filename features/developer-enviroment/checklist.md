@@ -8,7 +8,7 @@
 - [x] O5. F5-F8 `mate run` vertical slice (`run` -> stdout -> `--out` -> `--watch`).
 - [x] O6. F12 `mate build` command routing and exit propagation.
 - [x] O7. F9 `mate dev` routing and startup behavior.
-- [ ] O8. F10 preview command baseline (`--open`, `--port`).
+- [x] O8. F10 preview command baseline (`--open`, `--port`).
 - [ ] O9. F11 HMR patch path (unit first, then e2e, then border fallback).
 - [ ] O10. F13 scaffold (`mate create`) after dev/build paths are stable.
 - [ ] O11. F15 Playwright validation of dev environment and rendered components.
@@ -48,10 +48,10 @@
   - [x] F9.1 Unit (red): add failing tests for command routing and Vite spawn arguments.
   - [x] F9.2 Border (red): add failing tests for missing config and Vite startup failure handling.
   - [x] F9.3 Green: implement minimal code to pass F9.1 and F9.2.
-- [ ] F10. Implement `mate preview <file.mate>` with `--open` and `--port`.
-  - [ ] F10.1 Unit (red): add failing tests for argument parsing (`--open`, `--port`) and preview routing.
-  - [ ] F10.2 Border (red): add failing tests for invalid port, in-use port, and invalid file extension.
-  - [ ] F10.3 Green: implement minimal code to pass F10.1 and F10.2.
+- [x] F10. Implement `mate preview <file.mate>` with `--open` and `--port`.
+  - [x] F10.1 Unit (red): add failing tests for argument parsing (`--open`, `--port`) and preview routing.
+  - [x] F10.2 Border (red): add failing tests for invalid port, in-use port, and invalid file extension.
+  - [x] F10.3 Green: implement minimal code to pass F10.1 and F10.2.
 - [ ] F11. Implement HMR for `.mate` without full page reload when patchable.
   - [ ] F11.1 Unit (red): add failing tests for patchable update path without tag redefinition.
   - [ ] F11.2 E2E (red): add failing browser test asserting component updates without full page reload.
@@ -92,3 +92,4 @@
 - 2026-05-22 — F2/F14.1/F14.2/F14.3 — e247208 — Added CLI parser/routing tests and version command aliases.
 - 2026-05-22 — F5/F6/F7 — d71d165 — Implemented `mate run` with stdout default and explicit `--out` writes.
 - 2026-05-22 — F8/F9/F12/F14 — e494fa4 — Added run watch mode and routed dev/build commands through Vite with tests.
+- 2026-05-22 — F10 — <commit-sha> — Implemented `mate preview` routing with `--open` and `--port` validation/tests.

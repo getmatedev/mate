@@ -9,6 +9,7 @@ import { parseCliArgs } from './cli-router.js';
 import { runCommand } from './commands/run.js';
 import { devCommand } from './commands/dev.js';
 import { buildCommand } from './commands/build.js';
+import { previewCommand } from './commands/preview.js';
 
 function detectTarget() {
   const platform = process.platform;
@@ -59,6 +60,20 @@ if (parsedArgs.type === 'js-command') {
   if (parsedArgs.command === 'build') {
     const child = buildCommand(parsedArgs.args, { spawnProcess: spawn });
     const exitCode = await waitForProcess(child);
+    process.exit(exitCode);
+  }
+
+  if (parsedArgs.command === 'preview') {
+    const result = previewCommand(parsedArgs.args, {
+      spawnProcess: spawn,
+      stderr: process.stderr,
+    });
+
+    if (result.exitCode !== 0 || !result.child) {
+      process.exit(result.exitCode);
+    }
+
+    const exitCode = await waitForProcess(result.child);
     process.exit(exitCode);
   }
 

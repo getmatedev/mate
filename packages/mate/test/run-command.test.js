@@ -128,7 +128,9 @@ test('run with --watch registers watcher and recompiles on change', async () => 
     watchImpl: watchStub,
   });
 
-  await new Promise((resolve) => setTimeout(resolve, 0));
+  while (!handlers.change) {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  }
   await handlers.change('change');
   handlers.close();
 
