@@ -120,7 +120,7 @@
 ## Completion
 - [x] F17. Final validation pass and checklist close.
   - Commits: d3d54c0, 73ccde1
-- [ ] F18. Create GitHub pull request after checklist completion.
+- [x] F18. Create GitHub pull request after checklist completion.
   - Commits: <sha>
 
 ## Progress Log
