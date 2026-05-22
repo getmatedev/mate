@@ -1,7 +1,7 @@
 # Developer Enviroment Checklist
 
 ## Recommended Execution Order
-- [ ] O1. F0 Git setup.
+- [x] O1. F0 Git setup.
 - [ ] O2. F1-F4 command contract and architecture boundaries.
 - [ ] O3. F14 test harness baseline (parser/routing/errors) to enable TDD loop for all commands.
 - [ ] O4. F2 version command aliases (`version`, `--version`, `-V`) as smallest green path.
@@ -15,7 +15,7 @@
 - [ ] O12. F16 docs sync and F17 final validation/close.
 
 ## Git Setup
-- [ ] F0. Create feature branch `feature/developer-enviroment` before starting implementation.
+- [x] F0. Create feature branch `feature/developer-enviroment` before starting implementation.
 
 ## CLI Command Surface
 - [ ] F1. Define command contract for `mate create`, `mate dev`, `mate build`, `mate run`, `mate preview`, `mate version`.
@@ -87,4 +87,4 @@
 - [ ] F17. Final validation pass and checklist close.
 
 ## Progress Log
-- YYYY-MM-DD — F# — <commit-sha> — <result>
+- 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
