@@ -95,4 +95,4 @@
 - 2026-05-22 — F10 — 7790ace — Implemented `mate preview` routing with `--open` and `--port` validation/tests.
 - 2026-05-22 — F13.1/F13.2/F13.4 — 34e88ba — Implemented `mate create` scaffolding command with validation and tests.
 - 2026-05-22 — F13.3 — bafc19b — Added e2e scaffold smoke test validating generated Vite project files.
-- 2026-05-22 — F16 — <commit-sha> — Updated CLI docs and clarified `.mate` compilation path is not `tsc`.
+- 2026-05-22 — F16 — fc2d92d — Updated CLI docs and clarified `.mate` compilation path is not `tsc`.
