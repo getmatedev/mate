@@ -11,7 +11,7 @@
 - [x] O8. F10 preview command baseline (`--open`, `--port`).
 - [ ] O9. F11 HMR patch path (unit first, then e2e, then border fallback).
 - [x] O10. F13 scaffold (`mate create`) after dev/build paths are stable.
-- [ ] O11. F15 Playwright validation of dev environment and rendered components.
+- [x] O11. F15 Playwright validation of dev environment and rendered components.
 - [~] O12. F16 docs sync and F17 final validation/close.
 
 ## Git Setup
@@ -76,11 +76,11 @@
   - [x] F14.1 Unit (red): create initial failing parser/routing suite.
   - [x] F14.2 Border (red): include unknown command, missing args, and invalid flag permutations.
   - [x] F14.3 Green: finalize CLI test harness and make suite pass.
-- [ ] F15. Validate dev environment starts and renders Mate components using Playwright.
-  - [ ] F15.1 E2E (red): start `mate dev` and wait for dev server ready.
-  - [ ] F15.2 E2E (red): open app URL with Playwright and assert target custom element is defined.
-  - [ ] F15.3 E2E (red): assert rendered output is visible (including shadow DOM content when applicable).
-  - [ ] F15.4 Green: implement missing runtime/integration behavior so Playwright checks pass.
+- [x] F15. Validate dev environment starts and renders Mate components using Playwright.
+  - [x] F15.1 E2E (red): start `mate dev` and wait for dev server ready.
+  - [x] F15.2 E2E (red): open app URL with Playwright and assert target custom element is defined.
+  - [x] F15.3 E2E (red): assert rendered output is visible (including shadow DOM content when applicable).
+  - [x] F15.4 Green: implement missing runtime/integration behavior so Playwright checks pass.
 - [x] F16. Document CLI usage and clarify that `tsc` does not compile `.mate`.
 
 ## Completion
@@ -96,3 +96,4 @@
 - 2026-05-22 — F13.1/F13.2/F13.4 — 34e88ba — Implemented `mate create` scaffolding command with validation and tests.
 - 2026-05-22 — F13.3 — bafc19b — Added e2e scaffold smoke test validating generated Vite project files.
 - 2026-05-22 — F16 — fc2d92d — Updated CLI docs and clarified `.mate` compilation path is not `tsc`.
+- 2026-05-22 — F15 — <commit-sha> — Added Playwright dev-environment validation for Mate component rendering.

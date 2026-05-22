@@ -21,7 +21,7 @@
     },
     "packages/highlighter": {
       "name": "@getmate/highlighter",
-      "version": "1.0.0",
+      "version": "0.1.9",
       "dependencies": {
         "@getmate/tree-sitter-mate": "*",
         "kleur": "^4.1.5",
@@ -40,21 +40,21 @@
     },
     "packages/jest-transformer": {
       "name": "@getmate/jest-transformer",
-      "version": "1.0.0",
+      "version": "0.1.9",
       "dependencies": {
         "@getmate/mate": "*",
       },
     },
     "packages/mate": {
       "name": "@getmate/mate",
-      "version": "1.0.0",
+      "version": "0.1.9",
       "bin": {
         "mate": "bin/mate.js",
       },
     },
     "packages/playground": {
       "name": "@getmate/playground",
-      "version": "0.0.0",
+      "version": "0.1.9",
       "dependencies": {
         "@getmate/highlighter": "*",
         "@getmate/mate": "*",
@@ -73,7 +73,7 @@
     },
     "packages/storybook-playground-addon": {
       "name": "@getmate/storybook-playground-addon",
-      "version": "0.1.0",
+      "version": "0.1.9",
       "devDependencies": {
         "@getmate/playground": "*",
         "@storybook/preview-api": "^8.6.12",
@@ -91,18 +91,18 @@
     },
     "packages/vite-mate-plugin": {
       "name": "@getmate/vite-plugin",
-      "version": "1.0.0",
+      "version": "0.1.9",
       "dependencies": {
         "@getmate/mate": "*",
       },
     },
     "src/mate-parser": {
       "name": "@getmate/mate-parser",
-      "version": "1.0.0",
+      "version": "0.1.9",
     },
     "src/tree-sitter-mate": {
       "name": "@getmate/tree-sitter-mate",
-      "version": "1.0.0",
+      "version": "0.1.9",
       "dependencies": {
         "node-addon-api": "^8.1.0",
         "node-gyp-build": "^4.8.2",
@@ -124,7 +124,7 @@
     },
     "tests": {
       "name": "tests",
-      "version": "0.0.0",
+      "version": "0.1.9",
       "dependencies": {
         "@storybook/preview-api": "^8.6.12",
         "lit": "^3.2.1",
@@ -134,6 +134,7 @@
         "@getmate/jest-transformer": "*",
         "@getmate/mate": "*",
         "@getmate/vite-plugin": "*",
+        "@playwright/test": "^1.52.0",
         "@storybook/addon-docs": "^8.6.18",
         "@storybook/addon-essentials": "^8.6.18",
         "@storybook/blocks": "^8.6.18",
@@ -399,6 +400,8 @@
     "@octokit/request-error": ["@octokit/request-error@7.1.0", "", { "dependencies": { "@octokit/types": "^16.0.0" } }, "sha512-KMQIfq5sOPpkQYajXHwnhjCC0slzCNScLHs9JafXc4RAJI+9f+jNDlBNaIMTvazOPLgb4BnlhGJOTbnN0wIjPw=="],
 
     "@octokit/types": ["@octokit/types@16.0.0", "", { "dependencies": { "@octokit/openapi-types": "^27.0.0" } }, "sha512-sKq+9r1Mm4efXW1FCk7hFSeJo4QKreL/tTbR0rz/qx/r1Oa2VV83LTA/H/MuCOX7uCIJmQVRKBcbmWoySjAnSg=="],
+
+    "@playwright/test": ["@playwright/test@1.60.0", "", { "dependencies": { "playwright": "1.60.0" }, "bin": { "playwright": "cli.js" } }, "sha512-O71yZIbAh/PxDMNGns37GHBIfrVkEVyn+AXyIa5dOTfb4/xNvRWV+Vv/NMbNCtODB/pO7vLlF2OTmMVLhmr7Ag=="],
 
     "@pnpm/config.env-replace": ["@pnpm/config.env-replace@1.1.0", "", {}, "sha512-htyl8TWnKL7K/ESFa1oW2UB5lVDxuF5DpM7tBi6Hu2LNL3mWkIzNLG6N4zoCUP1lCKNxWy/3iu8mS8MvToGd6w=="],
 
