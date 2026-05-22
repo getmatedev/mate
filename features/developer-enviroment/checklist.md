@@ -123,7 +123,7 @@
 - [x] F18. Create GitHub pull request after checklist completion.
   - Commits: 4458fc8
 - [x] F19. Ensure feature tests are wired into CI workflows.
-  - Commits: 8119d65
+  - Commits: 8119d65, <sha>
 
 ## Progress Log
 - 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
@@ -138,4 +138,4 @@
 - 2026-05-22 — F15 — e426d6c — Added Playwright dev-environment validation for Mate component rendering.
 - 2026-05-22 — F11.5/F11.6/F11.7/F11.8/F11.9 — 64b5fd9 — Switched `.mate` runtime registration to plugin-managed define/patch with compatibility tests.
 - 2026-05-22 — F11.1/F11.2/F11.3/F11.4/F17 — d3d54c0 — Added runtime patch tests, HMR acceptance wiring, and browser verification without full reload.
-- 2026-05-22 — F19 — 8119d65 — Wired Mate CLI, Vite plugin, and Playwright tests into CI workflow.
+- 2026-05-22 — F19 — 8119d65, <sha> — Wired Mate CLI, Vite plugin, and Playwright tests into CI workflow and fixed jest scope for CI unit runs.

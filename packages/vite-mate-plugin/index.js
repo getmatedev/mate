@@ -24,6 +24,14 @@ export default function matePlugin() {
     },
     async transform(code, id) {
       if (!id.endsWith('.mate')) return;
+
+      if (code.includes("virtual:mate-runtime")) {
+        return {
+          code,
+          map: null,
+        };
+      }
+
       const { compile } = await Mate();
 
       const filename = id.split('/').pop().replace('.mate', '');
