@@ -23,6 +23,7 @@
 
 ## Completion
 - [ ] F9. Final pass and mark feature complete
+- [ ] F10. Create GitHub pull request after checklist completion
 
 ## Progress Log
 - YYYY-MM-DD — F1 — <commit-sha> — <result>

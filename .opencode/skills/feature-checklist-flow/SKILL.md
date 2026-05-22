@@ -48,6 +48,14 @@ metadata:
   - every `[x]` item includes a `Commits:` reference line,
   - required tests are green,
   - progress log entries include commit SHAs.
+- When all checklist items are complete, create the GitHub pull request for the feature branch.
+
+## Pull Request Rule
+
+- After checklist completion, open a PR from `feature/<feature-name>` to the repository default base branch.
+- PR title and body must summarize scope, test evidence, and checklist completion.
+- Include the checklist path in the PR body (for traceability).
+- Return the PR URL in the final report.
 
 ## Test Planning Contract
 
