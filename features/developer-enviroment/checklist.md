@@ -102,4 +102,4 @@
 - 2026-05-22 — F13.3 — bafc19b — Added e2e scaffold smoke test validating generated Vite project files.
 - 2026-05-22 — F16 — fc2d92d — Updated CLI docs and clarified `.mate` compilation path is not `tsc`.
 - 2026-05-22 — F15 — e426d6c — Added Playwright dev-environment validation for Mate component rendering.
-- 2026-05-22 — F11.5/F11.6/F11.7/F11.8/F11.9 — <commit-sha> — Switched `.mate` runtime registration to plugin-managed define/patch with compatibility tests.
+- 2026-05-22 — F11.5/F11.6/F11.7/F11.8/F11.9 — 64b5fd9 — Switched `.mate` runtime registration to plugin-managed define/patch with compatibility tests.
