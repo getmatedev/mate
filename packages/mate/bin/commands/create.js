@@ -12,6 +12,7 @@ export function createCommand(args, options = {}) {
     spawnProcess,
     stderr = process.stderr,
     existsSync = nodeExistsSync,
+    cwd = process.cwd(),
   } = options;
 
   if (!spawnProcess) {
@@ -30,7 +31,7 @@ export function createCommand(args, options = {}) {
     return { exitCode: 1, child: null };
   }
 
-  const targetDir = path.resolve(appName);
+  const targetDir = path.resolve(cwd, appName);
   if (existsSync(targetDir)) {
     stderr.write(`Target directory '${appName}' already exists\n`);
     return { exitCode: 1, child: null };
@@ -38,6 +39,7 @@ export function createCommand(args, options = {}) {
 
   const child = spawnProcess('bunx', ['create-vite', appName, '--template', 'vanilla-ts'], {
     stdio: 'inherit',
+    cwd,
   });
 
   return { exitCode: 0, child };

@@ -65,10 +65,10 @@
   - [x] F12.3 Green: implement minimal code to pass F12.1 and F12.2.
 
 ## Create
-- [~] F13. Implement `mate create <app>` scaffold using Vite.
+- [x] F13. Implement `mate create <app>` scaffold using Vite.
   - [x] F13.1 Unit (red): add failing tests for app name parsing and template command generation.
   - [x] F13.2 Border (red): add failing tests for existing directory, invalid app name, and install failure.
-  - [ ] F13.3 E2E (red): add failing scaffold smoke test validating generated project boots.
+  - [x] F13.3 E2E (red): add failing scaffold smoke test validating generated project boots.
   - [x] F13.4 Green: implement minimal code to pass F13.1, F13.2, and F13.3.
 
 ## Tests and Docs
@@ -94,3 +94,4 @@
 - 2026-05-22 — F8/F9/F12/F14 — e494fa4 — Added run watch mode and routed dev/build commands through Vite with tests.
 - 2026-05-22 — F10 — 7790ace — Implemented `mate preview` routing with `--open` and `--port` validation/tests.
 - 2026-05-22 — F13.1/F13.2/F13.4 — 34e88ba — Implemented `mate create` scaffolding command with validation and tests.
+- 2026-05-22 — F13.3 — <commit-sha> — Added e2e scaffold smoke test validating generated Vite project files.

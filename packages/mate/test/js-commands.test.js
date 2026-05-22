@@ -126,7 +126,10 @@ test('create command scaffolds vite app with explicit template', () => {
     {
       command: 'bunx',
       args: ['create-vite', 'my-app', '--template', 'vanilla-ts'],
-      options: { stdio: 'inherit' },
+      options: {
+        stdio: 'inherit',
+        cwd: process.cwd(),
+      },
     },
   ]);
 });
