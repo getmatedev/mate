@@ -58,7 +58,6 @@ function getTemplateVersion(packageVersion) {
 }
 
 export async function setupMateProject(targetDir, appName) {
-  const commandDir = path.dirname(fileURLToPath(import.meta.url));
   const templatePath = resolveTemplatePath();
 
   await mkdir(targetDir, { recursive: true });
@@ -68,17 +67,9 @@ export async function setupMateProject(targetDir, appName) {
   const packageJson = JSON.parse(await readFile(packageJsonPath, 'utf8'));
   packageJson.name = appName;
   packageJson.devDependencies = packageJson.devDependencies ?? {};
-  const localVitePluginPath = path.resolve(targetDir, '../packages/vite-mate-plugin');
-  const localMatePath = path.resolve(targetDir, '../packages/mate');
   const templateVersion = getTemplateVersion(packageJson.devDependencies['@getmate/mate']);
-
-  if (nodeExistsSync(localVitePluginPath) && nodeExistsSync(localMatePath)) {
-    packageJson.devDependencies['@getmate/vite-plugin'] = 'file:../packages/vite-mate-plugin';
-    packageJson.devDependencies['@getmate/mate'] = 'file:../packages/mate';
-  } else {
-    packageJson.devDependencies['@getmate/vite-plugin'] = templateVersion;
-    packageJson.devDependencies['@getmate/mate'] = templateVersion;
-  }
+  packageJson.devDependencies['@getmate/vite-plugin'] = templateVersion;
+  packageJson.devDependencies['@getmate/mate'] = templateVersion;
 
   await writeFile(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`, 'utf8');
 }
