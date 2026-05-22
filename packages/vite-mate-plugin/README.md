@@ -1,14 +1,14 @@
 # @getmate/vite-plugin
 
-Plugin de Vite para compilar archivos `.mate` durante el build/dev server.
+Vite plugin for compiling `.mate` files during development and build.
 
-## Instalacion
+## Installation
 
 ```bash
 bun add -d @getmate/vite-plugin
 ```
 
-## Configuracion
+## Configuration
 
 ```js
 // vite.config.js
@@ -20,8 +20,8 @@ export default defineConfig({
 });
 ```
 
-## Que hace
+## What It Does
 
-- Intercepta archivos `.mate`.
-- Ejecuta el compilador de `@getmate/mate`.
-- Devuelve JavaScript para que Vite lo procese normalmente.
+- Intercepts `.mate` files.
+- Runs the `@getmate/mate` compiler.
+- Returns JavaScript for Vite to process normally.

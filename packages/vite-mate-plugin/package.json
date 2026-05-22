@@ -9,7 +9,7 @@
     "runtime.js"
   ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test test/**/*.test.js"
   },
   "keywords": [
     "mate",
@@ -31,6 +31,6 @@
     "provenance": false
   },
   "dependencies": {
-    "@getmate/mate": "^0.1.9"
+    "@getmate/mate": "^0.1.10"
   }
 }
