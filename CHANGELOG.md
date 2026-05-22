@@ -1,3 +1,17 @@
+## [0.1.11](https://github.com/getmatedev/mate/compare/v0.1.10...v0.1.11) (2026-05-22)
+
+
+### Bug Fixes
+
+* **vite-plugin:** support named imports and nested HMR updates ([c227dd8](https://github.com/getmatedev/mate/commit/c227dd8aa851458a9046a5814f5e47a5ff0aad10))
+
+## [0.1.10](https://github.com/getmatedev/mate/compare/v0.1.9...v0.1.10) (2026-05-22)
+
+
+### Bug Fixes
+
+* **release:** publish vite plugin package ([29af2f1](https://github.com/getmatedev/mate/commit/29af2f160914fc1207e6be2d295c35b90fc8edcf))
+
 ## [0.1.9](https://github.com/getmatedev/mate/compare/v0.1.8...v0.1.9) (2026-05-21)
 
 
