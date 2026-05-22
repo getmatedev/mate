@@ -94,3 +94,57 @@ test('registerOrPatch no-ops when no browser globals are available', () => {
 
   registerOrPatch('x-base', BaseComponent, api);
 });
+
+test('registerOrPatch refreshes instances inside shadow roots', () => {
+  class CurrentComponent {
+    render() {
+      return 'current';
+    }
+  }
+
+  class NextComponent {
+    render() {
+      return 'next';
+    }
+  }
+
+  const nestedInstance = {
+    updates: 0,
+    requestUpdate() {
+      this.updates += 1;
+    },
+  };
+
+  const shadowRoot = {
+    querySelectorAll(selector) {
+      if (selector === 'x-base') return [nestedInstance];
+      if (selector === '*') return [];
+      return [];
+    },
+  };
+
+  const host = { shadowRoot };
+  const previousDocument = global.document;
+  global.document = {
+    querySelectorAll(selector) {
+      if (selector === 'x-base') return [];
+      if (selector === '*') return [host];
+      return [];
+    },
+  };
+  global.window = {};
+
+  const api = {
+    get() {
+      return CurrentComponent;
+    },
+    define() {},
+  };
+
+  registerOrPatch('x-base', NextComponent, api);
+
+  assert.equal(nestedInstance.updates, 1);
+
+  global.document = previousDocument;
+  delete global.window;
+});

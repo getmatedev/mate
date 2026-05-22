@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const helloWorldMatePath = path.resolve(__dirname, '../src/hello-world/hello-world.mate');
+const counterMatePath = path.resolve(__dirname, '../src/dev-counter/counter.mate');
+const appMatePath = path.resolve(__dirname, '../src/dev-counter/app.mate');
 
 test('dev environment serves Mate component and renders shadow content', async ({ page }) => {
   await page.goto('/dev-preview.html');
@@ -40,5 +42,71 @@ test('hmr updates component without full page reload', async ({ page }) => {
     await expect
       .poll(async () => page.locator('#target-component').evaluate((element) => element.shadowRoot?.textContent ?? ''))
       .toContain('Hello, World!');
+  }
+});
+
+test('dev preview renders nested Mate components and counter increments', async ({ page }) => {
+  await page.goto('/dev-counter-preview.html');
+
+  const appDefined = await page.evaluate(() => customElements.whenDefined('m-app').then(() => true));
+  const counterDefined = await page.evaluate(() => customElements.whenDefined('m-counter').then(() => true));
+  expect(appDefined).toBeTruthy();
+  expect(counterDefined).toBeTruthy();
+
+  const getCounterText = async () => page.locator('#target-app').evaluate((host) => {
+    const counter = host.shadowRoot?.querySelector('m-counter');
+    return counter?.shadowRoot?.textContent ?? '';
+  });
+
+  await expect.poll(getCounterText).toContain('Clicks: 0');
+
+  await page.locator('#target-app').evaluate((host) => {
+    const counter = host.shadowRoot?.querySelector('m-counter');
+    const button = counter?.shadowRoot?.querySelector('button');
+    button?.click();
+  });
+
+  await expect.poll(getCounterText).toContain('Clicks: 1');
+});
+
+test('hmr updates nested components from counter and app changes', async ({ page }) => {
+  const originalCounterSource = await readFile(counterMatePath, 'utf8');
+  const originalAppSource = await readFile(appMatePath, 'utf8');
+
+  await page.goto('/dev-counter-preview.html');
+  const initialLoadCount = await page.evaluate(() => sessionStorage.getItem('mate-dev-counter-load-count'));
+  expect(initialLoadCount).toBe('1');
+
+  const getCounterText = async () => page.locator('#target-app').evaluate((host) => {
+    const counter = host.shadowRoot?.querySelector('m-counter');
+    return counter?.shadowRoot?.textContent ?? '';
+  });
+
+  try {
+    const updatedCounterSource = originalCounterSource
+      .replace('Clicks:', 'Taps:')
+      .replace('Increment', 'Add');
+    await writeFile(counterMatePath, updatedCounterSource, 'utf8');
+
+    await expect.poll(getCounterText).toContain('Taps: 0');
+    await expect.poll(getCounterText).toContain('Add');
+
+    const updatedAppSource = originalAppSource.replace('Mate Counter Demo', 'Mate Counter HMR');
+    await writeFile(appMatePath, updatedAppSource, 'utf8');
+
+    await expect
+      .poll(async () => page.locator('#target-app').evaluate((host) => host.shadowRoot?.textContent ?? ''))
+      .toContain('Mate Counter HMR');
+
+    const loadCountAfterUpdates = await page.evaluate(() => sessionStorage.getItem('mate-dev-counter-load-count'));
+    expect(loadCountAfterUpdates).toBe('1');
+  } finally {
+    await writeFile(counterMatePath, originalCounterSource, 'utf8');
+    await writeFile(appMatePath, originalAppSource, 'utf8');
+
+    await expect.poll(getCounterText).toContain('Clicks: 0');
+    await expect
+      .poll(async () => page.locator('#target-app').evaluate((host) => host.shadowRoot?.textContent ?? ''))
+      .toContain('Mate Counter Demo');
   }
 });

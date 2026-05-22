@@ -29,7 +29,29 @@ export function refreshInstances(tagName, doc = globalThis.document) {
     return;
   }
 
-  const instances = doc.querySelectorAll(tagName);
+  const visitedRoots = new Set();
+  const roots = [doc];
+  const instances = [];
+
+  while (roots.length > 0) {
+    const root = roots.pop();
+    if (!root || visitedRoots.has(root)) {
+      continue;
+    }
+
+    visitedRoots.add(root);
+    const rootInstances = root.querySelectorAll(tagName);
+    for (const instance of rootInstances) {
+      instances.push(instance);
+    }
+
+    const hosts = root.querySelectorAll('*');
+    for (const host of hosts) {
+      if (host?.shadowRoot) {
+        roots.push(host.shadowRoot);
+      }
+    }
+  }
 
   for (const instance of instances) {
     if (typeof instance.requestUpdate === 'function') {

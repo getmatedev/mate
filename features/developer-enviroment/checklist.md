@@ -25,6 +25,8 @@
   - Commits: e426d6c, d3d54c0
 - [x] O12. F16 docs sync and F17 final validation/close.
   - Commits: fc2d92d, d3d54c0, 73ccde1
+- [x] O13. F20 template-first scaffold migration (`mate create` without post-mutation fragility).
+  - Commits: pending
 
 ## Git Setup
 - [x] F0. Create feature branch `feature/developer-enviroment` before starting implementation.
@@ -125,6 +127,23 @@
 - [x] F19. Ensure feature tests are wired into CI workflows.
   - Commits: 8119d65, f1064bb
 
+## Template-first Scaffold Migration
+- [x] F20. Replace `create-vite + setupMateProject` with a template-first scaffold copy flow.
+  - Commits: pending
+  - [x] F20.1 Unit (red): add failing tests for template copy orchestration and placeholder interpolation contract.
+  - [x] F20.2 Border (red): add failing tests for missing template files, copy failures, and existing target directory conflicts.
+  - [x] F20.3 E2E (red): update scaffold smoke test to assert Mate-native defaults (`app.mate`, `counter.mate`, logo, links) and absence of Vite defaults (`counter.ts`, `src/assets`).
+  - [x] F20.4 Green: implement template directory (`packages/mate/templates/default`) and copy pipeline in `mate create`.
+  - [x] F20.5 Refactor: remove inline scaffold string blobs from `create.js` and centralize source-of-truth in template files.
+  - [x] F20.6 Verify: run `bun run --filter @getmate/mate test` and validate generated app boots with `bun dev`.
+  - [x] F20.7 Define explicit `ImportAlias -> tagName` mapping contract for Mate component rewrites.
+  - [x] F20.8 Unit (red): add failing tests for named import rewrite baseline.
+  - [x] F20.9 Unit (red): add failing tests for named import alias rewrite (`Counter as Clicker`).
+  - [x] F20.10 Unit (red): assert rewrite output removes unresolved alias tags.
+  - [x] F20.11 E2E (red): assert scaffold counter source uses reactive interpolation (`${this.count}`) and avoids literal `{count}`.
+  - [x] F20.12 Green: implement deterministic alias parsing in Vite plugin rewrite.
+  - [x] F20.13 Verify: run `bun run --filter @getmate/vite-plugin test` and `bun run --filter @getmate/mate test`.
+
 ## Progress Log
 - 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
 - 2026-05-22 — F1/F3/F4 — 761e102 — Defined CLI contract and architecture boundaries for v1.
@@ -139,3 +158,4 @@
 - 2026-05-22 — F11.5/F11.6/F11.7/F11.8/F11.9 — 64b5fd9 — Switched `.mate` runtime registration to plugin-managed define/patch with compatibility tests.
 - 2026-05-22 — F11.1/F11.2/F11.3/F11.4/F17 — d3d54c0 — Added runtime patch tests, HMR acceptance wiring, and browser verification without full reload.
 - 2026-05-22 — F19 — 8119d65, f1064bb — Wired Mate CLI, Vite plugin, and Playwright tests into CI workflow and fixed jest scope for CI unit runs.
+- 2026-05-22 — F20/F20.1-F20.13 — pending — Migrated `mate create` to template-first scaffolding and fixed import-alias rewrite mapping for custom elements.

@@ -10,7 +10,7 @@ import { runCommand } from './commands/run.js';
 import { devCommand } from './commands/dev.js';
 import { buildCommand } from './commands/build.js';
 import { previewCommand } from './commands/preview.js';
-import { createCommand } from './commands/create.js';
+import { createCommand, setupMateProject } from './commands/create.js';
 
 function detectTarget() {
   const platform = process.platform;
@@ -80,16 +80,15 @@ if (parsedArgs.type === 'js-command') {
 
   if (parsedArgs.command === 'create') {
     const result = createCommand(parsedArgs.args, {
-      spawnProcess: spawn,
       stderr: process.stderr,
     });
 
-    if (result.exitCode !== 0 || !result.child) {
+    if (result.exitCode !== 0 || !result.targetDir) {
       process.exit(result.exitCode);
     }
 
-    const exitCode = await waitForProcess(result.child);
-    process.exit(exitCode);
+    await setupMateProject(result.targetDir, result.appName);
+    process.exit(0);
   }
 
   console.error(`Command '${parsedArgs.command}' is not implemented yet.`);

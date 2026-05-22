@@ -9,6 +9,8 @@
   },
   "files": [
     "bin",
+    "assets",
+    "templates",
     "scripts",
     "vendor",
     "index.js",

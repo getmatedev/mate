@@ -107,31 +107,17 @@ test('preview command rejects invalid ports', () => {
   assert.match(stderr.value(), /Invalid port/);
 });
 
-test('create command scaffolds vite app with explicit template', () => {
-  const calls = [];
-
+test('create command validates target and returns scaffold metadata', () => {
   const result = createCommand(['my-app'], {
     existsSync() {
       return false;
     },
-    spawnProcess(command, args, options) {
-      calls.push({ command, args, options });
-      return { on() {} };
-    },
   });
 
   assert.equal(result.exitCode, 0);
-  assert.ok(result.child);
-  assert.deepEqual(calls, [
-    {
-      command: 'bunx',
-      args: ['create-vite', 'my-app', '--template', 'vanilla-ts'],
-      options: {
-        stdio: 'inherit',
-        cwd: process.cwd(),
-      },
-    },
-  ]);
+  assert.equal(result.child, null);
+  assert.match(result.targetDir, /my-app$/);
+  assert.equal(result.appName, 'my-app');
 });
 
 test('create command rejects invalid app names', () => {

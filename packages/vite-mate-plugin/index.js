@@ -47,15 +47,17 @@ export default function matePlugin() {
 }
 
 export function rewriteCompiledComponent(code) {
+  const normalizedCode = rewriteMateComponentReferences(code);
   const definePattern = /customElements\.define\('([^']+)',\s*([A-Za-z_$][\w$]*)\);?/;
-  const defineMatch = code.match(definePattern);
+  const defineMatch = normalizedCode.match(definePattern);
 
   if (!defineMatch) {
-    return code;
+    return normalizedCode;
   }
 
-  const [, tagName, className] = defineMatch;
-  const withoutDefine = code.replace(definePattern, '').trimEnd();
+  const [, rawTagName, className] = defineMatch;
+  const tagName = normalizeCustomElementTag(rawTagName);
+  const withoutDefine = normalizedCode.replace(definePattern, '').trimEnd();
 
   return `${withoutDefine}
 
@@ -75,6 +77,54 @@ if (import.meta.hot) {
   });
 }
 `;
+}
+
+function rewriteMateComponentReferences(code) {
+  const componentAliasToTag = new Map();
+  const namedImportPattern = /import\s+\{([^}]+)\}\s+from\s+['\"]([^'\"]+\.mate)['\"];?/g;
+
+  const codeWithSideEffectImports = code.replace(namedImportPattern, (_, importSpec, importPath) => {
+    const fileName = path.basename(importPath, '.mate');
+    const tagName = normalizeCustomElementTag(fileName);
+    const imports = importSpec
+      .split(',')
+      .map((entry) => entry.trim())
+      .filter(Boolean);
+
+    for (const entry of imports) {
+      const aliasMatch = entry.match(/^([A-Z][A-Za-z0-9_]*)(?:\s+as\s+([A-Z][A-Za-z0-9_]*))?$/);
+      if (!aliasMatch) {
+        continue;
+      }
+
+      const [, originalName, aliasName] = aliasMatch;
+      componentAliasToTag.set(aliasName ?? originalName, tagName);
+    }
+
+    return `import '${importPath}';`;
+  });
+
+  if (componentAliasToTag.size === 0) {
+    return codeWithSideEffectImports;
+  }
+
+  let rewritten = codeWithSideEffectImports;
+  for (const [aliasName, tagName] of componentAliasToTag) {
+    const selfClosingTag = new RegExp(`<${aliasName}\\s*\\/>`, 'g');
+    const pairedTag = new RegExp(`<${aliasName}>(.*?)<\\/${aliasName}>`, 'gs');
+    rewritten = rewritten.replace(selfClosingTag, `<${tagName}></${tagName}>`);
+    rewritten = rewritten.replace(pairedTag, `<${tagName}>$1</${tagName}>`);
+  }
+
+  return rewritten;
+}
+
+function normalizeCustomElementTag(tagName) {
+  if (tagName.includes('-')) {
+    return tagName;
+  }
+
+  return `m-${tagName}`;
 }
 
 function findFilesRecursive(dir, matchFn, results = []) {

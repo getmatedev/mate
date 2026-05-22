@@ -1,24 +1,10 @@
-import { mkdtemp, access } from 'node:fs/promises';
+import { mkdtemp, access, readFile } from 'node:fs/promises';
 import { constants } from 'node:fs';
-import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createCommand } from '../bin/commands/create.js';
-
-function waitForChild(child) {
-  return new Promise((resolve, reject) => {
-    child.on('error', reject);
-    child.on('exit', (code, signal) => {
-      if (signal) {
-        reject(new Error(`Process exited with signal ${signal}`));
-        return;
-      }
-      resolve(code ?? 1);
-    });
-  });
-}
+import { createCommand, setupMateProject } from '../bin/commands/create.js';
 
 test('create command scaffolds a runnable vite project', async () => {
   const tmpBase = await mkdtemp(path.join(tmpdir(), 'mate-create-e2e-'));
@@ -27,18 +13,29 @@ test('create command scaffolds a runnable vite project', async () => {
 
   const result = createCommand([appName], {
     cwd: tmpBase,
-    spawnProcess(command, args, options) {
-      return spawn(command, args, options);
-    },
   });
 
   assert.equal(result.exitCode, 0);
-  assert.ok(result.child);
-
-  const code = await waitForChild(result.child);
-  assert.equal(code, 0);
+  assert.equal(result.child, null);
+  await setupMateProject(appDir, appName);
 
   await access(path.join(appDir, 'package.json'), constants.R_OK);
   await access(path.join(appDir, 'index.html'), constants.R_OK);
+  await access(path.join(appDir, 'src', 'app.mate'), constants.R_OK);
+  await access(path.join(appDir, 'src', 'counter.mate'), constants.R_OK);
   await access(path.join(appDir, 'src', 'main.ts'), constants.R_OK);
+  await access(path.join(appDir, 'public', 'mate-logo.png'), constants.R_OK);
+
+  const mainContent = await readFile(path.join(appDir, 'src', 'main.ts'), 'utf8');
+  assert.match(mainContent, /app\.mate/);
+
+  const counterContent = await readFile(path.join(appDir, 'src', 'counter.mate'), 'utf8');
+  assert.match(counterContent, /\{count\}/);
+
+  await assert.rejects(access(path.join(appDir, 'src', 'counter.ts'), constants.R_OK));
+  await assert.rejects(access(path.join(appDir, 'src', 'assets'), constants.R_OK));
+
+  const packageContent = JSON.parse(await readFile(path.join(appDir, 'package.json'), 'utf8'));
+  assert.equal(packageContent.devDependencies['@getmate/vite-plugin'], '^0.1.9');
+  assert.equal(packageContent.devDependencies['@getmate/mate'], '^0.1.9');
 });
