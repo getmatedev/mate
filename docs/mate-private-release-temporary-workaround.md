@@ -10,6 +10,7 @@ This was introduced because install-time downloads from GitHub Release assets ar
 
 - `packages/mate/package.json` includes `vendor` in the `files` list.
 - `.github/workflows/release.yml` copies `.release-assets/raw/darwin-arm64` into `packages/mate/vendor/darwin-arm64` before `semantic-release`.
+- `.releaserc.json` publish command now includes `packages/vite-mate-plugin` so `@getmate/vite-plugin` is released with the same pipeline.
 
 ## Why this must be reverted
 
