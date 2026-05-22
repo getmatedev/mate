@@ -92,4 +92,4 @@
 - 2026-05-22 — F2/F14.1/F14.2/F14.3 — e247208 — Added CLI parser/routing tests and version command aliases.
 - 2026-05-22 — F5/F6/F7 — d71d165 — Implemented `mate run` with stdout default and explicit `--out` writes.
 - 2026-05-22 — F8/F9/F12/F14 — e494fa4 — Added run watch mode and routed dev/build commands through Vite with tests.
-- 2026-05-22 — F10 — <commit-sha> — Implemented `mate preview` routing with `--open` and `--port` validation/tests.
+- 2026-05-22 — F10 — 7790ace — Implemented `mate preview` routing with `--open` and `--port` validation/tests.
