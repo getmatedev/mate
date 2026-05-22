@@ -2,7 +2,7 @@
 
 ## Recommended Execution Order
 - [x] O1. F0 Git setup.
-- [ ] O2. F1-F4 command contract and architecture boundaries.
+- [x] O2. F1-F4 command contract and architecture boundaries.
 - [ ] O3. F14 test harness baseline (parser/routing/errors) to enable TDD loop for all commands.
 - [ ] O4. F2 version command aliases (`version`, `--version`, `-V`) as smallest green path.
 - [ ] O5. F5-F8 `mate run` vertical slice (`run` -> stdout -> `--out` -> `--watch`).
@@ -18,12 +18,12 @@
 - [x] F0. Create feature branch `feature/developer-enviroment` before starting implementation.
 
 ## CLI Command Surface
-- [ ] F1. Define command contract for `mate create`, `mate dev`, `mate build`, `mate run`, `mate preview`, `mate version`.
+- [x] F1. Define command contract for `mate create`, `mate dev`, `mate build`, `mate run`, `mate preview`, `mate version`.
 - [ ] F2. Add `mate version` command and keep `--version` and `-V` aliases.
 
 ## Architecture
-- [ ] F3. Route project commands in Node CLI layer and keep Rust as compilation engine.
-- [ ] F4. Keep explicit component imports in v1 (no auto-discovery).
+- [x] F3. Route project commands in Node CLI layer and keep Rust as compilation engine.
+- [x] F4. Keep explicit component imports in v1 (no auto-discovery).
 
 ## Run Command
 - [ ] F5. Implement `mate run <file.mate>` with validation and compiler invocation.
@@ -88,3 +88,4 @@
 
 ## Progress Log
 - 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
+- 2026-05-22 — F1/F3/F4 — <commit-sha> — Defined CLI contract and architecture boundaries for v1.
