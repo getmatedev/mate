@@ -4,6 +4,7 @@ import { accessSync, constants } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import packageJson from '../package.json' with { type: 'json' };
+import { parseCliArgs } from './cli-router.js';
 
 function detectTarget() {
   const platform = process.platform;
@@ -19,9 +20,16 @@ function detectTarget() {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const packageRoot = path.resolve(__dirname, '..');
 
-if (process.argv.includes('--version') || process.argv.includes('-V')) {
+const parsedArgs = parseCliArgs(process.argv.slice(2));
+
+if (parsedArgs.type === 'version') {
   console.log(packageJson.version);
   process.exit(0);
+}
+
+if (parsedArgs.type === 'js-command') {
+  console.error(`Command '${parsedArgs.command}' is not implemented yet.`);
+  process.exit(1);
 }
 
 const target = detectTarget();

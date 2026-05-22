@@ -3,8 +3,8 @@
 ## Recommended Execution Order
 - [x] O1. F0 Git setup.
 - [x] O2. F1-F4 command contract and architecture boundaries.
-- [ ] O3. F14 test harness baseline (parser/routing/errors) to enable TDD loop for all commands.
-- [ ] O4. F2 version command aliases (`version`, `--version`, `-V`) as smallest green path.
+- [x] O3. F14 test harness baseline (parser/routing/errors) to enable TDD loop for all commands.
+- [x] O4. F2 version command aliases (`version`, `--version`, `-V`) as smallest green path.
 - [ ] O5. F5-F8 `mate run` vertical slice (`run` -> stdout -> `--out` -> `--watch`).
 - [ ] O6. F12 `mate build` command routing and exit propagation.
 - [ ] O7. F9 `mate dev` routing and startup behavior.
@@ -19,7 +19,7 @@
 
 ## CLI Command Surface
 - [x] F1. Define command contract for `mate create`, `mate dev`, `mate build`, `mate run`, `mate preview`, `mate version`.
-- [ ] F2. Add `mate version` command and keep `--version` and `-V` aliases.
+- [x] F2. Add `mate version` command and keep `--version` and `-V` aliases.
 
 ## Architecture
 - [x] F3. Route project commands in Node CLI layer and keep Rust as compilation engine.
@@ -72,10 +72,10 @@
   - [ ] F13.4 Green: implement minimal code to pass F13.1, F13.2, and F13.3.
 
 ## Tests and Docs
-- [ ] F14. Add CLI tests for parsing, routing, and `run` output behavior.
-  - [ ] F14.1 Unit (red): create initial failing parser/routing suite.
-  - [ ] F14.2 Border (red): include unknown command, missing args, and invalid flag permutations.
-  - [ ] F14.3 Green: finalize CLI test harness and make suite pass.
+- [~] F14. Add CLI tests for parsing, routing, and `run` output behavior.
+  - [x] F14.1 Unit (red): create initial failing parser/routing suite.
+  - [x] F14.2 Border (red): include unknown command, missing args, and invalid flag permutations.
+  - [x] F14.3 Green: finalize CLI test harness and make suite pass.
 - [ ] F15. Validate dev environment starts and renders Mate components using Playwright.
   - [ ] F15.1 E2E (red): start `mate dev` and wait for dev server ready.
   - [ ] F15.2 E2E (red): open app URL with Playwright and assert target custom element is defined.
@@ -88,4 +88,5 @@
 
 ## Progress Log
 - 2026-05-22 — F0 — c13b5b0 — Created feature branch and committed checklist baseline.
-- 2026-05-22 — F1/F3/F4 — <commit-sha> — Defined CLI contract and architecture boundaries for v1.
+- 2026-05-22 — F1/F3/F4 — 761e102 — Defined CLI contract and architecture boundaries for v1.
+- 2026-05-22 — F2/F14.1/F14.2/F14.3 — <commit-sha> — Added CLI parser/routing tests and version command aliases.

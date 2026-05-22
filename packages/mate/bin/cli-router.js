@@ -1,0 +1,25 @@
+const JS_COMMANDS = new Set(['create', 'dev', 'build', 'run', 'preview']);
+const VERSION_ALIASES = new Set(['version', '--version', '-V']);
+
+export function parseCliArgs(argv) {
+  const [first = ''] = argv;
+
+  if (VERSION_ALIASES.has(first)) {
+    return { type: 'version' };
+  }
+
+  if (JS_COMMANDS.has(first)) {
+    return {
+      type: 'js-command',
+      command: first,
+      args: argv.slice(1),
+    };
+  }
+
+  return {
+    type: 'delegate',
+    args: argv,
+  };
+}
+
+export { JS_COMMANDS, VERSION_ALIASES };
