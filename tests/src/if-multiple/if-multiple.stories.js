@@ -11,10 +11,11 @@ export const Default = () => `<if-multiple></if-multiple>`;
 Default.play = async ({ canvasElement }) => {
   await customElements.whenDefined("if-multiple");
   const counter = canvasElement.querySelector("if-multiple");
-  const shadowRoot = counter.shadowRoot ?? counter;
-  const button = shadowRoot.querySelector("button");
+  await counter.updateComplete;
+  const getRenderRoot = () => counter.shadowRoot ?? counter;
+  const button = getRenderRoot().querySelector("button");
 
-  const paragraphs = shadowRoot.querySelectorAll("p")
+  const paragraphs = getRenderRoot().querySelectorAll("p")
 
   expect(paragraphs.length).toBe(3);
   expect(paragraphs[0]).toHaveTextContent("Welcome, walter!");
@@ -22,8 +23,9 @@ Default.play = async ({ canvasElement }) => {
   expect(paragraphs[2]).toHaveTextContent("Details are hidden.");
 
   await userEvent.click(button);
+  await counter.updateComplete;
   
-  const paragraphs2 = shadowRoot.querySelectorAll("p")
+  const paragraphs2 = getRenderRoot().querySelectorAll("p")
   expect(paragraphs2.length).toBe(3);
   expect(paragraphs2[0]).toHaveTextContent("Welcome, walter!");
   expect(paragraphs2[1]).toHaveTextContent("You have administrative privileges.");

@@ -11,17 +11,19 @@ export const Default = () => `<x-toggle-multiline-else-if></x-toggle-multiline-e
 Default.play = async ({ canvasElement }) => {
   await customElements.whenDefined("x-toggle-multiline-else-if");
   const counter = canvasElement.querySelector("x-toggle-multiline-else-if");
-  const shadowRoot = counter.shadowRoot ?? counter;
-  const button = shadowRoot.querySelector("button");
+  await counter.updateComplete;
+  const getRenderRoot = () => counter.shadowRoot ?? counter;
+  const button = getRenderRoot().querySelector("button");
 
-  const paragraphs = shadowRoot.querySelectorAll("p")
+  const paragraphs = getRenderRoot().querySelectorAll("p")
 
   expect(paragraphs.length).toBe(1);
   expect(paragraphs[0]).toHaveTextContent("Else-if condition is true");
 
   await userEvent.click(button);
-  
-  const paragraphs2 = shadowRoot.querySelectorAll("p")
+  await counter.updateComplete;
+
+  const paragraphs2 = getRenderRoot().querySelectorAll("p")
   
   expect(paragraphs2.length).toBe(2);
   expect(paragraphs2[0]).toHaveTextContent("Toggle is true - block 1");
