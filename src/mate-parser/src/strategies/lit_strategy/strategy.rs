@@ -6,7 +6,28 @@ use super::html_visitor::HtmlASTVisitor;
 use super::html_visitor::HtmlWalker;
 use super::js_visitor::JavaScriptASTVisitor;
 use super::js_visitor::JavaScriptWalker;
-use std::collections::HashSet;
+
+fn resolve_shadow_mode(source_code: &str) -> &'static str {
+  let mut selected_mode = "none";
+
+  for segment in source_code.split("mate:shadow=").skip(1) {
+    let mode = segment
+      .chars()
+      .skip_while(|ch| ch.is_whitespace())
+      .take_while(|ch| ch.is_ascii_alphabetic())
+      .collect::<String>()
+      .to_ascii_lowercase();
+
+    match mode.as_str() {
+      "open" => selected_mode = "open",
+      "closed" => selected_mode = "closed",
+      "none" => selected_mode = "none",
+      _ => {}
+    }
+  }
+
+  selected_mode
+}
 
 pub struct LitComponentStrategy {
   js_walker: JavaScriptWalker,
@@ -67,6 +88,7 @@ impl CodeGenerationStrategy for LitComponentStrategy {
           connected_callback: self.js_walker.get_visitor().get_connected_callback(),
           updated: self.js_walker.get_visitor().get_updated(),
           imports_code: self.js_walker.get_visitor().get_imports_code(),
+          shadow_mode: resolve_shadow_mode(source_code),
         };
 
         LitGenerator::generate_code(options)

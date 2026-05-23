@@ -14,7 +14,10 @@ test('dev environment serves Mate component and renders shadow content', async (
   const isDefined = await page.evaluate(() => customElements.whenDefined('hello-world').then(() => true));
   expect(isDefined).toBeTruthy();
 
-  const content = await page.locator('#target-component').evaluate((element) => element.shadowRoot?.textContent ?? '');
+  const content = await page.locator('#target-component').evaluate((element) => {
+    const renderRoot = element.shadowRoot ?? element;
+    return renderRoot.textContent ?? '';
+  });
   expect(content).toContain('Hello, World!');
 });
 
@@ -32,7 +35,10 @@ test('hmr updates component without full page reload', async ({ page }) => {
     await writeFile(helloWorldMatePath, updatedSource, 'utf8');
 
     await expect
-      .poll(async () => page.locator('#target-component').evaluate((element) => element.shadowRoot?.textContent ?? ''))
+      .poll(async () => page.locator('#target-component').evaluate((element) => {
+        const renderRoot = element.shadowRoot ?? element;
+        return renderRoot.textContent ?? '';
+      }))
       .toContain('Hello, HMR!');
 
     const loadCountAfterUpdate = await page.evaluate(() => sessionStorage.getItem('mate-dev-preview-load-count'));
@@ -40,7 +46,10 @@ test('hmr updates component without full page reload', async ({ page }) => {
   } finally {
     await writeFile(helloWorldMatePath, originalSource, 'utf8');
     await expect
-      .poll(async () => page.locator('#target-component').evaluate((element) => element.shadowRoot?.textContent ?? ''))
+      .poll(async () => page.locator('#target-component').evaluate((element) => {
+        const renderRoot = element.shadowRoot ?? element;
+        return renderRoot.textContent ?? '';
+      }))
       .toContain('Hello, World!');
   }
 });
@@ -54,15 +63,20 @@ test('dev preview renders nested Mate components and counter increments', async 
   expect(counterDefined).toBeTruthy();
 
   const getCounterText = async () => page.locator('#target-app').evaluate((host) => {
-    const counter = host.shadowRoot?.querySelector('m-counter');
-    return counter?.shadowRoot?.textContent ?? '';
+    const appRoot = host.shadowRoot ?? host;
+    const counter = appRoot.querySelector('m-counter');
+    if (!counter) return '';
+
+    const counterRoot = counter.shadowRoot ?? counter;
+    return counterRoot.textContent ?? '';
   });
 
   await expect.poll(getCounterText).toContain('Clicks: 0');
 
   await page.locator('#target-app').evaluate((host) => {
-    const counter = host.shadowRoot?.querySelector('m-counter');
-    const button = counter?.shadowRoot?.querySelector('button');
+    const appRoot = host.shadowRoot ?? host;
+    const counter = appRoot.querySelector('m-counter');
+    const button = (counter?.shadowRoot ?? counter)?.querySelector('button');
     button?.click();
   });
 
@@ -78,8 +92,12 @@ test('hmr updates nested components from counter and app changes', async ({ page
   expect(initialLoadCount).toBe('1');
 
   const getCounterText = async () => page.locator('#target-app').evaluate((host) => {
-    const counter = host.shadowRoot?.querySelector('m-counter');
-    return counter?.shadowRoot?.textContent ?? '';
+    const appRoot = host.shadowRoot ?? host;
+    const counter = appRoot.querySelector('m-counter');
+    if (!counter) return '';
+
+    const counterRoot = counter.shadowRoot ?? counter;
+    return counterRoot.textContent ?? '';
   });
 
   try {
@@ -95,7 +113,10 @@ test('hmr updates nested components from counter and app changes', async ({ page
     await writeFile(appMatePath, updatedAppSource, 'utf8');
 
     await expect
-      .poll(async () => page.locator('#target-app').evaluate((host) => host.shadowRoot?.textContent ?? ''))
+      .poll(async () => page.locator('#target-app').evaluate((host) => {
+        const appRoot = host.shadowRoot ?? host;
+        return appRoot.textContent ?? '';
+      }))
       .toContain('Mate Counter HMR');
 
     const loadCountAfterUpdates = await page.evaluate(() => sessionStorage.getItem('mate-dev-counter-load-count'));
@@ -106,7 +127,10 @@ test('hmr updates nested components from counter and app changes', async ({ page
 
     await expect.poll(getCounterText).toContain('Clicks: 0');
     await expect
-      .poll(async () => page.locator('#target-app').evaluate((host) => host.shadowRoot?.textContent ?? ''))
+      .poll(async () => page.locator('#target-app').evaluate((host) => {
+        const appRoot = host.shadowRoot ?? host;
+        return appRoot.textContent ?? '';
+      }))
       .toContain('Mate Counter Demo');
   }
 });

@@ -13,7 +13,7 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 Default.play = async ({ canvasElement }) => {
   await customElements.whenDefined("pokemon-toggle");
   const counter = canvasElement.querySelector("pokemon-toggle");
-  const shadowRoot = counter.shadowRoot;
+  const shadowRoot = counter.shadowRoot ?? counter;
 
   await sleep(2000);
 

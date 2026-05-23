@@ -11,7 +11,7 @@ export const Default = () => `<x-toggle-multiline-no-else></x-toggle-multiline-n
 Default.play = async ({ canvasElement }) => {
   await customElements.whenDefined("x-toggle-multiline-no-else");
   const counter = canvasElement.querySelector("x-toggle-multiline-no-else");
-  const shadowRoot = counter.shadowRoot;
+  const shadowRoot = counter.shadowRoot ?? counter;
   const button = shadowRoot.querySelector("button");
 
   const paragraphs = shadowRoot.querySelectorAll("p")
