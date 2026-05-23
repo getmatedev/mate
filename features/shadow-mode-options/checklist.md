@@ -103,7 +103,7 @@ Precedence:
     - no project + no component => `none`
   - Acceptance:
     - All precedence scenarios validated end-to-end.
-  - Commits: <pending>
+  - Commits: 42ac793
 
 - [~] F10. Update docs for shadow modes, defaults, and tradeoffs.
   - Scope: explain behavior, precedence, and usage guidance.
@@ -135,4 +135,4 @@ Precedence:
 - 2026-05-23 - F6 - 4a1d402 - implemented closed shadow root options code generation
 - 2026-05-23 - F8 - 4a1d402 - updated e2e/stories to support shadowRoot or host fallback
 - 2026-05-23 - F7 - ec48998 - added runtime coverage for light DOM refresh behavior
-- 2026-05-23 - F9 - <pending> - added precedence tests for project and component shadow directives
+- 2026-05-23 - F9 - 42ac793 - added precedence tests for project and component shadow directives
