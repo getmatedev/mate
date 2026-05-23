@@ -21,7 +21,7 @@
     },
     "packages/highlighter": {
       "name": "@getmate/highlighter",
-      "version": "0.1.11",
+      "version": "0.2.0",
       "dependencies": {
         "@getmate/tree-sitter-mate": "*",
         "kleur": "^4.1.5",
@@ -40,21 +40,21 @@
     },
     "packages/jest-transformer": {
       "name": "@getmate/jest-transformer",
-      "version": "0.1.11",
+      "version": "0.2.0",
       "dependencies": {
         "@getmate/mate": "*",
       },
     },
     "packages/mate": {
       "name": "@getmate/mate",
-      "version": "0.1.11",
+      "version": "0.2.0",
       "bin": {
         "mate": "bin/mate.js",
       },
     },
     "packages/playground": {
       "name": "@getmate/playground",
-      "version": "0.1.11",
+      "version": "0.2.0",
       "dependencies": {
         "@getmate/highlighter": "*",
         "@getmate/mate": "*",
@@ -73,7 +73,7 @@
     },
     "packages/storybook-playground-addon": {
       "name": "@getmate/storybook-playground-addon",
-      "version": "0.1.11",
+      "version": "0.2.0",
       "devDependencies": {
         "@getmate/playground": "*",
         "@storybook/preview-api": "^8.6.12",
@@ -91,18 +91,18 @@
     },
     "packages/vite-mate-plugin": {
       "name": "@getmate/vite-plugin",
-      "version": "0.1.11",
+      "version": "0.2.0",
       "dependencies": {
         "@getmate/mate": "*",
       },
     },
     "src/mate-parser": {
       "name": "@getmate/mate-parser",
-      "version": "0.1.11",
+      "version": "0.2.0",
     },
     "src/tree-sitter-mate": {
       "name": "@getmate/tree-sitter-mate",
-      "version": "0.1.11",
+      "version": "0.2.0",
       "dependencies": {
         "node-addon-api": "^8.1.0",
         "node-gyp-build": "^4.8.2",
@@ -124,7 +124,7 @@
     },
     "tests": {
       "name": "tests",
-      "version": "0.1.11",
+      "version": "0.2.0",
       "dependencies": {
         "@storybook/preview-api": "^8.6.12",
         "lit": "^3.2.1",
