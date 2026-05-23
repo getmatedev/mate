@@ -76,14 +76,14 @@ Precedence:
     - E2E: behavior assertions only (events/text outcomes), no internal DOM inspection.
   - Commits: 4a1d402
 
-- [~] F7. Update Vite runtime/HMR compatibility for all modes.
+- [x] F7. Update Vite runtime/HMR compatibility for all modes.
   - Scope: ensure registration/patch flow does not depend solely on `host.shadowRoot`.
   - Acceptance:
     - HMR update path works in `none`, `open`, `closed`.
   - Tests:
     - Unit: runtime tests with mocked hosts for each mode.
     - Border: hosts without shadow root.
-  - Commits:
+  - Commits: <pending>
 
 - [x] F8. Refactor shared test helpers for DOM access by mode.
   - Scope: centralize querying strategy:
@@ -96,7 +96,7 @@ Precedence:
     - Unit: helper behavior per mode.
   - Commits: 4a1d402
 
-- [ ] F9. Add integration coverage for precedence resolution.
+- [~] F9. Add integration coverage for precedence resolution.
   - Scope: integration tests for:
     - project `open` + component `none` => `none`
     - project `none` + component `closed` => `closed`
@@ -134,3 +134,4 @@ Precedence:
 - 2026-05-23 - F5 - 4a1d402 - implemented open shadow root options code generation
 - 2026-05-23 - F6 - 4a1d402 - implemented closed shadow root options code generation
 - 2026-05-23 - F8 - 4a1d402 - updated e2e/stories to support shadowRoot or host fallback
+- 2026-05-23 - F7 - <pending> - added runtime coverage for light DOM refresh behavior
