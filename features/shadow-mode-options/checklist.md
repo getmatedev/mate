@@ -25,7 +25,7 @@ Precedence:
   - Tests:
     - Unit: config normalization and precedence resolver.
     - Border: missing config, unknown mode, mixed casing.
-  - Commits: <pending>
+  - Commits: 12998e6
 
 - [~] F2. Add project-level `shadow` option parsing.
   - Scope: parse and expose project default shadow mode to compilation pipeline.
@@ -127,3 +127,4 @@ Precedence:
 
 ## Progress Log
 - 2026-05-23 - F0 - 0534a24 - checklist baseline committed
+- 2026-05-23 - F1 - 12998e6 - defined shadow mode contract and normalization tests
