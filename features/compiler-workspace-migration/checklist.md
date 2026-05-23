@@ -1,19 +1,21 @@
 # Compiler Workspace Migration Checklist
 
 ## Recommended Execution Order
-- [ ] O1. F0 baseline and branch traceability.
+- [x] O1. F0 baseline and branch traceability.
+  - Commits: a4660d3
 - [ ] O2. F1-F3 workspace/package relocation and rename to `@getmate/compiler`.
 - [ ] O3. F4-F5 compiler WASM runtime extraction from `@getmate/mate`.
 - [ ] O4. F6-F8 setup/dev/release path rewiring to `packages/*`.
 - [ ] O5. F9-F11 docs sync, verification, and PR preparation.
 
 ## Git Setup
-- [ ] F0. Create feature branch `feature/compiler-workspace-migration` before starting implementation.
-  - Commits: pending
-- [~] F0.1 Commit this checklist as baseline with traceability footers.
+- [x] F0. Create feature branch `feature/compiler-workspace-migration` before starting implementation.
+  - Commits: a4660d3
+- [x] F0.1 Commit this checklist as baseline with traceability footers.
+  - Commits: a4660d3
 
 ## Workspace Migration
-- [ ] F1. Move `src/mate-parser` to `packages/compiler`.
+- [~] F1. Move `src/mate-parser` to `packages/compiler`.
 - [ ] F2. Move `src/tree-sitter-mate` to `packages/tree-sitter-mate`.
 - [ ] F3. Rename package from `@getmate/mate-parser` to `@getmate/compiler` and update workspace references.
 
@@ -37,7 +39,7 @@
 - [ ] F12. Prepare pull request with governance requirements.
 
 ## Progress Log
-- 2026-05-23 — F0.1 — pending — Checklist baseline created and marked in progress.
+- 2026-05-23 — F0.1 — a4660d3 — Checklist baseline committed with feature and checklist footers.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.
