@@ -1,3 +1,17 @@
+# [0.3.0](https://github.com/getmatedev/mate/compare/v0.2.0...v0.3.0) (2026-05-23)
+
+
+### Bug Fixes
+
+* **ci:** avoid frozen lockfile failure in tests workflow ([2173e6f](https://github.com/getmatedev/mate/commit/2173e6f64ed2d45fe3b877d4f75bc84b535e6388))
+* **vite-plugin:** avoid implicit shadow marker injection ([2532a83](https://github.com/getmatedev/mate/commit/2532a838375cb9f901da91adce97c0f0cb264ce2))
+
+
+### Features
+
+* **shadow:** add component overrides and multi-mode codegen ([0ba3d9d](https://github.com/getmatedev/mate/commit/0ba3d9d6411fb28394f04fa52ab494ad66bb7ddc))
+* **shadow:** define shadow mode resolution contract ([3f2b9c8](https://github.com/getmatedev/mate/commit/3f2b9c876cf43742f5cc41646863d90c6c23d888))
+
 # [0.2.0](https://github.com/getmatedev/mate/compare/v0.1.11...v0.2.0) (2026-05-23)
 
 
