@@ -17,21 +17,21 @@
   ],
   "devDependencies": {},
   "scripts": {
-    "cargo:update": "cargo update",
-    "cargo:build": "cargo build --release --bin mate && cargo install --path . --force",
-    "build-wasm": "make wasm",
-    "build": "bun run cargo:build && bun run build-wasm",
+    "make:install": "make install",
+    "make:cli": "make cli",
+    "make:wasm": "make wasm",
+    "build": "make build",
     "test": "node --test test/**/*.test.js",
     "dev": "bun scripts/watch.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/wzalazar/mate-lang.git"
+    "url": "git+https://github.com/getmatedev/mate.git"
   },
   "author": "Walter Zalazar (https://github.com/wzalazar)",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/wzalazar/mate-lang/issues"
+    "url": "https://github.com/getmatedev/mate/issues"
   },
-  "homepage": "https://github.com/wzalazar/mate-lang#readme"
+  "homepage": "https://github.com/getmatedev/mate#readme"
 }
