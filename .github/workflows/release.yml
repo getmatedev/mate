@@ -28,13 +28,13 @@ jobs:
         include:
           - target: darwin-arm64
             os: macos-latest
-            binary_path: src/mate-parser/target/release/mate
+            binary_path: packages/compiler/target/release/mate
           - target: linux-x64-gnu
             os: ubuntu-latest
-            binary_path: src/mate-parser/target/release/mate
+            binary_path: packages/compiler/target/release/mate
           - target: win32-x64-msvc
             os: windows-latest
-            binary_path: src/mate-parser/target/release/mate.exe
+            binary_path: packages/compiler/target/release/mate.exe
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -48,7 +48,7 @@ jobs:
 
       - name: Build Rust CLI binary
         run: cargo build --release --bin mate
-        working-directory: src/mate-parser
+        working-directory: packages/compiler
 
       - name: Upload target binary
         uses: actions/upload-artifact@v4
@@ -84,7 +84,7 @@ jobs:
         run: bun run doctor -- --yes
 
       - name: Build compiler WASM
-        run: bun run --filter @getmate/mate-parser build-wasm
+        run: bun run --filter @getmate/compiler make:wasm
 
       - name: Build tree-sitter WASM
         run: bun run --filter @getmate/tree-sitter-mate build
@@ -94,9 +94,9 @@ jobs:
         with:
           name: wasm-assets
           path: |
-            src/mate-parser/wasm/mate.js
-            src/mate-parser/wasm/mate.wasm
-            src/tree-sitter-mate/tree-sitter-mate.wasm
+            packages/compiler/wasm/mate.js
+            packages/compiler/wasm/mate.wasm
+            packages/tree-sitter-mate/tree-sitter-mate.wasm
 
   release:
     name: semantic-release
@@ -146,9 +146,9 @@ jobs:
 
       - name: Package target files
         run: |
-          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/mate .release-assets/wasm/src/mate-parser/wasm/mate.wasm .release-assets/wasm/src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/mate .release-assets/wasm/src/mate-parser/wasm/mate.wasm .release-assets/wasm/src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/mate.exe .release-assets/wasm/src/mate-parser/wasm/mate.wasm .release-assets/wasm/src/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/mate .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/mate .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/mate.exe .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
 
       - name: Bundle darwin-arm64 binary in npm package
         run: |
@@ -158,10 +158,10 @@ jobs:
 
       - name: Bundle Mate JS/WASM runtime in npm package
         run: |
-          if [ -f .release-assets/wasm/src/mate-parser/wasm/mate.js ]; then
-            MATE_WASM_DIR=.release-assets/wasm/src/mate-parser/wasm
+          if [ -f .release-assets/wasm/packages/compiler/wasm/mate.js ]; then
+            MATE_WASM_DIR=.release-assets/wasm/packages/compiler/wasm
           else
-            MATE_WASM_DIR=.release-assets/wasm/mate-parser/wasm
+            MATE_WASM_DIR=.release-assets/wasm/compiler/wasm
           fi
           cp "$MATE_WASM_DIR/mate.js" packages/mate/mate.js
           cp "$MATE_WASM_DIR/mate.wasm" packages/mate/mate.wasm
