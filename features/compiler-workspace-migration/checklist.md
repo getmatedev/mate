@@ -52,7 +52,9 @@
   - Validation: `bun run --filter @getmate/mate test` passed; `bun run --filter @getmate/tree-sitter-mate test` passed.
 
 ## Completion
-- [~] F12. Prepare pull request with governance requirements.
+- [x] F12. Prepare pull request with governance requirements.
+  - Commits: 772b8a9
+  - PR: https://github.com/getmatedev/mate/pull/37
 
 ## Progress Log
 - 2026-05-23 — F0.1 — a4660d3 — Checklist baseline committed with feature and checklist footers.
@@ -61,6 +63,7 @@
 - 2026-05-23 — hygiene — 3929a2e — Removed unrelated `mi-app-nuevo` files from tracked migration commits.
 - 2026-05-23 — F11 (in progress) — pending — Ran targeted checks; mate tests pass and highlighter test suite currently fails due existing Jest ESM config issue.
 - 2026-05-23 — F11 — pending — Verified relocated packages with `@getmate/mate` and `@getmate/tree-sitter-mate` test suites.
+- 2026-05-23 — F12 — pending — Opened PR #37 linked to issue #36 and added `enhancement` label per fallback governance.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.
