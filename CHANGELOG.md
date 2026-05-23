@@ -1,3 +1,26 @@
+# [0.2.0](https://github.com/getmatedev/mate/compare/v0.1.11...v0.2.0) (2026-05-23)
+
+
+### Bug Fixes
+
+* **ci:** stabilize Storybook and unit test pipeline ([f1064bb](https://github.com/getmatedev/mate/commit/f1064bb05d8d44d04cbac9a00ab87675d4e05249))
+* **create:** migrate scaffold to template and stabilize nested component HMR ([d2af9bd](https://github.com/getmatedev/mate/commit/d2af9bd11ac297e01e28c807c0c7055f4411fe3d))
+* **create:** use published vite plugin dependency ([e4e5a36](https://github.com/getmatedev/mate/commit/e4e5a368664f3bef540590ad8983bf8d2ed2708a))
+* **release:** publish vite plugin package ([841b438](https://github.com/getmatedev/mate/commit/841b4381bd8e2a292de1e5f020dc6838389d819f))
+* **ui:** refresh scaffold landing styles ([8e33642](https://github.com/getmatedev/mate/commit/8e33642d3efae3f9924b2139cbfa6d2fee0c41d1))
+
+
+### Features
+
+* **cli:** add command router and version command ([e247208](https://github.com/getmatedev/mate/commit/e24720846701d9593d2e289af2e8ac03cd8404c2))
+* **cli:** add create command scaffold routing ([34e88ba](https://github.com/getmatedev/mate/commit/34e88ba963d1b7c85cc03510b7803d12b1a13983))
+* **cli:** add preview command routing and validation ([7790ace](https://github.com/getmatedev/mate/commit/7790aceff8d91a4ec0c6a2f6a37fbb0fcb816e69))
+* **cli:** add run watch and vite dev/build routing ([e494fa4](https://github.com/getmatedev/mate/commit/e494fa41815d204c70f61abb884b755f41260b69))
+* **cli:** implement developer environment workflow and runtime HMR ([c2e890d](https://github.com/getmatedev/mate/commit/c2e890d6d211c464ca93ceff9f65d95b28eaa3b0))
+* **cli:** implement mate run command output flow ([d71d165](https://github.com/getmatedev/mate/commit/d71d165cac6df2eb23fbad9e8126b6cf2d4cc11d))
+* **vite:** manage Mate component registration in runtime ([64b5fd9](https://github.com/getmatedev/mate/commit/64b5fd9d3427f4d8f7353b804056a0366b030516))
+* **vite:** support HMR patch flow without redefine ([d3d54c0](https://github.com/getmatedev/mate/commit/d3d54c078709a06278304c03f6de85e9385754ad))
+
 ## [0.1.11](https://github.com/getmatedev/mate/compare/v0.1.10...v0.1.11) (2026-05-22)
 
 
