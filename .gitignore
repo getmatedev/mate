@@ -12,3 +12,6 @@ dist
 # Parser generated files
 *.tmp.*
 tesis-typst/main.pdf
+
+# Local automation/runtime logs
+.tmp/
