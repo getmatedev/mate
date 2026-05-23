@@ -14,4 +14,4 @@ dist
 tesis-typst/main.pdf
 
 # Local automation/runtime logs
-.tmp/
+.opencode/tmp/
