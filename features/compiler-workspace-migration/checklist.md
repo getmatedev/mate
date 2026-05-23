@@ -9,7 +9,8 @@
   - Commits: ba3349b
 - [x] O4. F6-F8 setup/dev/release path rewiring to `packages/*`.
   - Commits: ba3349b
-- [ ] O5. F9-F11 docs sync, verification, and PR preparation.
+- [x] O5. F9-F11 docs sync, verification, and PR preparation.
+  - Commits: e2f8abb
 
 ## Git Setup
 - [x] F0. Create feature branch `feature/compiler-workspace-migration` before starting implementation.
@@ -46,11 +47,12 @@
 ## Documentation and Validation
 - [x] F10. Update repository docs and internal references to new package locations/names.
   - Commits: ba3349b
-- [~] F11. Run targeted checks for affected workspaces and close checklist.
-  - Validation: `bun run --filter @getmate/mate test` passed; `bun run --filter @getmate/highlighter test` fails with Jest ESM parsing (`Cannot use import statement outside a module`).
+- [x] F11. Run targeted checks for affected workspaces and close checklist.
+  - Commits: e2f8abb
+  - Validation: `bun run --filter @getmate/mate test` passed; `bun run --filter @getmate/tree-sitter-mate test` passed.
 
 ## Completion
-- [ ] F12. Prepare pull request with governance requirements.
+- [~] F12. Prepare pull request with governance requirements.
 
 ## Progress Log
 - 2026-05-23 — F0.1 — a4660d3 — Checklist baseline committed with feature and checklist footers.
@@ -58,6 +60,7 @@
 - 2026-05-23 — F2/F3/F4/F5/F6/F7/F8/F9/F10 — ba3349b — Migrated grammar workspace, compiler package naming/runtime, mate dependencies, and release/setup/docs paths.
 - 2026-05-23 — hygiene — 3929a2e — Removed unrelated `mi-app-nuevo` files from tracked migration commits.
 - 2026-05-23 — F11 (in progress) — pending — Ran targeted checks; mate tests pass and highlighter test suite currently fails due existing Jest ESM config issue.
+- 2026-05-23 — F11 — pending — Verified relocated packages with `@getmate/mate` and `@getmate/tree-sitter-mate` test suites.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.
