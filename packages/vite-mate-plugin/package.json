@@ -31,6 +31,6 @@
     "provenance": false
   },
   "dependencies": {
-    "@getmate/mate": "^0.1.10"
+    "@getmate/mate": "^0.1.11"
   }
 }

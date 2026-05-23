@@ -1,0 +1,6 @@
+import { Counter } from './counter.mate'
+
+<main>
+  <h1>Mate Counter Demo</h1>
+  <Counter />
+</main>

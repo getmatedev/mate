@@ -9,6 +9,8 @@
   },
   "files": [
     "bin",
+    "assets",
+    "templates",
     "scripts",
     "vendor",
     "index.js",
@@ -18,7 +20,7 @@
   ],
   "scripts": {
     "install": "node scripts/install.js",
-    "test": "node -e \"console.log('no tests')\""
+    "test": "node --test test/**/*.test.js"
   },
   "keywords": [],
   "author": "Walter Zalazar (https://github.com/wzalazar)",

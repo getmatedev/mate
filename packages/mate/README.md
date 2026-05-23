@@ -16,6 +16,31 @@ During `install`, the package downloads the precompiled artifact for your platfo
 npx mate --version
 ```
 
+## CLI Commands
+
+```bash
+# Version
+mate version
+mate --version
+mate -V
+
+# Project commands
+mate create my-app
+mate dev
+mate build
+
+# File commands
+mate run ./component.mate
+mate run ./component.mate --out ./component.js
+mate run ./component.mate --watch
+mate preview ./component.mate --open --port 4173
+```
+
+### Notes
+
+- Mate files (`.mate`) are compiled by Mate compiler integration, not by `tsc`.
+- `mate run` prints compiled JavaScript to `stdout` by default and writes files only when `--out` is used.
+
 ```js
 import { version } from '@getmate/mate';
 console.log(version);
