@@ -53,8 +53,8 @@ bun run storybook
 - `packages/jest-transformer` -> Jest transform for `.mate`
 - `packages/playground` -> interactive browser playground
 - `packages/storybook-playground-addon` -> Storybook addon integration
-- `src/tree-sitter-mate` -> grammar and queries
-- `src/mate-parser` -> Rust parser/compiler sources
+- `packages/tree-sitter-mate` -> grammar and queries
+- `packages/compiler` -> Rust compiler sources and WASM runtime package (`@getmate/compiler`)
 - `tests` -> unit and e2e suites
 
 ## Package Docs

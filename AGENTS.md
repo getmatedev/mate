@@ -4,7 +4,7 @@ Guidance for coding agents working in this repository.
 
 ## Repo Overview
 - Monorepo managed with Bun workspaces.
-- Workspaces: `packages/*`, `tests`, `src/tree-sitter-mate`, `src/mate-parser`.
+- Workspaces: `packages/*`, `tests`.
 - Main stacks: JS/TS, Rust, Tree-sitter grammar.
 
 ## Source of Truth Commands
@@ -27,14 +27,14 @@ bun run storybook
 - Highlighter tests: `bun run --filter @getmate/highlighter test`
 - Playground build: `bun run --filter @getmate/playground build`
 - Storybook addon build: `bun run --filter @getmate/storybook-playground-addon build`
-- Parser build: `bun run --filter @getmate/mate-parser build`
+- Compiler build: `bun run --filter @getmate/compiler build`
 
 ## Build Notes
 - `bun run setup` orchestrates grammar/parser/playground setup.
-- Rust parser direct builds still available:
-  - `make cli -C src/mate-parser`
-  - `make wasm -C src/mate-parser`
-- Tree-sitter grammar lives in `src/tree-sitter-mate`.
+- Rust compiler direct builds still available:
+  - `make cli -C packages/compiler`
+  - `make wasm -C packages/compiler`
+- Tree-sitter grammar lives in `packages/tree-sitter-mate`.
 
 ## Code Style
 - Follow local style in each file; avoid unrelated reformatting.
@@ -49,8 +49,8 @@ bun run storybook
 - Jest transformer: `packages/jest-transformer`
 - Playground: `packages/playground`
 - Storybook addon: `packages/storybook-playground-addon`
-- Rust parser sources: `src/mate-parser/src`
-- Tree-sitter grammar: `src/tree-sitter-mate/grammar.js`, `src/tree-sitter-mate/queries`
+- Rust compiler sources: `packages/compiler/src`
+- Tree-sitter grammar: `packages/tree-sitter-mate/grammar.js`, `packages/tree-sitter-mate/queries`
 - Tests: `tests/src`, Storybook config in `tests/.storybook`
 
 ## Guardrails

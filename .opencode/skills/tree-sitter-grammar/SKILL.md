@@ -4,7 +4,7 @@ description: Edit and validate the Mate tree-sitter grammar
 ---
 
 ## What I do
-- Update `src/tree-sitter-mate/grammar.js` and `src/tree-sitter-mate/queries/*`
+- Update `packages/tree-sitter-mate/grammar.js` and `packages/tree-sitter-mate/queries/*`
 - Keep rule composition consistent with existing JavaScript/Mustache mixing
 - Avoid touching generated artifacts unless the build/sync steps are run
 

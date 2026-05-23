@@ -21,9 +21,9 @@ const taskMeta: Record<TaskId, { label: string; hint: string; command: string[] 
     command: ['bun', 'run', '--filter', '@getmate/tree-sitter-mate', 'build'],
   },
   parser: {
-    label: 'mate-parser',
-    hint: 'Build mate-parser Rust CLI and WASM artifacts',
-    command: ['bun', 'run', '--filter', '@getmate/mate-parser', 'build'],
+    label: 'compiler',
+    hint: 'Build compiler Rust CLI and WASM artifacts',
+    command: ['bun', 'run', '--filter', '@getmate/compiler', 'build'],
   },
   playground: {
     label: 'Playground Build',
@@ -84,26 +84,6 @@ const runTask = async (taskId: TaskId) => {
 
   s.stop(`✅ ${task.label}`);
 
-  if (taskId === 'parser') {
-    const parserWasmDir = `${root}/src/mate-parser/wasm`;
-    const runtimeDir = `${root}/packages/mate`;
-    const artifacts = ['mate.js', 'mate.wasm'];
-
-    for (const file of artifacts) {
-      const source = Bun.file(`${parserWasmDir}/${file}`);
-      if (!(await source.exists())) {
-        throw new Error(`Missing parser artifact: ${parserWasmDir}/${file}`);
-      }
-      await Bun.write(`${runtimeDir}/${file}`, source);
-    }
-
-    for (const file of artifacts) {
-      const destination = Bun.file(`${runtimeDir}/${file}`);
-      if (!(await destination.exists())) {
-        throw new Error(`Missing runtime artifact after setup: ${runtimeDir}/${file}`);
-      }
-    }
-  }
 };
 
 const chooseTasks = async (): Promise<TaskId[]> => {

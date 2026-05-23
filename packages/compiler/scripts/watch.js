@@ -20,18 +20,9 @@ const playgroundFile = path.resolve(__dirname, '../../../packages/playground/src
 // copy the original file to the playground directory
 fs.copyFileSync(file, playgroundFile);
 
-const fileParserWasm = path.resolve(__dirname, '../wasm/mate.wasm');
-const fileWasm = path.resolve(__dirname, '../../../packages/mate/mate.wasm');
-
-const fileParserJs = path.resolve(__dirname, '../wasm/mate.js');
-const fileJs = path.resolve(__dirname, '../../../packages/mate/mate.js');
-
-
 // command to run when files change
 const watchCommand = [
   'bun run build',
-  `cp -f ${fileParserWasm} ${fileWasm}`,
-  `cp -f ${fileParserJs} ${fileJs}`,
   `mate ${file} -o ${fileTmp}`,
   `cp ${file} ${playgroundFile}`,
   `echo >> ${playgroundFile}`

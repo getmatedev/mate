@@ -14,10 +14,12 @@
     "scripts",
     "vendor",
     "index.js",
-    "mate.js",
-    "mate.wasm",
     "README.md"
   ],
+  "dependencies": {
+    "@getmate/compiler": "*",
+    "@getmate/tree-sitter-mate": "*"
+  },
   "scripts": {
     "install": "node scripts/install.js",
     "test": "node --test test/**/*.test.js"

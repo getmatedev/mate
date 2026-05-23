@@ -8,7 +8,7 @@
       {
         "verifyConditionsCmd": "npm whoami",
         "prepareCmd": "bun scripts/release/sync-workspace-versions.ts ${nextRelease.version} && bun scripts/release/prepare-release-assets.ts ${nextRelease.version}",
-        "publishCmd": "npm publish ./src/tree-sitter-mate --access public && npm publish ./packages/highlighter --access public && npm publish ./packages/mate --access public && npm publish ./packages/playground --access public && npm publish ./packages/vite-mate-plugin --access public"
+        "publishCmd": "npm publish ./packages/compiler --access public && npm publish ./packages/tree-sitter-mate --access public && npm publish ./packages/highlighter --access public && npm publish ./packages/mate --access public && npm publish ./packages/playground --access public && npm publish ./packages/vite-mate-plugin --access public"
       }
     ],
     [
@@ -35,8 +35,8 @@
           "packages/playground/package.json",
           "packages/storybook-playground-addon/package.json",
           "packages/vite-mate-plugin/package.json",
-          "src/mate-parser/package.json",
-          "src/tree-sitter-mate/package.json",
+          "packages/compiler/package.json",
+          "packages/tree-sitter-mate/package.json",
           "tests/package.json",
           "CHANGELOG.md"
         ],

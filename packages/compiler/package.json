@@ -1,8 +1,15 @@
 {
-  "name": "@getmate/mate-parser",
+  "name": "@getmate/compiler",
   "version": "0.3.1",
-  "description": "## Create was compiler",
+  "description": "Mate compiler runtime and WASM artifacts",
   "main": "index.js",
+  "type": "module",
+  "files": [
+    "index.js",
+    "wasm/mate.js",
+    "wasm/mate.wasm",
+    "README.md"
+  ],
   "devDependencies": {},
   "scripts": {
     "install": "cargo update",
