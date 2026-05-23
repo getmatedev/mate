@@ -1,31 +1,70 @@
-# Instructions
+# @getmate/compiler
 
-## Create was compiler
+`@getmate/compiler` provides the Mate WebAssembly compiler runtime used by `@getmate/mate`.
 
-`cargo build --target wasm32-unknown-emscripten`
+It also exposes a reusable installer API for platform-specific `mate` binaries.
 
-## Create CLI 
+## What this package contains
 
-`cargo build --release`
+- `index.js` runtime API
+- `install.js` binary installer API
+- `wasm/mate.js` Emscripten loader
+- `wasm/mate.wasm` universal compiler binary
 
-## Example to use CLI
+## Install
 
-`./target/release/rust_parser ~/Desktop/Maestria/Tesis/rust_parser/tests/hello-world/hello-world.mate`
+```bash
+bun add @getmate/compiler
+```
 
-## Run example in the web
+## Usage
 
-`bunx http-server ./src/example`
+```js
+import { Mate } from '@getmate/compiler';
 
-### Compile components
+const { compile } = await Mate();
+const output = compile(sourceCode, 'component-name');
+```
 
-`cargo run`
+`compile(source, name)` returns the generated JavaScript as a string.
 
-### Run we
+## Binary installer API
 
-## Run playground
+```js
+import { installBinary } from '@getmate/compiler/install';
 
-`bunx http-server`
+await installBinary({
+  packageRoot,
+  version,
+  releaseTag: `v${version}`,
+});
+```
 
+`installBinary` installs the platform-specific executable under `vendor/<target>` in the provided `packageRoot`.
 
+## Build (repository development)
+
+From this package directory:
+
+```bash
+bun run build
+```
+
+Other useful scripts:
+
+```bash
+bun run cargo:update
+bun run cargo:build
+```
+
+This builds:
+
+- native `mate` CLI binary (platform-specific, for local development/release artifacts)
+- WASM runtime artifacts (`wasm/mate.js`, `wasm/mate.wasm`)
+
+## Notes
+
+- The npm package distribution focuses on the universal WASM runtime.
+- Platform-specific executables are distributed separately by release artifacts.
 
 

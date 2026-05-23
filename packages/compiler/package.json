@@ -4,18 +4,23 @@
   "description": "Mate compiler runtime and WASM artifacts",
   "main": "index.js",
   "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./install": "./install.js"
+  },
   "files": [
     "index.js",
+    "install.js",
     "wasm/mate.js",
     "wasm/mate.wasm",
     "README.md"
   ],
   "devDependencies": {},
   "scripts": {
-    "install": "cargo update",
-    "build-cli": "cargo build --release --bin mate && cargo install --path . --force",
+    "cargo:update": "cargo update",
+    "cargo:build": "cargo build --release --bin mate && cargo install --path . --force",
     "build-wasm": "make wasm",
-    "build": "bun run build-cli && bun run build-wasm",
+    "build": "bun run cargo:build && bun run build-wasm",
     "test": "",
     "dev": "bun scripts/watch.js"
   },
