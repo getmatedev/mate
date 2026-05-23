@@ -110,13 +110,17 @@ Precedence:
   - Acceptance:
     - Docs clearly state default is `none`.
     - Docs explain style encapsulation tradeoffs.
-  - Commits: <pending>
+  - Commits: 35015d3
 
 - [x] F11. Verify CI coverage includes new tests.
   - Scope: confirm new unit/e2e tests run in CI commands/workflows.
   - Acceptance:
     - If missing, add explicit task to wire CI before closing feature.
-  - Commits: <pending>
+  - Commits: 35015d3
+  - CI commands (tests.yml):
+    - `bun run test:ci`
+    - `bun run --filter @getmate/vite-plugin test`
+    - `bun run --filter tests test:playwright`
 
 - [~] F12. Final feature validation and PR preparation.
   - Scope: confirm all checklist items completed with commit references and open PR following repo governance.
@@ -136,5 +140,5 @@ Precedence:
 - 2026-05-23 - F8 - 4a1d402 - updated e2e/stories to support shadowRoot or host fallback
 - 2026-05-23 - F7 - ec48998 - added runtime coverage for light DOM refresh behavior
 - 2026-05-23 - F9 - 42ac793 - added precedence tests for project and component shadow directives
-- 2026-05-23 - F10 - <pending> - documented shadow mode defaults, precedence, and tradeoffs
-- 2026-05-23 - F11 - <pending> - verified tests run in CI workflows (tests.yml)
+- 2026-05-23 - F10 - 35015d3 - documented shadow mode defaults, precedence, and tradeoffs
+- 2026-05-23 - F11 - 35015d3 - verified tests run in CI workflows (tests.yml)
