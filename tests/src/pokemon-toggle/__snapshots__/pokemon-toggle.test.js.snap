@@ -4,6 +4,10 @@ exports[`pokemon-toggle snapshot 1`] = `
 "import { html, LitElement } from 'lit';
 
 class PokemonToggle extends LitElement {
+    createRenderRoot() {
+        return this;
+    }
+
     static get properties() {
         return {
             pokemonSelected: { type: Object, attribute: false },
