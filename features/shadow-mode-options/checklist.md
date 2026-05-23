@@ -1,0 +1,129 @@
+# Feature: shadow-mode-options
+
+## Objective
+Support Shadow DOM configuration at project and component level with three modes:
+- `none` (default)
+- `open`
+- `closed`
+
+Precedence:
+1. Component config
+2. Project config
+3. Internal default (`none`)
+
+## Checklist
+
+- [~] F0. Initialize feature branch and checklist baseline.
+  - Scope: create branch `feature/shadow-mode-options`, commit this checklist as baseline.
+  - Commits:
+
+- [ ] F1. Define compiler/runtime config contract for `shadow` modes and precedence.
+  - Scope: document accepted values, defaults, and precedence resolution.
+  - Acceptance:
+    - Contract explicitly states `component > project > default(none)`.
+    - Invalid values produce clear error.
+  - Tests:
+    - Unit: config normalization and precedence resolver.
+    - Border: missing config, unknown mode, mixed casing.
+  - Commits:
+
+- [ ] F2. Add project-level `shadow` option parsing.
+  - Scope: parse and expose project default shadow mode to compilation pipeline.
+  - Acceptance:
+    - Project config value is available in compile context.
+    - No config falls back to `none`.
+  - Tests:
+    - Unit: parse project config and fallback behavior.
+    - Border: malformed config.
+  - Commits:
+
+- [ ] F3. Add component-level `shadow` option parsing.
+  - Scope: parse per-component shadow mode declaration.
+  - Acceptance:
+    - Component-level mode is parsed and passed into generator.
+    - Component mode overrides project mode.
+  - Tests:
+    - Unit: component option parser.
+    - Border: unsupported value.
+  - Commits:
+
+- [ ] F4. Implement Lit codegen for `shadow: none`.
+  - Scope: generator emits `createRenderRoot() { return this; }`.
+  - Acceptance:
+    - Generated output renders in light DOM.
+    - No shadow root is created.
+  - Tests:
+    - Unit: codegen snapshot/expectation for `none`.
+    - E2E: rendered content accessible from host element.
+  - Commits:
+
+- [ ] F5. Implement Lit codegen for `shadow: open`.
+  - Scope: generator emits `static shadowRootOptions = { mode: 'open' };`.
+  - Acceptance:
+    - Generated output creates open shadow root.
+  - Tests:
+    - Unit: codegen snapshot/expectation for `open`.
+    - E2E: content visible via `element.shadowRoot`.
+  - Commits:
+
+- [ ] F6. Implement Lit codegen for `shadow: closed`.
+  - Scope: generator emits `static shadowRootOptions = { mode: 'closed' };`.
+  - Acceptance:
+    - Component renders correctly with closed root.
+    - External code cannot inspect internals via `element.shadowRoot`.
+  - Tests:
+    - Unit: codegen snapshot/expectation for `closed`.
+    - E2E: behavior assertions only (events/text outcomes), no internal DOM inspection.
+  - Commits:
+
+- [ ] F7. Update Vite runtime/HMR compatibility for all modes.
+  - Scope: ensure registration/patch flow does not depend solely on `host.shadowRoot`.
+  - Acceptance:
+    - HMR update path works in `none`, `open`, `closed`.
+  - Tests:
+    - Unit: runtime tests with mocked hosts for each mode.
+    - Border: hosts without shadow root.
+  - Commits:
+
+- [ ] F8. Refactor shared test helpers for DOM access by mode.
+  - Scope: centralize querying strategy:
+    - `none` -> host
+    - `open` -> `host.shadowRoot`
+    - `closed` -> observable behavior only
+  - Acceptance:
+    - Existing stories/e2e migrated to helper where applicable.
+  - Tests:
+    - Unit: helper behavior per mode.
+  - Commits:
+
+- [ ] F9. Add integration coverage for precedence resolution.
+  - Scope: integration tests for:
+    - project `open` + component `none` => `none`
+    - project `none` + component `closed` => `closed`
+    - no project + no component => `none`
+  - Acceptance:
+    - All precedence scenarios validated end-to-end.
+  - Commits:
+
+- [ ] F10. Update docs for shadow modes, defaults, and tradeoffs.
+  - Scope: explain behavior, precedence, and usage guidance.
+  - Acceptance:
+    - Docs clearly state default is `none`.
+    - Docs explain style encapsulation tradeoffs.
+  - Commits:
+
+- [ ] F11. Verify CI coverage includes new tests.
+  - Scope: confirm new unit/e2e tests run in CI commands/workflows.
+  - Acceptance:
+    - If missing, add explicit task to wire CI before closing feature.
+  - Commits:
+
+- [ ] F12. Final feature validation and PR preparation.
+  - Scope: confirm all checklist items completed with commit references and open PR following repo governance.
+  - Acceptance:
+    - PR title uses Angular convention.
+    - PR body includes issue linkage and checklist path.
+  - Commits:
+
+## Progress Log
+- YYYY-MM-DD - F0 - <commit-sha> - checklist baseline committed
