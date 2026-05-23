@@ -83,7 +83,7 @@ Precedence:
   - Tests:
     - Unit: runtime tests with mocked hosts for each mode.
     - Border: hosts without shadow root.
-  - Commits: <pending>
+  - Commits: ec48998
 
 - [x] F8. Refactor shared test helpers for DOM access by mode.
   - Scope: centralize querying strategy:
@@ -134,4 +134,4 @@ Precedence:
 - 2026-05-23 - F5 - 4a1d402 - implemented open shadow root options code generation
 - 2026-05-23 - F6 - 4a1d402 - implemented closed shadow root options code generation
 - 2026-05-23 - F8 - 4a1d402 - updated e2e/stories to support shadowRoot or host fallback
-- 2026-05-23 - F7 - <pending> - added runtime coverage for light DOM refresh behavior
+- 2026-05-23 - F7 - ec48998 - added runtime coverage for light DOM refresh behavior
