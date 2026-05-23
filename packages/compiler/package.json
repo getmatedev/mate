@@ -11,6 +11,7 @@
   "files": [
     "index.js",
     "install.js",
+    "vendor/**",
     "wasm/mate.js",
     "wasm/mate.wasm",
     "README.md"

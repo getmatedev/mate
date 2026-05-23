@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
-import { createWriteStream, existsSync, mkdirSync, readFileSync, rmSync, chmodSync, cpSync } from 'node:fs';
+import { existsSync, mkdirSync, chmodSync, cpSync, createWriteStream, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { pipeline } from 'node:stream/promises';
 import https from 'node:https';
 import { spawnSync } from 'node:child_process';
@@ -15,6 +16,12 @@ export function detectTarget(platform = process.platform, arch = process.arch) {
 
 export function artifactExtension(target) {
   return target.startsWith('win32-') ? 'zip' : 'tar.gz';
+}
+
+export function resolveInstallSource({ installSource, hasBundledBinary }) {
+  if (installSource === 'bundled') return 'bundled';
+  if (installSource === 'remote') return 'remote';
+  return hasBundledBinary ? 'bundled' : 'remote';
 }
 
 function fileSha256(filePath) {
@@ -78,28 +85,12 @@ function parseChecksums(content) {
   return map;
 }
 
-export async function installBinary(options) {
-  const {
-    packageRoot,
-    version,
-    releaseTag = `v${version}`,
-    baseUrl = 'https://github.com/getmatedev/mate/releases/download',
-  } = options;
-
-  const target = detectTarget();
-  if (!target) {
-    throw new Error(`Unsupported platform: ${process.platform}-${process.arch}`);
-  }
-
+async function installFromRemote({ packageRoot, target, version, releaseTag, baseUrl }) {
   const ext = artifactExtension(target);
   const artifactName = `mate-v${version}-${target}.${ext}`;
   const vendorTargetDir = path.join(packageRoot, 'vendor', target);
   const binaryName = process.platform === 'win32' ? 'mate.exe' : 'mate';
   const binaryPath = path.join(vendorTargetDir, binaryName);
-
-  if (existsSync(binaryPath)) {
-    return { target, binaryPath, skipped: true };
-  }
 
   mkdirSync(vendorTargetDir, { recursive: true });
 
@@ -137,20 +128,66 @@ export async function installBinary(options) {
 
     const extractedRoot = path.join(extractDir, target);
     const sourceRoot = existsSync(extractedRoot) ? extractedRoot : extractDir;
-
-    rmSync(vendorTargetDir, { recursive: true, force: true });
-    mkdirSync(path.dirname(vendorTargetDir), { recursive: true });
-    cpSync(sourceRoot, vendorTargetDir, { recursive: true });
+    cpSync(sourceRoot, vendorTargetDir, { recursive: true, force: true });
 
     if (!existsSync(binaryPath)) {
-      throw new Error(`Binary not found after extraction: ${binaryPath}`);
-    }
-
-    if (process.platform !== 'win32') {
-      chmodSync(binaryPath, 0o755);
+      throw new Error(`Binary not found after remote install: ${binaryPath}`);
     }
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
+  }
+
+  return binaryPath;
+}
+
+export async function installBinary(options) {
+  const {
+    packageRoot,
+    sourcePackageRoot = path.dirname(fileURLToPath(import.meta.url)),
+    installSource = process.env.MATE_INSTALL_SOURCE,
+    version,
+    releaseTag = version ? `v${version}` : undefined,
+    baseUrl = 'https://github.com/getmatedev/mate/releases/download',
+  } = options;
+
+  const target = detectTarget();
+  if (!target) {
+    throw new Error(`Unsupported platform: ${process.platform}-${process.arch}`);
+  }
+
+  const sourceVendorDir = path.join(sourcePackageRoot, 'vendor', target);
+  const sourceBinaryName = process.platform === 'win32' ? 'mate.exe' : 'mate';
+  const sourceBinaryPath = path.join(sourceVendorDir, sourceBinaryName);
+
+  const hasBundledBinary = existsSync(sourceBinaryPath);
+
+  const vendorTargetDir = path.join(packageRoot, 'vendor', target);
+  const binaryName = process.platform === 'win32' ? 'mate.exe' : 'mate';
+  const binaryPath = path.join(vendorTargetDir, binaryName);
+
+  if (existsSync(binaryPath)) {
+    return { target, binaryPath, skipped: true };
+  }
+
+  const source = resolveInstallSource({ installSource, hasBundledBinary });
+
+  mkdirSync(path.dirname(vendorTargetDir), { recursive: true });
+
+  if (source === 'bundled') {
+    cpSync(sourceVendorDir, vendorTargetDir, { recursive: true, force: true });
+  } else {
+    if (!version || !releaseTag) {
+      throw new Error('Remote install requires version and releaseTag');
+    }
+    await installFromRemote({ packageRoot, target, version, releaseTag, baseUrl });
+  }
+
+  if (!existsSync(binaryPath)) {
+    throw new Error(`Binary not found after copy: ${binaryPath}`);
+  }
+
+  if (process.platform !== 'win32') {
+    chmodSync(binaryPath, 0o755);
   }
 
   return { target, binaryPath, skipped: false };

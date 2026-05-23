@@ -3,7 +3,7 @@
 `@getmate/compiler` is the npm package that provides:
 
 - the Mate WebAssembly compiler runtime, and
-- the binary installer API for the Mate CLI.
+- the binary installer API used by `@getmate/mate`.
 
 ## Install
 
@@ -11,7 +11,7 @@
 bun add @getmate/compiler
 ```
 
-## Usage
+## Runtime usage
 
 ```js
 import { Mate } from '@getmate/compiler';
@@ -20,9 +20,9 @@ const { compile } = await Mate();
 const output = compile(sourceCode, 'component-name');
 ```
 
-`compile(source, name)` returns the generated JavaScript as a string.
+`compile(source, name)` returns generated JavaScript.
 
-## Install Mate binary
+## Binary installer usage
 
 ```js
 import { installBinary } from '@getmate/compiler/install';
@@ -32,4 +32,26 @@ await installBinary({
   version,
   releaseTag: `v${version}`,
 });
+```
+
+`installBinary` copies the bundled executable from `@getmate/compiler/vendor/<target>` to `vendor/<target>` in the target package.
+
+When bundled binaries are unavailable (or when `MATE_INSTALL_SOURCE=remote`), it can install from a public release URL using `version`/`releaseTag`.
+
+## Published files
+
+- `index.js`
+- `install.js`
+- `vendor/**`
+- `wasm/mate.js`
+- `wasm/mate.wasm`
+
+## Repository development
+
+From `packages/compiler`:
+
+```bash
+bun run cargo:update
+bun run cargo:build
+bun run build-wasm
 ```

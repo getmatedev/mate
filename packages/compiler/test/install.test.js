@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { artifactExtension, detectTarget } from '../install.js';
+import { artifactExtension, detectTarget, resolveInstallSource } from '../install.js';
 
 test('detectTarget resolves supported targets', () => {
   assert.equal(detectTarget('darwin', 'arm64'), 'darwin-arm64');
@@ -15,4 +15,17 @@ test('detectTarget returns null for unsupported target', () => {
 test('artifactExtension maps windows and unix artifacts', () => {
   assert.equal(artifactExtension('win32-x64-msvc'), 'zip');
   assert.equal(artifactExtension('darwin-arm64'), 'tar.gz');
+});
+
+test('resolveInstallSource honors explicit source', () => {
+  assert.equal(resolveInstallSource({ installSource: 'bundled', hasBundledBinary: false }), 'bundled');
+  assert.equal(resolveInstallSource({ installSource: 'remote', hasBundledBinary: true }), 'remote');
+});
+
+test('resolveInstallSource defaults to bundled with binary present', () => {
+  assert.equal(resolveInstallSource({ installSource: undefined, hasBundledBinary: true }), 'bundled');
+});
+
+test('resolveInstallSource falls back to remote without bundled binary', () => {
+  assert.equal(resolveInstallSource({ installSource: undefined, hasBundledBinary: false }), 'remote');
 });
