@@ -4,7 +4,7 @@ import { accessSync, constants } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import packageJson from '../package.json' with { type: 'json' };
-import { Mate } from '../index.js';
+import { Mate } from '@getmate/compiler';
 import { parseCliArgs } from './cli-router.js';
 import { runCommand } from './commands/run.js';
 import { devCommand } from './commands/dev.js';

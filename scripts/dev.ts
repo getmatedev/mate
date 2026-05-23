@@ -105,14 +105,14 @@ const runQueued = async (task: 'grammar' | 'parser') => {
   }
 };
 
-chokidar.watch('./src/tree-sitter-mate', {
+chokidar.watch('./packages/tree-sitter-mate', {
   ignoreInitial: true,
   ignored: (path, stats) => stats?.isFile() && !path.endsWith('.js'),
 }).on('all', async () => {
   await runQueued('grammar');
 });
 
-chokidar.watch('./src/mate-parser/src', {
+chokidar.watch('./packages/compiler/src', {
   ignoreInitial: true,
   ignored: (path, stats) => stats?.isFile() && !path.endsWith('.rs'),
 }).on('all', async () => {

@@ -4,7 +4,7 @@ This document explains how to develop and test the Mate parser. Mate is a domain
 
 ## Overview
 
-The Mate parser is responsible for transforming `.mate` source files into JavaScript Web Components. The compilation strategy is modular and supports different output formats (e.g., native Web Components or Lit-based components). The parser itself is written in Rust and lives under the `./src/mate-parser` directory.
+The Mate parser is responsible for transforming `.mate` source files into JavaScript Web Components. The compilation strategy is modular and supports different output formats (e.g., native Web Components or Lit-based components). The compiler itself is written in Rust and lives under the `./packages/compiler` directory.
 
 ## Quickstart
 
@@ -36,7 +36,7 @@ The playground will run on http://localhost:5173/ and also you will able to see 
 The parser is implemented in Rust and resides in:
 
 ```
-./src/mate-parser
+./packages/compiler
 ```
 
 ## Contribution Tips

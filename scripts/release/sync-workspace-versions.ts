@@ -8,8 +8,8 @@ const TARGETS = [
   'packages/jest-transformer/package.json',
   'packages/playground/package.json',
   'packages/highlighter/package.json',
-  'src/mate-parser/package.json',
-  'src/tree-sitter-mate/package.json',
+  'packages/compiler/package.json',
+  'packages/tree-sitter-mate/package.json',
   'tests/package.json',
 ];
 

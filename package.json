@@ -13,9 +13,7 @@
   "homepage": "https://github.com/getmatedev/mate#readme",
   "workspaces": [
     "packages/*",
-    "tests",
-    "src/tree-sitter-mate",
-    "src/mate-parser"
+    "tests"
   ],
   "scripts": {
     "doctor": "bun run scripts/doctor.ts",

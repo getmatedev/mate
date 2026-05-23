@@ -5,7 +5,7 @@ export const mateDevReload = async () => {
   return {
     name: 'mate-dev-reload',
     configureServer(server) {
-      const wasmPath = resolve(__dirname, '../../packages/mate/mate.wasm');
+      const wasmPath = resolve(__dirname, '../../packages/compiler/wasm/mate.wasm');
       const projectRoot = resolve(__dirname, '..');
 
       fs.watchFile(wasmPath, { interval: 300 }, () => {
