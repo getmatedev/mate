@@ -47,6 +47,7 @@
 - [x] F10. Update repository docs and internal references to new package locations/names.
   - Commits: ba3349b
 - [~] F11. Run targeted checks for affected workspaces and close checklist.
+  - Validation: `bun run --filter @getmate/mate test` passed; `bun run --filter @getmate/highlighter test` fails with Jest ESM parsing (`Cannot use import statement outside a module`).
 
 ## Completion
 - [ ] F12. Prepare pull request with governance requirements.
@@ -56,6 +57,7 @@
 - 2026-05-23 — F1 — 4e768ef — Moved Rust parser workspace from `src/mate-parser` to `packages/compiler`.
 - 2026-05-23 — F2/F3/F4/F5/F6/F7/F8/F9/F10 — ba3349b — Migrated grammar workspace, compiler package naming/runtime, mate dependencies, and release/setup/docs paths.
 - 2026-05-23 — hygiene — 3929a2e — Removed unrelated `mi-app-nuevo` files from tracked migration commits.
+- 2026-05-23 — F11 (in progress) — pending — Ran targeted checks; mate tests pass and highlighter test suite currently fails due existing Jest ESM config issue.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.
