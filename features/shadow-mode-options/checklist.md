@@ -96,16 +96,16 @@ Precedence:
     - Unit: helper behavior per mode.
   - Commits: 4a1d402
 
-- [~] F9. Add integration coverage for precedence resolution.
+- [x] F9. Add integration coverage for precedence resolution.
   - Scope: integration tests for:
     - project `open` + component `none` => `none`
     - project `none` + component `closed` => `closed`
     - no project + no component => `none`
   - Acceptance:
     - All precedence scenarios validated end-to-end.
-  - Commits:
+  - Commits: <pending>
 
-- [ ] F10. Update docs for shadow modes, defaults, and tradeoffs.
+- [~] F10. Update docs for shadow modes, defaults, and tradeoffs.
   - Scope: explain behavior, precedence, and usage guidance.
   - Acceptance:
     - Docs clearly state default is `none`.
@@ -135,3 +135,4 @@ Precedence:
 - 2026-05-23 - F6 - 4a1d402 - implemented closed shadow root options code generation
 - 2026-05-23 - F8 - 4a1d402 - updated e2e/stories to support shadowRoot or host fallback
 - 2026-05-23 - F7 - ec48998 - added runtime coverage for light DOM refresh behavior
+- 2026-05-23 - F9 - <pending> - added precedence tests for project and component shadow directives
