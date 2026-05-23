@@ -1,3 +1,11 @@
+## [0.3.1](https://github.com/getmatedev/mate/compare/v0.3.0...v0.3.1) (2026-05-23)
+
+
+### Reverts
+
+* Revert "test(ci): force failing check for watcher validation" ([ea968b8](https://github.com/getmatedev/mate/commit/ea968b837af69696ee4e8105a154976861fe83ae))
+* Revert "test(ci): force mate cli test failure" ([e677090](https://github.com/getmatedev/mate/commit/e677090526704f1e4128d1dde3fd08049cb54777))
+
 # [0.3.0](https://github.com/getmatedev/mate/compare/v0.2.0...v0.3.0) (2026-05-23)
 
 
