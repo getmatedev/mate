@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rewriteCompiledComponent } from '../index.js';
+import { rewriteCompiledComponent, normalizeShadowMode, applyProjectShadowMode } from '../index.js';
 
 test('rewrites compile output to runtime registration model', () => {
   const input = `import { html, LitElement } from 'lit';
@@ -107,4 +107,20 @@ customElements.define('counter', Counter);
   assert.match(output, /<m-badge><\/m-badge>/);
   assert.match(output, /export const tagName = 'm-counter';/);
   assert.doesNotMatch(output, /<Badge\s*\/>/);
+});
+
+test('normalizes valid and invalid shadow modes', () => {
+  assert.equal(normalizeShadowMode('open'), 'open');
+  assert.equal(normalizeShadowMode('CLOSED'), 'closed');
+  assert.equal(normalizeShadowMode(' none '), 'none');
+  assert.equal(normalizeShadowMode('invalid-value'), 'none');
+  assert.equal(normalizeShadowMode(undefined), 'none');
+});
+
+test('applies project shadow mode marker to source', () => {
+  const source = '<p>Hello</p>';
+  const withShadow = applyProjectShadowMode(source, 'open');
+
+  assert.match(withShadow, /^<!-- mate:shadow=open -->/);
+  assert.match(withShadow, /<p>Hello<\/p>/);
 });

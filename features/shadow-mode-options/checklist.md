@@ -13,11 +13,11 @@ Precedence:
 
 ## Checklist
 
-- [~] F0. Initialize feature branch and checklist baseline.
+- [x] F0. Initialize feature branch and checklist baseline.
   - Scope: create branch `feature/shadow-mode-options`, commit this checklist as baseline.
-  - Commits:
+  - Commits: 0534a24
 
-- [ ] F1. Define compiler/runtime config contract for `shadow` modes and precedence.
+- [x] F1. Define compiler/runtime config contract for `shadow` modes and precedence.
   - Scope: document accepted values, defaults, and precedence resolution.
   - Acceptance:
     - Contract explicitly states `component > project > default(none)`.
@@ -25,9 +25,9 @@ Precedence:
   - Tests:
     - Unit: config normalization and precedence resolver.
     - Border: missing config, unknown mode, mixed casing.
-  - Commits:
+  - Commits: <pending>
 
-- [ ] F2. Add project-level `shadow` option parsing.
+- [~] F2. Add project-level `shadow` option parsing.
   - Scope: parse and expose project default shadow mode to compilation pipeline.
   - Acceptance:
     - Project config value is available in compile context.
@@ -126,4 +126,4 @@ Precedence:
   - Commits:
 
 ## Progress Log
-- YYYY-MM-DD - F0 - <commit-sha> - checklist baseline committed
+- 2026-05-23 - F0 - 0534a24 - checklist baseline committed

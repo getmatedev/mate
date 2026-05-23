@@ -3,7 +3,8 @@ import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'node:url';
 
-export default function matePlugin() {
+export default function matePlugin(pluginOptions = {}) {
+  const projectShadowMode = normalizeShadowMode(pluginOptions.shadow);
   const runtimeVirtualId = 'virtual:mate-runtime';
   const resolvedRuntimeVirtualId = '\0virtual:mate-runtime';
   const runtimeModulePath = fileURLToPath(new URL('./runtime.js', import.meta.url));
@@ -35,7 +36,8 @@ export default function matePlugin() {
       const { compile } = await Mate();
 
       const filename = id.split('/').pop().replace('.mate', '');
-      const output = compile(code, filename);
+      const sourceWithShadowConfig = applyProjectShadowMode(code, projectShadowMode);
+      const output = compile(sourceWithShadowConfig, filename);
       const runtimeOutput = rewriteCompiledComponent(output);
 
       return {
@@ -44,6 +46,27 @@ export default function matePlugin() {
       };
     },
   };
+}
+
+export function applyProjectShadowMode(source, shadowMode) {
+  if (!shadowMode) {
+    return source;
+  }
+
+  return `<!-- mate:shadow=${shadowMode} -->\n${source}`;
+}
+
+export function normalizeShadowMode(mode) {
+  if (typeof mode !== 'string') {
+    return 'none';
+  }
+
+  const normalizedMode = mode.trim().toLowerCase();
+  if (normalizedMode === 'open' || normalizedMode === 'closed' || normalizedMode === 'none') {
+    return normalizedMode;
+  }
+
+  return 'none';
 }
 
 export function rewriteCompiledComponent(code) {
