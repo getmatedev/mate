@@ -148,3 +148,48 @@ test('registerOrPatch refreshes instances inside shadow roots', () => {
   global.document = previousDocument;
   delete global.window;
 });
+
+test('registerOrPatch refreshes light DOM instances when host has no shadow root', () => {
+  class CurrentComponent {
+    render() {
+      return 'current';
+    }
+  }
+
+  class NextComponent {
+    render() {
+      return 'next';
+    }
+  }
+
+  const instance = {
+    updates: 0,
+    requestUpdate() {
+      this.updates += 1;
+    },
+  };
+
+  const previousDocument = global.document;
+  global.document = {
+    querySelectorAll(selector) {
+      if (selector === 'x-base') return [instance];
+      if (selector === '*') return [{ shadowRoot: null }];
+      return [];
+    },
+  };
+  global.window = {};
+
+  const api = {
+    get() {
+      return CurrentComponent;
+    },
+    define() {},
+  };
+
+  registerOrPatch('x-base', NextComponent, api);
+
+  assert.equal(instance.updates, 1);
+
+  global.document = previousDocument;
+  delete global.window;
+});
