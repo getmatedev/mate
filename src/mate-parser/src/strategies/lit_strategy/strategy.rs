@@ -29,6 +29,29 @@ fn resolve_shadow_mode(source_code: &str) -> &'static str {
   selected_mode
 }
 
+#[cfg(test)]
+mod tests {
+  use super::resolve_shadow_mode;
+
+  #[test]
+  fn component_override_wins_over_project_mode() {
+    let source = "<!-- mate:shadow=open -->\n<p>Hello</p>\n<!-- mate:shadow=none -->";
+    assert_eq!(resolve_shadow_mode(source), "none");
+  }
+
+  #[test]
+  fn component_closed_overrides_project_none() {
+    let source = "<!-- mate:shadow=none -->\n<section>Hi</section>\n<!-- mate:shadow=closed -->";
+    assert_eq!(resolve_shadow_mode(source), "closed");
+  }
+
+  #[test]
+  fn default_is_none_when_no_mode_is_declared() {
+    let source = "<div>No directives</div>";
+    assert_eq!(resolve_shadow_mode(source), "none");
+  }
+}
+
 pub struct LitComponentStrategy {
   js_walker: JavaScriptWalker,
   html_walker: HtmlWalker,
