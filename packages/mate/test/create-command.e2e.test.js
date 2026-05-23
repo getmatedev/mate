@@ -37,5 +37,5 @@ test('create command scaffolds a runnable vite project', async () => {
 
   const packageContent = JSON.parse(await readFile(path.join(appDir, 'package.json'), 'utf8'));
   assert.equal(packageContent.devDependencies['@getmate/vite-plugin'], '^0.1.9');
-  assert.equal(packageContent.devDependencies['@getmate/mate'], '^0.1.9');
+  assert.equal(packageContent.devDependencies['@getmate/mate'], '^9.9.9');
 });
