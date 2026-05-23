@@ -11,7 +11,7 @@ export const Default = () => `<hero-section></hero-section>`;
 Default.play = async ({ canvasElement }) => {
   await customElements.whenDefined("hero-section");
   const helloWorld = canvasElement.querySelector("hero-section");
-  const shadowRoot = helloWorld.shadowRoot;
+  const shadowRoot = helloWorld.shadowRoot ?? helloWorld;
   const h1 = shadowRoot.querySelector("h1");
   const p = shadowRoot.querySelector("p");
   const button = shadowRoot.querySelector("button");

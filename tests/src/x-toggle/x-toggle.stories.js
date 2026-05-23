@@ -11,7 +11,7 @@ export const Default = () => `<x-toggle></x-toggle>`;
 Default.play = async ({ canvasElement }) => {
   await customElements.whenDefined("x-toggle");
   const counter = canvasElement.querySelector("x-toggle");
-  const shadowRoot = counter.shadowRoot;
+  const shadowRoot = counter.shadowRoot ?? counter;
   const button = shadowRoot.querySelector("button");
 
   expect(shadowRoot.querySelector("p")).toHaveTextContent("toggle is false");

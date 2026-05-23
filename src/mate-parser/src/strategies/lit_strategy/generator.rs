@@ -21,6 +21,7 @@ pub struct LitGeneratorOptions<'a> {
   pub connected_callback: &'a str,
   pub updated: &'a str,
   pub imports_code: &'a str,
+  pub shadow_mode: &'a str,
 }
 
 impl LitGenerator {
@@ -34,11 +35,19 @@ impl LitGenerator {
     let connected_callback = options.connected_callback;
     let updated = options.updated;
     let imports_code = options.imports_code;
+    let shadow_mode = options.shadow_mode;
+    let shadow_root_code = match shadow_mode {
+      "open" => "    static shadowRootOptions = { mode: 'open' };",
+      "closed" => "    static shadowRootOptions = { mode: 'closed' };",
+      _ => "    createRenderRoot() {\n        return this;\n    }",
+    };
 
     format!(
 "import {{ html, LitElement }} from 'lit';
 {imports_code}
 class {class_name} extends LitElement {{
+{shadow_root_code}
+
     static get properties() {{
         return {{
             {properties_code}
@@ -79,6 +88,7 @@ customElements.define('{component_name}', {class_name});
           connected_callback = connected_callback,
           updated = updated,
           imports_code = imports_code,
+          shadow_root_code = shadow_root_code,
         )
   }
 }

@@ -11,7 +11,7 @@ export const Default = () => `<if-multiple></if-multiple>`;
 Default.play = async ({ canvasElement }) => {
   await customElements.whenDefined("if-multiple");
   const counter = canvasElement.querySelector("if-multiple");
-  const shadowRoot = counter.shadowRoot;
+  const shadowRoot = counter.shadowRoot ?? counter;
   const button = shadowRoot.querySelector("button");
 
   const paragraphs = shadowRoot.querySelectorAll("p")

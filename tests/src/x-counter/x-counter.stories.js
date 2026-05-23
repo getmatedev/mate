@@ -11,7 +11,7 @@ export const Default = () => `<x-counter></x-counter>`;
 Default.play = async ({ canvasElement }) => {
   await customElements.whenDefined("x-counter");
   const counter = canvasElement.querySelector("x-counter");
-  const shadowRoot = counter.shadowRoot;
+  const shadowRoot = counter.shadowRoot ?? counter;
   const button = shadowRoot.querySelector("button");
   const h1 = shadowRoot.querySelector("h1");
 

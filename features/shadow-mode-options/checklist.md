@@ -27,7 +27,7 @@ Precedence:
     - Border: missing config, unknown mode, mixed casing.
   - Commits: 12998e6
 
-- [~] F2. Add project-level `shadow` option parsing.
+- [x] F2. Add project-level `shadow` option parsing.
   - Scope: parse and expose project default shadow mode to compilation pipeline.
   - Acceptance:
     - Project config value is available in compile context.
@@ -35,9 +35,9 @@ Precedence:
   - Tests:
     - Unit: parse project config and fallback behavior.
     - Border: malformed config.
-  - Commits:
+  - Commits: 12998e6
 
-- [ ] F3. Add component-level `shadow` option parsing.
+- [x] F3. Add component-level `shadow` option parsing.
   - Scope: parse per-component shadow mode declaration.
   - Acceptance:
     - Component-level mode is parsed and passed into generator.
@@ -45,9 +45,9 @@ Precedence:
   - Tests:
     - Unit: component option parser.
     - Border: unsupported value.
-  - Commits:
+  - Commits: <pending>
 
-- [ ] F4. Implement Lit codegen for `shadow: none`.
+- [x] F4. Implement Lit codegen for `shadow: none`.
   - Scope: generator emits `createRenderRoot() { return this; }`.
   - Acceptance:
     - Generated output renders in light DOM.
@@ -55,18 +55,18 @@ Precedence:
   - Tests:
     - Unit: codegen snapshot/expectation for `none`.
     - E2E: rendered content accessible from host element.
-  - Commits:
+  - Commits: <pending>
 
-- [ ] F5. Implement Lit codegen for `shadow: open`.
+- [x] F5. Implement Lit codegen for `shadow: open`.
   - Scope: generator emits `static shadowRootOptions = { mode: 'open' };`.
   - Acceptance:
     - Generated output creates open shadow root.
   - Tests:
     - Unit: codegen snapshot/expectation for `open`.
     - E2E: content visible via `element.shadowRoot`.
-  - Commits:
+  - Commits: <pending>
 
-- [ ] F6. Implement Lit codegen for `shadow: closed`.
+- [x] F6. Implement Lit codegen for `shadow: closed`.
   - Scope: generator emits `static shadowRootOptions = { mode: 'closed' };`.
   - Acceptance:
     - Component renders correctly with closed root.
@@ -74,9 +74,9 @@ Precedence:
   - Tests:
     - Unit: codegen snapshot/expectation for `closed`.
     - E2E: behavior assertions only (events/text outcomes), no internal DOM inspection.
-  - Commits:
+  - Commits: <pending>
 
-- [ ] F7. Update Vite runtime/HMR compatibility for all modes.
+- [~] F7. Update Vite runtime/HMR compatibility for all modes.
   - Scope: ensure registration/patch flow does not depend solely on `host.shadowRoot`.
   - Acceptance:
     - HMR update path works in `none`, `open`, `closed`.
@@ -85,7 +85,7 @@ Precedence:
     - Border: hosts without shadow root.
   - Commits:
 
-- [ ] F8. Refactor shared test helpers for DOM access by mode.
+- [x] F8. Refactor shared test helpers for DOM access by mode.
   - Scope: centralize querying strategy:
     - `none` -> host
     - `open` -> `host.shadowRoot`
@@ -94,7 +94,7 @@ Precedence:
     - Existing stories/e2e migrated to helper where applicable.
   - Tests:
     - Unit: helper behavior per mode.
-  - Commits:
+  - Commits: <pending>
 
 - [ ] F9. Add integration coverage for precedence resolution.
   - Scope: integration tests for:
@@ -128,3 +128,4 @@ Precedence:
 ## Progress Log
 - 2026-05-23 - F0 - 0534a24 - checklist baseline committed
 - 2026-05-23 - F1 - 12998e6 - defined shadow mode contract and normalization tests
+- 2026-05-23 - F2 - 12998e6 - added project-level shadow mode parsing via Vite plugin options

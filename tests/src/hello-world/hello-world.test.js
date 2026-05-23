@@ -9,7 +9,7 @@ describe('hello-world', () => {
   
   test('should render', async () => {
     const element = await render(Default());
-    const shadowContent = element.shadowRoot.innerHTML;
+    const shadowContent = (element.shadowRoot ?? element).innerHTML;
   
     expect(shadowContent).toContain("<p>Hello, World!</p>");
   });
