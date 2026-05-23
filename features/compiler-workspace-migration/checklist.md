@@ -56,6 +56,19 @@
   - Commits: 772b8a9
   - PR: https://github.com/getmatedev/mate/pull/37
 
+## Installer Delegation Phase
+- [x] F13. Remove compiler lifecycle install side effects and rename cargo scripts for explicit dev usage.
+  - Commits: de77e17
+- [x] F14. Add reusable compiler binary installer API (`installBinary`) in `@getmate/compiler`.
+  - Commits: de77e17
+- [x] F15. Delegate `@getmate/mate` installer implementation to compiler installer API.
+  - Commits: de77e17
+- [~] F16. Keep private artifact strategy without env token requirements.
+- [ ] F17. Align mate/compiler artifact version contract for CI and release.
+- [ ] F18. Add or update targeted tests for installer flow and monorepo skip behavior.
+- [ ] F19. Update docs for compiler installer API and mate orchestration responsibilities.
+- [ ] F20. Final validation pass, checklist close, and PR update.
+
 ## Progress Log
 - 2026-05-23 — F0.1 — a4660d3 — Checklist baseline committed with feature and checklist footers.
 - 2026-05-23 — F1 — 4e768ef — Moved Rust parser workspace from `src/mate-parser` to `packages/compiler`.
@@ -64,6 +77,7 @@
 - 2026-05-23 — F11 (in progress) — pending — Ran targeted checks; mate tests pass and highlighter test suite currently fails due existing Jest ESM config issue.
 - 2026-05-23 — F11 — pending — Verified relocated packages with `@getmate/mate` and `@getmate/tree-sitter-mate` test suites.
 - 2026-05-23 — F12 — pending — Opened PR #37 linked to issue #36 and added `enhancement` label per fallback governance.
+- 2026-05-23 — F13/F14/F15 — de77e17 — Moved installer logic to `@getmate/compiler/install` and made `@getmate/mate` install script delegate to compiler API.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.
