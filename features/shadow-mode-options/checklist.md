@@ -127,7 +127,7 @@ Precedence:
   - Acceptance:
     - PR title uses Angular convention.
     - PR body includes issue linkage and checklist path.
-  - Commits: <pending>
+  - Commits: d7e7b9c
   - PR: https://github.com/getmatedev/mate/pull/31
 
 ## Progress Log
@@ -143,4 +143,4 @@ Precedence:
 - 2026-05-23 - F9 - 42ac793 - added precedence tests for project and component shadow directives
 - 2026-05-23 - F10 - 35015d3 - documented shadow mode defaults, precedence, and tradeoffs
 - 2026-05-23 - F11 - 35015d3 - verified tests run in CI workflows (tests.yml)
-- 2026-05-23 - F12 - <pending> - opened PR with issue linkage and governance label
+- 2026-05-23 - F12 - d7e7b9c - opened PR with issue linkage and governance label
