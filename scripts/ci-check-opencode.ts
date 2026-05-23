@@ -1,6 +1,8 @@
 #!/usr/bin/env bun
 
-import { appendFileSync, mkdirSync } from 'node:fs';
+import { appendFileSync, mkdirSync, unlinkSync, writeFileSync } from 'node:fs';
+
+const CI_WATCH_DIR = '.opencode/tmp/ci-watch';
 
 type Check = {
   bucket: 'pass' | 'fail' | 'pending' | 'skipping' | 'cancel' | string;
@@ -16,15 +18,17 @@ type CliOptions = {
   continueLast: boolean;
   cronTag?: string;
   dryRun: boolean;
+  testMessage?: string;
 };
 
 function parseArgs(argv: string[]): CliOptions {
   const options: CliOptions = {
     pr: process.env.PR_NUMBER ?? '',
-    sessionID: process.env.OPENCODE_SESSION_ID,
+    sessionID: undefined,
     continueLast: false,
     cronTag: process.env.OPENCODE_CI_CRON_TAG,
     dryRun: false,
+    testMessage: undefined,
   };
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -50,15 +54,29 @@ function parseArgs(argv: string[]): CliOptions {
     }
     if (arg === '--dry-run') {
       options.dryRun = true;
+      continue;
+    }
+    if (arg === '--test-message') {
+      const candidate = argv[i + 1];
+      if (candidate && !candidate.startsWith('--')) {
+        options.testMessage = candidate;
+        i += 1;
+      } else {
+        options.testMessage = 'CI watcher test notification from ci-check-opencode.ts';
+      }
     }
   }
 
-  if (!options.pr) {
+  if (!options.testMessage && !options.pr) {
     throw new Error('Missing PR number. Use --pr <number> or set PR_NUMBER.');
   }
 
   if (!options.sessionID && !options.continueLast) {
     throw new Error('Provide --session <id> or use --continue.');
+  }
+
+  if (options.testMessage && !options.sessionID) {
+    throw new Error('Test mode requires --session <id> to guarantee delivery to the expected session.');
   }
 
   return options;
@@ -81,20 +99,35 @@ function run(command: string[]): string {
   return out;
 }
 
+function ensureCommandAvailable(command: string, context: string) {
+  const which = Bun.spawnSync(['which', command], {
+    stdout: 'pipe',
+    stderr: 'pipe',
+    env: process.env,
+  });
+
+  if (which.exitCode !== 0) {
+    throw new Error(`Missing required command: ${command}. ${context}`);
+  }
+}
+
 function ensureTmpDir() {
-  mkdirSync('.tmp/ci-watch', { recursive: true });
+  mkdirSync(CI_WATCH_DIR, { recursive: true });
+}
+
+function sanitizeForFileName(value: string): string {
+  return value.replace(/[^a-zA-Z0-9_-]/g, '-');
+}
+
+function getPrLogPath(pr: string): string {
+  return `${CI_WATCH_DIR}/pr-${sanitizeForFileName(pr)}.log`;
 }
 
 function appendRunLog(pr: string, message: string) {
   ensureTmpDir();
   const timestamp = new Date().toISOString();
   const line = `[${timestamp}] pr=${pr} ${message}\n`;
-  appendFileSync('.tmp/ci-watch/ci-check-opencode.log', line, { encoding: 'utf8' });
-}
-
-async function persistChecks(pr: string, checks: Check[]) {
-  ensureTmpDir();
-  await Bun.write(`.tmp/ci-watch/pr-${pr}-checks.json`, JSON.stringify(checks, null, 2));
+  appendFileSync(getPrLogPath(pr), line, { encoding: 'utf8' });
 }
 
 function getChecks(pr: string): Check[] {
@@ -104,7 +137,10 @@ function getChecks(pr: string): Check[] {
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     if (message.includes('HTTP 401') || message.includes('Requires authentication')) {
-      throw new Error('GitHub auth missing for cron context. Set GH_TOKEN (for example in .tmp/ci-watch/.env).');
+      throw new Error(
+        `GitHub auth unavailable in cron context. Cron may not access your gh keyring. ` +
+          `Set HOME/GH_CONFIG_DIR for gh config or provide GH_TOKEN (for example in ${CI_WATCH_DIR}/.env).`,
+      );
     }
     throw error;
   }
@@ -122,10 +158,12 @@ function getStatus(checks: Check[]): 'pass' | 'fail' | 'pending' {
   return 'pass';
 }
 
-function updateCron(cronTag: string, dryRun: boolean) {
+function updateCron(pr: string, cronTag: string, dryRun: boolean) {
   if (!cronTag) {
     return;
   }
+
+  ensureCommandAvailable('crontab', 'Install crontab or run without --cron-tag.');
 
   const current = Bun.spawnSync(['crontab', '-l'], { stdout: 'pipe', stderr: 'pipe' });
   const raw = current.exitCode === 0 ? current.stdout.toString() : '';
@@ -136,15 +174,21 @@ function updateCron(cronTag: string, dryRun: boolean) {
 
   if (dryRun) {
     console.log(`[dry-run] would remove cron entries with tag ${cronTag}`);
-    appendRunLog('n/a', `dry-run cron remove tag=${cronTag}`);
+    appendRunLog(pr, `dry-run cron remove tag=${cronTag}`);
     return;
   }
 
-  const write = Bun.spawnSync(['crontab', '-'], {
-    stdin: next.length > 0 ? `${next}\n` : '',
+  const crontabFile = `${CI_WATCH_DIR}/.crontab-${process.pid}.tmp`;
+  writeFileSync(crontabFile, next.length > 0 ? `${next}\n` : '', { encoding: 'utf8' });
+
+  const write = Bun.spawnSync(['crontab', crontabFile], {
     stdout: 'pipe',
     stderr: 'pipe',
   });
+
+  try {
+    unlinkSync(crontabFile);
+  } catch {}
 
   if (write.exitCode !== 0) {
     const out = write.stdout.toString();
@@ -154,6 +198,8 @@ function updateCron(cronTag: string, dryRun: boolean) {
 }
 
 function sendToOpenCode(options: CliOptions, message: string) {
+  ensureCommandAvailable('opencode', 'Install OpenCode CLI or remove automated notification flow.');
+
   const command = ['opencode', 'run'];
 
   if (options.sessionID) {
@@ -174,10 +220,17 @@ function sendToOpenCode(options: CliOptions, message: string) {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
+
+  if (options.testMessage) {
+    sendToOpenCode(options, options.testMessage);
+    console.log('Test notification sent to OpenCode session');
+    return;
+  }
+
+  ensureCommandAvailable('gh', 'Install GitHub CLI and authenticate with `gh auth login`.');
   ensureTmpDir();
   appendRunLog(options.pr, 'start');
   const checks = getChecks(options.pr);
-  await persistChecks(options.pr, checks);
   const status = getStatus(checks);
   appendRunLog(options.pr, `status=${status}`);
 
@@ -187,7 +240,7 @@ async function main() {
     return;
   }
 
-  updateCron(options.cronTag ?? '', options.dryRun);
+  updateCron(options.pr, options.cronTag ?? '', options.dryRun);
 
   if (status === 'pass') {
     console.log(`PR #${options.pr}: checks passed, cron watcher stopped`);

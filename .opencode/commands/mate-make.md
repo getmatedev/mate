@@ -37,8 +37,10 @@ bun scripts/ci-check-opencode.ts --pr <pr-number> --session <session-id> --cron-
 Recommended cron entry (every 3 minutes):
 
 ```cron
-*/3 * * * * /usr/bin/env bash -lc 'cd /Users/walter/Documents/mate-lang-v2/mate && bun scripts/ci-check-opencode.ts --pr <pr-number> --session <session-id> --cron-tag mate-ci-watch-pr<pr-number>' # mate-ci-watch-pr<pr-number>
+*/3 * * * * HOME=/Users/<user> GH_CONFIG_DIR=/Users/<user>/.config/gh /usr/bin/env bash -lc 'cd /Users/walter/Documents/mate-lang-v2/mate && bun scripts/ci-check-opencode.ts --pr <pr-number> --session <session-id> --cron-tag mate-ci-watch-pr<pr-number>' # mate-ci-watch-pr<pr-number>
 ```
+
+If your system keyring is not available to cron, export `GH_TOKEN` for the cron job instead.
 
 Script behavior:
 
