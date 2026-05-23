@@ -63,11 +63,17 @@
   - Commits: de77e17
 - [x] F15. Delegate `@getmate/mate` installer implementation to compiler installer API.
   - Commits: de77e17
-- [~] F16. Keep private artifact strategy without env token requirements.
-- [ ] F17. Align mate/compiler artifact version contract for CI and release.
-- [ ] F18. Add or update targeted tests for installer flow and monorepo skip behavior.
-- [ ] F19. Update docs for compiler installer API and mate orchestration responsibilities.
-- [ ] F20. Final validation pass, checklist close, and PR update.
+- [x] F16. Keep private artifact strategy without env token requirements.
+  - Commits: de77e17
+- [x] F17. Align mate/compiler artifact version contract for CI and release.
+  - Commits: 7304def
+- [x] F18. Add or update targeted tests for installer flow and monorepo skip behavior.
+  - Commits: 7304def
+- [x] F19. Update docs for compiler installer API and mate orchestration responsibilities.
+  - Commits: de77e17
+- [x] F20. Final validation pass, checklist close, and PR update.
+  - Commits: 7304def
+  - Validation: `bun run --filter @getmate/compiler test` passed; `bun run --filter @getmate/mate test` passed; `bun scripts/release/validate-orchestrator-versions.ts` passed.
 
 ## Progress Log
 - 2026-05-23 — F0.1 — a4660d3 — Checklist baseline committed with feature and checklist footers.
@@ -78,6 +84,9 @@
 - 2026-05-23 — F11 — pending — Verified relocated packages with `@getmate/mate` and `@getmate/tree-sitter-mate` test suites.
 - 2026-05-23 — F12 — pending — Opened PR #37 linked to issue #36 and added `enhancement` label per fallback governance.
 - 2026-05-23 — F13/F14/F15 — de77e17 — Moved installer logic to `@getmate/compiler/install` and made `@getmate/mate` install script delegate to compiler API.
+- 2026-05-23 — F16/F19 — de77e17 — Removed token-based auth path and documented compiler installer responsibilities.
+- 2026-05-23 — F17/F18 — 7304def — Added CI mate/compiler version-contract validation and compiler installer tests.
+- 2026-05-23 — F20 — 7304def — Final validation executed and checklist installer delegation phase closed.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.
