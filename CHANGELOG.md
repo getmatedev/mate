@@ -1,3 +1,15 @@
+# [0.4.0](https://github.com/getmatedev/mate/compare/v0.3.1...v0.4.0) (2026-05-23)
+
+
+### Bug Fixes
+
+* **ci:** update release workflow artifact paths ([0549fb1](https://github.com/getmatedev/mate/commit/0549fb128c8b1a62386b5ff7ac6049b6e609ba58))
+
+
+### Features
+
+* **installer:** support bundled binaries with remote fallback ([b09dd58](https://github.com/getmatedev/mate/commit/b09dd5832e6764f3f4f4fb71af3aabb782e51640))
+
 ## [0.3.1](https://github.com/getmatedev/mate/compare/v0.3.0...v0.3.1) (2026-05-23)
 
 
