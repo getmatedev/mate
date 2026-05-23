@@ -122,12 +122,13 @@ Precedence:
     - `bun run --filter @getmate/vite-plugin test`
     - `bun run --filter tests test:playwright`
 
-- [~] F12. Final feature validation and PR preparation.
+- [x] F12. Final feature validation and PR preparation.
   - Scope: confirm all checklist items completed with commit references and open PR following repo governance.
   - Acceptance:
     - PR title uses Angular convention.
     - PR body includes issue linkage and checklist path.
-  - Commits:
+  - Commits: <pending>
+  - PR: https://github.com/getmatedev/mate/pull/31
 
 ## Progress Log
 - 2026-05-23 - F0 - 0534a24 - checklist baseline committed
@@ -142,3 +143,4 @@ Precedence:
 - 2026-05-23 - F9 - 42ac793 - added precedence tests for project and component shadow directives
 - 2026-05-23 - F10 - 35015d3 - documented shadow mode defaults, precedence, and tradeoffs
 - 2026-05-23 - F11 - 35015d3 - verified tests run in CI workflows (tests.yml)
+- 2026-05-23 - F12 - <pending> - opened PR with issue linkage and governance label
