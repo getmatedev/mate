@@ -1,4 +1,4 @@
-.PHONY: install cli wasm clean
+.PHONY: install cli wasm clean build
 TARGET=wasm32-unknown-emscripten
 CARGO=cargo
 
@@ -22,3 +22,5 @@ wasm:
 		-s MODULARIZE=1 \
 		-s EXPORT_NAME=MateModule \
 		-s EXPORT_ES6=1
+
+build: cli wasm
