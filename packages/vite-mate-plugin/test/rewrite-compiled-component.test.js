@@ -114,7 +114,7 @@ test('normalizes valid and invalid shadow modes', () => {
   assert.equal(normalizeShadowMode('CLOSED'), 'closed');
   assert.equal(normalizeShadowMode(' none '), 'none');
   assert.equal(normalizeShadowMode('invalid-value'), 'none');
-  assert.equal(normalizeShadowMode(undefined), 'none');
+  assert.equal(normalizeShadowMode(undefined), null);
 });
 
 test('applies project shadow mode marker to source', () => {
@@ -123,4 +123,11 @@ test('applies project shadow mode marker to source', () => {
 
   assert.match(withShadow, /^<!-- mate:shadow=open -->/);
   assert.match(withShadow, /<p>Hello<\/p>/);
+});
+
+test('keeps source unchanged when project shadow mode is unset', () => {
+  const source = '<p>Hello</p>';
+  const withoutShadow = applyProjectShadowMode(source, null);
+
+  assert.equal(withoutShadow, source);
 });

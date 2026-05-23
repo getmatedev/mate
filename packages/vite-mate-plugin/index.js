@@ -58,7 +58,7 @@ export function applyProjectShadowMode(source, shadowMode) {
 
 export function normalizeShadowMode(mode) {
   if (typeof mode !== 'string') {
-    return 'none';
+    return null;
   }
 
   const normalizedMode = mode.trim().toLowerCase();
