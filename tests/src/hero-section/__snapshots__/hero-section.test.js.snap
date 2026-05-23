@@ -4,6 +4,10 @@ exports[`hero-section snapshot 1`] = `
 "import { html, LitElement } from 'lit';
 
 class HeroSection extends LitElement {
+    createRenderRoot() {
+        return this;
+    }
+
     static get properties() {
         return {
             

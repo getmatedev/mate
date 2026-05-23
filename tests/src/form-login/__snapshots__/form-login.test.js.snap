@@ -4,6 +4,10 @@ exports[`form-login snapshot 1`] = `
 "import { html, LitElement } from 'lit';
 
 class FormLogin extends LitElement {
+    createRenderRoot() {
+        return this;
+    }
+
     static get properties() {
         return {
             

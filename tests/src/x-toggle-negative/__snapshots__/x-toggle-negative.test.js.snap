@@ -4,6 +4,10 @@ exports[`x-toggle-negative snapshot 1`] = `
 "import { html, LitElement } from 'lit';
 
 class XToggleNegative extends LitElement {
+    createRenderRoot() {
+        return this;
+    }
+
     static get properties() {
         return {
             toggle: { type: Object, attribute: false },
