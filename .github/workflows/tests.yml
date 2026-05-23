@@ -40,6 +40,9 @@ jobs:
       - name: Run doctor checks
         run: bun run doctor -- --yes
 
+      - name: Validate mate/compiler version contract
+        run: bun scripts/release/validate-orchestrator-versions.ts
+
       - name: Bootstrap workspace
         run: bun run setup -- --yes
 

@@ -21,7 +21,7 @@
     "cargo:build": "cargo build --release --bin mate && cargo install --path . --force",
     "build-wasm": "make wasm",
     "build": "bun run cargo:build && bun run build-wasm",
-    "test": "",
+    "test": "node --test test/**/*.test.js",
     "dev": "bun scripts/watch.js"
   },
   "repository": {
