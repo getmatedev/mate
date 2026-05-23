@@ -64,6 +64,12 @@ bun run storybook
 - See `@rules/01-pr-governance.md`.
 - When creating/executing a feature plan, use `/mate-make`.
 
+## CI Follow-up Default
+- After each `git push` on a PR branch, proactively check status with `gh pr checks <pr-number>`.
+- If any check fails, inspect logs with `gh run view <run-id> --job <job-id> --log`, apply a fix, commit, and push without waiting for user prompt.
+- Repeat until checks are green or a hard blocker appears.
+- Report each cycle concisely: failing check, fix commit, new state.
+
 ## Language Rules
 - Rule: all repository-facing content must be in English.
 - See `@rules/02-language-policy.md`.
