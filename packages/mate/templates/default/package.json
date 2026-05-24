@@ -14,6 +14,6 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@getmate/mate": "^0.5.0"
+    "@getmate/mate": "^0.6.0"
   }
 }
