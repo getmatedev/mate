@@ -17,7 +17,7 @@
     - Commands run from installed `@getmate/mate` without local wasm builds.
     - `mate --version` works after clean install.
     - CI release checks validate wasm generation command execution and artifact presence.
-- [~] F2. Define package runtime contract for `@getmate/mate`, `@getmate/compiler`, and `@getmate/tree-sitter-mate`
+- [ ] F2. Define package runtime contract for `@getmate/mate`, `@getmate/compiler`, and `@getmate/tree-sitter-mate`
 
 ## Implementation
 - [ ] F3. Add `mate compile <file.mate>` command wiring to compiler runtime
@@ -32,7 +32,7 @@
 - [ ] F9. Add smoke tests for published package behavior (`mate --version`, `compile`, `grammar`, `captures`)
 
 ## Documentation
-- [ ] F10. Update `packages/mate/README.md` command docs
+- [~] F10. Update `packages/mate/README.md` command docs
 - [ ] F11. Update release workflow and package contract docs
 
 ## Completion
