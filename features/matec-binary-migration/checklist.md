@@ -48,6 +48,7 @@
 - 2026-05-24 — F8 — 4f308dd — Corrected compiler READMEs to reflect the real native CLI API (`matec <file>` and `--out` only).
 - 2026-05-24 — F9 — c625bb5 — Final validation passed for compiler installer suite on `matec` naming.
 - 2026-05-24 — F10 — b17dcdb — Opened PR #49 with issue linkage (`Closes #48`) and `enhancement` label.
+- 2026-05-24 — F9 — pending — Fixed CI by syncing scaffold template dependency versions (`@getmate/mate` -> `^0.7.0`).
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
