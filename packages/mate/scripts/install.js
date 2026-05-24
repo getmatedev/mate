@@ -15,6 +15,10 @@ export function shouldSkipInstall(options = {}) {
     readFile = (targetPath) => readFileSync(targetPath, 'utf8'),
   } = options;
 
+  if (env.MATE_FORCE_INSTALL === '1') {
+    return false;
+  }
+
   if (env.MATE_SKIP_INSTALL === '1') {
     return true;
   }

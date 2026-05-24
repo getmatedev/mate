@@ -60,6 +60,7 @@ jobs:
 
       - name: Smoke test local Mate CLI entrypoint
         run: |
+          MATE_FORCE_INSTALL=1 MATE_INSTALL_SOURCE=remote node packages/mate/scripts/install.js
           node packages/mate/bin/mate.js --version
           rm -rf /tmp/mate-cli-smoke
           mkdir -p /tmp/mate-cli-smoke
