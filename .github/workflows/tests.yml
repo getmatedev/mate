@@ -55,6 +55,9 @@ jobs:
       - name: Run Mate CLI tests
         run: bun run --filter @getmate/mate test
 
+      - name: Check Mate template dependency sync
+        run: bun run --filter @getmate/mate check:template-versions
+
       - name: Run Vite plugin tests
         run: bun run --filter @getmate/vite-plugin test
 

@@ -22,7 +22,9 @@
   },
   "scripts": {
     "install": "node scripts/install.js",
-    "test": "node --test test/**/*.test.js"
+    "test": "node --test test/**/*.test.js",
+    "sync:template-versions": "node scripts/sync-template-versions.js",
+    "check:template-versions": "node scripts/sync-template-versions.js --check"
   },
   "keywords": [],
   "author": "Walter Zalazar (https://github.com/wzalazar)",

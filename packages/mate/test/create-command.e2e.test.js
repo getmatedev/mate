@@ -6,6 +6,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCommand, setupMateProject } from '../bin/commands/create.js';
 
+const matePackage = JSON.parse(
+  await readFile(new URL('../package.json', import.meta.url), 'utf8')
+);
+const vitePluginPackage = JSON.parse(
+  await readFile(new URL('../../vite-mate-plugin/package.json', import.meta.url), 'utf8')
+);
+
 test('create command scaffolds a runnable vite project', async () => {
   const tmpBase = await mkdtemp(path.join(tmpdir(), 'mate-create-e2e-'));
   const appName = 'sample-mate-app';
@@ -36,6 +43,7 @@ test('create command scaffolds a runnable vite project', async () => {
   await assert.rejects(access(path.join(appDir, 'src', 'assets'), constants.R_OK));
 
   const packageContent = JSON.parse(await readFile(path.join(appDir, 'package.json'), 'utf8'));
-  assert.equal(packageContent.devDependencies['@getmate/vite-plugin'], '^0.1.9');
-  assert.equal(packageContent.devDependencies['@getmate/mate'], '^0.1.9');
+  assert.equal(packageContent.devDependencies['@getmate/vite-plugin'], `^${vitePluginPackage.version}`);
+  assert.equal(packageContent.devDependencies['@getmate/mate'], `^${matePackage.version}`);
+  assert.equal(packageContent.dependencies.lit, '^3.3.1');
 });

@@ -7,7 +7,8 @@
   - Commits: 2407d2b
 
 ## Scope
-- [~] F1. Define scope and acceptance criteria for `compile`, `grammar`, and `captures` commands
+- [x] F1. Define scope and acceptance criteria for `compile`, `grammar`, and `captures` commands
+  - Commits: 605501f
   - Scope:
     - `mate compile <file.mate>` compiles to stdout by default and supports `--out <file.js>`.
     - `mate grammar <file.mate>` prints parsed AST (`tree` default, `--format json` optional).
@@ -23,7 +24,7 @@
 - [ ] F4. Add `mate grammar <file.mate>` command to print AST
 - [ ] F5. Add `mate captures <file.mate>` command to print query captures
 - [ ] F6. Refactor `@getmate/tree-sitter-mate` package to runtime-only publish layout
-- [ ] F7. Add release guards to verify wasm generation commands and artifacts before publish
+- [~] F7. Add release guards to verify wasm generation commands and artifacts before publish
 
 ## Verification
 - [ ] F8. Add/update tests for new CLI commands
@@ -39,6 +40,7 @@
 
 ## Progress Log
 - 2026-05-23 — F0 — n/a — Branch `feature/mate-cli-runtime-commands` created from `main`.
+- 2026-05-24 — F1 — 605501f — Scope and acceptance criteria documented.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
