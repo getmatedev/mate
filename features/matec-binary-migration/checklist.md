@@ -35,7 +35,7 @@
   - Commits: c625bb5
   - Validation: `bun run --filter @getmate/compiler test` passed.
 - [x] F10. Prepare PR with governance rules
-  - Commits: pending
+  - Commits: b17dcdb
   - PR: https://github.com/getmatedev/mate/pull/49
 
 ## Progress Log
@@ -47,7 +47,7 @@
 - 2026-05-24 — F8 — a4b6fe0 — Updated compiler and mate docs to document `matec` native binary naming.
 - 2026-05-24 — F8 — 4f308dd — Corrected compiler READMEs to reflect the real native CLI API (`matec <file>` and `--out` only).
 - 2026-05-24 — F9 — c625bb5 — Final validation passed for compiler installer suite on `matec` naming.
-- 2026-05-24 — F10 — pending — Opened PR #49 with issue linkage (`Closes #48`) and `enhancement` label.
+- 2026-05-24 — F10 — b17dcdb — Opened PR #49 with issue linkage (`Closes #48`) and `enhancement` label.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
