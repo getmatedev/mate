@@ -1,14 +1,18 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getmatedev/mate/main/mate-logo.png" alt="Mate logo" width="150" />
+</p>
+
 # @getmate/storybook-playground-addon
 
-Addon de Storybook para alternar una vista Playground en historias de Mate.
+Storybook addon to toggle a Mate playground view in stories.
 
-## Instalacion
+## Installation
 
 ```bash
 bun add -d @getmate/storybook-playground-addon
 ```
 
-## Uso rapido
+## Quick Setup
 
 ```ts
 // .storybook/preview.ts
@@ -19,8 +23,4 @@ export default {
 };
 ```
 
-Este addon agrega un tool de toolbar llamado `Playground` que alterna `args.playground`.
-
-## Requisito
-
-- Necesita el paquete de playground para renderizar la vista interactiva.
+The addon adds a `Playground` toolbar control that toggles `args.playground`.

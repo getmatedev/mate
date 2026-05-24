@@ -1,33 +1,59 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getmatedev/mate/main/mate-logo.png" alt="Mate logo" width="150" />
+</p>
+
 # @getmate/compiler
 
-`@getmate/compiler` supports two compiler modes:
+Compiler runtime package for Mate with WASM API and platform binary installer helpers.
 
-1. **WASM mode** (use from JS/TS)
-2. **Mate binary mode** (install/use the CLI executable)
-
-## Install
+## Installation
 
 ```bash
 bun add @getmate/compiler
 ```
 
-## 1) WASM mode
+## Usage
 
 ```js
 import { Mate } from '@getmate/compiler';
 
 const { compile } = await Mate();
-const output = compile(sourceCode, 'component-name');
+const js = compile('<h1>Hello</h1>', 'hello-world');
 ```
 
-`compile(source, name)` returns generated JavaScript.
+## Binary Installation
 
-## 2) Mate binary mode
+During install, the package can provide a platform binary for:
 
-When using the Mate CLI flow, the `mate` binary is installed for your platform.
+- `darwin-arm64`
+- `linux-x64-gnu`
+- `win32-x64-msvc`
 
-You can verify it with:
+It supports bundled-first install with remote release fallback through `installBinary`.
+
+## Binary Usage
+
+Verify installation:
 
 ```bash
 mate --version
 ```
+
+Core commands:
+
+```bash
+mate ./component.mate
+mate ./component.mate --out ./component.js
+mate ./component.mate --ast
+mate ./component.mate --captures
+```
+
+## API
+
+- `Mate(): Promise<{ compile(source: string, name: string): string }>`
+- `installBinary(options)` via `@getmate/compiler/install`
+
+## WASM Runtime
+
+- Loader: `wasm/matec.js`
+- Module: `wasm/matec.wasm`

@@ -1,37 +1,37 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getmatedev/mate/main/mate-logo.png" alt="Mate logo" width="150" />
+</p>
+
 # @getmate/highlighter
 
-Highlighter semantico para Mate basado en Tree-sitter.
+Semantic syntax highlighter for Mate powered by Tree-sitter.
 
-## Instalacion
+## Installation
 
 ```bash
 bun add @getmate/highlighter
 ```
 
-## Entrypoints
+## Exports
 
-- `@getmate/highlighter` -> API Node.
-- `@getmate/highlighter/browser` -> capturas en browser.
-- `@getmate/highlighter/monaco-browser` -> integracion con Monaco.
-- `@getmate/highlighter/theme` -> CSS del tema.
+- `@getmate/highlighter` (Node runtime)
+- `@getmate/highlighter/browser`
+- `@getmate/highlighter/monaco`
+- `@getmate/highlighter/monaco-browser`
+- `@getmate/highlighter/theme`
 
-## Uso en browser
+## Browser Example
 
 ```js
 import { getCaptures } from '@getmate/highlighter/browser';
 
-const captures = await getCaptures(code);
+const captures = await getCaptures(source);
 ```
 
-## Uso con Monaco
+## Monaco Example
 
 ```js
 import { highlightInMonaco } from '@getmate/highlighter/monaco-browser';
 
 await highlightInMonaco(monaco, editor);
 ```
-
-## Scripts utiles del paquete
-
-- `bun run mate:test` para compilar un fixture local.
-- `bun run mate:capture:verify` para validar capturas node vs browser.

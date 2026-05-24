@@ -1,13 +1,16 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getmatedev/mate/main/mate-logo.png" alt="Mate logo" width="150" />
+</p>
+
 # @getmate/tree-sitter-mate
 
-Runtime-only distribution for Mate tree-sitter in WASM form.
+Runtime-only Mate tree-sitter distribution with WASM and loader helpers.
 
-This package intentionally ships only:
+## Installation
 
-- `index.js` loader helpers
-- `tree-sitter-mate.wasm`
-
-It does **not** run `node-gyp` or postinstall build steps.
+```bash
+bun add @getmate/tree-sitter-mate
+```
 
 ## Usage
 
@@ -18,6 +21,9 @@ const wasmUrl = getWasmUrl();
 const wasmModule = await fetchWasmModule();
 ```
 
-## Release packaging
+## CLI
 
-The `tree-sitter-mate.wasm` artifact is injected by CI during release from the grammar build output.
+```bash
+tree-sitter-mate --version
+tree-sitter-mate ./component.mate
+```

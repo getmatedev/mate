@@ -1,20 +1,18 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getmatedev/mate/main/mate-logo.png" alt="Mate logo" width="150" />
+</p>
+
 # @getmate/playground
 
-Embeddable playground to edit and preview Mate code with Monaco.
+Embeddable Mate playground with Monaco editor integration.
 
-## Desarrollo local
-
-```bash
-bun run --filter @getmate/playground dev
-```
-
-## Build
+## Installation
 
 ```bash
-bun run --filter @getmate/playground build
+bun add @getmate/playground
 ```
 
-## Uso
+## Usage
 
 ```js
 import { createPlayground } from '@getmate/playground';
@@ -22,4 +20,4 @@ import { createPlayground } from '@getmate/playground';
 await createPlayground('playground');
 ```
 
-El string pasado debe ser el `id` de un contenedor existente en el DOM.
+The argument is the `id` of an existing DOM container.

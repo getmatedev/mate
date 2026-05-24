@@ -17,8 +17,13 @@ include = ["bindings/rust/*", "grammar.js", "queries/*", "src/*"]
 [lib]
 path = "bindings/rust/lib.rs"
 
+[[bin]]
+name = "tree-sitter-mate"
+path = "src/main.rs"
+
 [dependencies]
 tree-sitter-language = "0.1"
+tree-sitter = "0.24.2"
 
 [build-dependencies]
 cc = "1.1.22"
