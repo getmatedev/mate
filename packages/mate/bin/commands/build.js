@@ -5,5 +5,5 @@ export function buildCommand(args, options = {}) {
     throw new Error('spawnProcess is required');
   }
 
-  return spawnProcess('bunx', ['vite', 'build', ...args], { stdio: 'inherit' });
+  return spawnProcess('bunx', ['vite', 'build', '--config', 'mate.config.mjs', ...args], { stdio: 'inherit' });
 }

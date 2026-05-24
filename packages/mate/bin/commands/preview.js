@@ -1,7 +1,5 @@
-import path from 'node:path';
-
 function parsePreviewArgs(args) {
-  const [inputFile, ...rest] = args;
+  const rest = args;
   let open = false;
   let port = null;
 
@@ -19,7 +17,7 @@ function parsePreviewArgs(args) {
     }
   }
 
-  return { inputFile, open, port };
+  return { open, port };
 }
 
 function isValidPort(portValue) {
@@ -38,24 +36,19 @@ export function previewCommand(args, options = {}) {
     throw new Error('spawnProcess is required');
   }
 
-  const { inputFile, open, port } = parsePreviewArgs(args);
-
-  if (!inputFile) {
-    stderr.write('Missing input file. Usage: mate preview <file.mate> [--open] [--port <n>]\n');
+  if (args[0] && !args[0].startsWith('-')) {
+    stderr.write('`mate preview` no longer accepts a .mate file. Use `mate view <file.mate>`\n');
     return { exitCode: 1, child: null };
   }
 
-  if (!inputFile.endsWith('.mate')) {
-    stderr.write(`Invalid input extension for '${inputFile}'. Expected .mate\n`);
-    return { exitCode: 1, child: null };
-  }
+  const { open, port } = parsePreviewArgs(args);
 
   if (args.includes('--port') && !isValidPort(port)) {
     stderr.write(`Invalid port '${port ?? ''}'. Expected integer between 1 and 65535\n`);
     return { exitCode: 1, child: null };
   }
 
-  const viteArgs = ['vite'];
+  const viteArgs = ['vite', 'preview', '--config', 'mate.config.mjs'];
 
   if (open) {
     viteArgs.push('--open');
@@ -69,7 +62,6 @@ export function previewCommand(args, options = {}) {
     stdio: 'inherit',
     env: {
       ...process.env,
-      MATE_PREVIEW_FILE: path.resolve(inputFile),
     },
   });
 

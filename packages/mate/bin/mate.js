@@ -4,12 +4,11 @@ import { accessSync, constants } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import packageJson from '../package.json' with { type: 'json' };
-import { Mate } from '@getmate/compiler';
 import { parseCliArgs } from './cli-router.js';
-import { runCommand } from './commands/run.js';
 import { devCommand } from './commands/dev.js';
 import { buildCommand } from './commands/build.js';
 import { previewCommand } from './commands/preview.js';
+import { viewCommand } from './commands/view.js';
 import { createCommand, setupMateProject } from './commands/create.js';
 
 function detectTarget() {
@@ -46,12 +45,6 @@ if (parsedArgs.type === 'version') {
 }
 
 if (parsedArgs.type === 'js-command') {
-  if (parsedArgs.command === 'run') {
-    const { compile } = await Mate();
-    const exitCode = await runCommand(parsedArgs.args, { compile });
-    process.exit(exitCode);
-  }
-
   if (parsedArgs.command === 'dev') {
     const child = devCommand(parsedArgs.args, { spawnProcess: spawn });
     const exitCode = await waitForProcess(child);
@@ -66,6 +59,20 @@ if (parsedArgs.type === 'js-command') {
 
   if (parsedArgs.command === 'preview') {
     const result = previewCommand(parsedArgs.args, {
+      spawnProcess: spawn,
+      stderr: process.stderr,
+    });
+
+    if (result.exitCode !== 0 || !result.child) {
+      process.exit(result.exitCode);
+    }
+
+    const exitCode = await waitForProcess(result.child);
+    process.exit(exitCode);
+  }
+
+  if (parsedArgs.command === 'view') {
+    const result = viewCommand(parsedArgs.args, {
       spawnProcess: spawn,
       stderr: process.stderr,
     });

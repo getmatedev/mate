@@ -13,12 +13,22 @@ test('parses version aliases', () => {
 });
 
 test('parses known js commands', () => {
-  const result = parseCliArgs(['run', 'component.mate', '--out', 'component.js']);
+  const result = parseCliArgs(['build', '--mode', 'production']);
 
   assert.deepEqual(result, {
     type: 'js-command',
-    command: 'run',
-    args: ['component.mate', '--out', 'component.js'],
+    command: 'build',
+    args: ['--mode', 'production'],
+  });
+});
+
+test('parses view command as known js command', () => {
+  const result = parseCliArgs(['view', 'component.mate']);
+
+  assert.deepEqual(result, {
+    type: 'js-command',
+    command: 'view',
+    args: ['component.mate'],
   });
 });
 

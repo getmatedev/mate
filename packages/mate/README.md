@@ -8,7 +8,13 @@ Mate distribution package with a bootstrap-style installer.
 bun add -d @getmate/mate
 ```
 
-During `install`, the package downloads the precompiled artifact for your platform.
+During `install`, the package resolves a platform binary and installs it locally in your project.
+
+## Local vs Global
+
+- Recommended: local install in each project (`devDependencies`) and run via project scripts.
+- Optional: global install (`npm i -g @getmate/mate`) for convenience only.
+- Local project binaries are stored at `node_modules/@getmate/mate/vendor/<target>/`.
 
 ## Usage
 
@@ -28,26 +34,31 @@ mate -V
 mate create my-app
 mate dev
 mate build
+mate preview --port 4173
 
 # File commands
-mate run ./component.mate
-mate run ./component.mate --out ./component.js
-mate run ./component.mate --watch
-mate compile ./component.mate
-mate compile ./component.mate --out ./component.js
-mate grammar ./component.mate
-mate grammar ./component.mate --format json
-mate captures ./component.mate
-mate captures ./component.mate --json
-mate preview ./component.mate --open --port 4173
+mate ./component.mate
+mate ./component.mate -o ./component.js
+mate ./component.mate --out ./component.js
+mate ./component.mate --ast
+mate ./component.mate --captures
+mate view ./component.mate --open --port 4173
 ```
 
 ### Notes
 
-- Mate files (`.mate`) are compiled by Mate compiler integration, not by `tsc`.
-- `mate run`/`mate compile` print compiled JavaScript to `stdout` by default and write files only when `--out` is used.
-- `mate grammar` prints the parsed Tree-sitter AST for a Mate file.
-- `mate captures` prints syntax highlight captures from the Mate Tree-sitter queries.
+- `mate preview` serves production build output (equivalent to `vite preview`).
+- `mate view` runs per-file preview flow for `.mate` input files.
+- Scaffolded projects use `mate.config.mjs` as the Mate config entrypoint.
+
+```js
+import { defineConfig } from '@getmate/mate/config';
+
+export default defineConfig({});
+```
+- `mate <file.mate>` compiles and prints output to `stdout` by default.
+- `mate <file.mate> --ast` prints the parsed AST.
+- `mate <file.mate> --captures` prints highlight/query captures.
 
 ```js
 import { version } from '@getmate/mate';
@@ -59,3 +70,20 @@ console.log(version);
 - `darwin-arm64` (Apple Silicon)
 - `linux-x64-gnu`
 - `win32-x64-msvc`
+
+## Troubleshooting
+
+- If Bun blocks install scripts, trust and reinstall:
+
+```bash
+bun pm trust @getmate/mate @getmate/compiler
+bun install
+```
+
+- Verify installed local binary:
+
+```bash
+bunx mate --version
+```
+
+- If binary installation fails, reinstall dependencies and check install logs from `@getmate/mate`.

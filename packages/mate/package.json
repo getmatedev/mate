@@ -1,9 +1,13 @@
 {
   "name": "@getmate/mate",
-  "version": "0.5.0",
+  "version": "0.4.0",
   "description": "Mate CLI bootstrap package",
   "main": "index.js",
   "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./config": "./config.js"
+  },
   "bin": {
     "mate": "bin/mate.js"
   },
@@ -14,6 +18,7 @@
     "scripts",
     "vendor",
     "index.js",
+    "config.js",
     "README.md"
   ],
   "dependencies": {
