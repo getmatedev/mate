@@ -68,9 +68,10 @@ export async function setupMateProject(targetDir, appName) {
   const packageJson = JSON.parse(await readFile(packageJsonPath, 'utf8'));
   packageJson.name = appName;
   packageJson.devDependencies = packageJson.devDependencies ?? {};
-  const templateVersion = getTemplateVersion(packageJson.devDependencies['@getmate/mate']);
-  packageJson.devDependencies['@getmate/vite-plugin'] = templateVersion;
-  packageJson.devDependencies['@getmate/mate'] = templateVersion;
+  const mateTemplateVersion = getTemplateVersion(packageJson.devDependencies['@getmate/mate']);
+  const vitePluginTemplateVersion = getTemplateVersion(packageJson.devDependencies['@getmate/vite-plugin']);
+  packageJson.devDependencies['@getmate/vite-plugin'] = vitePluginTemplateVersion;
+  packageJson.devDependencies['@getmate/mate'] = mateTemplateVersion;
 
   await writeFile(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`, 'utf8');
 }
