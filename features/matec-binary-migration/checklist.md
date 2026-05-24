@@ -31,8 +31,10 @@
   - Commits: a4b6fe0
 
 ## Completion
-- [~] F9. Final validation and checklist close
-- [ ] F10. Prepare PR with governance rules
+- [x] F9. Final validation and checklist close
+  - Commits: pending
+  - Validation: `bun run --filter @getmate/compiler test` passed.
+- [~] F10. Prepare PR with governance rules
 
 ## Progress Log
 - 2026-05-24 — F0 — n/a — Created branch `feature/matec-binary-migration` from `main`.
@@ -41,6 +43,7 @@
 - 2026-05-24 — F6 — a4b6fe0 — Added installer naming tests for `nativeBinaryName` and `releaseArtifactName`.
 - 2026-05-24 — F7 — a4b6fe0 — Validated synthetic release packaging outputs `matec-v*` entries in checksums.
 - 2026-05-24 — F8 — a4b6fe0 — Updated compiler and mate docs to document `matec` native binary naming.
+- 2026-05-24 — F9 — pending — Final validation passed for compiler installer suite on `matec` naming.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
