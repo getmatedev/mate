@@ -28,3 +28,15 @@ Published package source is `packages/tree-sitter-mate/npm/` and contains runtim
 The WASM file is injected during release CI from the built grammar output.
 
 This avoids `node-gyp` and postinstall compilation for end users.
+
+## Compiler runtime strategy (`@getmate/compiler`)
+
+Published package source is `packages/compiler/npm/` and contains runtime-focused files:
+
+- `index.js`
+- `install.js`
+- `wasm/matec.js`
+- `wasm/matec.wasm`
+- optional `vendor/**` bundled target binaries
+
+Release CI injects WASM assets and bundled target binary files before publish.

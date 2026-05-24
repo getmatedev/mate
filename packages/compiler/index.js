@@ -1,4 +1,4 @@
-import MateModule from './wasm/mate.js';
+import MateModule from './wasm/matec.js';
 import packageJson from './package.json' with { type: 'json' };
 
 export const version = packageJson.version;
