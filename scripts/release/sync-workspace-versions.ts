@@ -10,6 +10,7 @@ const TARGETS = [
   'packages/highlighter/package.json',
   'packages/compiler/package.json',
   'packages/tree-sitter-mate/package.json',
+  'packages/tree-sitter-mate/npm/package.json',
   'tests/package.json',
 ];
 

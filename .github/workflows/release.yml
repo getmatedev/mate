@@ -166,6 +166,15 @@ jobs:
           cp "$MATE_WASM_DIR/mate.js" packages/mate/mate.js
           cp "$MATE_WASM_DIR/mate.wasm" packages/mate/mate.wasm
 
+      - name: Inject tree-sitter WASM runtime package artifact
+        run: |
+          if [ -f .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm ]; then
+            TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm
+          else
+            TREE_SITTER_WASM=.release-assets/wasm/tree-sitter-mate/tree-sitter-mate.wasm
+          fi
+          cp "$TREE_SITTER_WASM" packages/tree-sitter-mate/npm/tree-sitter-mate.wasm
+
       - name: Build playground package
         run: bun run --filter @getmate/playground build
 
