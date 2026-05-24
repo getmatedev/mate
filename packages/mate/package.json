@@ -22,8 +22,11 @@
     "README.md"
   ],
   "dependencies": {
+    "@getmate/vite-plugin": "*",
     "@getmate/compiler": "*",
-    "@getmate/tree-sitter-mate": "*"
+    "@getmate/tree-sitter-mate": "*",
+    "lit": "^3.3.1",
+    "vite": "^8.0.12"
   },
   "scripts": {
     "install": "node scripts/install.js",
