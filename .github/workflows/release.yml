@@ -165,9 +165,14 @@ jobs:
 
       - name: Package tree-sitter target files
         run: |
-          bun scripts/release/package-tree-sitter-artifact.ts darwin-arm64 .release-assets/bin/bin-tree-sitter-darwin-arm64/tree-sitter-mate .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw-tree-sitter
-          bun scripts/release/package-tree-sitter-artifact.ts linux-x64-gnu .release-assets/bin/bin-tree-sitter-linux-x64-gnu/tree-sitter-mate .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw-tree-sitter
-          bun scripts/release/package-tree-sitter-artifact.ts win32-x64-msvc .release-assets/bin/bin-tree-sitter-win32-x64-msvc/tree-sitter-mate.exe .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw-tree-sitter
+          if [ -f .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm ]; then
+            TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm
+          else
+            TREE_SITTER_WASM=.release-assets/wasm/tree-sitter-mate/tree-sitter-mate.wasm
+          fi
+          bun scripts/release/package-tree-sitter-artifact.ts darwin-arm64 .release-assets/bin/bin-tree-sitter-darwin-arm64/tree-sitter-mate "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
+          bun scripts/release/package-tree-sitter-artifact.ts linux-x64-gnu .release-assets/bin/bin-tree-sitter-linux-x64-gnu/tree-sitter-mate "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
+          bun scripts/release/package-tree-sitter-artifact.ts win32-x64-msvc .release-assets/bin/bin-tree-sitter-win32-x64-msvc/tree-sitter-mate.exe "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
 
       - name: Bundle darwin-arm64 binary in npm package
         run: |
