@@ -1,3 +1,21 @@
+# [0.6.0](https://github.com/getmatedev/mate/compare/v0.5.0...v0.6.0) (2026-05-24)
+
+
+### Bug Fixes
+
+* **ci:** force mate binary install in workspace smoke test ([fc01388](https://github.com/getmatedev/mate/commit/fc013889c62c9c4fcb92db1798030766d2eec810))
+* **ci:** smoke test js entrypoint without native binary ([fd7caab](https://github.com/getmatedev/mate/commit/fd7caab550ea55ecc2f001fd3fa6f73395ea38c0))
+* **ci:** use bundled mate binary in smoke install ([19329a1](https://github.com/getmatedev/mate/commit/19329a1493781308a48e726a3501efdd72e24dd8))
+* **mate:** align package versions with release contract ([e3a3d19](https://github.com/getmatedev/mate/commit/e3a3d195e1ab1d57466770ff9d42df75e42a423f))
+* **mate:** keep scaffold dependency versions aligned ([264eccf](https://github.com/getmatedev/mate/commit/264eccf4abc6881339a6cf0764df7ae73abe9644))
+* **mate:** update template sync check for mate-only deps ([83b3650](https://github.com/getmatedev/mate/commit/83b3650c336f2bee002fce0bfa6951f92d7e3145))
+
+
+### Features
+
+* **mate:** adopt mate config and split preview flow ([6544564](https://github.com/getmatedev/mate/commit/6544564b5d19462adbfdfc8d4f15316ed050d615))
+* **mate:** hide scaffold runtime deps behind mate ([0cb2141](https://github.com/getmatedev/mate/commit/0cb2141cd6bd9f2fc4d44226c90c63de40685ca6))
+
 # [0.5.0](https://github.com/getmatedev/mate/compare/v0.4.0...v0.5.0) (2026-05-24)
 
 
