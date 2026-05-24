@@ -28,11 +28,11 @@
 
 ## Documentation
 - [x] F8. Update package and architecture docs for `matec` naming
-  - Commits: a4b6fe0, pending
+  - Commits: a4b6fe0, 4f308dd
 
 ## Completion
 - [x] F9. Final validation and checklist close
-  - Commits: pending
+  - Commits: c625bb5
   - Validation: `bun run --filter @getmate/compiler test` passed.
 - [~] F10. Prepare PR with governance rules
 
@@ -43,8 +43,8 @@
 - 2026-05-24 — F6 — a4b6fe0 — Added installer naming tests for `nativeBinaryName` and `releaseArtifactName`.
 - 2026-05-24 — F7 — a4b6fe0 — Validated synthetic release packaging outputs `matec-v*` entries in checksums.
 - 2026-05-24 — F8 — a4b6fe0 — Updated compiler and mate docs to document `matec` native binary naming.
-- 2026-05-24 — F8 — pending — Corrected compiler READMEs to reflect the real native CLI API (`matec <file>` and `--out` only).
-- 2026-05-24 — F9 — pending — Final validation passed for compiler installer suite on `matec` naming.
+- 2026-05-24 — F8 — 4f308dd — Corrected compiler READMEs to reflect the real native CLI API (`matec <file>` and `--out` only).
+- 2026-05-24 — F9 — c625bb5 — Final validation passed for compiler installer suite on `matec` naming.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
