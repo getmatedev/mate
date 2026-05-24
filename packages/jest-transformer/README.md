@@ -1,14 +1,18 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getmatedev/mate/main/mate-logo.png" alt="Mate logo" width="150" />
+</p>
+
 # @getmate/jest-transformer
 
-Transformer de Jest para testear componentes `.mate` sin precompilar a mano.
+Jest transformer for testing `.mate` components without manual precompilation.
 
-## Instalacion
+## Installation
 
 ```bash
 bun add -d @getmate/jest-transformer
 ```
 
-## Configuracion en Jest
+## Jest Config
 
 ```js
 // jest.config.mjs
@@ -20,8 +24,7 @@ export default {
 };
 ```
 
-## Que hace
+## Behavior
 
-- Recibe el source de un `.mate`.
-- Compila con `@getmate/mate`.
-- Entrega a Jest el JavaScript resultante.
+- Compiles `.mate` input through Mate compiler
+- Returns JavaScript output for Jest execution

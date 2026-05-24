@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getmatedev/mate/main/mate-logo.png" alt="Mate logo" width="150" />
+</p>
+
 # @getmate/vite-plugin
 
-Vite plugin for compiling `.mate` files during development and build.
+Vite plugin that compiles `.mate` files during dev and build.
 
 ## Installation
 
@@ -8,10 +12,9 @@ Vite plugin for compiling `.mate` files during development and build.
 bun add -d @getmate/vite-plugin
 ```
 
-## Configuration
+## Usage
 
 ```js
-// vite.config.js
 import { defineConfig } from 'vite';
 import matePlugin from '@getmate/vite-plugin';
 
@@ -20,47 +23,19 @@ export default defineConfig({
 });
 ```
 
-### Shadow Mode
-
-`matePlugin` accepts an optional `shadow` mode:
+## Options
 
 ```js
-export default defineConfig({
-  plugins: [matePlugin({ shadow: 'none' })],
-});
+matePlugin({ shadow: 'none' });
 ```
 
-Allowed values:
+Supported `shadow` values:
 
 - `none` (default)
 - `open`
 - `closed`
 
-Resolution precedence:
+## What It Handles
 
-1. Component directive `mate:shadow=<mode>`
-2. Project plugin option `matePlugin({ shadow: ... })`
-3. Internal default `none`
-
-Examples of component directives:
-
-```html
-<!-- mate:shadow=open -->
-<section>...</section>
-```
-
-```html
-<!-- mate:shadow=none -->
-<section>...</section>
-```
-
-Notes:
-
-- Invalid project values fallback to `none`.
-- Invalid component directives are ignored.
-
-## What It Does
-
-- Intercepts `.mate` files.
-- Runs the `@getmate/mate` compiler.
-- Returns JavaScript for Vite to process normally.
+- Transforms `.mate` files to JavaScript
+- Integrates with standard Vite build pipeline

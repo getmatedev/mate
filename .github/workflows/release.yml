@@ -29,12 +29,15 @@ jobs:
           - target: darwin-arm64
             os: macos-latest
             binary_path: packages/compiler/target/release/mate
+            tree_sitter_binary_path: packages/tree-sitter-mate/target/release/tree-sitter-mate
           - target: linux-x64-gnu
             os: ubuntu-latest
             binary_path: packages/compiler/target/release/mate
+            tree_sitter_binary_path: packages/tree-sitter-mate/target/release/tree-sitter-mate
           - target: win32-x64-msvc
             os: windows-latest
             binary_path: packages/compiler/target/release/mate.exe
+            tree_sitter_binary_path: packages/tree-sitter-mate/target/release/tree-sitter-mate.exe
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -50,11 +53,21 @@ jobs:
         run: cargo build --release --bin mate
         working-directory: packages/compiler
 
+      - name: Build tree-sitter-mate Rust CLI binary
+        run: cargo build --release --bin tree-sitter-mate
+        working-directory: packages/tree-sitter-mate
+
       - name: Upload target binary
         uses: actions/upload-artifact@v4
         with:
           name: bin-${{ matrix.target }}
           path: ${{ matrix.binary_path }}
+
+      - name: Upload tree-sitter target binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: bin-tree-sitter-${{ matrix.target }}
+          path: ${{ matrix.tree_sitter_binary_path }}
 
   build-wasm-assets:
     name: Build WASM assets
@@ -150,6 +163,12 @@ jobs:
           bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/mate .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
           bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/mate.exe .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
 
+      - name: Package tree-sitter target files
+        run: |
+          bun scripts/release/package-tree-sitter-artifact.ts darwin-arm64 .release-assets/bin/bin-tree-sitter-darwin-arm64/tree-sitter-mate .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw-tree-sitter
+          bun scripts/release/package-tree-sitter-artifact.ts linux-x64-gnu .release-assets/bin/bin-tree-sitter-linux-x64-gnu/tree-sitter-mate .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw-tree-sitter
+          bun scripts/release/package-tree-sitter-artifact.ts win32-x64-msvc .release-assets/bin/bin-tree-sitter-win32-x64-msvc/tree-sitter-mate.exe .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw-tree-sitter
+
       - name: Bundle darwin-arm64 binary in npm package
         run: |
           rm -rf packages/mate/vendor/darwin-arm64
@@ -190,6 +209,12 @@ jobs:
             TREE_SITTER_WASM=.release-assets/wasm/tree-sitter-mate/tree-sitter-mate.wasm
           fi
           cp "$TREE_SITTER_WASM" packages/tree-sitter-mate/npm/tree-sitter-mate.wasm
+
+      - name: Bundle darwin-arm64 tree-sitter binary in runtime package
+        run: |
+          rm -rf packages/tree-sitter-mate/npm/vendor/darwin-arm64
+          mkdir -p packages/tree-sitter-mate/npm/vendor
+          cp -R .release-assets/raw-tree-sitter/darwin-arm64 packages/tree-sitter-mate/npm/vendor/darwin-arm64
 
       - name: Build playground package
         run: bun run --filter @getmate/playground build

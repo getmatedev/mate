@@ -12,6 +12,7 @@ const version = process.argv[2];
 if (!version) fail('Missing version argument');
 
 const rawRoot = path.resolve('.release-assets/raw');
+const rawTreeSitterRoot = path.resolve('.release-assets/raw-tree-sitter');
 const publishRoot = path.resolve('.release-assets/publish');
 
 rmSync(publishRoot, { recursive: true, force: true });
@@ -46,6 +47,31 @@ for (const target of targets) {
   const hash = createHash('sha256').update(readFileSync(outputPath)).digest('hex');
   checksums.push(`${hash}  ${fileName}`);
   console.log(`[release] Prepared ${fileName}`);
+}
+
+if (statSync(rawTreeSitterRoot, { throwIfNoEntry: false })) {
+  const treeSitterTargets = readdirSync(rawTreeSitterRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+
+  for (const target of treeSitterTargets) {
+    const ext = target.startsWith('win32-') ? 'zip' : 'tar.gz';
+    const fileName = `tree-sitter-mate-v${version}-${target}.${ext}`;
+    const outputPath = path.join(publishRoot, fileName);
+
+    if (ext === 'tar.gz') {
+      const tar = spawnSync('tar', ['-czf', outputPath, '-C', rawTreeSitterRoot, target], { stdio: 'inherit' });
+      if (tar.status !== 0) fail(`Failed to create tree-sitter tar.gz for ${target}`);
+    } else {
+      const zip = spawnSync('zip', ['-r', outputPath, target], { cwd: rawTreeSitterRoot, stdio: 'inherit' });
+      if (zip.status !== 0) fail(`Failed to create tree-sitter zip for ${target}`);
+    }
+
+    const hash = createHash('sha256').update(readFileSync(outputPath)).digest('hex');
+    checksums.push(`${hash}  ${fileName}`);
+    console.log(`[release] Prepared ${fileName}`);
+  }
 }
 
 writeFileSync(path.join(publishRoot, 'checksums.txt'), `${checksums.join('\n')}\n`, 'utf8');
