@@ -109,7 +109,7 @@ if (!target) {
   process.exit(1);
 }
 
-const exeName = process.platform === 'win32' ? 'mate.exe' : 'mate';
+const exeName = process.platform === 'win32' ? 'matec.exe' : 'matec';
 const exePath = path.join(packageRoot, 'vendor', target, exeName);
 
 try {

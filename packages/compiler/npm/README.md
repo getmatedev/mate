@@ -36,16 +36,16 @@ Supported targets:
 Verify binary:
 
 ```bash
-mate --version
+matec --version
 ```
 
 Core commands:
 
 ```bash
-mate ./component.mate
-mate ./component.mate --out ./component.js
-mate ./component.mate --ast
-mate ./component.mate --captures
+matec ./component.mate
+matec ./component.mate --out ./component.js
+matec ./component.mate --ast
+matec ./component.mate --captures
 ```
 
 ## WASM Runtime
