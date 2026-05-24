@@ -12,12 +12,8 @@
     "preview": "mate preview",
     "mate": "mate"
   },
-  "dependencies": {
-    "lit": "^3.3.1"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "vite": "^8.0.12",
-    "@getmate/vite-plugin": "^0.5.0",
     "@getmate/mate": "^0.5.0"
   }
 }
