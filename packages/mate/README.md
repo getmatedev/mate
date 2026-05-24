@@ -33,13 +33,21 @@ mate build
 mate run ./component.mate
 mate run ./component.mate --out ./component.js
 mate run ./component.mate --watch
+mate compile ./component.mate
+mate compile ./component.mate --out ./component.js
+mate grammar ./component.mate
+mate grammar ./component.mate --format json
+mate captures ./component.mate
+mate captures ./component.mate --json
 mate preview ./component.mate --open --port 4173
 ```
 
 ### Notes
 
 - Mate files (`.mate`) are compiled by Mate compiler integration, not by `tsc`.
-- `mate run` prints compiled JavaScript to `stdout` by default and writes files only when `--out` is used.
+- `mate run`/`mate compile` print compiled JavaScript to `stdout` by default and write files only when `--out` is used.
+- `mate grammar` prints the parsed Tree-sitter AST for a Mate file.
+- `mate captures` prints syntax highlight captures from the Mate Tree-sitter queries.
 
 ```js
 import { version } from '@getmate/mate';
@@ -51,30 +59,3 @@ console.log(version);
 - `darwin-arm64` (Apple Silicon)
 - `linux-x64-gnu`
 - `win32-x64-msvc`
-
-## Optional Environment Variables
-
-- `MATE_DIST_TAG`: Release tag to use (defaults to `v<package-version>`).
-- `MATE_GITHUB_TOKEN` (or `GITHUB_TOKEN`): Token used to download assets from private releases.
-
-## Release Flow
-
-- `semantic-release` calculates the next version from conventional commits.
-- CI builds binaries per target and combines them with `mate.wasm` and `tree-sitter-mate.wasm`.
-- Assets are published in GitHub Releases as `mate-v<version>-<target>.<ext>` plus `checksums.txt`.
-- `@getmate/mate` is then published to npm using the same version.
-
-## Template Maintenance
-
-- The scaffold template at `templates/default/package.json` must stay aligned with workspace package versions.
-- Update template dependency ranges automatically with:
-
-```bash
-bun run --filter @getmate/mate sync:template-versions
-```
-
-- Verify template version sync (used in CI) with:
-
-```bash
-bun run --filter @getmate/mate check:template-versions
-```
