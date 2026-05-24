@@ -5,5 +5,5 @@ export function devCommand(args, options = {}) {
     throw new Error('spawnProcess is required');
   }
 
-  return spawnProcess('bunx', ['vite', ...args], { stdio: 'inherit' });
+  return spawnProcess('bunx', ['vite', '--config', 'mate.config.mjs', ...args], { stdio: 'inherit' });
 }

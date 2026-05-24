@@ -28,6 +28,7 @@ test('create command scaffolds a runnable vite project', async () => {
 
   await access(path.join(appDir, 'package.json'), constants.R_OK);
   await access(path.join(appDir, 'index.html'), constants.R_OK);
+  await access(path.join(appDir, 'mate.config.mjs'), constants.R_OK);
   await access(path.join(appDir, 'src', 'app.mate'), constants.R_OK);
   await access(path.join(appDir, 'src', 'counter.mate'), constants.R_OK);
   await access(path.join(appDir, 'src', 'main.ts'), constants.R_OK);
@@ -36,13 +37,23 @@ test('create command scaffolds a runnable vite project', async () => {
   const mainContent = await readFile(path.join(appDir, 'src', 'main.ts'), 'utf8');
   assert.match(mainContent, /app\.mate/);
 
+  const mateConfigContent = await readFile(path.join(appDir, 'mate.config.mjs'), 'utf8');
+  assert.match(mateConfigContent, /@getmate\/mate\/config/);
+
   const counterContent = await readFile(path.join(appDir, 'src', 'counter.mate'), 'utf8');
   assert.match(counterContent, /\{count\}/);
 
   await assert.rejects(access(path.join(appDir, 'src', 'counter.ts'), constants.R_OK));
   await assert.rejects(access(path.join(appDir, 'src', 'assets'), constants.R_OK));
+  await assert.rejects(access(path.join(appDir, 'vite.config.ts'), constants.R_OK));
 
   const packageContent = JSON.parse(await readFile(path.join(appDir, 'package.json'), 'utf8'));
+  assert.equal(packageContent.scripts.dev, 'mate dev');
+  assert.equal(packageContent.scripts.build, 'mate build');
+  assert.equal(packageContent.scripts.preview, 'mate preview');
+  assert.equal(packageContent.scripts.mate, 'mate');
+  assert.equal(packageContent.engines.bun, '>=1.3.13');
+  assert.equal(packageContent.version, '0.0.1');
   assert.equal(packageContent.devDependencies['@getmate/vite-plugin'], `^${vitePluginPackage.version}`);
   assert.equal(packageContent.devDependencies['@getmate/mate'], `^${matePackage.version}`);
   assert.equal(packageContent.dependencies.lit, '^3.3.1');

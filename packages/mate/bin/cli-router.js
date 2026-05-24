@@ -1,4 +1,4 @@
-const JS_COMMANDS = new Set(['create', 'dev', 'build', 'run', 'preview']);
+const JS_COMMANDS = new Set(['create', 'dev', 'build', 'preview', 'view']);
 const VERSION_ALIASES = new Set(['version', '--version', '-V']);
 
 export function parseCliArgs(argv) {

@@ -11,6 +11,12 @@ test('default create template stays aligned with published package versions', as
   const matePackage = await readJson(new URL('../package.json', import.meta.url));
   const vitePluginPackage = await readJson(new URL('../../vite-mate-plugin/package.json', import.meta.url));
 
+  assert.equal(template.scripts.dev, 'mate dev');
+  assert.equal(template.scripts.build, 'mate build');
+  assert.equal(template.scripts.preview, 'mate preview');
+  assert.equal(template.scripts.mate, 'mate');
+  assert.equal(template.engines.bun, '>=1.3.13');
+  assert.equal(template.version, '0.0.1');
   assert.equal(template.devDependencies['@getmate/mate'], `^${matePackage.version}`);
   assert.equal(template.devDependencies['@getmate/vite-plugin'], `^${vitePluginPackage.version}`);
   assert.equal(template.dependencies.lit, '^3.3.1');

@@ -1,12 +1,16 @@
 {
   "name": "mate-app",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.1",
   "type": "module",
+  "engines": {
+    "bun": ">=1.3.13"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "mate dev",
+    "build": "mate build",
+    "preview": "mate preview",
+    "mate": "mate"
   },
   "dependencies": {
     "lit": "^3.3.1"
