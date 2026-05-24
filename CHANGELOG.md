@@ -1,3 +1,18 @@
+# [0.7.0](https://github.com/getmatedev/mate/compare/v0.6.0...v0.7.0) (2026-05-24)
+
+
+### Bug Fixes
+
+* **ci:** align mate template dependency version ([fea2dc1](https://github.com/getmatedev/mate/commit/fea2dc1d033ee5a16d3c8733ad535c46f010cd69))
+* **release:** support alternate tree-sitter wasm artifact path ([318fff4](https://github.com/getmatedev/mate/commit/318fff4d4c160a3c61bdf9cd92e62d71233fcd4b))
+
+
+### Features
+
+* **release:** add compiler runtime npm dist and matec loader ([c269db8](https://github.com/getmatedev/mate/commit/c269db81ed5e6e0881df7f4e07de4a025289e697))
+* **release:** enforce rust-native bins and refresh package docs ([1aa7456](https://github.com/getmatedev/mate/commit/1aa7456bf9d5fa6527cdf0e0cc3b424b810d02db))
+* **release:** publish tree-sitter runtime-only npm package ([8c294ae](https://github.com/getmatedev/mate/commit/8c294aea67a865d038261d9582e61ce9fc569a9e))
+
 # [0.6.0](https://github.com/getmatedev/mate/compare/v0.5.0...v0.6.0) (2026-05-24)
 
 

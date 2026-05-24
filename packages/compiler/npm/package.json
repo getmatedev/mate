@@ -1,6 +1,6 @@
 {
   "name": "@getmate/compiler",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Mate compiler runtime distribution (WASM + platform binary installer)",
   "type": "module",
   "main": "./index.js",
