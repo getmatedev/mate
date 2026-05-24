@@ -3,10 +3,19 @@
 ## Git Setup
 - [x] F0. Create feature branch `feature/mate-cli-runtime-commands` before starting implementation
   - Commits: n/a (branch created, no commit required)
-- [ ] F0.1 Commit this checklist as baseline with clean subject + footers (`Feature: mate-cli-runtime-commands`, `Checklist: setup`)
+- [x] F0.1 Commit this checklist as baseline with clean subject + footers (`Feature: mate-cli-runtime-commands`, `Checklist: setup`)
+  - Commits: 2407d2b
 
 ## Scope
 - [~] F1. Define scope and acceptance criteria for `compile`, `grammar`, and `captures` commands
+  - Scope:
+    - `mate compile <file.mate>` compiles to stdout by default and supports `--out <file.js>`.
+    - `mate grammar <file.mate>` prints parsed AST (`tree` default, `--format json` optional).
+    - `mate captures <file.mate>` prints captures from `highlights.scm` (`--json` optional).
+  - Acceptance Criteria:
+    - Commands run from installed `@getmate/mate` without local wasm builds.
+    - `mate --version` works after clean install.
+    - CI release checks validate wasm generation command execution and artifact presence.
 - [ ] F2. Define package runtime contract for `@getmate/mate`, `@getmate/compiler`, and `@getmate/tree-sitter-mate`
 
 ## Implementation
