@@ -53,7 +53,7 @@ const targetDir = path.join(outputDir, target);
 rmSync(targetDir, { recursive: true, force: true });
 mkdirSync(targetDir, { recursive: true });
 
-const binaryName = target.startsWith('win32-') ? 'mate.exe' : 'mate';
+const binaryName = target.startsWith('win32-') ? 'matec.exe' : 'matec';
 cpSync(binaryPath, path.join(targetDir, binaryName));
 cpSync(compilerWasmPath, path.join(targetDir, 'mate.wasm'));
 cpSync(grammarWasmPath, path.join(targetDir, 'tree-sitter-mate.wasm'));

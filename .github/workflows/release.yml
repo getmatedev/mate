@@ -28,15 +28,15 @@ jobs:
         include:
           - target: darwin-arm64
             os: macos-latest
-            binary_path: packages/compiler/target/release/mate
+            binary_path: packages/compiler/target/release/matec
             tree_sitter_binary_path: packages/tree-sitter-mate/target/release/tree-sitter-mate
           - target: linux-x64-gnu
             os: ubuntu-latest
-            binary_path: packages/compiler/target/release/mate
+            binary_path: packages/compiler/target/release/matec
             tree_sitter_binary_path: packages/tree-sitter-mate/target/release/tree-sitter-mate
           - target: win32-x64-msvc
             os: windows-latest
-            binary_path: packages/compiler/target/release/mate.exe
+            binary_path: packages/compiler/target/release/matec.exe
             tree_sitter_binary_path: packages/tree-sitter-mate/target/release/tree-sitter-mate.exe
     runs-on: ${{ matrix.os }}
 
@@ -50,7 +50,7 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Build Rust CLI binary
-        run: cargo build --release --bin mate
+        run: cargo build --release --bin matec
         working-directory: packages/compiler
 
       - name: Build tree-sitter-mate Rust CLI binary
@@ -159,9 +159,9 @@ jobs:
 
       - name: Package target files
         run: |
-          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/mate .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/mate .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/mate.exe .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/matec .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/matec .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/matec.exe .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
 
       - name: Package tree-sitter target files
         run: |

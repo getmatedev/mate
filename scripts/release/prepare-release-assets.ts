@@ -33,7 +33,7 @@ const checksums: string[] = [];
 
 for (const target of targets) {
   const ext = target.startsWith('win32-') ? 'zip' : 'tar.gz';
-  const fileName = `mate-v${version}-${target}.${ext}`;
+  const fileName = `matec-v${version}-${target}.${ext}`;
   const outputPath = path.join(publishRoot, fileName);
 
   if (ext === 'tar.gz') {

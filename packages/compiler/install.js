@@ -18,6 +18,14 @@ export function artifactExtension(target) {
   return target.startsWith('win32-') ? 'zip' : 'tar.gz';
 }
 
+export function nativeBinaryName(platform = process.platform) {
+  return platform === 'win32' ? 'matec.exe' : 'matec';
+}
+
+export function releaseArtifactName(version, target) {
+  return `matec-v${version}-${target}.${artifactExtension(target)}`;
+}
+
 export function resolveInstallSource({ installSource, hasBundledBinary }) {
   if (installSource === 'bundled') return 'bundled';
   if (installSource === 'remote') return 'remote';
@@ -87,9 +95,9 @@ function parseChecksums(content) {
 
 async function installFromRemote({ packageRoot, target, version, releaseTag, baseUrl }) {
   const ext = artifactExtension(target);
-  const artifactName = `mate-v${version}-${target}.${ext}`;
+  const artifactName = releaseArtifactName(version, target);
   const vendorTargetDir = path.join(packageRoot, 'vendor', target);
-  const binaryName = process.platform === 'win32' ? 'mate.exe' : 'mate';
+  const binaryName = nativeBinaryName();
   const binaryPath = path.join(vendorTargetDir, binaryName);
 
   mkdirSync(vendorTargetDir, { recursive: true });
@@ -156,13 +164,13 @@ export async function installBinary(options) {
   }
 
   const sourceVendorDir = path.join(sourcePackageRoot, 'vendor', target);
-  const sourceBinaryName = process.platform === 'win32' ? 'mate.exe' : 'mate';
+  const sourceBinaryName = nativeBinaryName();
   const sourceBinaryPath = path.join(sourceVendorDir, sourceBinaryName);
 
   const hasBundledBinary = existsSync(sourceBinaryPath);
 
   const vendorTargetDir = path.join(packageRoot, 'vendor', target);
-  const binaryName = process.platform === 'win32' ? 'mate.exe' : 'mate';
+  const binaryName = nativeBinaryName();
   const binaryPath = path.join(vendorTargetDir, binaryName);
 
   if (existsSync(binaryPath)) {

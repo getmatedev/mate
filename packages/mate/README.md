@@ -54,6 +54,8 @@ export default defineConfig({});
 - linux-x64-gnu
 - win32-x64-msvc
 
+The `mate` JS CLI delegates to the native `matec` binary in `vendor/<target>/`.
+
 ## Troubleshooting
 
 ```bash

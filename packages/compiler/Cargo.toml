@@ -22,5 +22,5 @@ path = "src/lib.rs"
 crate-type = ["rlib", "staticlib"]
 
 [[bin]]
-name = "mate"
+name = "matec"
 path = "src/main.rs"
