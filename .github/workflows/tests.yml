@@ -60,12 +60,10 @@ jobs:
 
       - name: Smoke test local Mate CLI entrypoint
         run: |
-          MATE_FORCE_INSTALL=1 MATE_INSTALL_SOURCE=bundled node packages/mate/scripts/install.js
           node packages/mate/bin/mate.js --version
-          rm -rf /tmp/mate-cli-smoke
-          mkdir -p /tmp/mate-cli-smoke
-          node packages/mate/bin/mate.js run packages/tree-sitter-mate/x-counter.mate --out /tmp/mate-cli-smoke/x-counter.js
-          test -f /tmp/mate-cli-smoke/x-counter.js
+          rm -rf mate-cli-smoke-app
+          node packages/mate/bin/mate.js create mate-cli-smoke-app
+          test -f mate-cli-smoke-app/package.json
 
       - name: Run Vite plugin tests
         run: bun run --filter @getmate/vite-plugin test
