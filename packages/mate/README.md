@@ -63,3 +63,18 @@ console.log(version);
 - CI builds binaries per target and combines them with `mate.wasm` and `tree-sitter-mate.wasm`.
 - Assets are published in GitHub Releases as `mate-v<version>-<target>.<ext>` plus `checksums.txt`.
 - `@getmate/mate` is then published to npm using the same version.
+
+## Template Maintenance
+
+- The scaffold template at `templates/default/package.json` must stay aligned with workspace package versions.
+- Update template dependency ranges automatically with:
+
+```bash
+bun run --filter @getmate/mate sync:template-versions
+```
+
+- Verify template version sync (used in CI) with:
+
+```bash
+bun run --filter @getmate/mate check:template-versions
+```
