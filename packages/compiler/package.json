@@ -13,6 +13,7 @@
     "install.js",
     "vendor/**",
     "wasm/mate.js",
+    "wasm/matec.js",
     "wasm/mate.wasm",
     "README.md"
   ],

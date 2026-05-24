@@ -156,6 +156,22 @@ jobs:
           mkdir -p packages/mate/vendor
           cp -R .release-assets/raw/darwin-arm64 packages/mate/vendor/darwin-arm64
 
+      - name: Bundle darwin-arm64 binary in compiler runtime package
+        run: |
+          rm -rf packages/compiler/npm/vendor/darwin-arm64
+          mkdir -p packages/compiler/npm/vendor
+          cp -R .release-assets/raw/darwin-arm64 packages/compiler/npm/vendor/darwin-arm64
+
+      - name: Inject compiler runtime WASM package artifacts
+        run: |
+          if [ -f .release-assets/wasm/packages/compiler/wasm/mate.js ]; then
+            COMPILER_WASM_DIR=.release-assets/wasm/packages/compiler/wasm
+          else
+            COMPILER_WASM_DIR=.release-assets/wasm/compiler/wasm
+          fi
+          cp "$COMPILER_WASM_DIR/mate.js" packages/compiler/npm/wasm/matec.js
+          cp "$COMPILER_WASM_DIR/mate.wasm" packages/compiler/npm/wasm/matec.wasm
+
       - name: Bundle Mate JS/WASM runtime in npm package
         run: |
           if [ -f .release-assets/wasm/packages/compiler/wasm/mate.js ]; then

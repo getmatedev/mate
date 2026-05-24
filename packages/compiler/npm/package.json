@@ -1,0 +1,33 @@
+{
+  "name": "@getmate/compiler",
+  "version": "0.6.0",
+  "description": "Mate compiler runtime distribution (WASM + platform binary installer)",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./install": "./install.js"
+  },
+  "files": [
+    "index.js",
+    "install.js",
+    "vendor/**",
+    "wasm/matec.js",
+    "wasm/matec.wasm",
+    "README.md"
+  ],
+  "author": "Walter Zalazar (https://github.com/wzalazar)",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getmatedev/mate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/getmatedev/mate/issues"
+  },
+  "homepage": "https://github.com/getmatedev/mate#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": false
+  }
+}
