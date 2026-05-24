@@ -7,7 +7,6 @@ const mateDir = path.resolve(__dirname, '..');
 
 const templatePackagePath = path.join(mateDir, 'templates', 'default', 'package.json');
 const matePackagePath = path.join(mateDir, 'package.json');
-const vitePluginPackagePath = path.resolve(mateDir, '..', 'vite-mate-plugin', 'package.json');
 
 function withCaret(version) {
   return version.startsWith('^') ? version : `^${version}`;
@@ -19,25 +18,21 @@ async function readJson(filePath) {
 
 const checkOnly = process.argv.includes('--check');
 
-const [templatePackage, matePackage, vitePluginPackage] = await Promise.all([
+const [templatePackage, matePackage] = await Promise.all([
   readJson(templatePackagePath),
   readJson(matePackagePath),
-  readJson(vitePluginPackagePath),
 ]);
 
 const expectedMate = withCaret(matePackage.version);
-const expectedVitePlugin = withCaret(vitePluginPackage.version);
 
 const currentMate = templatePackage.devDependencies?.['@getmate/mate'];
-const currentVitePlugin = templatePackage.devDependencies?.['@getmate/vite-plugin'];
 
-const hasDiff = currentMate !== expectedMate || currentVitePlugin !== expectedVitePlugin;
+const hasDiff = currentMate !== expectedMate;
 
 if (checkOnly) {
   if (hasDiff) {
     console.error('[mate] Template dependency versions are out of sync.');
     console.error(`  Expected @getmate/mate: ${expectedMate}, found: ${currentMate ?? '<missing>'}`);
-    console.error(`  Expected @getmate/vite-plugin: ${expectedVitePlugin}, found: ${currentVitePlugin ?? '<missing>'}`);
     process.exit(1);
   }
 
@@ -47,7 +42,6 @@ if (checkOnly) {
 
 templatePackage.devDependencies = templatePackage.devDependencies ?? {};
 templatePackage.devDependencies['@getmate/mate'] = expectedMate;
-templatePackage.devDependencies['@getmate/vite-plugin'] = expectedVitePlugin;
 
 await writeFile(templatePackagePath, `${JSON.stringify(templatePackage, null, 2)}\n`, 'utf8');
 console.log('[mate] Updated template dependency versions.');
