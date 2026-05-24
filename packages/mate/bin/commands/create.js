@@ -2,6 +2,7 @@ import path from 'node:path';
 import { existsSync as nodeExistsSync } from 'node:fs';
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import packageJson from '../../package.json' with { type: 'json' };
 
 const APP_NAME_PATTERN = /^[a-z0-9-]+$/;
 
@@ -51,7 +52,7 @@ function resolveTemplatePath() {
 
 function getTemplateVersion(packageVersion) {
   if (!packageVersion) {
-    return '^0.1.9';
+    return packageJson.version.startsWith('^') ? packageJson.version : `^${packageJson.version}`;
   }
 
   return packageVersion.startsWith('^') ? packageVersion : `^${packageVersion}`;
