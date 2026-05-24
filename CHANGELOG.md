@@ -1,3 +1,10 @@
+# [0.5.0](https://github.com/getmatedev/mate/compare/v0.4.0...v0.5.0) (2026-05-24)
+
+
+### Features
+
+* **mate:** sync scaffold template versions in CI ([1f2bc58](https://github.com/getmatedev/mate/commit/1f2bc584edb580449895c06ede3a9e506abab116))
+
 # [0.4.0](https://github.com/getmatedev/mate/compare/v0.3.1...v0.4.0) (2026-05-23)
 
 
