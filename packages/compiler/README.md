@@ -44,8 +44,6 @@ Core commands:
 ```bash
 matec ./component.mate
 matec ./component.mate --out ./component.js
-matec ./component.mate --ast
-matec ./component.mate --captures
 ```
 
 ## API
