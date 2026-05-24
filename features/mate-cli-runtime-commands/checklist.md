@@ -17,7 +17,7 @@
     - Commands run from installed `@getmate/mate` without local wasm builds.
     - `mate --version` works after clean install.
     - CI release checks validate wasm generation command execution and artifact presence.
-- [ ] F2. Define package runtime contract for `@getmate/mate`, `@getmate/compiler`, and `@getmate/tree-sitter-mate`
+- [~] F2. Define package runtime contract for `@getmate/mate`, `@getmate/compiler`, and `@getmate/tree-sitter-mate`
 
 ## Implementation
 - [ ] F3. Add `mate compile <file.mate>` command wiring to compiler runtime
@@ -32,7 +32,8 @@
 - [ ] F9. Add smoke tests for published package behavior (`mate --version`, `compile`, `grammar`, `captures`)
 
 ## Documentation
-- [~] F10. Update `packages/mate/README.md` command docs
+- [x] F10. Update `packages/mate/README.md` command docs
+  - Commits: 0c05ab6
 - [ ] F11. Update release workflow and package contract docs
 
 ## Completion
@@ -43,6 +44,7 @@
 - 2026-05-23 — F0 — n/a — Branch `feature/mate-cli-runtime-commands` created from `main`.
 - 2026-05-24 — F1 — 605501f — Scope and acceptance criteria documented.
 - 2026-05-24 — F7 — d7c44e4 — Added template sync task, CI check, and contract tests.
+- 2026-05-24 — F10 — 0c05ab6 — Documented template sync/check workflow in Mate README.
 
 ## Notes
 - Keep exactly one `[~]` item active while implementing.
