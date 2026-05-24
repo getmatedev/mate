@@ -14,6 +14,24 @@ test('shouldSkipInstall returns true when env flag is set', () => {
   assert.equal(result, true);
 });
 
+test('shouldSkipInstall returns false when force flag is set', () => {
+  const root = '/repo/packages/mate';
+  const expectedWorkspacePath = '/repo/package.json';
+
+  const result = shouldSkipInstall({
+    env: { MATE_FORCE_INSTALL: '1' },
+    root,
+    fileExists(targetPath) {
+      return targetPath === expectedWorkspacePath;
+    },
+    readFile() {
+      return JSON.stringify({ workspaces: ['packages/*'] });
+    },
+  });
+
+  assert.equal(result, false);
+});
+
 test('shouldSkipInstall returns true in workspace context', () => {
   const root = '/repo/packages/mate';
   const expectedWorkspacePath = '/repo/package.json';
