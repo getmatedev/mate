@@ -112,7 +112,7 @@ chokidar.watch('./packages/tree-sitter-mate', {
   await runQueued('grammar');
 });
 
-chokidar.watch('./packages/compiler/src', {
+chokidar.watch('./packages/compiler/dev/src', {
   ignoreInitial: true,
   ignored: (path, stats) => stats?.isFile() && !path.endsWith('.rs'),
 }).on('all', async () => {

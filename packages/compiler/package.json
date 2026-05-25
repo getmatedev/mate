@@ -14,13 +14,13 @@
   ],
   "devDependencies": {},
   "scripts": {
-    "make:install": "make install",
-    "make:cli": "make cli",
-    "make:wasm": "make wasm",
+    "make:install": "make -C dev install",
+    "make:cli": "make -C dev cli",
+    "make:wasm": "make -C dev wasm",
     "build:dist": "bun run scripts/build-dist.ts",
-    "build": "make build && bun run build:dist",
+    "build": "make -C dev build && bun run build:dist",
     "test": "bun run build:dist && node --test test/**/*.test.js",
-    "dev": "bun scripts/watch.js"
+    "dev": "bun dev/scripts/watch.js"
   },
   "repository": {
     "type": "git",

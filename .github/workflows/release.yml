@@ -107,8 +107,8 @@ jobs:
         with:
           name: wasm-assets
           path: |
-            packages/compiler/wasm/mate.js
-            packages/compiler/wasm/mate.wasm
+            packages/compiler/dev/wasm/mate.js
+            packages/compiler/dev/wasm/mate.wasm
             packages/tree-sitter-mate/tree-sitter-mate.wasm
 
   release:
@@ -159,9 +159,9 @@ jobs:
 
       - name: Package target files
         run: |
-          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/matec .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/matec .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/matec.exe .release-assets/wasm/packages/compiler/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/matec .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/matec .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/matec.exe .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
 
       - name: Package tree-sitter target files
         run: |
@@ -188,8 +188,8 @@ jobs:
 
       - name: Inject compiler runtime WASM package artifacts
         run: |
-          if [ -f .release-assets/wasm/packages/compiler/wasm/mate.js ]; then
-            COMPILER_WASM_DIR=.release-assets/wasm/packages/compiler/wasm
+          if [ -f .release-assets/wasm/packages/compiler/dev/wasm/mate.js ]; then
+            COMPILER_WASM_DIR=.release-assets/wasm/packages/compiler/dev/wasm
           else
             COMPILER_WASM_DIR=.release-assets/wasm/compiler/wasm
           fi
@@ -201,8 +201,8 @@ jobs:
 
       - name: Bundle Mate JS/WASM runtime in npm package
         run: |
-          if [ -f .release-assets/wasm/packages/compiler/wasm/mate.js ]; then
-            MATE_WASM_DIR=.release-assets/wasm/packages/compiler/wasm
+          if [ -f .release-assets/wasm/packages/compiler/dev/wasm/mate.js ]; then
+            MATE_WASM_DIR=.release-assets/wasm/packages/compiler/dev/wasm
           else
             MATE_WASM_DIR=.release-assets/wasm/compiler/wasm
           fi
