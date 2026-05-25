@@ -6,6 +6,8 @@
 
 Compiler runtime package for Mate with WASM API and platform binary installer helpers.
 
+Published runtime artifacts are distributed from `dist/`.
+
 ## Installation
 
 ```bash
@@ -29,7 +31,7 @@ During install, the package can provide a platform binary for:
 - `linux-x64-gnu`
 - `win32-x64-msvc`
 
-It supports bundled-first install with remote release fallback through `installBinary`.
+It installs from the bundled package vendor binaries through `installBinary`.
 
 ## Binary Usage
 
@@ -53,5 +55,5 @@ matec ./component.mate --out ./component.js
 
 ## WASM Runtime
 
-- Loader: `wasm/matec.js`
-- Module: `wasm/matec.wasm`
+- Loader: `dist/wasm/matec.js`
+- Module: `dist/wasm/matec.wasm`

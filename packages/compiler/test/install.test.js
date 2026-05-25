@@ -6,7 +6,7 @@ import {
   nativeBinaryName,
   releaseArtifactName,
   resolveInstallSource,
-} from '../install.js';
+} from '../dist/install.js';
 
 test('detectTarget resolves supported targets', () => {
   assert.equal(detectTarget('darwin', 'arm64'), 'darwin-arm64');
@@ -34,14 +34,20 @@ test('releaseArtifactName uses matec release prefix', () => {
 });
 
 test('resolveInstallSource honors explicit source', () => {
-  assert.equal(resolveInstallSource({ installSource: 'bundled', hasBundledBinary: false }), 'bundled');
-  assert.equal(resolveInstallSource({ installSource: 'remote', hasBundledBinary: true }), 'remote');
+  assert.equal(resolveInstallSource({ installSource: 'bundled', hasBundledBinary: true }), 'bundled');
+  assert.throws(
+    () => resolveInstallSource({ installSource: 'remote', hasBundledBinary: true }),
+    /Only bundled install source is supported/
+  );
 });
 
 test('resolveInstallSource defaults to bundled with binary present', () => {
   assert.equal(resolveInstallSource({ installSource: undefined, hasBundledBinary: true }), 'bundled');
 });
 
-test('resolveInstallSource falls back to remote without bundled binary', () => {
-  assert.equal(resolveInstallSource({ installSource: undefined, hasBundledBinary: false }), 'remote');
+test('resolveInstallSource throws without bundled binary', () => {
+  assert.throws(
+    () => resolveInstallSource({ installSource: undefined, hasBundledBinary: false }),
+    /Bundled compiler binary is not available/
+  );
 });
