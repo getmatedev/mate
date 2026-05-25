@@ -60,15 +60,15 @@ mkdirSync(distVendorRoot, { recursive: true });
 
 const runtimeIndexContent = readFileSync(runtimeIndexSource, 'utf8').replace(
   "from '../../package.json'",
-  "from '../package.json'",
+  "from '../../../package.json'",
 ).replace(
   "from '../wasm/matec.js'",
-  "from './artifacts/wasm/matec-runtime.js'",
+  "from './matec-runtime.js'",
 ).replace(
   "./wasm/matec.wasm",
-  "./artifacts/wasm/matec.wasm",
+  "./matec.wasm",
 );
-writeFileSync(path.join(distRoot, 'index.js'), runtimeIndexContent, 'utf8');
+writeFileSync(path.join(distWasmRoot, 'index.js'), runtimeIndexContent, 'utf8');
 cpSync(wasmRuntimeSource, path.join(distWasmRoot, 'matec-runtime.js'));
 cpSync(wasmModuleSource, path.join(distWasmRoot, 'matec.wasm'));
 

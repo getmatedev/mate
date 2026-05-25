@@ -29,5 +29,6 @@ const js = compile('<h1>Hello</h1>', 'hello-world');
 
 ## WASM Runtime
 
+- Entry: `dist/artifacts/wasm/index.js`
 - Loader: `dist/artifacts/wasm/matec-runtime.js`
 - Module: `dist/artifacts/wasm/matec.wasm`
