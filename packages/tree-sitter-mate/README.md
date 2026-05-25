@@ -4,7 +4,7 @@
 
 # @getmate/tree-sitter-mate
 
-Tree-sitter grammar package for Mate language tooling.
+Runtime-only Mate tree-sitter distribution with WASM and loader helpers.
 
 ## Installation
 
@@ -12,18 +12,29 @@ Tree-sitter grammar package for Mate language tooling.
 bun add @getmate/tree-sitter-mate
 ```
 
-## What This Package Provides
+## Usage
 
-- Mate grammar source (`grammar.js`)
-- Node binding entrypoint (`bindings/node`)
-- Query files (`queries/*`)
-- WASM grammar output (`tree-sitter-mate.wasm`)
+High-level API (ready to consume):
 
-## Basic Usage (Node)
+- `parseMate(code, options?)`
+- `getMateCaptures(code, options?)`
 
 ```js
-const grammar = require('@getmate/tree-sitter-mate');
+import { parseMate } from '@getmate/tree-sitter-mate';
+
+const tree = await parseMate('<div>Hello</div>');
 ```
+
+```js
+import { getMateCaptures } from '@getmate/tree-sitter-mate';
+
+const captures = await getMateCaptures('<div>Hello</div>');
+```
+
+Options:
+
+- `oldTree`: previous `Tree` for incremental parsing.
+- `parseOptions`: forwarded as the third argument to `parser.parse(...)`.
 
 ## CLI
 
@@ -31,14 +42,3 @@ const grammar = require('@getmate/tree-sitter-mate');
 tree-sitter-mate --version
 tree-sitter-mate ./component.mate
 ```
-
-## Scripts
-
-```bash
-bun run --filter @getmate/tree-sitter-mate build
-bun run --filter @getmate/tree-sitter-mate test
-```
-
-## Runtime Distribution
-
-For runtime-only consumers that should avoid native build behavior, use the runtime dist in `packages/tree-sitter-mate/npm` when published.

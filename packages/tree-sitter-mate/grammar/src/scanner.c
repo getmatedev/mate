@@ -1,8 +1,8 @@
 #include "tree_sitter/parser.h"
 
+#include <ctype.h>
 #include <stdio.h>
 #include <wctype.h>
-#include <ctype.h>
 
 enum TokenType {
     AUTOMATIC_SEMICOLON,
@@ -48,20 +48,16 @@ static bool javascript_scan_template_chars(TSLexer *lexer) {
     }
 }
 
-// Implementar isalnum: verifica si un carácter es una letra o un número
 static inline bool isalnum_custom(char c) {
     return iswalpha(c) || (c >= '0' && c <= '9');
 }
 
 typedef enum {
-    REJECT,     // Semicolon is illegal, ie a syntax error occurred
-    NO_NEWLINE, // Unclear if semicolon will be legal, continue
-    ACCEPT,     // Semicolon is legal, assuming a comment was encountered
+    REJECT,
+    NO_NEWLINE,
+    ACCEPT,
 } WhitespaceResult;
 
-/**
- * @param consume If false, only consume enough to check if comment indicates semicolon-legality
- */
 static WhitespaceResult javascript_scan_whitespace_and_comments(TSLexer *lexer, bool *scanned_comment, bool consume) {
     bool saw_block_newline = false;
 
@@ -174,12 +170,10 @@ static bool javascript_scan_automatic_semicolon(TSLexer *lexer, bool comment_con
         case '/':
             return false;
 
-        // Insert a semicolon before decimals literals but not otherwise.
         case '.':
             skip(lexer);
             return iswdigit(lexer->lookahead);
 
-        // Insert a semicolon before `--` and `++`, but not before binary `+` or `-`.
         case '+':
             skip(lexer);
             return lexer->lookahead == '+';
@@ -187,13 +181,10 @@ static bool javascript_scan_automatic_semicolon(TSLexer *lexer, bool comment_con
             skip(lexer);
             return lexer->lookahead == '-';
 
-        // Don't insert a semicolon before `!=`, but do insert one before a unary `!`.
         case '!':
             skip(lexer);
             return lexer->lookahead != '=';
 
-        // Don't insert a semicolon before `in` or `instanceof`, but do insert one
-        // before an identifier.
         case 'i':
             skip(lexer);
 
@@ -219,62 +210,53 @@ static bool javascript_scan_automatic_semicolon(TSLexer *lexer, bool comment_con
             break;
 
         case '<':
-            skip(lexer);  // Move past '<'
+            skip(lexer);
 
-            // Check that the next character is a valid letter (tag name)
             if (iswalpha(lexer->lookahead)) {
-                // Advance while reading the tag name
                 while (isalnum_custom(lexer->lookahead) || lexer->lookahead == '-') {
-                    advance(lexer);  // Advance the lexer while it is a valid tag name
+                    advance(lexer);
                 }
 
-                // Skip any whitespace that might appear before attributes or tag closing
                 while (iswspace(lexer->lookahead)) {
-                    skip(lexer);  // Skip whitespace
+                    skip(lexer);
                 }
 
-                // Skip over HTML attributes
                 while (lexer->lookahead != '>' && lexer->lookahead != '/' && lexer->lookahead != 0) {
-                    // Move past '=' when encountering an attribute
                     if (lexer->lookahead == '=') {
-                        advance(lexer);  // Skip '='
+                        advance(lexer);
 
-                        // Skip the attribute value, which could be inside double quotes
                         if (lexer->lookahead == '"') {
-                            advance(lexer);  // Skip the opening quote
+                            advance(lexer);
 
-                            // Move forward until the closing quote of the attribute
                             while (lexer->lookahead != '"' && lexer->lookahead != 0) {
                                 advance(lexer);
                             }
 
                             if (lexer->lookahead == '"') {
-                                advance(lexer);  // Skip the closing quote
+                                advance(lexer);
                             }
                         }
                     }
 
-                    advance(lexer);  // Continue advancing through attributes
+                    advance(lexer);
                 }
 
-                // Detect if the tag closes with '>'
                 if (lexer->lookahead == '>') {
-                    advance(lexer);  // Advance the lexer to consume '>'
-                    return true;  // Valid HTML tag
+                    advance(lexer);
+                    return true;
                 }
 
-                // Detect if the tag is self-closing '/>'
                 if (lexer->lookahead == '/') {
-                    advance(lexer);  // Skip '/'
+                    advance(lexer);
                     if (lexer->lookahead == '>') {
-                        advance(lexer);  // Advance the lexer to consume '/>'
-                        return true;  // Valid self-closing tag
+                        advance(lexer);
+                        return true;
                     }
                 }
             }
 
-            return false;  // Tag is not valid
-            
+            return false;
+
         default:
             break;
     }
@@ -314,7 +296,7 @@ static bool javascript_scan_ternary_qmark(TSLexer *lexer) {
 
 bool tree_sitter_mate_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
     (void)payload;
-    
+
     if (valid_symbols[TEMPLATE_CHARS]) {
         if (valid_symbols[AUTOMATIC_SEMICOLON]) {
             return false;

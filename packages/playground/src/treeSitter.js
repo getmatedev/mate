@@ -1,5 +1,4 @@
-import { Parser, Language }  from 'web-tree-sitter';
-import treeSitterMateWasm from '@getmate/tree-sitter-mate/tree-sitter-mate.wasm?url';
+import { parseMate } from '@getmate/tree-sitter-mate';
 import Clusterize from 'clusterize.js';
 
 let tree = null;
@@ -25,12 +24,6 @@ export const TreeSitter = async (container) => {
     contentElem: outputContainer,
     scrollElem: outputContainerScroll
   });
-  await Parser.init()
-  const mate = await Language.load(treeSitterMateWasm);
-
-  const parser = new Parser();
-  parser.setLanguage(mate);
-
   async function renderTree() {
     isRendering++;
     const cursor = tree.walk();
@@ -173,8 +166,12 @@ export const TreeSitter = async (container) => {
       const node = tree.rootNode.namedDescendantForPosition({ row: startRow, column: startColumn });
       highlightNodeById(node.id);
     },
-    loadCode(code) {
-      const newTree = parser.parse(code);
+    async loadCode(code) {
+      const newTree = await parseMate(code, { oldTree: tree });
+
+      if (!newTree) {
+        return;
+      }
 
       if (tree) tree.delete();
       tree = newTree;

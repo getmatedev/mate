@@ -8,6 +8,8 @@ src/parser/wasm
 dist
 !packages/website/dist/
 !packages/website/dist/**
+!packages/tree-sitter-mate/dist/
+!packages/tree-sitter-mate/dist/**
 
 # Parser generated files
 *.tmp.*
