@@ -1,4 +1,4 @@
-import { Mate } from '@getmate/mate';
+import { Matec } from '@getmate/mate';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'node:url';
@@ -33,7 +33,7 @@ export default function matePlugin(pluginOptions = {}) {
         };
       }
 
-      const { compile } = await Mate();
+      const { compile } = await Matec();
 
       const filename = id.split('/').pop().replace('.mate', '');
       const sourceWithShadowConfig = applyProjectShadowMode(code, projectShadowMode);

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { getMateCaptures, parseMate } from '../dist/index.js';
+import { getMateCaptures, parseMate } from '../dist/artifacts/wasm/index.js';
 
 test('parseMate returns a syntax tree', async () => {
   const tree = await parseMate('<div>Hello</div>');

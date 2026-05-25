@@ -35,7 +35,7 @@ bun run start
 
 ## Distribution Flow
 
-- Dev sources live here (`packages/tree-sitter-mate/grammar`)
+- Dev sources live here (`packages/tree-sitter-mate/dev`)
 - Runtime package manifest lives at `packages/tree-sitter-mate/package.json`
 - Publishable artifacts are assembled to `packages/tree-sitter-mate/dist`
 
@@ -49,7 +49,7 @@ That command generates grammar artifacts in this dev package, then prepares runt
 
 ## Runtime Contract (Monorepo)
 
-- `@getmate/tree-sitter-mate-dev` (`packages/tree-sitter-mate/grammar`): development-only grammar workspace.
+- `@getmate/tree-sitter-mate-dev` (`packages/tree-sitter-mate/dev`): development-only grammar workspace.
 - `@getmate/tree-sitter-mate` (`packages/tree-sitter-mate/package.json`): runtime package consumed by other workspaces.
 
 Runtime package exports a single high-level parse API:
@@ -59,6 +59,6 @@ Runtime package exports a single high-level parse API:
 
 In practical terms, the flow is:
 
-1. Build grammar in `grammar` (`tree-sitter-mate.wasm` is generated).
+1. Build grammar in `dev` (`tree-sitter-mate.wasm` is generated).
 2. Assemble runtime package files into `../dist/artifacts` (including a locally built CLI binary under `../dist/artifacts/vendor`).
 3. Consumers import `@getmate/tree-sitter-mate` and can use the high-level parser helpers directly.

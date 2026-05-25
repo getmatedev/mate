@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { Mate, version } from '../dist/artifacts/wasm/index.js';
+import { Matec, version } from '../dist/artifacts/wasm/index.js';
 
 test('Mate runtime exposes package version', () => {
   assert.equal(typeof version, 'string');
@@ -9,7 +9,7 @@ test('Mate runtime exposes package version', () => {
 });
 
 test('Mate runtime compiles a simple template', async () => {
-  const runtime = await Mate();
+  const runtime = await Matec();
 
   assert.equal(typeof runtime.compile, 'function');
 

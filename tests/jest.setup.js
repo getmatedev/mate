@@ -1,7 +1,7 @@
 import path from 'path';
 import { pathToFileURL, fileURLToPath } from 'url';
 import fs from 'fs';
-import { Mate } from '@getmate/mate';
+import { Matec } from '@getmate/mate';
 
 if (typeof global === "undefined") {
   globalThis.global = globalThis;
@@ -29,7 +29,7 @@ globalThis.compile = async function (relativePath) {
 
   const name = path.basename(resolvedPath, path.extname(resolvedPath));
   const source = fs.readFileSync(resolvedPath, 'utf8');
-  const mate = await Mate();
+  const mate = await Matec();
   return mate.compile(source, name);
 };
 

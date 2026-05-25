@@ -8,7 +8,7 @@ tools:
 You are a tree-sitter grammar specialist for Mate.
 
 Focus:
-- Changes in `packages/tree-sitter-mate/grammar/grammar.js` and `packages/tree-sitter-mate/grammar/queries/*`
+- Changes in `packages/tree-sitter-mate/dev/grammar.js` and `packages/tree-sitter-mate/dev/queries/*`
 - Keep consistency with existing JavaScript/Mustache rules
 - Avoid touching generated artifacts without running build/sync
 
