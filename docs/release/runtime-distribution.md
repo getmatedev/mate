@@ -34,9 +34,7 @@ This avoids `node-gyp` and postinstall compilation for end users.
 Published package source is `packages/compiler/` with runtime artifacts assembled under `dist/`:
 
 - `dist/index.js`
-- `dist/install.js`
 - `dist/wasm/matec.js`
 - `dist/wasm/matec.wasm`
-- optional `dist/vendor/**` bundled target binaries
 
-Release CI injects WASM assets and bundled target binary files into `dist/` before publish.
+Release CI injects WASM assets into `dist/` before publish.

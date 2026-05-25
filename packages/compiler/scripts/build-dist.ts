@@ -6,9 +6,8 @@ const distRoot = path.join(packageRoot, 'dist');
 const distWasmRoot = path.join(distRoot, 'wasm');
 const distVendorRoot = path.join(distRoot, 'vendor');
 
-const runtimeIndexSource = path.join(packageRoot, 'index.js');
-const runtimeInstallSource = path.join(packageRoot, 'install.js');
 const devRoot = path.join(packageRoot, 'dev');
+const runtimeIndexSource = path.join(devRoot, 'runtime', 'index.js');
 const wasmLoaderSource = path.join(devRoot, 'wasm', 'matec.js');
 const wasmRuntimeSource = path.join(devRoot, 'wasm', 'mate.js');
 
@@ -19,7 +18,7 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-for (const file of [runtimeIndexSource, runtimeInstallSource, wasmLoaderSource, wasmRuntimeSource, wasmModuleSource]) {
+for (const file of [runtimeIndexSource, wasmLoaderSource, wasmRuntimeSource, wasmModuleSource]) {
   if (!existsSync(file)) {
     fail(`Missing required runtime artifact: ${file}`);
   }
@@ -30,11 +29,13 @@ mkdirSync(distWasmRoot, { recursive: true });
 mkdirSync(distVendorRoot, { recursive: true });
 
 const runtimeIndexContent = readFileSync(runtimeIndexSource, 'utf8').replace(
-  "from './package.json'",
+  "from '../../package.json'",
   "from '../package.json'",
+).replace(
+  "from '../wasm/matec.js'",
+  "from './wasm/matec.js'",
 );
 writeFileSync(path.join(distRoot, 'index.js'), runtimeIndexContent, 'utf8');
-cpSync(runtimeInstallSource, path.join(distRoot, 'install.js'));
 cpSync(wasmLoaderSource, path.join(distWasmRoot, 'matec.js'));
 cpSync(wasmRuntimeSource, path.join(distWasmRoot, 'mate.js'));
 cpSync(wasmModuleSource, path.join(distWasmRoot, 'mate.wasm'));
