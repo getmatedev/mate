@@ -13,7 +13,8 @@
   - Commits: 5b773cc
 - [x] F4. Remove legacy `packages/compiler/npm` package surface.
   - Commits: 5b773cc
-- [~] F5. Validate runtime, installer, and consumer compatibility.
+- [x] F5. Validate runtime, installer, and consumer compatibility.
+  - Commits: pending
 
 ## Git Setup
 - [x] F0.1 Ensure branch is `feature/compiler-dist-dev-unification`.
@@ -64,9 +65,9 @@
 - [x] F13. Run compiler tests: `bun run --filter @getmate/compiler test`.
   - Commits: 5b773cc
   - Validation: passed
-- [ ] F14. Run compiler build: `bun run --filter @getmate/compiler build`.
+- [x] F14. Run compiler build: `bun run --filter @getmate/compiler build`.
   - Commits: pending
-  - Validation: pending
+  - Validation: passed (warnings only)
 - [x] F15. Smoke test runtime API and install API (`@getmate/compiler/install`) for target resolution.
   - Commits: 5b773cc
   - Validation: runtime smoke and installer unit tests passed
@@ -75,13 +76,14 @@
   - Validation: `bun run --filter @getmate/mate test` passed
 
 ## Completion
-- [ ] F17. Final checklist close-out with commit traceability and validation evidence.
+- [x] F17. Final checklist close-out with commit traceability and validation evidence.
   - Commits: pending
 
 ## Progress Log
 - 2026-05-25 — F0 baseline — 89d5eaa — Created checklist, feature asset scaffold, and baseline traceability commit.
 - 2026-05-25 — F1-F13/F15 — 5b773cc — Unified compiler runtime to `dist/`, removed `npm/` subpackage, switched installer to bundled-only vendor flow, and added runtime API tests.
 - 2026-05-25 — F16 validation — de8991a — Verified `@getmate/mate` consumer tests after compiler runtime packaging migration.
+- 2026-05-25 — F14/F17 — pending — Fixed rust dependency path to `tree-sitter-mate/grammar` and validated full `@getmate/compiler` build.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.
