@@ -3,7 +3,7 @@ import packageJson from '../../package.json' with { type: 'json' };
 
 export const version = packageJson.version;
 
-const mateWasmUrl = new URL('./wasm/mate.wasm', import.meta.url).toString();
+const mateWasmUrl = new URL('./wasm/matec.wasm', import.meta.url).toString();
 
 export async function Mate() {
   const module = await MateModule({

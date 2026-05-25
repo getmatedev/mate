@@ -4,8 +4,9 @@ import { spawnSync } from 'node:child_process';
 
 const packageRoot = path.resolve(import.meta.dir, '..');
 const distRoot = path.join(packageRoot, 'dist');
-const distWasmRoot = path.join(distRoot, 'wasm');
-const distVendorRoot = path.join(distRoot, 'vendor');
+const artifactsRoot = path.join(distRoot, 'artifacts');
+const distWasmRoot = path.join(artifactsRoot, 'wasm');
+const distVendorRoot = path.join(artifactsRoot, 'vendor');
 
 const devRoot = path.join(packageRoot, 'dev');
 const runtimeIndexSource = path.join(devRoot, 'runtime', 'index.js');
@@ -63,7 +64,10 @@ const runtimeIndexContent = readFileSync(runtimeIndexSource, 'utf8').replace(
   "from '../package.json'",
 ).replace(
   "from '../wasm/matec.js'",
-  "from './wasm/matec.js'",
+  "from './artifacts/wasm/matec.js'",
+).replace(
+  "./wasm/matec.wasm",
+  "./artifacts/wasm/matec.wasm",
 );
 writeFileSync(path.join(distRoot, 'index.js'), runtimeIndexContent, 'utf8');
 

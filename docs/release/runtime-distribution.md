@@ -34,8 +34,8 @@ This avoids `node-gyp` and postinstall compilation for end users.
 Published package source is `packages/compiler/` with runtime artifacts assembled under `dist/`:
 
 - `dist/index.js`
-- `dist/wasm/matec.js`
-- `dist/wasm/matec.wasm`
-- `dist/vendor/<target>/matec(.exe)`
+- `dist/artifacts/wasm/matec.js`
+- `dist/artifacts/wasm/matec.wasm`
+- `dist/artifacts/vendor/<target>/matec(.exe)`
 
 `build:dist` assembles runtime WASM artifacts and a bundled local CLI binary into `dist/`.
