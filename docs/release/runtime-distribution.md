@@ -36,5 +36,6 @@ Published package source is `packages/compiler/` with runtime artifacts assemble
 - `dist/index.js`
 - `dist/wasm/matec.js`
 - `dist/wasm/matec.wasm`
+- `dist/vendor/<target>/matec(.exe)`
 
-Release CI injects WASM assets into `dist/` before publish.
+`build:dist` assembles runtime WASM artifacts and a bundled local CLI binary into `dist/`.
