@@ -10,6 +10,12 @@ Run commands from:
 packages/compiler
 ```
 
+## dist + dev philosophy
+
+- `dist/` is the runtime distribution surface shipped to npm.
+- `src/`, `wasm/`, `scripts/`, and tests are the development surface used to generate and validate `dist/`.
+- `bun run build:dist` assembles runtime files from development artifacts.
+
 ## Build commands
 
 Primary workflow:
@@ -30,6 +36,7 @@ Useful commands:
 bun run make:install
 bun run make:cli
 bun run make:wasm
+bun run build:dist
 ```
 
 Equivalent Make targets:

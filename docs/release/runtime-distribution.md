@@ -31,12 +31,12 @@ This avoids `node-gyp` and postinstall compilation for end users.
 
 ## Compiler runtime strategy (`@getmate/compiler`)
 
-Published package source is `packages/compiler/npm/` and contains runtime-focused files:
+Published package source is `packages/compiler/` with runtime artifacts assembled under `dist/`:
 
-- `index.js`
-- `install.js`
-- `wasm/matec.js`
-- `wasm/matec.wasm`
-- optional `vendor/**` bundled target binaries
+- `dist/index.js`
+- `dist/install.js`
+- `dist/wasm/matec.js`
+- `dist/wasm/matec.wasm`
+- optional `dist/vendor/**` bundled target binaries
 
-Release CI injects WASM assets and bundled target binary files before publish.
+Release CI injects WASM assets and bundled target binary files into `dist/` before publish.

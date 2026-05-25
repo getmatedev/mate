@@ -9,7 +9,6 @@ const TARGETS = [
   'packages/playground/package.json',
   'packages/highlighter/package.json',
   'packages/compiler/package.json',
-  'packages/compiler/npm/package.json',
   'packages/tree-sitter-mate/package.json',
   'packages/tree-sitter-mate/grammar/package.json',
   'tests/package.json',

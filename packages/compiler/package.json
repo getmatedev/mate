@@ -2,19 +2,14 @@
   "name": "@getmate/compiler",
   "version": "0.7.0",
   "description": "Mate compiler runtime and WASM artifacts",
-  "main": "index.js",
+  "main": "./dist/index.js",
   "type": "module",
   "exports": {
-    ".": "./index.js",
-    "./install": "./install.js"
+    ".": "./dist/index.js",
+    "./install": "./dist/install.js"
   },
   "files": [
-    "index.js",
-    "install.js",
-    "vendor/**",
-    "wasm/mate.js",
-    "wasm/matec.js",
-    "wasm/mate.wasm",
+    "dist/**",
     "README.md"
   ],
   "devDependencies": {},
@@ -22,8 +17,9 @@
     "make:install": "make install",
     "make:cli": "make cli",
     "make:wasm": "make wasm",
-    "build": "make build",
-    "test": "node --test test/**/*.test.js",
+    "build:dist": "bun run scripts/build-dist.ts",
+    "build": "make build && bun run build:dist",
+    "test": "bun run build:dist && node --test test/**/*.test.js",
     "dev": "bun scripts/watch.js"
   },
   "repository": {
