@@ -1,3 +1,4 @@
 /target
-wasm/mate.js
-wasm/mate.wasm
+/dev/target
+dev/wasm/mate.js
+dev/wasm/mate.wasm
