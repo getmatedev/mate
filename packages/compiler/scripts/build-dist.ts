@@ -8,10 +8,11 @@ const distVendorRoot = path.join(distRoot, 'vendor');
 
 const runtimeIndexSource = path.join(packageRoot, 'index.js');
 const runtimeInstallSource = path.join(packageRoot, 'install.js');
-const wasmLoaderSource = path.join(packageRoot, 'wasm', 'matec.js');
-const wasmRuntimeSource = path.join(packageRoot, 'wasm', 'mate.js');
+const devRoot = path.join(packageRoot, 'dev');
+const wasmLoaderSource = path.join(devRoot, 'wasm', 'matec.js');
+const wasmRuntimeSource = path.join(devRoot, 'wasm', 'mate.js');
 
-const wasmModuleSource = path.join(packageRoot, 'wasm', 'mate.wasm');
+const wasmModuleSource = path.join(devRoot, 'wasm', 'mate.wasm');
 
 function fail(message: string): never {
   console.error(`[compiler build] ${message}`);

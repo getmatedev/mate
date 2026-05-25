@@ -13,7 +13,8 @@ packages/compiler
 ## dist + dev philosophy
 
 - `dist/` is the runtime distribution surface shipped to npm.
-- `src/`, `wasm/`, `scripts/`, and tests are the development surface used to generate and validate `dist/`.
+- `dev/` is the explicit internal development marker folder for the package.
+- `dev/src/`, `dev/wasm/`, and `dev/scripts/` are the active compiler development surface used to generate and validate `dist/`.
 - `bun run build:dist` assembles runtime files from development artifacts.
 
 ## Build commands
@@ -27,7 +28,7 @@ bun run build
 This delegates to:
 
 ```bash
-make build
+make -C dev build
 ```
 
 Useful commands:
@@ -39,12 +40,12 @@ bun run make:wasm
 bun run build:dist
 ```
 
-Equivalent Make targets:
+Equivalent Make targets (under `dev/`):
 
-- `make install` → `cargo update`
-- `make cli` → builds release binary and installs local `mate`
-- `make wasm` → builds and emits `wasm/mate.js` + `wasm/mate.wasm`
-- `make build` → runs `make cli` and `make wasm`
+- `make -C dev install` → `cargo update`
+- `make -C dev cli` → builds release binary and installs local `matec`
+- `make -C dev wasm` → builds and emits `dev/wasm/mate.js` + `dev/wasm/mate.wasm`
+- `make -C dev build` → runs `cli` and `wasm`
 
 ## Notes
 

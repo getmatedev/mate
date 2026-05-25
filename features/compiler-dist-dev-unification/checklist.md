@@ -84,6 +84,7 @@
 - 2026-05-25 — F1-F13/F15 — 5b773cc — Unified compiler runtime to `dist/`, removed `npm/` subpackage, switched installer to bundled-only vendor flow, and added runtime API tests.
 - 2026-05-25 — F16 validation — de8991a — Verified `@getmate/mate` consumer tests after compiler runtime packaging migration.
 - 2026-05-25 — F14/F17 — f75777d — Fixed rust dependency path to `tree-sitter-mate/grammar` and validated full `@getmate/compiler` build.
+- 2026-05-25 — F1 alignment — pending — Moved compiler development surface into `packages/compiler/dev` (`Cargo*`, `Makefile`, `src`, `wasm`, watch script) and rewired scripts/workflows.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.

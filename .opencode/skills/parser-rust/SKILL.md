@@ -1,10 +1,10 @@
 ---
 name: parser-rust
-description: Work on the Rust parser under packages/compiler/src
+description: Work on the Rust parser under packages/compiler/dev/src
 ---
 
 ## What I do
-- Change code under `packages/compiler/src/**/*`
+- Change code under `packages/compiler/dev/src/**/*`
 - Follow existing visitor and traversal patterns
 - Prefer `anyhow::Result` and `?` for error propagation
 
