@@ -19,7 +19,7 @@ The npm package bundles `darwin-arm64` by default and uses installer fallback fo
 
 ## Tree-sitter runtime strategy (`@getmate/tree-sitter-mate`)
 
-Published package source is `packages/tree-sitter-mate/npm/` and contains runtime-only files:
+Published package source is `packages/tree-sitter-mate/` and contains runtime-only files under `dist/`:
 
 - `index.js` (WASM loader helpers)
 - `tree-sitter-mate.wasm`

@@ -26,13 +26,13 @@ if (!target) {
 }
 
 const exeName = process.platform === 'win32' ? 'tree-sitter-mate.exe' : 'tree-sitter-mate';
-const exePath = path.join(packageRoot, 'vendor', target, exeName);
+const exePath = path.join(packageRoot, 'artifacts', 'vendor', target, exeName);
 
 try {
   accessSync(exePath, constants.X_OK);
 } catch {
-  console.error('tree-sitter-mate binary is not installed for this platform.');
-  console.error('Reinstall @getmate/tree-sitter-mate and check install logs.');
+  console.error('tree-sitter-mate bundled binary is missing for this platform.');
+  console.error(`Expected: ${exePath}`);
   process.exit(1);
 }
 
