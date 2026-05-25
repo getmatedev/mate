@@ -1,7 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { installBinary } from '@getmate/compiler/install';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const packageRoot = path.resolve(__dirname, '..');
@@ -40,8 +39,6 @@ export function shouldSkipInstall(options = {}) {
 export async function runInstall(options = {}) {
   const {
     root = packageRoot,
-    version = packageJson.version,
-    releaseTag = process.env.MATE_DIST_TAG || `v${packageJson.version}`,
   } = options;
 
   if (shouldSkipInstall({ root })) {
@@ -49,11 +46,7 @@ export async function runInstall(options = {}) {
     return;
   }
 
-  await installBinary({
-    packageRoot: root,
-    version,
-    releaseTag,
-  });
+  console.log('[mate install] Compiler installer API disabled in this release.');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

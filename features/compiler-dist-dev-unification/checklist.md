@@ -25,10 +25,8 @@
 ## Compiler Runtime Contract (`dist + dev`)
 - [x] F1. Define target structure in `packages/compiler`:
   - `dist/index.js`
-  - `dist/install.js`
   - `dist/wasm/matec.js`
   - `dist/wasm/matec.wasm`
-  - `dist/vendor/<target>/matec(.exe)`
   - `dev/` for internal development sources/tooling.
   - Commits: 5b773cc
 - [x] F2. Resolve runtime naming consistency (`matec.js`/`matec.wasm`) and remove legacy ambiguity.
@@ -53,7 +51,7 @@
 ## Docs and Cleanup
 - [x] F9. Update `docs/release/runtime-distribution.md` to document compiler single-package runtime distribution.
   - Commits: 5b773cc
-- [x] F10. Update `packages/compiler/README.md` and `packages/compiler/README.dev.md` to reflect `dist + dev` strategy.
+- [x] F10. Update `packages/compiler/README.md` and `packages/compiler/dev/README.md` to reflect `dist + dev` strategy.
   - Commits: 5b773cc
 - [x] F11. Remove `packages/compiler/npm/` and fix all references to that path.
   - Commits: 5b773cc
@@ -68,9 +66,9 @@
 - [x] F14. Run compiler build: `bun run --filter @getmate/compiler build`.
   - Commits: f75777d
   - Validation: passed (warnings only)
-- [x] F15. Smoke test runtime API and install API (`@getmate/compiler/install`) for target resolution.
+- [x] F15. Smoke test runtime API for compiler distribution.
   - Commits: 5b773cc
-  - Validation: runtime smoke and installer unit tests passed
+  - Validation: runtime smoke tests passed
 - [x] F16. Verify `@getmate/mate` continues consuming `@getmate/compiler` without regression.
   - Commits: de8991a
   - Validation: `bun run --filter @getmate/mate test` passed
