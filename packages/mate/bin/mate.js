@@ -1,26 +1,16 @@
 #!/usr/bin/env node
 import { spawn } from 'node:child_process';
-import { accessSync, constants } from 'node:fs';
+import { accessSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import packageJson from '../package.json' with { type: 'json' };
 import { parseCliArgs } from './cli-router.js';
+import { detectTarget, resolveMatecBinaryPath, hasExecutableAccess } from './runtime-delegate.js';
 import { devCommand } from './commands/dev.js';
 import { buildCommand } from './commands/build.js';
 import { previewCommand } from './commands/preview.js';
 import { viewCommand } from './commands/view.js';
 import { createCommand, setupMateProject } from './commands/create.js';
-
-function detectTarget() {
-  const platform = process.platform;
-  const arch = process.arch;
-
-  if (platform === 'darwin' && arch === 'arm64') return 'darwin-arm64';
-  if (platform === 'linux' && arch === 'x64') return 'linux-x64-gnu';
-  if (platform === 'win32' && arch === 'x64') return 'win32-x64-msvc';
-
-  return null;
-}
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const packageRoot = path.resolve(__dirname, '..');
@@ -109,12 +99,9 @@ if (!target) {
   process.exit(1);
 }
 
-const exeName = process.platform === 'win32' ? 'matec.exe' : 'matec';
-const exePath = path.join(packageRoot, 'vendor', target, exeName);
+const exePath = resolveMatecBinaryPath({ packageRoot });
 
-try {
-  accessSync(exePath, constants.X_OK);
-} catch {
+if (!exePath || !hasExecutableAccess(exePath, accessSync)) {
   console.error('Mate binary is not installed for this platform.');
   console.error('Reinstall @getmate/mate and check install logs.');
   process.exit(1);
