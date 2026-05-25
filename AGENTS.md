@@ -50,7 +50,7 @@ bun run storybook
 - Playground: `packages/playground`
 - Storybook addon: `packages/storybook-playground-addon`
 - Rust compiler sources: `packages/compiler/dev/src`
-- Tree-sitter grammar: `packages/tree-sitter-mate/grammar/grammar.js`, `packages/tree-sitter-mate/grammar/queries`
+- Tree-sitter grammar: `packages/tree-sitter-mate/dev/grammar.js`, `packages/tree-sitter-mate/dev/queries`
 - Tests: `tests/src`, Storybook config in `tests/.storybook`
 
 ## Guardrails

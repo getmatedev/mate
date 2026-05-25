@@ -4,6 +4,9 @@
   "description": "Mate compiler runtime and WASM artifacts",
   "main": "./dist/artifacts/wasm/index.js",
   "type": "module",
+  "bin": {
+    "matec": "./dist/bin/matec.js"
+  },
   "exports": {
     ".": "./dist/artifacts/wasm/index.js"
   },

@@ -3,21 +3,21 @@
   "version": "0.7.0",
   "description": "Mate tree-sitter runtime package (WASM + loader)",
   "type": "module",
-  "main": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "main": "./dist/artifacts/wasm/index.js",
+  "types": "./dist/artifacts/wasm/index.d.ts",
   "bin": {
     "tree-sitter-mate": "./dist/bin/tree-sitter-mate.js"
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./dist/artifacts/wasm/index.d.ts",
+      "default": "./dist/artifacts/wasm/index.js"
     },
-    "./tree-sitter-mate.wasm": "./dist/artifacts/tree-sitter-mate.wasm",
+    "./tree-sitter-mate.wasm": "./dist/artifacts/wasm/tree-sitter-mate.wasm",
     "./queries/*": "./dist/artifacts/queries/*"
   },
   "scripts": {
-    "build:grammar": "bun run --cwd grammar build",
+    "build:grammar": "bun run --cwd dev build",
     "build:dist": "bun run scripts/build-dist.ts",
     "build": "bun run build:grammar && bun run build:dist",
     "test": "bun run build && bun test ./test/runtime-api.test.js"

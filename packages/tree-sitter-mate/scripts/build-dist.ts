@@ -1,17 +1,23 @@
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const packageRoot = path.resolve(import.meta.dir, '..');
-const devRoot = path.join(packageRoot, 'grammar');
+const devRoot = path.join(packageRoot, 'dev');
 const distRoot = path.join(packageRoot, 'dist');
 const artifactsRoot = path.join(distRoot, 'artifacts');
+const artifactsWasmRoot = path.join(artifactsRoot, 'wasm');
+const runtimeIndexLegacySource = path.join(distRoot, 'index.js');
+const runtimeIndexTarget = path.join(artifactsWasmRoot, 'index.js');
+const runtimeTypesLegacySource = path.join(distRoot, 'index.d.ts');
+const runtimeTypesTarget = path.join(artifactsWasmRoot, 'index.d.ts');
 const wasmPath = path.join(devRoot, 'tree-sitter-mate.wasm');
-const distWasmPath = path.join(artifactsRoot, 'tree-sitter-mate.wasm');
+const distWasmPath = path.join(artifactsWasmRoot, 'tree-sitter-mate.wasm');
 const queriesPath = path.join(devRoot, 'queries');
 const distQueriesPath = path.join(artifactsRoot, 'queries');
 const distVendorPath = path.join(artifactsRoot, 'vendor');
 const legacyDistWasmPath = path.join(distRoot, 'tree-sitter-mate.wasm');
+const legacyArtifactsWasmPath = path.join(artifactsRoot, 'tree-sitter-mate.wasm');
 const legacyDistQueriesPath = path.join(distRoot, 'queries');
 const legacyDistVendorPath = path.join(distRoot, 'vendor');
 
@@ -49,17 +55,55 @@ function fail(message: string): never {
   process.exit(1);
 }
 
+function resolveExistingPath(paths: string[], label: string): string {
+  const found = paths.find((candidate) => existsSync(candidate));
+  if (!found) {
+    fail(`${label} not found. Checked: ${paths.join(', ')}`);
+  }
+  return found;
+}
+
 if (!existsSync(wasmPath)) {
-  fail(`Missing wasm output: ${wasmPath}. Run \`bun run --cwd grammar build\` first.`);
+  fail(`Missing wasm output: ${wasmPath}. Run \`bun run --cwd dev build\` first.`);
 }
 
 if (!existsSync(distRoot)) {
   fail(`Runtime dist directory not found: ${distRoot}`);
 }
 
+const runtimeIndexSource = resolveExistingPath(
+  [runtimeIndexLegacySource, runtimeIndexTarget],
+  'Runtime entrypoint',
+);
+const runtimeTypesSource = resolveExistingPath(
+  [runtimeTypesLegacySource, runtimeTypesTarget],
+  'Runtime types entrypoint',
+);
+
 mkdirSync(artifactsRoot, { recursive: true });
+mkdirSync(artifactsWasmRoot, { recursive: true });
+
+const runtimeIndexContent = readFileSync(runtimeIndexSource, 'utf8').replace(
+  "./artifacts/wasm/tree-sitter-mate.wasm",
+  './tree-sitter-mate.wasm',
+).replace(
+  "./artifacts/queries/highlights.scm",
+  '../queries/highlights.scm',
+).replace(
+  "./artifacts/queries/injections.scm",
+  '../queries/injections.scm',
+);
+writeFileSync(runtimeIndexTarget, runtimeIndexContent, 'utf8');
+if (runtimeIndexSource !== runtimeIndexTarget) {
+  rmSync(runtimeIndexSource, { force: true });
+}
+cpSync(runtimeTypesSource, runtimeTypesTarget, { force: true });
+if (runtimeTypesSource !== runtimeTypesTarget) {
+  rmSync(runtimeTypesSource, { force: true });
+}
 
 rmSync(legacyDistWasmPath, { force: true });
+rmSync(legacyArtifactsWasmPath, { force: true });
 rmSync(legacyDistQueriesPath, { recursive: true, force: true });
 rmSync(legacyDistVendorPath, { recursive: true, force: true });
 

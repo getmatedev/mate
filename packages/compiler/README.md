@@ -17,15 +17,42 @@ bun add @getmate/compiler
 ## Usage
 
 ```js
-import { Mate } from '@getmate/compiler';
+import { Matec } from '@getmate/compiler';
 
-const { compile } = await Mate();
+const { compile } = await Matec();
 const js = compile('<h1>Hello</h1>', 'hello-world');
 ```
 
 ## API
 
-- `Mate(): Promise<{ compile(source: string, name: string): string }>`
+- `Matec(): Promise<{ compile(source: string, name: string): string }>`
+
+## CLI
+
+```bash
+matec --help
+```
+
+If the package is installed in your project, run it with Bun:
+
+```bash
+bunx matec --help
+```
+
+Compile a `.mate` file:
+
+```bash
+matec src/app.mate
+```
+
+Write output to a file:
+
+```bash
+matec src/app.mate --out src/app.js
+```
+
+- Binary wrapper: `dist/bin/matec.js`
+- Bundled native binary: `dist/artifacts/vendor/<target>/matec(.exe)`
 
 ## WASM Runtime
 

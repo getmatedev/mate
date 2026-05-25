@@ -5,7 +5,7 @@ export const version = packageJson.version;
 
 const mateWasmUrl = new URL('./wasm/matec.wasm', import.meta.url).toString();
 
-export async function Mate() {
+export async function Matec() {
   const module = await MateModule({
     locateFile(fileName) {
       if (fileName.endsWith('.wasm')) {

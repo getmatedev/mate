@@ -1,5 +1,5 @@
 import * as monaco from 'monaco-editor';
-import { Mate } from '@getmate/mate';
+import { Matec } from '@getmate/mate';
 
 export const updateLayout = (monacoEditor, editor) => {
   const lineHeight = monacoEditor.getOptions().get(monaco.editor.EditorOption.lineHeight);
@@ -11,7 +11,7 @@ export const updateLayout = (monacoEditor, editor) => {
 };
 
 export const compileCode = async (mateCode) => {
-  const { compile } = await Mate();
+  const { compile } = await Matec();
   const componentName = 'custom-component'
   const componentNameTimestamp = `${componentName}-${Date.now()}`;
   const parsedCodeTimestamp = compile(mateCode, componentNameTimestamp);
@@ -36,7 +36,7 @@ export const compileCode = async (mateCode) => {
 }
 
 export const showPreview = async (monacoEditor, doc, sandbox) => {
-  const { compile } = await Mate();
+  const { compile } = await Matec();
   const componentName = `custom-component-${Date.now()}`;
   const code = monacoEditor.getValue();
   const parsedCode = compile(code, componentName);
