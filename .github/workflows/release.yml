@@ -182,9 +182,9 @@ jobs:
 
       - name: Bundle darwin-arm64 binary in compiler runtime package
         run: |
-          rm -rf packages/compiler/dist/vendor/darwin-arm64
-          mkdir -p packages/compiler/dist/vendor
-          cp -R .release-assets/raw/darwin-arm64 packages/compiler/dist/vendor/darwin-arm64
+          rm -rf packages/compiler/dist/artifacts/vendor/darwin-arm64
+          mkdir -p packages/compiler/dist/artifacts/vendor
+          cp -R .release-assets/raw/darwin-arm64 packages/compiler/dist/artifacts/vendor/darwin-arm64
 
       - name: Inject compiler runtime WASM package artifacts
         run: |
@@ -193,11 +193,9 @@ jobs:
           else
             COMPILER_WASM_DIR=.release-assets/wasm/compiler/wasm
           fi
-          mkdir -p packages/compiler/dist/wasm
-          cp "$COMPILER_WASM_DIR/mate.js" packages/compiler/dist/wasm/mate.js
-          cp "$COMPILER_WASM_DIR/mate.js" packages/compiler/dist/wasm/matec.js
-          cp "$COMPILER_WASM_DIR/mate.wasm" packages/compiler/dist/wasm/mate.wasm
-          cp "$COMPILER_WASM_DIR/mate.wasm" packages/compiler/dist/wasm/matec.wasm
+          mkdir -p packages/compiler/dist/artifacts/wasm
+          cp "$COMPILER_WASM_DIR/mate.js" packages/compiler/dist/artifacts/wasm/matec-runtime.js
+          cp "$COMPILER_WASM_DIR/mate.wasm" packages/compiler/dist/artifacts/wasm/matec.wasm
 
       - name: Bundle Mate JS/WASM runtime in npm package
         run: |

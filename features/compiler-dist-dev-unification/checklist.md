@@ -25,8 +25,9 @@
 ## Compiler Runtime Contract (`dist + dev`)
 - [x] F1. Define target structure in `packages/compiler`:
   - `dist/index.js`
-  - `dist/wasm/matec.js`
-  - `dist/wasm/matec.wasm`
+  - `dist/artifacts/wasm/matec.js`
+  - `dist/artifacts/wasm/matec.wasm`
+  - `dist/artifacts/vendor/<target>/matec(.exe)`
   - `dev/` for internal development sources/tooling.
   - Commits: 5b773cc
 - [x] F2. Resolve runtime naming consistency (`matec.js`/`matec.wasm`) and remove legacy ambiguity.
