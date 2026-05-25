@@ -3,18 +3,19 @@
 ![Mate logo](./assets/mate-logo.png)
 
 ## Recommended Execution Order
-- [~] F0. Baseline and branch traceability for this feature.
-- [ ] F1. Define unified `dist + dev` contract for `packages/compiler`.
+- [x] F0. Baseline and branch traceability for this feature.
+  - Commits: 89d5eaa
+- [~] F1. Define unified `dist + dev` contract for `packages/compiler`.
 - [ ] F2. Rewire compiler runtime packaging to publish from package root `dist/`.
 - [ ] F3. Migrate release/version sync paths away from `packages/compiler/npm`.
 - [ ] F4. Remove legacy `packages/compiler/npm` package surface.
 - [ ] F5. Validate runtime, installer, and consumer compatibility.
 
 ## Git Setup
-- [ ] F0.1 Ensure branch is `feature/compiler-dist-dev-unification`.
-  - Commits: pending
-- [ ] F0.2 Commit this checklist baseline with traceability footers.
-  - Commits: pending
+- [x] F0.1 Ensure branch is `feature/compiler-dist-dev-unification`.
+  - Commits: 89d5eaa
+- [x] F0.2 Commit this checklist baseline with traceability footers.
+  - Commits: 89d5eaa
 
 ## Compiler Runtime Contract (`dist + dev`)
 - [ ] F1. Define target structure in `packages/compiler`:
@@ -71,7 +72,7 @@
   - Commits: pending
 
 ## Progress Log
-- 2026-05-25 — F0 baseline — pending — Created checklist and feature asset scaffold.
+- 2026-05-25 — F0 baseline — 89d5eaa — Created checklist, feature asset scaffold, and baseline traceability commit.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.
