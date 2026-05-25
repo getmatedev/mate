@@ -70,9 +70,9 @@
 - [x] F15. Smoke test runtime API and install API (`@getmate/compiler/install`) for target resolution.
   - Commits: 5b773cc
   - Validation: runtime smoke and installer unit tests passed
-- [~] F16. Verify `@getmate/mate` continues consuming `@getmate/compiler` without regression.
-  - Commits: pending
-  - Validation: pending
+- [x] F16. Verify `@getmate/mate` continues consuming `@getmate/compiler` without regression.
+  - Commits: 5b773cc
+  - Validation: `bun run --filter @getmate/mate test` passed
 
 ## Completion
 - [ ] F17. Final checklist close-out with commit traceability and validation evidence.
@@ -81,6 +81,7 @@
 ## Progress Log
 - 2026-05-25 — F0 baseline — 89d5eaa — Created checklist, feature asset scaffold, and baseline traceability commit.
 - 2026-05-25 — F1-F13/F15 — 5b773cc — Unified compiler runtime to `dist/`, removed `npm/` subpackage, switched installer to bundled-only vendor flow, and added runtime API tests.
+- 2026-05-25 — F16 validation — pending — Verified `@getmate/mate` consumer tests after compiler runtime packaging migration.
 
 ## Notes
 - Keep exactly one `[~]` item active while executing.
