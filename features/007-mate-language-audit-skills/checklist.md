@@ -37,6 +37,8 @@
 - [x] F7. Validate skill command flow against local CLI constraints (`mate view` vs `mate preview`)
   - Created: 2026-05-26T20:35:51Z
   - Commits: c65bb25, 51b76b2
+- [~] F13. Enforce project-local Mate CLI usage in auditor skill commands and evidence policy
+  - Created: 2026-05-26T21:12:46Z
 
 ## Documentation
 - [x] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
