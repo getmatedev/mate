@@ -20,3 +20,8 @@ This folder is the source of truth for Mate language behavior.
 - Semantics first: language rules are decided here before implementation changes.
 - Evidence-driven: each rule should reference tests, snapshots, grammar, or compiler behavior.
 - Backward-safe evolution: rule changes must update this spec and the related audit skills.
+
+## Baseline
+
+- Version: `v0.1-draft`
+- Coverage: state, template semantics, auditor severity contract, and known gaps.
