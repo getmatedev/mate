@@ -1,0 +1,45 @@
+# 007-mate-language-audit-skills Checklist
+
+## Git Setup
+- [x] F0. Create feature folder `features/007-mate-language-audit-skills/` and branch `feature/mate-language-audit-skills` before starting implementation
+  - Created: 2026-05-26T20:35:51Z
+- [ ] F0.1 Commit this checklist as baseline with clean subject + footers (`Feature: mate-language-audit-skills`, `Checklist: setup`)
+  - Created: 2026-05-26T20:35:51Z
+
+## Scope
+- [~] F1. Define Mate language spec structure and acceptance criteria for language behavior
+  - Created: 2026-05-26T20:35:51Z
+- [ ] F2. Define feature boundaries and severity contract for `mate-component-auditor`
+  - Created: 2026-05-26T20:35:51Z
+
+## Implementation
+- [ ] F3. Create `mate-language-foundation` skill with rules for state, effects, template, and lifecycle
+  - Created: 2026-05-26T20:35:51Z
+- [ ] F4. Create `mate-spec-governance` skill to manage spec evolution and expected/current/gap decisions
+  - Created: 2026-05-26T20:35:51Z
+- [ ] F5. Create `mate-component-auditor` skill to run setup, AST/captures, compile output, and view checks
+  - Created: 2026-05-26T20:35:51Z
+
+## Verification
+- [ ] F6. Add/adjust tests or fixtures proving documented Mate behavior and known gaps
+  - Created: 2026-05-26T20:35:51Z
+- [ ] F7. Validate skill command flow against local CLI constraints (`mate view` vs `mate preview`)
+  - Created: 2026-05-26T20:35:51Z
+
+## Documentation
+- [ ] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
+  - Created: 2026-05-26T20:35:51Z
+- [ ] F9. Register new skills in repository `AGENTS.md`
+  - Created: 2026-05-26T20:35:51Z
+
+## Completion
+- [ ] F10. Final pass, traceability check, and mark feature complete
+  - Created: 2026-05-26T20:35:51Z
+- [ ] F11. Create GitHub pull request after checklist completion
+  - Created: 2026-05-26T20:35:51Z
+
+## Progress Log
+
+## Notes
+- Keep exactly one item as `[~]` during execution.
+- Do not mark `[x]` without implementation and `Commits:` references.
