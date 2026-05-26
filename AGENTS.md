@@ -74,10 +74,13 @@ bun run storybook
 - Rule: all repository-facing content must be in English.
 - See `@rules/02-language-policy.md`.
 
+## Testing Rules
+- Rule: distinguish pure vs impure functions and prioritize pure units for testability.
+- See `@rules/03-pure-impure-testing.md`.
+
 ## Mate Author
 - See `@.opencode/skills/author.md`.
 
 ## Local Skills
-- `pr-angular`: draft PR titles/bodies using Angular commit convention.
-- `pr-governance`: enforce PR metadata (issue linkage, labels, and validation checklist).
+- `mate-pull-request`: enforce PR metadata (issue linkage, labels, and validation checklist).
 - `mate-make`: command-first workflow to initialize and continue checklist-first feature execution from the active session plan.

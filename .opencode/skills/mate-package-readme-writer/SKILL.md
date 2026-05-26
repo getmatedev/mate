@@ -1,9 +1,11 @@
 ---
-name: npm-package-readme-writer
+name: mate-package-readme-writer
 description: Generate package docs for npm libraries. Use when writing or updating README.md and CONTRIBUTING.md for packages, with runtime-only rules for npm/ dist folders.
+metadata:
+  author: Walter Zalazar
 ---
 
-# Skill: npm-package-readme-writer
+# Skill: mate-package-readme-writer
 
 ## Goal
 
@@ -13,6 +15,7 @@ For standard packages, generate two files:
 
 1. `README.md` (public, npm users)
 2. `CONTRIBUTING.md` (contributors, local development)
+3. `LICENSE` (project license text)
 
 For runtime distribution folders like `npm/`, generate only:
 
@@ -37,9 +40,11 @@ For runtime distribution folders like `npm/`, generate only:
 - Every package root under `packages/*` must include:
   - `README.md`
   - `CONTRIBUTING.md`
-- Any runtime-only publish folder (for example `packages/*/npm/`) must include:
+  - `LICENSE`
+- Any runtime-only publish folder (for example a package `dist/` publish directory) must include:
   - `README.md` only (usage-focused)
   - no `CONTRIBUTING.md` unless explicitly requested
+  - no `LICENSE` unless explicitly requested
 
 ## Logo Requirement
 
@@ -78,8 +83,9 @@ Generate:
 
 - `README.md`
 - `CONTRIBUTING.md` (package roots only)
+- `LICENSE` (package roots only)
 
-For `npm/` runtime folders, generate only:
+For runtime-only publish folders, generate only:
 
 - `README.md`
 

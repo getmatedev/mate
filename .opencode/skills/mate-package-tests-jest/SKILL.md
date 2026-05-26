@@ -1,6 +1,8 @@
 ---
-name: tests-jest
+name: mate-package-tests-jest
 description: Add or update Jest unit tests in tests/src
+metadata:
+  author: Walter Zalazar
 ---
 
 ## What I do

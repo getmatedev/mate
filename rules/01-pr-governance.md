@@ -10,6 +10,5 @@ All pull requests in this repository must follow these requirements:
 3. PR body must include at least:
    - `## Summary`
    - `## Test Plan`
-4. When preparing or editing a PR, run both local skills:
-    - `pr-angular`
-    - `pr-governance`
+4. When preparing or editing a PR, run the local skill:
+    - `mate-pull-request`
