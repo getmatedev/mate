@@ -33,16 +33,18 @@
   - Commits: d0a2272
 - [x] F7. Validate skill command flow against local CLI constraints (`mate view` vs `mate preview`)
   - Created: 2026-05-26T20:35:51Z
-  - Commits: c65bb25
+  - Commits: c65bb25, 51b76b2
 
 ## Documentation
-- [~] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
+- [x] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
   - Created: 2026-05-26T20:35:51Z
-- [ ] F9. Register new skills in repository `AGENTS.md`
+  - Commits: da8c79a
+- [x] F9. Register new skills in repository `AGENTS.md`
   - Created: 2026-05-26T20:35:51Z
+  - Commits: fd27e45
 
 ## Completion
-- [ ] F10. Final pass, traceability check, and mark feature complete
+- [~] F10. Final pass, traceability check, and mark feature complete
   - Created: 2026-05-26T20:35:51Z
 - [ ] F11. Create GitHub pull request after checklist completion
   - Created: 2026-05-26T20:35:51Z
@@ -64,6 +66,9 @@
 - 2026-05-26T20:54:09Z — F5 — 11d15b8 — Recorded F4/F5 completion and transitioned to verification stage
 - 2026-05-26T20:54:09Z — F6 — d0a2272 — Added for-of fixture/test and documented compiler behavior gap
 - 2026-05-26T20:54:09Z — F7 — c65bb25 — Verified command semantics (`mate preview` rejects file input, `mate view` accepts `.mate`)
+- 2026-05-26T20:55:45Z — F7 — 51b76b2 — Aligned F7 commit references to strict traceability
+- 2026-05-26T20:55:45Z — F8 — da8c79a — Tagged initial language spec baseline draft
+- 2026-05-26T20:55:45Z — F9 — fd27e45 — Registered new local skills in AGENTS.md
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
