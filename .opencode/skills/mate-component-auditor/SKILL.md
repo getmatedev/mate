@@ -16,19 +16,27 @@ metadata:
 
 If setup fails, stop with `fail/toolchain`.
 
+## CLI resolution policy (mandatory)
+- Always use the project-local CLI entrypoint, never a global `mate`.
+- From repository root, use:
+  - `node packages/mate/bin/mate.js`
+- Optional helper for commands below:
+  - `LOCAL_MATE="node packages/mate/bin/mate.js"`
+- If command evidence shows a global binary path, audit is invalid and must be rerun.
+
 ## Audit pipeline
 1. AST check
-   - `mate <file>.mate --ast`
+   - `$LOCAL_MATE <file>.mate --ast`
 2. Capture check
-   - `mate <file>.mate --captures`
+   - `$LOCAL_MATE <file>.mate --captures`
 3. Compile output
-   - `mate <file>.mate --out <tmp-output>.js`
+   - `$LOCAL_MATE <file>.mate --out <tmp-output>.js`
 4. Lit contract validation on generated JS
    - must contain `LitElement`
    - must contain `render()`
    - must contain `customElements.define(`
 5. Visual check
-   - `mate view <file>.mate --port <n> --open` (or without `--open` in headless sessions)
+   - `$LOCAL_MATE view <file>.mate --port <n> --open` (or without `--open` in headless sessions)
 
 ## Severity rules
 - `fail/toolchain`
