@@ -64,6 +64,7 @@ metadata:
 - After checklist completion, open a PR from `feature/<feature-slug>` to the repository default base branch.
 - PR title and body must summarize scope, test evidence, and checklist completion.
 - Include the checklist path in the PR body (for traceability).
+- When writing PR bodies/comments through `gh`, use heredoc or `--body-file` (never inline escaped `\\n` sequences).
 - Return the PR URL in the final report.
 
 ## Test Planning Contract
