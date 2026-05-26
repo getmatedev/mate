@@ -33,7 +33,7 @@
   - Commits: d0a2272
 - [x] F7. Validate skill command flow against local CLI constraints (`mate view` vs `mate preview`)
   - Created: 2026-05-26T20:35:51Z
-  - Commits: 11d15b8
+  - Commits: c65bb25
 
 ## Documentation
 - [~] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
@@ -63,7 +63,7 @@
 - 2026-05-26T20:51:05Z — F5 — 28d1229 — Added mate-component-auditor skill with strict audit pipeline
 - 2026-05-26T20:54:09Z — F5 — 11d15b8 — Recorded F4/F5 completion and transitioned to verification stage
 - 2026-05-26T20:54:09Z — F6 — d0a2272 — Added for-of fixture/test and documented compiler behavior gap
-- 2026-05-26T20:54:09Z — F7 — 11d15b8 — Verified command semantics (`mate preview` rejects file input, `mate view` accepts `.mate`)
+- 2026-05-26T20:54:09Z — F7 — c65bb25 — Verified command semantics (`mate preview` rejects file input, `mate view` accepts `.mate`)
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
