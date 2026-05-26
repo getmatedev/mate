@@ -20,13 +20,15 @@
 - [x] F3. Create `mate-language-foundation` skill with rules for state, effects, template, and lifecycle
   - Created: 2026-05-26T20:35:51Z
   - Commits: 24f55af
-- [~] F4. Create `mate-spec-governance` skill to manage spec evolution and expected/current/gap decisions
+- [x] F4. Create `mate-spec-governance` skill to manage spec evolution and expected/current/gap decisions
   - Created: 2026-05-26T20:35:51Z
-- [ ] F5. Create `mate-component-auditor` skill to run setup, AST/captures, compile output, and view checks
+  - Commits: cd9e8bf
+- [x] F5. Create `mate-component-auditor` skill to run setup, AST/captures, compile output, and view checks
   - Created: 2026-05-26T20:35:51Z
+  - Commits: 28d1229
 
 ## Verification
-- [ ] F6. Add/adjust tests or fixtures proving documented Mate behavior and known gaps
+- [~] F6. Add/adjust tests or fixtures proving documented Mate behavior and known gaps
   - Created: 2026-05-26T20:35:51Z
 - [ ] F7. Validate skill command flow against local CLI constraints (`mate view` vs `mate preview`)
   - Created: 2026-05-26T20:35:51Z
@@ -54,6 +56,9 @@
 - 2026-05-26T20:49:19Z — F2 — 12b1e0a — Defined auditor severity contract and linked it in language spec
 - 2026-05-26T20:50:00Z — F2 — 0244fdf — Advanced checklist state and completed scope items
 - 2026-05-26T20:50:00Z — F3 — 24f55af — Added mate-language-foundation skill with language contract and evidence map
+- 2026-05-26T20:51:05Z — F3 — 7e2aae3 — Recorded F3 completion and moved execution to F4
+- 2026-05-26T20:51:05Z — F4 — cd9e8bf — Added mate-spec-governance skill
+- 2026-05-26T20:51:05Z — F5 — 28d1229 — Added mate-component-auditor skill with strict audit pipeline
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
