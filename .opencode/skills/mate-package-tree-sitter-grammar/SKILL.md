@@ -1,6 +1,8 @@
 ---
-name: tree-sitter-grammar
+name: mate-package-tree-sitter-grammar
 description: Edit and validate the Mate tree-sitter grammar
+metadata:
+  author: Walter Zalazar
 ---
 
 ## What I do

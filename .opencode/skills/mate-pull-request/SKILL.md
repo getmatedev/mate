@@ -1,12 +1,12 @@
 ---
-name: pr-governance
+name: mate-pull-request
 description: >
-  Enforce PR governance for this repository (labels and release-safe checks).
+  Enforce PR governance for this repository (labels, release-safe checks, and pre-PR test gate).
   Trigger: When creating or updating a pull request, preparing branch-for-review, or validating PR metadata.
 license: Apache-2.0
 metadata:
   author: Walter Zalazar
-  version: "1.1"
+  version: "1.2"
 ---
 
 ## When to Use
@@ -21,6 +21,20 @@ metadata:
 - Use existing repo labels when `type:*` labels do not exist.
 - Title SHOULD follow Angular style (`feat:`, `fix:`, `chore:`, etc.).
 - If release automation changes are included, mention rollout/verification steps in test plan.
+- Before opening the PR, run the required test precheck commands and report outcomes.
+
+## Pre-PR Test Gate
+
+Run the full test gate before any push/PR update:
+
+1. `bun run test:ci`
+2. `bun run --filter @getmate/tree-sitter-mate test`
+3. `bun run --filter @getmate/highlighter test`
+
+Policy:
+
+- If any command fails, do not push and do not open/update the PR until failures are resolved.
+- In PR `## Test Plan`, include the exact commands executed and their pass/fail status.
 
 ## Label Mapping
 
@@ -64,4 +78,9 @@ gh pr edit <pr-number> --add-label "enhancement"
 
 # Verify labels available
 gh label list
+
+# Required pre-push / pre-PR tests
+bun run test:ci
+bun run --filter @getmate/tree-sitter-mate test
+bun run --filter @getmate/highlighter test
 ```
