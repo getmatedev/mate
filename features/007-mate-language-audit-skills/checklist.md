@@ -6,7 +6,7 @@
   - Commits: 5b1aef1
 - [x] F0.1 Commit this checklist as baseline with clean subject + footers (`Feature: mate-language-audit-skills`, `Checklist: setup`)
   - Created: 2026-05-26T20:35:51Z
-  - Commits: 5b1aef1
+  - Commits: 5b1aef1, 1e7fc80, 82ddbe7
 
 ## Scope
 - [~] F1. Define Mate language spec structure and acceptance criteria for language behavior
@@ -43,6 +43,8 @@
 ## Progress Log
 - 2026-05-26T20:36:32Z — F0 — 5b1aef1 — Feature folder + branch + checklist baseline created
 - 2026-05-26T20:36:32Z — F0.1 — 5b1aef1 — Baseline commit created with required footers
+- 2026-05-26T20:45:54Z — F0.1 — 1e7fc80 — Added baseline traceability details
+- 2026-05-26T20:45:54Z — F0.1 — 82ddbe7 — Fixed checklist traceability formatting
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
