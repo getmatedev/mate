@@ -9,9 +9,10 @@
   - Commits: 5b1aef1, 1e7fc80, 82ddbe7
 
 ## Scope
-- [~] F1. Define Mate language spec structure and acceptance criteria for language behavior
+- [x] F1. Define Mate language spec structure and acceptance criteria for language behavior
   - Created: 2026-05-26T20:35:51Z
-- [ ] F2. Define feature boundaries and severity contract for `mate-component-auditor`
+  - Commits: f791637
+- [~] F2. Define feature boundaries and severity contract for `mate-component-auditor`
   - Created: 2026-05-26T20:35:51Z
 
 ## Implementation
@@ -29,8 +30,9 @@
   - Created: 2026-05-26T20:35:51Z
 
 ## Documentation
-- [ ] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
+- [x] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
   - Created: 2026-05-26T20:35:51Z
+  - Commits: f791637
 - [ ] F9. Register new skills in repository `AGENTS.md`
   - Created: 2026-05-26T20:35:51Z
 
@@ -45,6 +47,8 @@
 - 2026-05-26T20:36:32Z — F0.1 — 5b1aef1 — Baseline commit created with required footers
 - 2026-05-26T20:45:54Z — F0.1 — 1e7fc80 — Added baseline traceability details
 - 2026-05-26T20:45:54Z — F0.1 — 82ddbe7 — Fixed checklist traceability formatting
+- 2026-05-26T20:48:02Z — F1 — f791637 — Defined initial Mate language spec structure and behavior contract
+- 2026-05-26T20:48:02Z — F8 — f791637 — Added language spec docs (README, state, template, known-gaps)
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
