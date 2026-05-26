@@ -11,6 +11,7 @@ This folder is the source of truth for Mate language behavior.
 ## Normative Sections
 
 - `01-state.md` - reactive and non-reactive state rules.
+- `auditor-severity-contract.md` - strict `fail/toolchain`, `fail/component`, and `warning` criteria.
 - `03-template.md` - template syntax and rendering semantics.
 - `known-gaps.md` - expected vs current behavior mismatches.
 
