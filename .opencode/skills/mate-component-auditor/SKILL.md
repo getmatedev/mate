@@ -21,22 +21,22 @@ If setup fails, stop with `fail/toolchain`.
 - From repository root, use:
   - `node packages/mate/bin/mate.js`
 - Optional helper for commands below:
-  - `LOCAL_MATE="node packages/mate/bin/mate.js"`
+  - `MATEL="node packages/mate/bin/mate.js"`
 - If command evidence shows a global binary path, audit is invalid and must be rerun.
 
 ## Audit pipeline
 1. AST check
-   - `$LOCAL_MATE <file>.mate --ast`
+   - `$MATEL <file>.mate --ast`
 2. Capture check
-   - `$LOCAL_MATE <file>.mate --captures`
+   - `$MATEL <file>.mate --captures`
 3. Compile output
-   - `$LOCAL_MATE <file>.mate --out <tmp-output>.js`
+   - `$MATEL <file>.mate --out <tmp-output>.js`
 4. Lit contract validation on generated JS
    - must contain `LitElement`
    - must contain `render()`
    - must contain `customElements.define(`
 5. Visual check
-   - `$LOCAL_MATE view <file>.mate --port <n> --open` (or without `--open` in headless sessions)
+   - `$MATEL view <file>.mate --port <n> --open` (or without `--open` in headless sessions)
 
 ## Severity rules
 - `fail/toolchain`

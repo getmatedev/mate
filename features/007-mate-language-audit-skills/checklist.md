@@ -79,6 +79,7 @@
 - 2026-05-26T20:56:24Z — F10 — edd9ec9 — Completed final traceability sweep and prepared PR creation stage
 - 2026-05-26T21:05:32Z — F12 — d01df1b — Added reusable auditor and governance templates and wired them into skills
 - 2026-05-26T21:13:26Z — F13 — 266fb88 — Enforced project-local Mate CLI command policy in auditor workflow
+- 2026-05-26T21:16:05Z — F13 — <pending> — Switched local CLI helper alias from `LOCAL_MATE` to `MATEL`
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
