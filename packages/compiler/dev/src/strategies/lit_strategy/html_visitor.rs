@@ -55,6 +55,9 @@ impl HtmlVisitor for HtmlASTVisitor {
             "mustache_statement" => {
               self.visit_mustache_statement(child, source_code);
             },
+            "mustache_block_for_of" => {
+              self.visit_mustache_block_for_of(child, source_code);
+            },
             _ => {
               self.html.push_str(self.get_node_text(child, source_code));
             }
@@ -227,6 +230,9 @@ impl HtmlVisitor for HtmlASTVisitor {
           },
           "mustache_block_if" => {
             self.visit_mustache_block_if(child, source_code);
+          },
+          "mustache_block_for_of" => {
+            self.visit_mustache_block_for_of(child, source_code);
           },
           _ => {
             self.html.push_str(self.get_node_text(child, source_code));
@@ -442,6 +448,93 @@ impl HtmlVisitor for HtmlASTVisitor {
     fn visit_mustache_else_if_open_block(&mut self, node: Node, source_code: &str) {
       self.html.push_str(" : ");
     }
+
+    fn visit_mustache_block_for_of(&mut self, node: Node, source_code: &str) {
+      for child in node.children(&mut node.walk()) {
+        match child.kind() {
+          "mustache_block_for_of_start" => {
+            self.visit_mustache_block_for_of_start(child, source_code);
+          },
+          "element" => {
+            self.visit_element(child, source_code);
+          },
+          "mustache_statement" => {
+            self.visit_mustache_statement(child, source_code);
+          },
+          "mustache_block_if" => {
+            self.visit_mustache_block_if(child, source_code);
+          },
+          "mustache_block_for_of" => {
+            self.visit_mustache_block_for_of(child, source_code);
+          },
+          "mustache_block_for_of_end" => {
+            self.visit_mustache_block_for_of_end(child, source_code);
+          },
+          _ => {
+            self.html.push_str(self.get_node_text(child, source_code));
+          }
+        }
+      }
+    }
+
+    fn visit_mustache_block_for_of_start(&mut self, node: Node, source_code: &str) {
+      let mut variable = String::new();
+      let mut iterable_raw = String::new();
+
+      for child in node.children(&mut node.walk()) {
+        match child.kind() {
+          "mustache_javascript_variable" => {
+            if let Some(identifier) = child.child_by_field_name("variable") {
+              variable = self.get_node_text(identifier, source_code).to_string();
+            }
+          },
+          "mustache_javascript_iterable" => {
+            if let Some(identifier) = child.child_by_field_name("iterable") {
+              iterable_raw = self.get_node_text(identifier, source_code).to_string();
+            }
+          },
+          _ => {}
+        }
+      }
+
+      let iterable = if self.reactive_variables.contains(&iterable_raw) {
+        format!("this.{}", iterable_raw)
+      } else {
+        iterable_raw
+      };
+
+      self.html.push_str(&format!("${{{}.map(({}) => html`", iterable, variable));
+    }
+
+    fn visit_mustache_javascript_variable(&mut self, node: Node, source_code: &str) {
+      for child in node.children(&mut node.walk()) {
+        match child.kind() {
+          "identifier" => {
+            self.html.push_str(self.get_node_text(child, source_code));
+          },
+          _ => {
+            self.html.push_str(self.get_node_text(child, source_code));
+          }
+        }
+      }
+    }
+
+    fn visit_mustache_javascript_iterable(&mut self, node: Node, source_code: &str) {
+      for child in node.children(&mut node.walk()) {
+        match child.kind() {
+          "identifier" => {
+            self.visit_identifier(child, source_code);
+          },
+          _ => {
+            self.html.push_str(self.get_node_text(child, source_code));
+          }
+        }
+      }
+    }
+
+    fn visit_mustache_block_for_of_end(&mut self, node: Node, source_code: &str) {
+      self.html.push_str("`)}");
+    }
   }
 
 pub struct HtmlWalker {
@@ -468,6 +561,7 @@ impl HtmlWalker {
       "text" => self.visitor.visit_text(node, source_code),
       "end_tag" => self.visitor.visit_end_tag(node, source_code),
       "mustache_block_if" => self.visitor.visit_mustache_block_if(node, source_code),
+      "mustache_block_for_of" => self.visitor.visit_mustache_block_for_of(node, source_code),
       "mustache_statement" => self.visitor.visit_mustache_statement(node, source_code),
       _ => {
         for i in 0..node.child_count() {
