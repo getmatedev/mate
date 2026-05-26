@@ -37,8 +37,9 @@
 - [x] F7. Validate skill command flow against local CLI constraints (`mate view` vs `mate preview`)
   - Created: 2026-05-26T20:35:51Z
   - Commits: c65bb25, 51b76b2
-- [~] F13. Enforce project-local Mate CLI usage in auditor skill commands and evidence policy
+- [x] F13. Enforce project-local Mate CLI usage in auditor skill commands and evidence policy
   - Created: 2026-05-26T21:12:46Z
+  - Commits: 266fb88
 
 ## Documentation
 - [x] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
@@ -77,6 +78,7 @@
 - 2026-05-26T20:55:45Z — F9 — fd27e45 — Registered new local skills in AGENTS.md
 - 2026-05-26T20:56:24Z — F10 — edd9ec9 — Completed final traceability sweep and prepared PR creation stage
 - 2026-05-26T21:05:32Z — F12 — d01df1b — Added reusable auditor and governance templates and wired them into skills
+- 2026-05-26T21:13:26Z — F13 — 266fb88 — Enforced project-local Mate CLI command policy in auditor workflow
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
