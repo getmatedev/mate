@@ -42,5 +42,8 @@ Use this structure in spec updates:
 - Next:
 ```
 
+Reusable template:
+- `assets/spec-rule-template.md`
+
 ## When to use me
 Use this when defining, revising, or reviewing Mate language semantics or migration guarantees.

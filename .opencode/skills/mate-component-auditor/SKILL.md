@@ -49,6 +49,9 @@ If setup fails, stop with `fail/toolchain`.
 - `Missing`: explicit fixes
 - `Evidence`: command and key output excerpt
 
+Use report template:
+- `assets/audit-report-template.md`
+
 ## References
 - `docs/language/mate-spec/README.md`
 - `docs/language/mate-spec/auditor-severity-contract.md`
