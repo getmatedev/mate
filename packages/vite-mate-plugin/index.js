@@ -8,6 +8,23 @@ export default function matePlugin(pluginOptions = {}) {
   const runtimeVirtualId = 'virtual:mate-runtime';
   const resolvedRuntimeVirtualId = '\0virtual:mate-runtime';
   const runtimeModulePath = fileURLToPath(new URL('./runtime.js', import.meta.url));
+  let mateCompilerPromise = null;
+
+  const getCompiler = async () => {
+    if (!mateCompilerPromise) {
+      mateCompilerPromise = Matec();
+    }
+
+    return mateCompilerPromise;
+  };
+
+  const compileMateModule = async (source, id) => {
+    const { compile } = await getCompiler();
+    const filename = path.basename(id, '.mate');
+    const sourceWithShadowConfig = applyProjectShadowMode(source, projectShadowMode);
+    const output = compile(sourceWithShadowConfig, filename);
+    return rewriteCompiledComponent(output);
+  };
 
   return {
     name: 'vite:mate',
@@ -16,12 +33,17 @@ export default function matePlugin(pluginOptions = {}) {
         return resolvedRuntimeVirtualId;
       }
     },
-    load(id) {
-      if (id !== resolvedRuntimeVirtualId) {
+    async load(id) {
+      if (id === resolvedRuntimeVirtualId) {
+        return `export { defineComponent, registerOrPatch } from ${JSON.stringify(runtimeModulePath)};`;
+      }
+
+      if (!id.endsWith('.mate')) {
         return;
       }
 
-      return `export { defineComponent, registerOrPatch } from ${JSON.stringify(runtimeModulePath)};`;
+      const source = fs.readFileSync(id, 'utf8');
+      return compileMateModule(source, id);
     },
     async transform(code, id) {
       if (!id.endsWith('.mate')) return;
@@ -33,12 +55,7 @@ export default function matePlugin(pluginOptions = {}) {
         };
       }
 
-      const { compile } = await Matec();
-
-      const filename = id.split('/').pop().replace('.mate', '');
-      const sourceWithShadowConfig = applyProjectShadowMode(code, projectShadowMode);
-      const output = compile(sourceWithShadowConfig, filename);
-      const runtimeOutput = rewriteCompiledComponent(output);
+      const runtimeOutput = await compileMateModule(code, id);
 
       return {
         code: runtimeOutput,

@@ -1,4 +1,7 @@
 import path from 'node:path';
+import os from 'node:os';
+import fs from 'node:fs';
+import { resolveMateConfigPath } from './config-path.js';
 
 function parseViewArgs(args) {
   const [inputFile, ...rest] = args;
@@ -28,6 +31,72 @@ function isValidPort(portValue) {
   return Number.isInteger(parsed) && parsed > 0 && parsed <= 65535;
 }
 
+function normalizeTagName(filePath) {
+  const baseName = path.basename(filePath, '.mate');
+  if (baseName.includes('-')) {
+    return baseName;
+  }
+  return `m-${baseName}`;
+}
+
+function findNodeModulesDir(startDir) {
+  let currentDir = path.resolve(startDir);
+
+  while (true) {
+    const candidate = path.join(currentDir, 'node_modules');
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+
+    const parentDir = path.dirname(currentDir);
+    if (parentDir === currentDir) {
+      return null;
+    }
+
+    currentDir = parentDir;
+  }
+}
+
+function createViewSandbox(inputFile) {
+  const resolvedFile = path.resolve(inputFile);
+  const sourceCode = fs.readFileSync(resolvedFile, 'utf8');
+  const tagName = normalizeTagName(resolvedFile);
+  const mateFileName = path.basename(resolvedFile);
+  const sandboxDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mate-view-'));
+
+  const indexHtml = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mate View</title>
+  </head>
+  <body>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
+`;
+
+  const mainJs = `import './${mateFileName}';
+
+const el = document.createElement('${tagName}');
+document.body.innerHTML = '';
+document.body.appendChild(el);
+`;
+
+  fs.writeFileSync(path.join(sandboxDir, 'index.html'), indexHtml, 'utf8');
+  fs.writeFileSync(path.join(sandboxDir, 'main.js'), mainJs, 'utf8');
+  fs.writeFileSync(path.join(sandboxDir, mateFileName), sourceCode, 'utf8');
+
+  const nodeModulesDir = findNodeModulesDir(process.cwd());
+  if (nodeModulesDir) {
+    const sandboxNodeModules = path.join(sandboxDir, 'node_modules');
+    fs.symlinkSync(nodeModulesDir, sandboxNodeModules, 'dir');
+  }
+
+  return sandboxDir;
+}
+
 export function viewCommand(args, options = {}) {
   const {
     spawnProcess,
@@ -55,7 +124,9 @@ export function viewCommand(args, options = {}) {
     return { exitCode: 1, child: null };
   }
 
-  const viteArgs = ['vite', '--config', 'mate.config.mjs'];
+  const configPath = resolveMateConfigPath(options);
+  const sandboxRoot = createViewSandbox(inputFile);
+  const viteArgs = ['vite', sandboxRoot, '--config', configPath];
 
   if (open) {
     viteArgs.push('--open');
