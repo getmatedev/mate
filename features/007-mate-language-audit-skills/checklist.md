@@ -11,15 +11,16 @@
 ## Scope
 - [x] F1. Define Mate language spec structure and acceptance criteria for language behavior
   - Created: 2026-05-26T20:35:51Z
-  - Commits: f791637, 83b9984, 3112899
+  - Commits: f791637, 83b9984, 3112899, 0244fdf
 - [x] F2. Define feature boundaries and severity contract for `mate-component-auditor`
   - Created: 2026-05-26T20:35:51Z
-  - Commits: 12b1e0a
+  - Commits: 12b1e0a, 0244fdf
 
 ## Implementation
-- [~] F3. Create `mate-language-foundation` skill with rules for state, effects, template, and lifecycle
+- [x] F3. Create `mate-language-foundation` skill with rules for state, effects, template, and lifecycle
   - Created: 2026-05-26T20:35:51Z
-- [ ] F4. Create `mate-spec-governance` skill to manage spec evolution and expected/current/gap decisions
+  - Commits: 24f55af
+- [~] F4. Create `mate-spec-governance` skill to manage spec evolution and expected/current/gap decisions
   - Created: 2026-05-26T20:35:51Z
 - [ ] F5. Create `mate-component-auditor` skill to run setup, AST/captures, compile output, and view checks
   - Created: 2026-05-26T20:35:51Z
@@ -51,6 +52,8 @@
 - 2026-05-26T20:49:19Z — F1 — 83b9984 — Updated checklist status and progress for spec baseline
 - 2026-05-26T20:49:19Z — F1 — 3112899 — Adjusted checklist semantics to keep F8 pending for strict traceability
 - 2026-05-26T20:49:19Z — F2 — 12b1e0a — Defined auditor severity contract and linked it in language spec
+- 2026-05-26T20:50:00Z — F2 — 0244fdf — Advanced checklist state and completed scope items
+- 2026-05-26T20:50:00Z — F3 — 24f55af — Added mate-language-foundation skill with language contract and evidence map
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
