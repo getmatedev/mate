@@ -1,23 +1,22 @@
 ---
 name: pr-governance
 description: >
-  Enforce PR governance for this repository (issue linkage, labels, and release-safe checks).
+  Enforce PR governance for this repository (labels and release-safe checks).
   Trigger: When creating or updating a pull request, preparing branch-for-review, or validating PR metadata.
 license: Apache-2.0
 metadata:
   author: Walter Zalazar
-  version: "1.0"
+  version: "1.1"
 ---
 
 ## When to Use
 
 - When opening a PR from this repository
-- When fixing PR validation failures (missing issue or label)
+- When fixing PR validation failures (missing label)
 - When generating PR body/title with Angular convention + required metadata
 
 ## Critical Patterns
 
-- PR body MUST include `Closes #<issue-number>` (or `Fixes` / `Resolves`).
 - PR MUST include exactly one type label.
 - Use existing repo labels when `type:*` labels do not exist.
 - Title SHOULD follow Angular style (`feat:`, `fix:`, `chore:`, etc.).
@@ -40,8 +39,6 @@ metadata:
 ## PR Body Minimum
 
 ```md
-Closes #123
-
 ## Summary
 - ...
 
@@ -54,8 +51,6 @@ Closes #123
 ```bash
 # Create PR
 gh pr create --base main --head <branch> --title "chore(scope): summary" --body "$(cat <<'EOF'
-Closes #123
-
 ## Summary
 - ...
 
