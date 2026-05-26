@@ -26,6 +26,9 @@
 - [x] F5. Create `mate-component-auditor` skill to run setup, AST/captures, compile output, and view checks
   - Created: 2026-05-26T20:35:51Z
   - Commits: 28d1229
+- [x] F12. Add reusable skill assets/templates for governance and auditor reports
+  - Created: 2026-05-26T21:04:43Z
+  - Commits: d01df1b
 
 ## Verification
 - [x] F6. Add/adjust tests or fixtures proving documented Mate behavior and known gaps
@@ -47,7 +50,7 @@
 - [x] F10. Final pass, traceability check, and mark feature complete
   - Created: 2026-05-26T20:35:51Z
   - Commits: edd9ec9
-- [~] F11. Create GitHub pull request after checklist completion
+- [ ] F11. Create GitHub pull request after checklist completion
   - Created: 2026-05-26T20:35:51Z
 
 ## Progress Log
@@ -71,6 +74,7 @@
 - 2026-05-26T20:55:45Z — F8 — da8c79a — Tagged initial language spec baseline draft
 - 2026-05-26T20:55:45Z — F9 — fd27e45 — Registered new local skills in AGENTS.md
 - 2026-05-26T20:56:24Z — F10 — edd9ec9 — Completed final traceability sweep and prepared PR creation stage
+- 2026-05-26T21:05:32Z — F12 — d01df1b — Added reusable auditor and governance templates and wired them into skills
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
