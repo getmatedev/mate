@@ -3,7 +3,7 @@
 ## Git Setup
 - [x] F0. Create feature folder `features/007-mate-language-audit-skills/` and branch `feature/mate-language-audit-skills` before starting implementation
   - Created: 2026-05-26T20:35:51Z
-- Commits: 5b1aef1
+  - Commits: 5b1aef1
 - [x] F0.1 Commit this checklist as baseline with clean subject + footers (`Feature: mate-language-audit-skills`, `Checklist: setup`)
   - Created: 2026-05-26T20:35:51Z
   - Commits: 5b1aef1
