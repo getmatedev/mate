@@ -11,12 +11,13 @@
 ## Scope
 - [x] F1. Define Mate language spec structure and acceptance criteria for language behavior
   - Created: 2026-05-26T20:35:51Z
-  - Commits: f791637
-- [~] F2. Define feature boundaries and severity contract for `mate-component-auditor`
+  - Commits: f791637, 83b9984, 3112899
+- [x] F2. Define feature boundaries and severity contract for `mate-component-auditor`
   - Created: 2026-05-26T20:35:51Z
+  - Commits: 12b1e0a
 
 ## Implementation
-- [ ] F3. Create `mate-language-foundation` skill with rules for state, effects, template, and lifecycle
+- [~] F3. Create `mate-language-foundation` skill with rules for state, effects, template, and lifecycle
   - Created: 2026-05-26T20:35:51Z
 - [ ] F4. Create `mate-spec-governance` skill to manage spec evolution and expected/current/gap decisions
   - Created: 2026-05-26T20:35:51Z
@@ -47,6 +48,9 @@
 - 2026-05-26T20:45:54Z — F0.1 — 1e7fc80 — Added baseline traceability details
 - 2026-05-26T20:45:54Z — F0.1 — 82ddbe7 — Fixed checklist traceability formatting
 - 2026-05-26T20:48:02Z — F1 — f791637 — Defined initial Mate language spec structure and behavior contract
+- 2026-05-26T20:49:19Z — F1 — 83b9984 — Updated checklist status and progress for spec baseline
+- 2026-05-26T20:49:19Z — F1 — 3112899 — Adjusted checklist semantics to keep F8 pending for strict traceability
+- 2026-05-26T20:49:19Z — F2 — 12b1e0a — Defined auditor severity contract and linked it in language spec
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
