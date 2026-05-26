@@ -1,23 +1,25 @@
 ---
-name: feature-checklist-flow
+name: mate-feature-checklist-flow
 description: >
   Execute feature checklists under features/* and enforce progress tracking with git commits.
   Trigger: when implementing a feature checklist or when progress must be linked to commit messages.
 license: MIT
 metadata:
   author: Walter Zalazar
-  version: "1.0"
+  version: "1.1"
 ---
 
 ## When to Use
 
-- Working from `features/<feature>/checklist.md`
+- Working from `features/<index>-<feature>/checklist.md`
 - Delivering features in incremental commits
 - Needing strict traceability from checklist item to commit
 
 ## Critical Patterns
 
-- `features/<feature>/checklist.md` is the source of truth.
+- `features/<index>-<feature>/checklist.md` is the source of truth.
+- Feature folders must use zero-padded index prefix for chronology: `NNN-<feature-slug>` (example: `features/007-parser-recovery`).
+- Never reuse or renumber an existing feature index.
 - Create a dedicated git branch before starting checklist execution.
 - Commit the checklist as the first commit on that branch (`F0` baseline commit).
 - Continue execution automatically until the checklist is fully completed.
@@ -59,7 +61,7 @@ metadata:
 
 ## Pull Request Rule
 
-- After checklist completion, open a PR from `feature/<feature-name>` to the repository default base branch.
+- After checklist completion, open a PR from `feature/<feature-slug>` to the repository default base branch.
 - PR title and body must summarize scope, test evidence, and checklist completion.
 - Include the checklist path in the PR body (for traceability).
 - Return the PR URL in the final report.
@@ -93,6 +95,19 @@ Status semantics:
 - `[~]` in progress
 - `[x]` done
 
+Creation traceability per checklist item:
+
+- Every item must include a `Created:` line directly under the item.
+- Use ISO datetime: `YYYY-MM-DDTHH:mm:ssZ`.
+- If you add new items later, keep their real creation datetime and do not backdate.
+
+Example:
+
+```md
+- [ ] F3. Integrate with existing runtime/compiler paths
+  - Created: 2026-05-26T14:30:00Z
+```
+
 Commit traceability per completed item:
 
 - Every `[x]` item must include commit references.
@@ -101,6 +116,7 @@ Commit traceability per completed item:
 
 ```md
 - [x] F14. Add CLI tests for parsing, routing, and run output behavior.
+  - Created: 2026-05-26T14:30:00Z
   - Commits: e247208, e494fa4, e426d6c
 ```
 
@@ -113,6 +129,21 @@ Commit traceability per completed item:
 - Do not mark an item as done unless its `Commits:` references are present.
 
 If IDs are missing, add `F1..Fn` before starting work and do not renumber later.
+
+## Feature Folder Indexing
+
+- Use `features/NNN-<feature-slug>/` for every new feature checklist.
+- `NNN` is a 3-digit sequential index in ascending order (`001`, `002`, `003`, ...).
+- Determine the next index from the highest existing `features/NNN-*` folder and increment by one.
+- Keep chronology in folder name, not in branch name.
+
+Example:
+
+```text
+features/001-dev-environment/
+features/002-cli-preview/
+features/003-parser-recovery/
+```
 
 ## Commit Message Convention
 
@@ -156,19 +187,21 @@ Baseline commit footers:
 
 ## Execution Workflow
 
-1. Create branch: `feature/<feature-name>` (or `feat/<feature-name>` if repo convention requires it).
-2. Create or update `features/<feature>/checklist.md` with stable IDs and `F0` git setup task.
-3. Commit checklist baseline as first branch commit (`F0`).
-4. Pick next pending item.
-5. Mark it `[~]`.
-6. Plan tests for the item (unit, border, e2e as applicable).
-7. Write failing tests first (red).
-8. Implement minimal required changes.
-9. Run tests until all planned tests pass (green).
-10. Commit with clean subject and include `Feature` + `Checklist` footers.
-11. Mark item `[x]` and append progress log entry.
-12. Verify that newly added tests are executed in CI (or add CI wiring task and implement it).
-13. Repeat until checklist is complete.
+1. Resolve feature folder as `features/<index>-<feature-slug>/` (next available 3-digit index).
+2. Create branch: `feature/<feature-slug>` (or `feat/<feature-slug>` if repo convention requires it).
+3. Create or update `features/<index>-<feature-slug>/checklist.md` with stable IDs and `F0` git setup task.
+4. Add `Created:` datetime for every checklist item, including newly inserted items.
+5. Commit checklist baseline as first branch commit (`F0`).
+6. Pick next pending item.
+7. Mark it `[~]`.
+8. Plan tests for the item (unit, border, e2e as applicable).
+9. Write failing tests first (red).
+10. Implement minimal required changes.
+11. Run tests until all planned tests pass (green).
+12. Commit with clean subject and include `Feature` + `Checklist` footers.
+13. Mark item `[x]` and append progress log entry.
+14. Verify that newly added tests are executed in CI (or add CI wiring task and implement it).
+15. Repeat until checklist is complete.
 
 ## Progress Log Footer
 
@@ -176,14 +209,19 @@ Append this section at the end of checklist files:
 
 ```md
 ## Progress Log
-- YYYY-MM-DD — F1 — <commit-sha> — <result>
+- 2026-05-26T14:31:00Z — F1 — <commit-sha> — <result>
 ```
+
+Chronology rule:
+
+- Keep `Progress Log` in ascending chronological order (oldest first, newest last).
+- Never reorder historical entries.
 
 ## Commands
 
 ```bash
-git checkout -b feature/<feature-name>
-git add features/<feature>/checklist.md
+git checkout -b feature/<feature-slug>
+git add features/<index>-<feature-slug>/checklist.md
 git commit -m "chore(features): initialize checklist baseline" -m "Feature: <feature>" -m "Checklist: setup"
 git status
 git diff

@@ -17,9 +17,10 @@ metadata:
 
 ## Critical Patterns
 
-- Use `features/<feature>/checklist.md` as the single source of truth.
+- Use `features/<index>-<feature>/checklist.md` as the single source of truth.
+- Keep feature folders indexed chronologically as `NNN-<feature-slug>`.
 - If no checklist exists, create one from the session plan before coding.
-- Ensure branch is `feature/<feature-name>` before implementation.
+- Ensure branch is `feature/<feature-slug>` before implementation.
 - Keep exactly one checklist item in progress (`[~]`) at a time.
 - Do not mark `[x]` without implementation + commit reference.
 - Continue automatically item-by-item unless blocked by missing credential, destructive approval, or critical ambiguity.
@@ -27,30 +28,33 @@ metadata:
 ## Execution Workflow
 
 1. Inspect current branch and working tree.
-2. Resolve feature name:
+2. Resolve feature slug:
    - Prefer explicit user name.
    - Otherwise infer from existing `features/*` plan/checklist context.
-3. Ensure branch exists: `feature/<feature-name>`.
-4. Ensure checklist exists at `features/<feature-name>/checklist.md`:
+3. Resolve feature index:
+   - Read existing `features/NNN-*` folders.
+   - Pick next sequential 3-digit index.
+4. Ensure branch exists: `feature/<feature-slug>`.
+5. Ensure checklist exists at `features/<index>-<feature-slug>/checklist.md`:
    - If missing, generate from active plan in session.
    - Include IDs `F0..Fn` and `## Progress Log`.
-5. If baseline not committed, create `F0` baseline commit.
-6. Pick next pending item, mark `[~]`, implement with tests-first when applicable.
-7. Commit with conventional message + footers:
-   - `Feature: <feature-name>`
+6. If baseline not committed, create `F0` baseline commit.
+7. Pick next pending item, mark `[~]`, implement with tests-first when applicable.
+8. Commit with conventional message + footers:
+   - `Feature: <feature-slug>`
    - `Checklist: <ID>`
-8. Mark item `[x]`, append `Commits:` reference, update progress log.
-9. Repeat until checklist completion.
+9. Mark item `[x]`, append `Commits:` reference, update progress log.
+10. Repeat until checklist completion.
 
 ## Commands
 
 ```bash
 git branch --show-current
 git status --short
-git checkout -b feature/<feature-name>
+git checkout -b feature/<feature-slug>
 ```
 
 ## Resources
 
-- **Checklist template**: `../feature-checklist-flow/assets/checklist-template.md`
-- **Workflow baseline**: `../feature-checklist-flow/SKILL.md`
+- **Checklist template**: `../mate-feature-checklist-flow/assets/checklist-template.md`
+- **Workflow baseline**: `../mate-feature-checklist-flow/SKILL.md`
