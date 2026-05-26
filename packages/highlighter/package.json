@@ -3,7 +3,7 @@
   "version": "0.7.0",
   "main": "highlight.js",
   "scripts": {
-    "test": "bun x jest",
+    "test": "bun test",
     "mate": "bun ./src/cli.js",
     "mate:test": "bun ./src/cli.js ./src/test.mate",
     "mate:capture:node": "bun scripts/get-captures-node.js",
