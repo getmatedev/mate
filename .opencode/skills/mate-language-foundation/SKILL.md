@@ -44,3 +44,8 @@ Use this before:
 - changing tree-sitter grammar semantics,
 - altering compiler behavior that affects rendered output,
 - migrating Lit components to Mate.
+
+## Quick validation commands
+- `bun run --filter tests test:unit -- x-counter`
+- `bun run --filter tests test:unit -- if-multiple`
+- `bun run --filter @getmate/mate test`
