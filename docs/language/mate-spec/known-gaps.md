@@ -8,8 +8,10 @@ This document tracks language behavior that is expected by design but not fully 
   - `{#for item of items} ... {/for}` compiles and renders with behavior equivalent to Lit list rendering.
 - Current:
   - Grammar defines `mustache_block_for_of`.
-  - Compiler visitor path appears to handle `mustache_statement` and `mustache_block_if` but does not show explicit `mustache_block_for_of` handling in the reviewed Lit strategy visitor.
-  - No fixture/test coverage found under `tests/src/**/*.mate` for `#for`.
+  - Compiler output for a `#for` fixture currently emits `<li>${item}</li>` directly without list iteration expansion.
+  - Added explicit regression/behavior test coverage for this gap in:
+    - `tests/src/x-for-of-unsupported/x-for-of-unsupported.mate`
+    - `tests/src/x-for-of-unsupported/x-for-of-unsupported.test.js`
 - Impact:
   - Components using `#for` are high risk and should be audited with warnings until full implementation and tests exist.
 - Next:
