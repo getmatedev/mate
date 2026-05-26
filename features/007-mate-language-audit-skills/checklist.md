@@ -39,7 +39,7 @@
   - Commits: c65bb25, 51b76b2
 - [x] F13. Enforce project-local Mate CLI usage in auditor skill commands and evidence policy
   - Created: 2026-05-26T21:12:46Z
-  - Commits: 266fb88, b6e18fe
+  - Commits: 266fb88, b6e18fe, 1da1629
 
 ## Documentation
 - [x] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
@@ -80,7 +80,7 @@
 - 2026-05-26T21:05:32Z — F12 — d01df1b — Added reusable auditor and governance templates and wired them into skills
 - 2026-05-26T21:13:26Z — F13 — 266fb88 — Enforced project-local Mate CLI command policy in auditor workflow
 - 2026-05-26T21:16:05Z — F13 — b6e18fe — Switched local CLI helper alias from `LOCAL_MATE` to `MATEL`
-- 2026-05-26T21:16:57Z — F13 — <pending> — Switched local CLI helper alias to lowercase `matel`
+- 2026-05-26T21:16:57Z — F13 — 1da1629 — Switched local CLI helper alias to lowercase `matel`
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
