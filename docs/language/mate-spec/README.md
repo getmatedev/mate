@@ -1,0 +1,21 @@
+# Mate Language Specification
+
+This folder is the source of truth for Mate language behavior.
+
+## Purpose
+
+- Define how Mate components must be written and interpreted.
+- Separate language semantics from parser/compiler implementation details.
+- Provide a stable contract for Lit-to-Mate migration and auditing.
+
+## Normative Sections
+
+- `01-state.md` - reactive and non-reactive state rules.
+- `03-template.md` - template syntax and rendering semantics.
+- `known-gaps.md` - expected vs current behavior mismatches.
+
+## Principles
+
+- Semantics first: language rules are decided here before implementation changes.
+- Evidence-driven: each rule should reference tests, snapshots, grammar, or compiler behavior.
+- Backward-safe evolution: rule changes must update this spec and the related audit skills.
