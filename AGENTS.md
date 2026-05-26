@@ -84,3 +84,6 @@ bun run storybook
 ## Local Skills
 - `mate-pull-request`: enforce PR metadata (issue linkage, labels, and validation checklist).
 - `mate-make`: command-first workflow to initialize and continue checklist-first feature execution from the active session plan.
+- `mate-language-foundation`: establish Mate language semantics before parser/compiler changes or Lit-to-Mate migrations.
+- `mate-spec-governance`: manage expected/current/gap language decisions with evidence before implementation updates.
+- `mate-component-auditor`: audit Mate components through setup, AST/captures, compile output, and `mate view` validation.
