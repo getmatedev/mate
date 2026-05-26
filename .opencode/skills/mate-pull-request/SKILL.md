@@ -22,6 +22,7 @@ metadata:
 - Title SHOULD follow Angular style (`feat:`, `fix:`, `chore:`, etc.).
 - If release automation changes are included, mention rollout/verification steps in test plan.
 - Before opening the PR, run the required test precheck commands and report outcomes.
+- Never compose PR bodies or comments with inline `"...\n..."` strings; use heredoc/body-file so GitHub renders real newlines.
 
 ## Pre-PR Test Gate
 
@@ -72,6 +73,15 @@ gh pr create --base main --head <branch> --title "chore(scope): summary" --body 
 - [x] ...
 EOF
 )"
+
+# Comment on PR (preserve markdown line breaks)
+gh pr comment <pr-number> --body-file - <<'EOF'
+## Summary
+- ...
+
+## Validation
+- ...
+EOF
 
 # Add label
 gh pr edit <pr-number> --add-label "enhancement"
