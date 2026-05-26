@@ -30,9 +30,8 @@
   - Created: 2026-05-26T20:35:51Z
 
 ## Documentation
-- [x] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
+- [ ] F8. Create language spec docs under `docs/language/mate-spec/` (README, state, template, known-gaps)
   - Created: 2026-05-26T20:35:51Z
-  - Commits: f791637
 - [ ] F9. Register new skills in repository `AGENTS.md`
   - Created: 2026-05-26T20:35:51Z
 
@@ -48,7 +47,6 @@
 - 2026-05-26T20:45:54Z — F0.1 — 1e7fc80 — Added baseline traceability details
 - 2026-05-26T20:45:54Z — F0.1 — 82ddbe7 — Fixed checklist traceability formatting
 - 2026-05-26T20:48:02Z — F1 — f791637 — Defined initial Mate language spec structure and behavior contract
-- 2026-05-26T20:48:02Z — F8 — f791637 — Added language spec docs (README, state, template, known-gaps)
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
