@@ -1,7 +1,7 @@
 ---
 name: mate-feature-checklist-flow
 description: >
-  Execute feature checklists under features/* and enforce progress tracking with git commits.
+  Execute feature checklists under vault/features/* and enforce progress tracking with git commits.
   Trigger: when implementing a feature checklist or when progress must be linked to commit messages.
 license: MIT
 metadata:
@@ -11,14 +11,14 @@ metadata:
 
 ## When to Use
 
-- Working from `features/<index>-<feature>/checklist.md`
+- Working from `vault/features/<index>-<feature>/checklist.md`
 - Delivering features in incremental commits
 - Needing strict traceability from checklist item to commit
 
 ## Critical Patterns
 
-- `features/<index>-<feature>/checklist.md` is the source of truth.
-- Feature folders must use zero-padded index prefix for chronology: `NNN-<feature-slug>` (example: `features/007-parser-recovery`).
+- `vault/features/<index>-<feature>/checklist.md` is the source of truth.
+- Feature folders must use zero-padded index prefix for chronology: `NNN-<feature-slug>` (example: `vault/features/007-parser-recovery`).
 - Never reuse or renumber an existing feature index.
 - Create a dedicated git branch before starting checklist execution.
 - Commit the checklist as the first commit on that branch (`F0` baseline commit).
@@ -133,17 +133,17 @@ If IDs are missing, add `F1..Fn` before starting work and do not renumber later.
 
 ## Feature Folder Indexing
 
-- Use `features/NNN-<feature-slug>/` for every new feature checklist.
+- Use `vault/features/NNN-<feature-slug>/` for every new feature checklist.
 - `NNN` is a 3-digit sequential index in ascending order (`001`, `002`, `003`, ...).
-- Determine the next index from the highest existing `features/NNN-*` folder and increment by one.
+- Determine the next index from the highest existing `vault/features/NNN-*` folder and increment by one.
 - Keep chronology in folder name, not in branch name.
 
 Example:
 
 ```text
-features/001-dev-environment/
-features/002-cli-preview/
-features/003-parser-recovery/
+vault/features/001-dev-environment/
+vault/features/002-cli-preview/
+vault/features/003-parser-recovery/
 ```
 
 ## Commit Message Convention
@@ -188,9 +188,9 @@ Baseline commit footers:
 
 ## Execution Workflow
 
-1. Resolve feature folder as `features/<index>-<feature-slug>/` (next available 3-digit index).
+1. Resolve feature folder as `vault/features/<index>-<feature-slug>/` (next available 3-digit index).
 2. Create branch: `feature/<feature-slug>` (or `feat/<feature-slug>` if repo convention requires it).
-3. Create or update `features/<index>-<feature-slug>/checklist.md` with stable IDs and `F0` git setup task.
+3. Create or update `vault/features/<index>-<feature-slug>/checklist.md` with stable IDs and `F0` git setup task.
 4. Add `Created:` datetime for every checklist item, including newly inserted items.
 5. Commit checklist baseline as first branch commit (`F0`).
 6. Pick next pending item.
@@ -222,7 +222,7 @@ Chronology rule:
 
 ```bash
 git checkout -b feature/<feature-slug>
-git add features/<index>-<feature-slug>/checklist.md
+git add vault/features/<index>-<feature-slug>/checklist.md
 git commit -m "chore(features): initialize checklist baseline" -m "Feature: <feature>" -m "Checklist: setup"
 git status
 git diff

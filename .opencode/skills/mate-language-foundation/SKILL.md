@@ -18,10 +18,10 @@ metadata:
 - Templates support expression interpolation and conditional blocks (`if`, `else if`, `else`)
 
 ## Source of truth
-- `docs/language/mate-spec/README.md`
-- `docs/language/mate-spec/01-state.md`
-- `docs/language/mate-spec/03-template.md`
-- `docs/language/mate-spec/known-gaps.md`
+- `vault/docs/language/mate-spec/README.md`
+- `vault/docs/language/mate-spec/01-state.md`
+- `vault/docs/language/mate-spec/03-template.md`
+- `vault/docs/language/mate-spec/known-gaps.md`
 
 ## Decision rules
 - Define or update spec behavior first, then update implementation.

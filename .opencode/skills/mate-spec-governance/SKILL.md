@@ -11,7 +11,7 @@ metadata:
 - Keep parser/compiler work aligned with approved language contracts
 
 ## Governance workflow
-1. Locate affected rule in `docs/language/mate-spec/*`.
+1. Locate affected rule in `vault/docs/language/mate-spec/*`.
 2. Update rule intent (`expected`).
 3. Record observed behavior (`current`) with evidence links.
 4. If mismatch exists, append/update `known-gaps.md`.

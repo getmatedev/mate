@@ -11,7 +11,7 @@ Run a strict compliance review for a feature checklist workflow.
 
 ## What to review
 
-1. Feature folder structure (`features/NNN-<feature-slug>/checklist.md`).
+1. Feature folder structure (`vault/features/NNN-<feature-slug>/checklist.md`).
 2. Checklist status (`[x]` completion and one-item execution semantics).
 3. Traceability (`Created:`, `Commits:`, and `## Progress Log`).
 4. Commit messages (conventional subject + `Feature`/`Checklist` footers).
@@ -27,4 +27,4 @@ Run a strict compliance review for a feature checklist workflow.
 
 ## Example prompt
 
-`Review features/012-some-feature/checklist.md with mate-code-reviewer and report compliance.`
+`Review vault/features/012-some-feature/checklist.md with mate-code-reviewer and report compliance.`

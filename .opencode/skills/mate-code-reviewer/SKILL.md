@@ -12,7 +12,7 @@ metadata:
 
 ## Review Contract
 - Use `.opencode/skills/mate-feature-checklist-flow/SKILL.md` as source of truth.
-- Verify the feature folder format is `features/NNN-<feature-slug>/checklist.md`.
+- Verify the feature folder format is `vault/features/NNN-<feature-slug>/checklist.md`.
 - Verify all checklist items are `[x]` and each has `Created:` and `Commits:` lines.
 - Verify `## Progress Log` exists, is chronological, and references real commit SHAs.
 - Verify commits use conventional subject + footers:
