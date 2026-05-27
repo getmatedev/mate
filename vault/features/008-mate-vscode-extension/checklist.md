@@ -20,7 +20,7 @@
   - Commits: 1d1f32b
 - [x] F4. Align grammar scope strategy with existing Mate highlighter semantics and known language constructs
   - Created: 2026-05-27T00:00:00Z
-  - Commits: pending
+  - Commits: cd8a3e2
 - [~] F5. Add representative `.mate` fixtures/samples for visual validation in VSCode Extension Host
   - Created: 2026-05-27T00:00:00Z
 
@@ -39,7 +39,7 @@
 - 2026-05-27T00:00:00Z - F3 - pending - Set TextMate grammar creation as active item
 - 2026-05-27T00:00:00Z - F3 - 1d1f32b - Added baseline TextMate grammar and linked it in extension manifest
 - 2026-05-27T00:00:00Z - F4 - pending - Set grammar/highlighter alignment step as active item
-- 2026-05-27T00:00:00Z - F4 - pending - Expanded scopes to align with keyword/tag/attribute/string/number/variable/property/operator/comment/punctuation semantics
+- 2026-05-27T00:00:00Z - F4 - cd8a3e2 - Expanded scopes to align with keyword/tag/attribute/string/number/variable/property/operator/comment/punctuation semantics
 - 2026-05-27T00:00:00Z - F5 - pending - Set VSCode visual fixtures as active item
 
 ## Notes
