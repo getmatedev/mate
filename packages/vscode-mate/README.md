@@ -7,6 +7,7 @@ Language support for `.mate` files in VSCode.
 - Language registration for `mate`
 - Editor language configuration (comments, pairs, brackets)
 - TextMate grammar baseline at `grammars/mate.tmLanguage.json`
+- File icon theme contribution for `.mate` files
 - Visual sample file at `samples/showcase.mate`
 
 ## Local Development
@@ -15,6 +16,11 @@ Language support for `.mate` files in VSCode.
 2. Open `packages/vscode-mate` as the active extension project.
 3. Press `F5` to launch an Extension Development Host.
 4. In the new window, open `packages/vscode-mate/samples/showcase.mate`.
+
+## Enable Mate File Icons
+
+1. Open Command Palette and run `Preferences: File Icon Theme`.
+2. Select `Mate Icons`.
 
 ## Packaging Notes
 

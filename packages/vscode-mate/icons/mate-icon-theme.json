@@ -1,0 +1,13 @@
+{
+  "iconDefinitions": {
+    "_file_mate": {
+      "iconPath": "./mate-file.svg"
+    }
+  },
+  "fileExtensions": {
+    "mate": "_file_mate"
+  },
+  "languageIds": {
+    "mate": "_file_mate"
+  }
+}
