@@ -1,0 +1,32 @@
+# 008-mate-vscode-extension Checklist
+
+## Git Setup
+- [~] F0. Create feature folder `vault/features/008-mate-vscode-extension/` and branch `feature/mate-vscode-extension` before starting implementation
+  - Created: 2026-05-27T00:00:00Z
+- [ ] F0.1 Commit this checklist as baseline with clean subject + footers (`Feature: mate-vscode-extension`, `Checklist: setup`)
+  - Created: 2026-05-27T00:00:00Z
+
+## Implementation
+- [ ] F1. Scaffold VSCode extension package (proposed: `packages/vscode-mate/`) with minimal manifest and activation entry
+  - Created: 2026-05-27T00:00:00Z
+- [ ] F2. Register Mate language metadata and editor behavior via `language-configuration.json`
+  - Created: 2026-05-27T00:00:00Z
+- [ ] F3. Add TextMate grammar file `grammars/mate.tmLanguage.json` with baseline token scopes
+  - Created: 2026-05-27T00:00:00Z
+- [ ] F4. Align grammar scope strategy with existing Mate highlighter semantics and known language constructs
+  - Created: 2026-05-27T00:00:00Z
+- [ ] F5. Add representative `.mate` fixtures/samples for visual validation in VSCode Extension Host
+  - Created: 2026-05-27T00:00:00Z
+
+## Documentation & Verification
+- [ ] F6. Document local run/debug workflow and packaging notes for the VSCode extension
+  - Created: 2026-05-27T00:00:00Z
+- [ ] F7. Verify checklist traceability and finalize feature readiness for PR governance
+  - Created: 2026-05-27T00:00:00Z
+
+## Progress Log
+- 2026-05-27T00:00:00Z - F0 - pending - Initialized checklist and set execution in progress
+
+## Notes
+- Keep exactly one item as `[~]` during execution.
+- Do not mark `[x]` without implementation and `Commits:` references.
