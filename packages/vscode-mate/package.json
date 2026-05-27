@@ -1,0 +1,31 @@
+{
+  "name": "@getmate/vscode-mate",
+  "displayName": "Mate Language",
+  "description": "VSCode language support for Mate",
+  "version": "0.1.0",
+  "publisher": "getmate",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getmatedev/mate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/getmatedev/mate/issues"
+  },
+  "homepage": "https://github.com/getmatedev/mate#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "keywords": [
+    "mate",
+    "syntax",
+    "language"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:mate"
+  ]
+}

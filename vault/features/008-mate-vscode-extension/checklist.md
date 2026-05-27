@@ -9,9 +9,10 @@
   - Commits: dfce357
 
 ## Implementation
-- [~] F1. Scaffold VSCode extension package (proposed: `packages/vscode-mate/`) with minimal manifest and activation entry
+- [x] F1. Scaffold VSCode extension package (proposed: `packages/vscode-mate/`) with minimal manifest and activation entry
   - Created: 2026-05-27T00:00:00Z
-- [ ] F2. Register Mate language metadata and editor behavior via `language-configuration.json`
+  - Commits: pending
+- [~] F2. Register Mate language metadata and editor behavior via `language-configuration.json`
   - Created: 2026-05-27T00:00:00Z
 - [ ] F3. Add TextMate grammar file `grammars/mate.tmLanguage.json` with baseline token scopes
   - Created: 2026-05-27T00:00:00Z
@@ -29,7 +30,8 @@
 ## Progress Log
 - 2026-05-27T00:00:00Z - F0 - dfce357 - Initialized checklist and created feature folder/branch
 - 2026-05-27T00:00:00Z - F0.1 - dfce357 - Baseline checklist commit created with required footers
-- 2026-05-27T00:00:00Z - F1 - pending - Set VSCode extension scaffold as active item
+- 2026-05-27T00:00:00Z - F1 - pending - Added VSCode extension scaffold package and activation entry
+- 2026-05-27T00:00:00Z - F2 - pending - Set language registration step as active item
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
