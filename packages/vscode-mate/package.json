@@ -41,6 +41,13 @@
         ],
         "configuration": "./language-configuration.json"
       }
+    ],
+    "grammars": [
+      {
+        "language": "mate",
+        "scopeName": "source.mate",
+        "path": "./grammars/mate.tmLanguage.json"
+      }
     ]
   }
 }
