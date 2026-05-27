@@ -1,7 +1,7 @@
 # <NNN-Feature Slug> Checklist
 
 ## Git Setup
-- [ ] F0. Create feature folder `features/<index>-<feature-slug>/` and branch `feature/<feature-slug>` before starting implementation
+- [ ] F0. Create feature folder `vault/features/<index>-<feature-slug>/` and branch `feature/<feature-slug>` before starting implementation
   - Created: 2026-05-26T14:30:00Z
 - [ ] F0.1 Commit this checklist as baseline with clean subject + footers (`Feature: <feature>`, `Checklist: setup`)
   - Created: 2026-05-26T14:31:00Z
@@ -43,4 +43,4 @@
 ## Notes
 - For each `[x]` item, add a `Commits:` line under the item.
 - Keep `Progress Log` in ascending chronological order.
-- Keep folder indexing sequential: `features/001-*`, `features/002-*`, `features/003-*`.
+- Keep folder indexing sequential: `vault/features/001-*`, `vault/features/002-*`, `vault/features/003-*`.

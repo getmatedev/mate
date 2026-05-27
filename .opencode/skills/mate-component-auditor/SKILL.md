@@ -61,6 +61,6 @@ Use report template:
 - `assets/audit-report-template.md`
 
 ## References
-- `docs/language/mate-spec/README.md`
-- `docs/language/mate-spec/auditor-severity-contract.md`
-- `docs/language/mate-spec/known-gaps.md`
+- `vault/docs/language/mate-spec/README.md`
+- `vault/docs/language/mate-spec/auditor-severity-contract.md`
+- `vault/docs/language/mate-spec/known-gaps.md`

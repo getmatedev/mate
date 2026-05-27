@@ -87,3 +87,4 @@ bun run storybook
 - `mate-language-foundation`: establish Mate language semantics before parser/compiler changes or Lit-to-Mate migrations.
 - `mate-spec-governance`: manage expected/current/gap language decisions with evidence before implementation updates.
 - `mate-component-auditor`: audit Mate components through setup, AST/captures, compile output, and `mate view` validation.
+- `mate-memory-keeper`: persist and recover project memory from `vault/docs`, `vault/features`, and `vault/memory`.

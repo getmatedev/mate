@@ -17,7 +17,7 @@ metadata:
 
 ## Critical Patterns
 
-- Use `features/<index>-<feature>/checklist.md` as the single source of truth.
+- Use `vault/features/<index>-<feature>/checklist.md` as the single source of truth.
 - Keep feature folders indexed chronologically as `NNN-<feature-slug>`.
 - If no checklist exists, create one from the session plan before coding.
 - Ensure branch is `feature/<feature-slug>` before implementation.
@@ -30,12 +30,12 @@ metadata:
 1. Inspect current branch and working tree.
 2. Resolve feature slug:
    - Prefer explicit user name.
-   - Otherwise infer from existing `features/*` plan/checklist context.
+   - Otherwise infer from existing `vault/features/*` plan/checklist context.
 3. Resolve feature index:
-   - Read existing `features/NNN-*` folders.
+   - Read existing `vault/features/NNN-*` folders.
    - Pick next sequential 3-digit index.
 4. Ensure branch exists: `feature/<feature-slug>`.
-5. Ensure checklist exists at `features/<index>-<feature-slug>/checklist.md`:
+5. Ensure checklist exists at `vault/features/<index>-<feature-slug>/checklist.md`:
    - If missing, generate from active plan in session.
    - Include IDs `F0..Fn` and `## Progress Log`.
 6. If baseline not committed, create `F0` baseline commit.

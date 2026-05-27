@@ -5,13 +5,13 @@ description: Create or continue a checklist-first feature workflow from the acti
 ## Preflight
 
 1. Check current branch and git status.
-2. Detect whether `features/<feature-name>/checklist.md` already exists.
-3. If feature name is not explicit, infer from active session context and existing `features/*` paths.
+2. Detect whether `vault/features/<feature-name>/checklist.md` already exists.
+3. If feature name is not explicit, infer from active session context and existing `vault/features/*` paths.
 
 ## Plan
 
 1. Ensure branch is `feature/<feature-name>`.
-2. Ensure checklist exists at `features/<feature-name>/checklist.md`.
+2. Ensure checklist exists at `vault/features/<feature-name>/checklist.md`.
 3. If checklist is missing, generate it from the active plan discussed in this session.
 4. If F0 baseline commit is missing, create it.
 5. Continue checklist execution with one active item (`[~]`) at a time.

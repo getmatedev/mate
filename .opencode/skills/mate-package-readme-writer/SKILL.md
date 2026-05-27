@@ -91,9 +91,9 @@ For runtime-only publish folders, generate only:
 
 Optionally suggest:
 
-- `docs/architecture.md`
-- `docs/release.md`
-- `docs/examples.md`
+- `vault/docs/architecture.md`
+- `vault/docs/release.md`
+- `vault/docs/examples.md`
 
 ## Suggested README Structure
 
