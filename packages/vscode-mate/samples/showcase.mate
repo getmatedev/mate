@@ -1,0 +1,32 @@
+component CounterCard {
+  state count = 0
+  state step = 1
+
+  effect () => {
+    console.log('counter initialized')
+  }
+
+  function increment() {
+    count = count + step
+  }
+
+  function reset() {
+    count = 0
+  }
+
+  template {
+    <section class="counter-card" data-theme="light">
+      <h1>Mate VSCode Fixture</h1>
+      <p>Total: {count}</p>
+
+      <button on:click={increment}>+</button>
+      <button on:click={reset}>Reset</button>
+
+      {#if count >= 10}
+        <small>Reached {count}</small>
+      {:else}
+        <small>Keep going</small>
+      {/if}
+    </section>
+  }
+}
