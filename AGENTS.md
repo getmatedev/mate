@@ -78,6 +78,10 @@ bun run storybook
 - Rule: distinguish pure vs impure functions and prioritize pure units for testability.
 - See `@rules/03-pure-impure-testing.md`.
 
+## Mate Language Rules
+- Rule: when writing about Mate syntax/semantics, verify against repository language source of truth first.
+- See `@rules/04-mate-language-source-of-truth.md`.
+
 ## Mate Author
 - See `@.opencode/skills/author.md`.
 
