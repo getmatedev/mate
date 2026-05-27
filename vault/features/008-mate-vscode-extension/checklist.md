@@ -31,7 +31,7 @@
   - Commits: 2465984
 - [x] F7. Verify checklist traceability and finalize feature readiness for PR governance
   - Created: 2026-05-27T00:00:00Z
-  - Commits: 9a005d8, 625c586
+  - Commits: 9a005d8, 625c586, c4f0930
 
 ## Progress Log
 - 2026-05-27T00:00:00Z - F0 - dfce357 - Initialized checklist and created feature folder/branch
@@ -51,6 +51,7 @@
 - 2026-05-27T00:00:00Z - F7 - pending - Set final traceability and PR readiness verification as active item
 - 2026-05-27T00:00:00Z - F7 - 9a005d8 - Added repository rule requiring Mate syntax verification against source-of-truth before writing examples
 - 2026-05-27T00:00:00Z - F7 - 625c586 - Fixed extension manifest name to valid VSCode identifier (non-scoped)
+- 2026-05-27T00:00:00Z - F7 - c4f0930 - Relaxed VSCode engine constraint for wider local compatibility
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
