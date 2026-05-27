@@ -1,0 +1,43 @@
+name: Publish VSCode Extension
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish-vscode-extension:
+    name: Publish to VSCode Marketplace
+    if: ${{ vars.ENABLE_VSCODE_MARKETPLACE_PUBLISH == 'true' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js version from .nvmrc
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+
+      - name: Install VSCE
+        run: npm install -g @vscode/vsce
+
+      - name: Publish extension
+        working-directory: packages/vscode-mate
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: vsce publish --pat "$VSCE_PAT"
+
+  publish-disabled:
+    name: Publish disabled notice
+    if: ${{ vars.ENABLE_VSCODE_MARKETPLACE_PUBLISH != 'true' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Marketplace publish is disabled
+        run: |
+          echo "VSCode marketplace publishing is disabled."
+          echo "Set repository variable ENABLE_VSCODE_MARKETPLACE_PUBLISH=true"
+          echo "and secret VSCE_PAT after creating the organization publisher."
