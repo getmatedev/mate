@@ -19,7 +19,19 @@
       "include": "#template-tags"
     },
     {
+      "include": "#properties"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#builtins"
+    },
+    {
       "include": "#operators"
+    },
+    {
+      "include": "#punctuation"
     }
   ],
   "repository": {
@@ -80,7 +92,7 @@
           "match": "\\b(if|else|for|while|switch|case|default|break|continue|return|try|catch|finally|throw)\\b"
         },
         {
-          "name": "storage.type.mate",
+          "name": "keyword.other.mate",
           "match": "\\b(component|template|state|effect|props|export|import|from|as|const|let|var|function|async|await|class|extends|new)\\b"
         },
         {
@@ -94,6 +106,39 @@
         {
           "name": "constant.numeric.mate",
           "match": "\\b(?:0[xX][0-9a-fA-F]+|\\d+(?:\\.\\d+)?)\\b"
+        }
+      ]
+    },
+    "properties": {
+      "patterns": [
+        {
+          "name": "variable.other.property.mate",
+          "match": "\\b[A-Za-z_$][\\w$]*\\b(?=\\s*:)"
+        },
+        {
+          "name": "variable.other.property.mate",
+          "match": "\\.\\s*([A-Za-z_$][\\w$]*)",
+          "captures": {
+            "1": {
+              "name": "variable.other.property.mate"
+            }
+          }
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.readwrite.mate",
+          "match": "\\b[A-Za-z_$][\\w$]*\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.constant.builtin.mate",
+          "match": "\\b(Math|Date|JSON|console|window|document|Array|Object|String|Number|Boolean|Promise|Set|Map)\\b"
         }
       ]
     },
@@ -129,6 +174,14 @@
         {
           "name": "keyword.operator.mate",
           "match": "\\+\\+|--|===|!==|==|!=|<=|>=|=>|&&|\\|\\||[+\\-*/%<>=!?:]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.bracket.mate",
+          "match": "[(){}\\[\\]]"
         }
       ]
     }
