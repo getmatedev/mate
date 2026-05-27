@@ -1,5 +1,5 @@
 {
-  "name": "@getmate/vscode-mate",
+  "name": "vscode-mate",
   "displayName": "Mate Language",
   "description": "VSCode language support for Mate",
   "version": "0.1.0",
