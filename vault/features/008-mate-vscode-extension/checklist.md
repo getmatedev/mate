@@ -21,11 +21,12 @@
 - [x] F4. Align grammar scope strategy with existing Mate highlighter semantics and known language constructs
   - Created: 2026-05-27T00:00:00Z
   - Commits: cd8a3e2
-- [~] F5. Add representative `.mate` fixtures/samples for visual validation in VSCode Extension Host
+- [x] F5. Add representative `.mate` fixtures/samples for visual validation in VSCode Extension Host
   - Created: 2026-05-27T00:00:00Z
+  - Commits: pending
 
 ## Documentation & Verification
-- [ ] F6. Document local run/debug workflow and packaging notes for the VSCode extension
+- [~] F6. Document local run/debug workflow and packaging notes for the VSCode extension
   - Created: 2026-05-27T00:00:00Z
 - [ ] F7. Verify checklist traceability and finalize feature readiness for PR governance
   - Created: 2026-05-27T00:00:00Z
@@ -41,6 +42,8 @@
 - 2026-05-27T00:00:00Z - F4 - pending - Set grammar/highlighter alignment step as active item
 - 2026-05-27T00:00:00Z - F4 - cd8a3e2 - Expanded scopes to align with keyword/tag/attribute/string/number/variable/property/operator/comment/punctuation semantics
 - 2026-05-27T00:00:00Z - F5 - pending - Set VSCode visual fixtures as active item
+- 2026-05-27T00:00:00Z - F5 - pending - Added representative Mate sample file for Extension Host visual checks
+- 2026-05-27T00:00:00Z - F6 - pending - Set extension documentation and local debug flow as active item
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
