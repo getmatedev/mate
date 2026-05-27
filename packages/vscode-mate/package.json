@@ -14,7 +14,7 @@
   },
   "homepage": "https://github.com/getmatedev/mate#readme",
   "engines": {
-    "vscode": "^1.90.0"
+    "vscode": "^1.74.0"
   },
   "categories": [
     "Programming Languages"
