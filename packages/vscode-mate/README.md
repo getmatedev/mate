@@ -25,3 +25,14 @@ If publishing is needed later, install `vsce` and run packaging commands from
 
 Publisher and marketplace metadata can be updated in
 `packages/vscode-mate/package.json`.
+
+## CI Publishing Gate
+
+Marketplace publishing workflow is prepared but disabled by default.
+
+- Workflow: `.github/workflows/publish-vscode-extension.yml`
+- Required repository variable to enable publish: `ENABLE_VSCODE_MARKETPLACE_PUBLISH=true`
+- Required repository secret: `VSCE_PAT`
+
+Keep the gate disabled until the organization publisher is created in the
+Visual Studio Marketplace.
