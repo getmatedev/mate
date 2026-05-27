@@ -1,13 +1,15 @@
 # 008-mate-vscode-extension Checklist
 
 ## Git Setup
-- [~] F0. Create feature folder `vault/features/008-mate-vscode-extension/` and branch `feature/mate-vscode-extension` before starting implementation
+- [x] F0. Create feature folder `vault/features/008-mate-vscode-extension/` and branch `feature/mate-vscode-extension` before starting implementation
   - Created: 2026-05-27T00:00:00Z
-- [ ] F0.1 Commit this checklist as baseline with clean subject + footers (`Feature: mate-vscode-extension`, `Checklist: setup`)
+  - Commits: dfce357
+- [x] F0.1 Commit this checklist as baseline with clean subject + footers (`Feature: mate-vscode-extension`, `Checklist: setup`)
   - Created: 2026-05-27T00:00:00Z
+  - Commits: dfce357
 
 ## Implementation
-- [ ] F1. Scaffold VSCode extension package (proposed: `packages/vscode-mate/`) with minimal manifest and activation entry
+- [~] F1. Scaffold VSCode extension package (proposed: `packages/vscode-mate/`) with minimal manifest and activation entry
   - Created: 2026-05-27T00:00:00Z
 - [ ] F2. Register Mate language metadata and editor behavior via `language-configuration.json`
   - Created: 2026-05-27T00:00:00Z
@@ -25,7 +27,9 @@
   - Created: 2026-05-27T00:00:00Z
 
 ## Progress Log
-- 2026-05-27T00:00:00Z - F0 - pending - Initialized checklist and set execution in progress
+- 2026-05-27T00:00:00Z - F0 - dfce357 - Initialized checklist and created feature folder/branch
+- 2026-05-27T00:00:00Z - F0.1 - dfce357 - Baseline checklist commit created with required footers
+- 2026-05-27T00:00:00Z - F1 - pending - Set VSCode extension scaffold as active item
 
 ## Notes
 - Keep exactly one item as `[~]` during execution.
