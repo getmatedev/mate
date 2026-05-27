@@ -1,6 +1,30 @@
 let count = 0
+let step = 1
+let user = { name: 'Mate Dev', loggedIn: true }
+let items = ['alpha', 'beta', 'gamma']
 
-<div>
-	<h1>{count}</h1>
-	<button onclick={count++}>Click</button>
-</div>
+function increment() {
+  count = count + step
+}
+
+function reset() {
+  count = 0
+}
+
+<section class="counter-card" data-theme="light">
+  <h1>Mate VSCode Fixture</h1>
+  <p>Total: {count}</p>
+
+  <button onclick={() => increment()}>+</button>
+  <button onclick={() => reset()}>Reset</button>
+
+  {#if user.loggedIn}
+    <small>Welcome back, {user.name}</small>
+  {else}
+    <small>Please log in</small>
+  {/if}
+
+  {#for item of items}
+    <div class="item">{item}</div>
+  {/for}
+</section>
