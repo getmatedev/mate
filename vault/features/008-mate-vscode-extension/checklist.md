@@ -14,7 +14,7 @@
   - Commits: 3a8c471
 - [x] F2. Register Mate language metadata and editor behavior via `language-configuration.json`
   - Created: 2026-05-27T00:00:00Z
-  - Commits: pending
+  - Commits: ab353b4
 - [~] F3. Add TextMate grammar file `grammars/mate.tmLanguage.json` with baseline token scopes
   - Created: 2026-05-27T00:00:00Z
 - [ ] F4. Align grammar scope strategy with existing Mate highlighter semantics and known language constructs
@@ -33,7 +33,7 @@
 - 2026-05-27T00:00:00Z - F0.1 - dfce357 - Baseline checklist commit created with required footers
 - 2026-05-27T00:00:00Z - F1 - 3a8c471 - Added VSCode extension scaffold package and activation entry
 - 2026-05-27T00:00:00Z - F2 - pending - Set language registration step as active item
-- 2026-05-27T00:00:00Z - F2 - pending - Registered Mate language metadata and editor configuration
+- 2026-05-27T00:00:00Z - F2 - ab353b4 - Registered Mate language metadata and editor configuration
 - 2026-05-27T00:00:00Z - F3 - pending - Set TextMate grammar creation as active item
 
 ## Notes
