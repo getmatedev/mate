@@ -89,7 +89,7 @@ module.exports = {
 
     mustache_if_open_block: _ => "{#if",
     mustache_for_open_block: _ => "{#for",
-    mustache_else_if_open_block: _ => "{else if",
+    mustache_else_if_open_block: _ => choice("{else if", "{:else if"),
     mustache_close_block: _ => "}",
     mustache_javascript_expression: $ => $.expression,
     mustache_javascript_variable: $ => field("variable", $.identifier),
@@ -112,7 +112,7 @@ module.exports = {
 
     mustache_block_if_end: ($) => "{/if}",
 
-    mustache_block_else: ($) => "{else}",
+    mustache_block_else: ($) => choice("{else}", "{:else}"),
 
     mustache_block_else_if: ($) =>
       seq(

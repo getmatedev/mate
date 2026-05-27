@@ -447,8 +447,17 @@
       "value": "{#for"
     },
     "mustache_else_if_open_block": {
-      "type": "STRING",
-      "value": "{else if"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{else if"
+        },
+        {
+          "type": "STRING",
+          "value": "{:else if"
+        }
+      ]
     },
     "mustache_close_block": {
       "type": "STRING",
@@ -564,8 +573,17 @@
       "value": "{/if}"
     },
     "mustache_block_else": {
-      "type": "STRING",
-      "value": "{else}"
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{else}"
+        },
+        {
+          "type": "STRING",
+          "value": "{:else}"
+        }
+      ]
     },
     "mustache_block_else_if": {
       "type": "SEQ",
