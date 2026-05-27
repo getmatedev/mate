@@ -4,6 +4,7 @@
   "description": "VSCode language support for Mate",
   "version": "0.1.0",
   "publisher": "getmate",
+  "icon": "images/icon.svg",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -47,6 +48,13 @@
         "language": "mate",
         "scopeName": "source.mate",
         "path": "./grammars/mate.tmLanguage.json"
+      }
+    ],
+    "iconThemes": [
+      {
+        "id": "mate-icons",
+        "label": "Mate Icons",
+        "path": "./icons/mate-icon-theme.json"
       }
     ]
   }
