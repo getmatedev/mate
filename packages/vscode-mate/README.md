@@ -1,0 +1,27 @@
+# VSCode Mate Extension
+
+Language support for `.mate` files in VSCode.
+
+## Included
+
+- Language registration for `mate`
+- Editor language configuration (comments, pairs, brackets)
+- TextMate grammar baseline at `grammars/mate.tmLanguage.json`
+- Visual sample file at `samples/showcase.mate`
+
+## Local Development
+
+1. Open this repository in VSCode.
+2. Open `packages/vscode-mate` as the active extension project.
+3. Press `F5` to launch an Extension Development Host.
+4. In the new window, open `packages/vscode-mate/samples/showcase.mate`.
+
+## Packaging Notes
+
+If publishing is needed later, install `vsce` and run packaging commands from
+`packages/vscode-mate`.
+
+- Example: `npx @vscode/vsce package`
+
+Publisher and marketplace metadata can be updated in
+`packages/vscode-mate/package.json`.
