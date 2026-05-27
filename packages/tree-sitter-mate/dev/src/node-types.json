@@ -2011,6 +2011,11 @@
     }
   },
   {
+    "type": "mustache_block_else",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "mustache_block_else_if",
     "named": true,
     "fields": {},
@@ -2192,6 +2197,11 @@
   },
   {
     "type": "mustache_comment",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "mustache_else_if_open_block",
     "named": true,
     "fields": {}
   },
@@ -3564,19 +3574,11 @@
     "named": false
   },
   {
-    "type": "mustache_block_else",
-    "named": true
-  },
-  {
     "type": "mustache_block_for_of_end",
     "named": true
   },
   {
     "type": "mustache_block_if_end",
-    "named": true
-  },
-  {
-    "type": "mustache_else_if_open_block",
     "named": true
   },
   {
@@ -3725,6 +3727,22 @@
   },
   {
     "type": "{!",
+    "named": false
+  },
+  {
+    "type": "{:else if",
+    "named": false
+  },
+  {
+    "type": "{:else}",
+    "named": false
+  },
+  {
+    "type": "{else if",
+    "named": false
+  },
+  {
+    "type": "{else}",
     "named": false
   },
   {

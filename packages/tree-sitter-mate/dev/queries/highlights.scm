@@ -12,6 +12,10 @@
   "/>"
 ] @punctuation.bracket
 
+(mustache_statement
+  "{" @punctuation.bracket
+  "}" @punctuation.bracket)
+
 
 ;; ===== Mustache control blocks =====
 
@@ -23,3 +27,6 @@
 (mustache_block_else) @keyword
 (mustache_block_if_end) @keyword
 (mustache_block_for_of_end) @keyword
+
+(mustache_block_for_of_start
+  "of" @keyword)
