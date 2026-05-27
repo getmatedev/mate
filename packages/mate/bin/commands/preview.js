@@ -1,3 +1,5 @@
+import { resolveMateConfigPath } from './config-path.js';
+
 function parsePreviewArgs(args) {
   const rest = args;
   let open = false;
@@ -48,7 +50,8 @@ export function previewCommand(args, options = {}) {
     return { exitCode: 1, child: null };
   }
 
-  const viteArgs = ['vite', 'preview', '--config', 'mate.config.mjs'];
+  const configPath = resolveMateConfigPath(options);
+  const viteArgs = ['vite', 'preview', '--config', configPath];
 
   if (open) {
     viteArgs.push('--open');

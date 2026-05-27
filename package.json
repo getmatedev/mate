@@ -19,6 +19,7 @@
     "doctor": "bun run scripts/doctor.ts",
     "setup": "bun run scripts/setup.ts",
     "dev": "bun run scripts/dev.ts",
+    "matel": "bun run packages/mate/bin/mate.js",
     "test:unit": "bun run --filter tests test:unit",
     "test:e2e": "bun run --filter tests test:e2e",
     "test": "bun run --filter tests test",

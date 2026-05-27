@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
 import { devCommand } from '../bin/commands/dev.js';
 import { buildCommand } from '../bin/commands/build.js';
 import { previewCommand } from '../bin/commands/preview.js';
@@ -20,6 +21,8 @@ function createStreamCapture() {
   };
 }
 
+const helloWorldFixture = fileURLToPath(new URL('../../../tests/src/hello-world/hello-world.mate', import.meta.url));
+
 test('dev command routes to bunx vite with passthrough args', () => {
   const calls = [];
 
@@ -34,10 +37,11 @@ test('dev command routes to bunx vite with passthrough args', () => {
   assert.deepEqual(calls, [
     {
       command: 'bunx',
-      args: ['vite', '--config', 'mate.config.mjs', '--host', '0.0.0.0'],
+      args: ['vite', '--config', calls[0].args[2], '--host', '0.0.0.0'],
       options: { stdio: 'inherit' },
     },
   ]);
+  assert.match(calls[0].args[2], /mate\.config\.mjs$/);
 });
 
 test('build command routes to bunx vite build with passthrough args', () => {
@@ -54,16 +58,17 @@ test('build command routes to bunx vite build with passthrough args', () => {
   assert.deepEqual(calls, [
     {
       command: 'bunx',
-      args: ['vite', 'build', '--config', 'mate.config.mjs', '--mode', 'production'],
+      args: ['vite', 'build', '--config', calls[0].args[3], '--mode', 'production'],
       options: { stdio: 'inherit' },
     },
   ]);
+  assert.match(calls[0].args[3], /mate\.config\.mjs$/);
 });
 
 test('view command routes to bunx vite with --open and --port', () => {
   const calls = [];
 
-  const result = viewCommand(['tests/src/hello-world/hello-world.mate', '--open', '--port', '4173'], {
+  const result = viewCommand([helloWorldFixture, '--open', '--port', '4173'], {
     spawnProcess(command, args, options) {
       calls.push({ command, args, options });
       return { on() {} };
@@ -74,7 +79,9 @@ test('view command routes to bunx vite with --open and --port', () => {
   assert.ok(result.child);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].command, 'bunx');
-  assert.deepEqual(calls[0].args, ['vite', '--config', 'mate.config.mjs', '--open', '--port', '4173']);
+  assert.deepEqual(calls[0].args, ['vite', calls[0].args[1], '--config', calls[0].args[3], '--open', '--port', '4173']);
+  assert.match(calls[0].args[1], /mate-view-/);
+  assert.match(calls[0].args[3], /mate\.config\.mjs$/);
   assert.equal(calls[0].options.stdio, 'inherit');
   assert.equal(typeof calls[0].options.env.MATE_PREVIEW_FILE, 'string');
   assert.match(calls[0].options.env.MATE_PREVIEW_FILE, /hello-world\.mate$/);
@@ -94,9 +101,28 @@ test('preview command without input routes to bunx vite preview', () => {
   assert.ok(result.child);
   assert.equal(calls.length, 1);
   assert.equal(calls[0].command, 'bunx');
-  assert.deepEqual(calls[0].args, ['vite', 'preview', '--config', 'mate.config.mjs', '--port', '4173']);
+  assert.deepEqual(calls[0].args, ['vite', 'preview', '--config', calls[0].args[3], '--port', '4173']);
+  assert.match(calls[0].args[3], /mate\.config\.mjs$/);
   assert.equal(calls[0].options.stdio, 'inherit');
   assert.equal(calls[0].options.env.MATE_PREVIEW_FILE, undefined);
+});
+
+test('dev command prefers local mate.config.mjs when available', () => {
+  const calls = [];
+
+  devCommand([], {
+    currentWorkingDirectory: '/workspace/demo',
+    fileExists(filePath) {
+      return filePath === '/workspace/demo/mate.config.mjs';
+    },
+    spawnProcess(command, args, options) {
+      calls.push({ command, args, options });
+      return { on() {} };
+    },
+  });
+
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].args[2], '/workspace/demo/mate.config.mjs');
 });
 
 test('view command rejects invalid extension', () => {

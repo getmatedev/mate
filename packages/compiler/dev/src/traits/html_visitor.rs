@@ -35,4 +35,9 @@ pub trait HtmlVisitor {
   fn visit_attribute_name(&mut self, node: Node, source_code: &str);
   fn visit_mustache_block_else_if(&mut self, node: Node, source_code: &str);
   fn visit_mustache_else_if_open_block(&mut self, node: Node, source_code: &str);
+  fn visit_mustache_block_for_of(&mut self, node: Node, source_code: &str);
+  fn visit_mustache_block_for_of_start(&mut self, node: Node, source_code: &str);
+  fn visit_mustache_javascript_variable(&mut self, node: Node, source_code: &str);
+  fn visit_mustache_javascript_iterable(&mut self, node: Node, source_code: &str);
+  fn visit_mustache_block_for_of_end(&mut self, node: Node, source_code: &str);
 }

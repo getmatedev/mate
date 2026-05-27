@@ -1,3 +1,5 @@
+import { resolveMateConfigPath } from './config-path.js';
+
 export function buildCommand(args, options = {}) {
   const { spawnProcess } = options;
 
@@ -5,5 +7,6 @@ export function buildCommand(args, options = {}) {
     throw new Error('spawnProcess is required');
   }
 
-  return spawnProcess('bunx', ['vite', 'build', '--config', 'mate.config.mjs', ...args], { stdio: 'inherit' });
+  const configPath = resolveMateConfigPath(options);
+  return spawnProcess('bunx', ['vite', 'build', '--config', configPath, ...args], { stdio: 'inherit' });
 }
