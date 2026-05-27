@@ -27,5 +27,20 @@
   "main": "./extension.js",
   "activationEvents": [
     "onLanguage:mate"
-  ]
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "mate",
+        "aliases": [
+          "Mate",
+          "mate"
+        ],
+        "extensions": [
+          ".mate"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ]
+  }
 }
