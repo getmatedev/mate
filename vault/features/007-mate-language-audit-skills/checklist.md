@@ -87,3 +87,4 @@
 ## Notes
 - Keep exactly one item as `[~]` during execution.
 - Do not mark `[x]` without implementation and `Commits:` references.
+- Related: [[docs/obsidian-memory-workflow]], [[memory/inbox]]

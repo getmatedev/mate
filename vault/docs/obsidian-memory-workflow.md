@@ -27,6 +27,19 @@ This repository can be opened directly as an Obsidian vault and used as LLM memo
 - `known-gaps`
 - feature id such as `007`
 
+## Forced Sync Command
+
+Use `/mate-memory` to force a synchronization pass when you need explicit persistence and relation linking after a task.
+
+Required behavior:
+
+1. Capture atomic facts (`What/Why/Where/Learned`).
+2. Classify each fact into docs/features/inbox.
+3. Run a mandatory relation pass with bidirectional links.
+4. Run drift check (`docs` wins over `features` when conflict exists).
+
+Related: [[docs/memory/README]], [[memory/inbox]], [[features/007-mate-language-audit-skills/checklist]]
+
 ## Non-Goals
 
 - Do not duplicate the same decision in both `vault/docs/` and `vault/features/`.
