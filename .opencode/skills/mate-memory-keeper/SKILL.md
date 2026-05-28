@@ -6,7 +6,7 @@ description: >
 license: MIT
 metadata:
   author: Walter Zalazar
-  version: "1.1"
+  version: "1.2"
 ---
 
 ## When to Use
@@ -91,6 +91,24 @@ Learned:
 3. If topic already exists, update in place.
 4. If topic is new, create a clearly named section/note.
 5. If uncertainty remains, park in `vault/memory/inbox.md` with explicit promotion target.
+
+## Mandatory Task-Close Relation Pass
+
+After finishing any task, run this mandatory pass before ending the response:
+
+1. Re-read what was captured in this task (`What/Why/Where/Learned`).
+2. Find related existing notes in `vault/docs/`, `vault/features/`, and `vault/memory/inbox.md`.
+3. Add explicit links in both directions when relevant:
+   - In the new/updated entry, add `Related: [[path-or-note]]`.
+   - In the related note, add a backlink to the new/updated entry.
+4. If no strong relation exists, add `Related: none (checked)`.
+5. Only then consider memory persistence complete.
+
+Relation quality rules:
+
+- Link by concept, decision lineage, shared files, or same root cause.
+- Prefer updating existing notes over creating parallel duplicates.
+- Keep links specific and minimal (high-signal only).
 
 ## Retrieval Workflow
 
