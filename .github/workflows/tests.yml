@@ -47,7 +47,7 @@ jobs:
         run: bun run setup -- --yes
 
       - name: Run Grammar Tests
-        run: bun run --filter @getmate/tree-sitter-mate test:grammar
+        run: bun run --cwd packages/tree-sitter-mate/dev test:grammar
 
       - name: Run Tests
         run: bun run test:ci
