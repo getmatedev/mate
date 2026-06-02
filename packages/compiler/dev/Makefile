@@ -14,8 +14,8 @@ clean:
 
 wasm:
 	mkdir -p ./wasm
-	cargo build --lib --target wasm32-unknown-emscripten
-	emcc ./target/wasm32-unknown-emscripten/debug/libmate.a \
+	cargo build --lib --release --target wasm32-unknown-emscripten
+	emcc ./target/wasm32-unknown-emscripten/release/libmate.a \
 		-o ./wasm/mate.js \
 		-s EXPORTED_FUNCTIONS="['_malloc','_free','_parse_component','_free_string']" \
 		-s EXPORTED_RUNTIME_METHODS="['stringToUTF8','lengthBytesUTF8','UTF8ToString']" \
