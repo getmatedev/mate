@@ -28,16 +28,16 @@ jobs:
         include:
           - target: darwin-arm64
             os: macos-latest
-            binary_path: packages/compiler/target/release/matec
-            tree_sitter_binary_path: packages/tree-sitter-mate/target/release/tree-sitter-mate
+            binary_path: packages/compiler/dev/target/release/matec
+            tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate
           - target: linux-x64-gnu
             os: ubuntu-latest
-            binary_path: packages/compiler/target/release/matec
-            tree_sitter_binary_path: packages/tree-sitter-mate/target/release/tree-sitter-mate
+            binary_path: packages/compiler/dev/target/release/matec
+            tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate
           - target: win32-x64-msvc
             os: windows-latest
-            binary_path: packages/compiler/target/release/matec.exe
-            tree_sitter_binary_path: packages/tree-sitter-mate/target/release/tree-sitter-mate.exe
+            binary_path: packages/compiler/dev/target/release/matec.exe
+            tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate.exe
     runs-on: ${{ matrix.os }}
 
     steps:
@@ -51,11 +51,11 @@ jobs:
 
       - name: Build Rust CLI binary
         run: cargo build --release --bin matec
-        working-directory: packages/compiler
+        working-directory: packages/compiler/dev
 
       - name: Build tree-sitter-mate Rust CLI binary
         run: cargo build --release --bin tree-sitter-mate
-        working-directory: packages/tree-sitter-mate
+        working-directory: packages/tree-sitter-mate/dev
 
       - name: Upload target binary
         uses: actions/upload-artifact@v4

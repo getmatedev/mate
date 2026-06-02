@@ -35,7 +35,16 @@ jobs:
             libasound2-data libasound2-plugins
 
       - name: Install workspace dependencies
-        run: bun install
+        run: bun install --frozen-lockfile
+
+      - name: Validate release workflow paths
+        run: |
+          test -f packages/compiler/dev/Cargo.toml
+          test -f packages/tree-sitter-mate/dev/Cargo.toml
+          grep -q 'working-directory: packages/compiler/dev' .github/workflows/release.yml
+          grep -q 'working-directory: packages/tree-sitter-mate/dev' .github/workflows/release.yml
+          grep -q 'binary_path: packages/compiler/dev/target/release/matec' .github/workflows/release.yml
+          grep -q 'tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate' .github/workflows/release.yml
 
       - name: Run doctor checks
         run: bun run doctor -- --yes
