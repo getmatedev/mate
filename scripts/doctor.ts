@@ -242,7 +242,7 @@ const installPython = async () => {
 };
 
 const installTreeSitterCli = async () => {
-  const out = await run(['cargo', 'install', 'tree-sitter-cli']);
+  const out = await run(['cargo', 'install', 'tree-sitter-cli', '--version', '0.24.7', '--locked']);
   if (out.exitCode !== 0) throw new Error(out.stderr || out.stdout || 'cargo install failed');
 };
 
