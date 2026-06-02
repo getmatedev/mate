@@ -11,6 +11,8 @@ const runtimeIndexLegacySource = path.join(distRoot, 'index.js');
 const runtimeIndexTarget = path.join(artifactsWasmRoot, 'index.js');
 const runtimeTypesLegacySource = path.join(distRoot, 'index.d.ts');
 const runtimeTypesTarget = path.join(artifactsWasmRoot, 'index.d.ts');
+const runtimeIndexTemplateSource = path.join(packageRoot, 'scripts', 'runtime-template', 'index.js');
+const runtimeTypesTemplateSource = path.join(packageRoot, 'scripts', 'runtime-template', 'index.d.ts');
 const wasmPath = path.join(devRoot, 'tree-sitter-mate.wasm');
 const distWasmPath = path.join(artifactsWasmRoot, 'tree-sitter-mate.wasm');
 const queriesPath = path.join(devRoot, 'queries');
@@ -72,11 +74,11 @@ if (!existsSync(distRoot)) {
 }
 
 const runtimeIndexSource = resolveExistingPath(
-  [runtimeIndexLegacySource, runtimeIndexTarget],
+  [runtimeIndexLegacySource, runtimeIndexTarget, runtimeIndexTemplateSource],
   'Runtime entrypoint',
 );
 const runtimeTypesSource = resolveExistingPath(
-  [runtimeTypesLegacySource, runtimeTypesTarget],
+  [runtimeTypesLegacySource, runtimeTypesTarget, runtimeTypesTemplateSource],
   'Runtime types entrypoint',
 );
 
