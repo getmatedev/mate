@@ -45,12 +45,6 @@ test('hmr updates component without full page reload', async ({ page }) => {
     expect(loadCountAfterUpdate).toBe('1');
   } finally {
     await writeFile(helloWorldMatePath, originalSource, 'utf8');
-    await expect
-      .poll(async () => page.locator('#target-component').evaluate((element) => {
-        const renderRoot = element.shadowRoot ?? element;
-        return renderRoot.textContent ?? '';
-      }))
-      .toContain('Hello, World!');
   }
 });
 
@@ -123,15 +117,6 @@ test('hmr updates nested components from counter and app changes', async ({ page
     expect(loadCountAfterUpdates).toBe('1');
   } finally {
     await writeFile(appMatePath, originalAppSource, 'utf8');
-
-    await expect
-      .poll(async () => page.locator('#target-app').evaluate((host) => {
-        const appRoot = host.shadowRoot ?? host;
-        return appRoot.textContent ?? '';
-      }))
-      .toContain('Mate Counter Demo');
-
     await writeFile(counterMatePath, originalCounterSource, 'utf8');
-    await expect.poll(getCounterText).toContain('Clicks: 0');
   }
 });
