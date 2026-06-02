@@ -165,13 +165,7 @@ jobs:
 
       - name: Package tree-sitter target files
         run: |
-          if [ -f .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm ]; then
-            TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm
-          elif [ -f .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm ]; then
-            TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm
-          else
-            TREE_SITTER_WASM=.release-assets/wasm/tree-sitter-mate/tree-sitter-mate.wasm
-          fi
+          TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm
           bun scripts/release/package-tree-sitter-artifact.ts darwin-arm64 .release-assets/bin/bin-tree-sitter-darwin-arm64/tree-sitter-mate "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
           bun scripts/release/package-tree-sitter-artifact.ts linux-x64-gnu .release-assets/bin/bin-tree-sitter-linux-x64-gnu/tree-sitter-mate "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
           bun scripts/release/package-tree-sitter-artifact.ts win32-x64-msvc .release-assets/bin/bin-tree-sitter-win32-x64-msvc/tree-sitter-mate.exe "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
@@ -190,41 +184,23 @@ jobs:
 
       - name: Inject compiler runtime WASM package artifacts
         run: |
-          if [ -f .release-assets/wasm/packages/compiler/dev/wasm/mate.js ]; then
-            COMPILER_WASM_DIR=.release-assets/wasm/packages/compiler/dev/wasm
-          else
-            COMPILER_WASM_DIR=.release-assets/wasm/compiler/wasm
-          fi
-          mkdir -p packages/compiler/dist/artifacts/wasm
-          cp "$COMPILER_WASM_DIR/mate.js" packages/compiler/dist/artifacts/wasm/matec-runtime.js
-          cp "$COMPILER_WASM_DIR/mate.wasm" packages/compiler/dist/artifacts/wasm/matec.wasm
+          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.js packages/compiler/dist/artifacts/wasm/matec-runtime.js
+          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm packages/compiler/dist/artifacts/wasm/matec.wasm
 
       - name: Bundle Mate JS/WASM runtime in npm package
         run: |
-          if [ -f .release-assets/wasm/packages/compiler/dev/wasm/mate.js ]; then
-            MATE_WASM_DIR=.release-assets/wasm/packages/compiler/dev/wasm
-          else
-            MATE_WASM_DIR=.release-assets/wasm/compiler/wasm
-          fi
-          cp "$MATE_WASM_DIR/mate.js" packages/mate/mate.js
-          cp "$MATE_WASM_DIR/mate.wasm" packages/mate/mate.wasm
+          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.js packages/mate/mate.js
+          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm packages/mate/mate.wasm
 
       - name: Inject tree-sitter WASM runtime package artifact
         run: |
-          if [ -f .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm ]; then
-            TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm
-          elif [ -f .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm ]; then
-            TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm
-          else
-            TREE_SITTER_WASM=.release-assets/wasm/tree-sitter-mate/tree-sitter-mate.wasm
-          fi
-          cp "$TREE_SITTER_WASM" packages/tree-sitter-mate/npm/tree-sitter-mate.wasm
+          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm packages/tree-sitter-mate/dist/artifacts/wasm/tree-sitter-mate.wasm
 
       - name: Bundle darwin-arm64 tree-sitter binary in runtime package
         run: |
-          rm -rf packages/tree-sitter-mate/npm/vendor/darwin-arm64
-          mkdir -p packages/tree-sitter-mate/npm/vendor
-          cp -R .release-assets/raw-tree-sitter/darwin-arm64 packages/tree-sitter-mate/npm/vendor/darwin-arm64
+          rm -rf packages/tree-sitter-mate/dist/artifacts/vendor/darwin-arm64
+          mkdir -p packages/tree-sitter-mate/dist/artifacts/vendor
+          cp -R .release-assets/raw-tree-sitter/darwin-arm64 packages/tree-sitter-mate/dist/artifacts/vendor/darwin-arm64
 
       - name: Build playground package
         run: bun run --filter @getmate/playground build

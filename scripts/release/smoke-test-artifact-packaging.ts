@@ -15,6 +15,11 @@ function assertWorkflowContains(value: string): void {
   if (!workflow.includes(value)) fail(`Release workflow does not contain: ${value}`);
 }
 
+function assertWorkflowExcludes(value: string): void {
+  const workflow = readFileSync('.github/workflows/release.yml', 'utf8');
+  if (workflow.includes(value)) fail(`Release workflow should not contain: ${value}`);
+}
+
 function writeFixture(filePath: string, contents = 'fixture'): void {
   mkdirSync(path.dirname(filePath), { recursive: true });
   writeFileSync(filePath, contents);
@@ -29,14 +34,18 @@ const releaseAssetsDir = '.release-assets';
 
 assertWorkflowContains('packages/compiler/dev/wasm/mate.wasm');
 assertWorkflowContains('packages/tree-sitter-mate/dev/tree-sitter-mate.wasm');
+assertWorkflowContains('packages/tree-sitter-mate/dist/artifacts/wasm/tree-sitter-mate.wasm');
+assertWorkflowContains('packages/tree-sitter-mate/dist/artifacts/vendor/darwin-arm64');
+assertWorkflowExcludes('packages/tree-sitter-mate/npm');
 
 rmSync(releaseAssetsDir, { recursive: true, force: true });
 
 try {
   writeFixture('.release-assets/bin/bin-darwin-arm64/matec');
   writeFixture('.release-assets/bin/bin-tree-sitter-darwin-arm64/tree-sitter-mate');
+  writeFixture('.release-assets/wasm/mate.js', 'compiler js');
   writeFixture('.release-assets/wasm/packages/compiler/dev/wasm/mate.wasm', 'compiler wasm');
-  writeFixture('.release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm', 'grammar wasm');
+  writeFixture('.release-assets/wasm/tree-sitter-mate.wasm', 'grammar wasm');
 
   run([
     'bun',
@@ -62,6 +71,23 @@ try {
   assertFile('.release-assets/raw/darwin-arm64/tree-sitter-mate.wasm');
   assertFile('.release-assets/raw-tree-sitter/darwin-arm64/tree-sitter-mate');
   assertFile('.release-assets/raw-tree-sitter/darwin-arm64/tree-sitter-mate.wasm');
+
+  run([
+    'bun',
+    'scripts/release/copy-release-artifact.ts',
+    '.release-assets/wasm/packages/compiler/dev/wasm/mate.js',
+    '.release-assets/runtime/compiler/matec-runtime.js',
+  ]);
+
+  run([
+    'bun',
+    'scripts/release/copy-release-artifact.ts',
+    '.release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm',
+    '.release-assets/runtime/tree-sitter/tree-sitter-mate.wasm',
+  ]);
+
+  assertFile('.release-assets/runtime/compiler/matec-runtime.js');
+  assertFile('.release-assets/runtime/tree-sitter/tree-sitter-mate.wasm');
 
   console.log('[release smoke] Artifact packaging contract passed');
 } finally {

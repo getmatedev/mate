@@ -1,4 +1,4 @@
-import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 
 function fail(message: string): never {
@@ -6,11 +6,37 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-const [target, binaryPath, grammarWasmPath, outputDir] = process.argv.slice(2);
+function findFileByName(rootDir: string, fileName: string): string | null {
+  const entries = readdirSync(rootDir, { withFileTypes: true });
+  for (const entry of entries) {
+    const fullPath = path.join(rootDir, entry.name);
+    if (entry.isFile() && entry.name === fileName) {
+      return fullPath;
+    }
+    if (entry.isDirectory()) {
+      const nested = findFileByName(fullPath, fileName);
+      if (nested) return nested;
+    }
+  }
+  return null;
+}
 
-if (!target || !binaryPath || !grammarWasmPath || !outputDir) {
+function resolvePathOrSearch(inputPath: string): string {
+  if (existsSync(inputPath)) return inputPath;
+
+  const wasmRoot = path.resolve('.release-assets/wasm');
+  if (!existsSync(wasmRoot)) return inputPath;
+
+  return findFileByName(wasmRoot, path.basename(inputPath)) ?? inputPath;
+}
+
+const [target, binaryPath, grammarWasmPathArg, outputDir] = process.argv.slice(2);
+
+if (!target || !binaryPath || !grammarWasmPathArg || !outputDir) {
   fail('Usage: bun scripts/release/package-tree-sitter-artifact.ts <target> <binaryPath> <grammarWasmPath> <outputDir>');
 }
+
+const grammarWasmPath = resolvePathOrSearch(grammarWasmPathArg);
 
 if (!existsSync(binaryPath)) fail(`Binary not found: ${binaryPath}`);
 if (!existsSync(grammarWasmPath)) fail(`Grammar wasm not found: ${grammarWasmPath}`);
