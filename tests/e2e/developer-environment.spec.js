@@ -122,15 +122,16 @@ test('hmr updates nested components from counter and app changes', async ({ page
     const loadCountAfterUpdates = await page.evaluate(() => sessionStorage.getItem('mate-dev-counter-load-count'));
     expect(loadCountAfterUpdates).toBe('1');
   } finally {
-    await writeFile(counterMatePath, originalCounterSource, 'utf8');
     await writeFile(appMatePath, originalAppSource, 'utf8');
 
-    await expect.poll(getCounterText).toContain('Clicks: 0');
     await expect
       .poll(async () => page.locator('#target-app').evaluate((host) => {
         const appRoot = host.shadowRoot ?? host;
         return appRoot.textContent ?? '';
       }))
       .toContain('Mate Counter Demo');
+
+    await writeFile(counterMatePath, originalCounterSource, 'utf8');
+    await expect.poll(getCounterText).toContain('Clicks: 0');
   }
 });
