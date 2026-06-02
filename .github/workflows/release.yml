@@ -109,7 +109,7 @@ jobs:
           path: |
             packages/compiler/dev/wasm/mate.js
             packages/compiler/dev/wasm/mate.wasm
-            packages/tree-sitter-mate/tree-sitter-mate.wasm
+            packages/tree-sitter-mate/dev/tree-sitter-mate.wasm
 
   release:
     name: semantic-release
@@ -159,13 +159,15 @@ jobs:
 
       - name: Package target files
         run: |
-          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/matec .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/matec .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
-          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/matec.exe .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts darwin-arm64 .release-assets/bin/bin-darwin-arm64/matec .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts linux-x64-gnu .release-assets/bin/bin-linux-x64-gnu/matec .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm .release-assets/raw
+          bun scripts/release/package-target-artifact.ts win32-x64-msvc .release-assets/bin/bin-win32-x64-msvc/matec.exe .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm .release-assets/raw
 
       - name: Package tree-sitter target files
         run: |
-          if [ -f .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm ]; then
+          if [ -f .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm ]; then
+            TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm
+          elif [ -f .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm ]; then
             TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm
           else
             TREE_SITTER_WASM=.release-assets/wasm/tree-sitter-mate/tree-sitter-mate.wasm
@@ -209,7 +211,9 @@ jobs:
 
       - name: Inject tree-sitter WASM runtime package artifact
         run: |
-          if [ -f .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm ]; then
+          if [ -f .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm ]; then
+            TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm
+          elif [ -f .release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm ]; then
             TREE_SITTER_WASM=.release-assets/wasm/packages/tree-sitter-mate/tree-sitter-mate.wasm
           else
             TREE_SITTER_WASM=.release-assets/wasm/tree-sitter-mate/tree-sitter-mate.wasm
