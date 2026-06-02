@@ -45,6 +45,7 @@ jobs:
           grep -q 'working-directory: packages/tree-sitter-mate/dev' .github/workflows/release.yml
           grep -q 'binary_path: packages/compiler/dev/target/release/matec' .github/workflows/release.yml
           grep -q 'tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate' .github/workflows/release.yml
+          grep -q 'packages/tree-sitter-mate/dev/tree-sitter-mate.wasm' .github/workflows/release.yml
 
       - name: Run doctor checks
         run: bun run doctor -- --yes
