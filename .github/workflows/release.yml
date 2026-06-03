@@ -229,13 +229,7 @@ jobs:
 
       - name: Inject tree-sitter WASM runtime package artifact
         run: |
-          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm packages/tree-sitter-mate/dist/artifacts/wasm/tree-sitter-mate.wasm
-
-      - name: Bundle darwin-arm64 tree-sitter binary in runtime package
-        run: |
-          rm -rf packages/tree-sitter-mate/dist/artifacts/vendor/darwin-arm64
-          mkdir -p packages/tree-sitter-mate/dist/artifacts/vendor
-          cp -R .release-assets/raw-tree-sitter/darwin-arm64 packages/tree-sitter-mate/dist/artifacts/vendor/darwin-arm64
+          bun scripts/release/prepare-tree-sitter-runtime-package.ts .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm .release-assets/raw-tree-sitter/darwin-arm64
 
       - name: Build playground package
         run: bun run --filter @getmate/playground build
