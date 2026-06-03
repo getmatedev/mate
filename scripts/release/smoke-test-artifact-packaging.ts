@@ -40,8 +40,7 @@ const releaseAssetsDir = '.release-assets';
 
 assertWorkflowContains('packages/compiler/dev/wasm/mate.wasm');
 assertWorkflowContains('packages/tree-sitter-mate/dev/tree-sitter-mate.wasm');
-assertWorkflowContains('packages/tree-sitter-mate/dist/artifacts/wasm/tree-sitter-mate.wasm');
-assertWorkflowContains('packages/tree-sitter-mate/dist/artifacts/vendor/darwin-arm64');
+assertWorkflowContains('scripts/release/prepare-tree-sitter-runtime-package.ts');
 assertWorkflowContains('release-preflight');
 assertWorkflowContains('needs.release-preflight.outputs.should_release');
 assertWorkflowExcludes('packages/tree-sitter-mate/npm');
@@ -54,6 +53,10 @@ try {
   writeFixture('.release-assets/wasm/mate.js', 'compiler js');
   writeFixture('.release-assets/wasm/packages/compiler/dev/wasm/mate.wasm', 'compiler wasm');
   writeFixture('.release-assets/wasm/tree-sitter-mate.wasm', 'grammar wasm');
+  writeFixture('.release-assets/tree-sitter-package/scripts/runtime-template/index.js', 'export function parseMate() {}');
+  writeFixture('.release-assets/tree-sitter-package/scripts/runtime-template/index.d.ts', 'export function parseMate(): void;');
+  writeFixture('.release-assets/tree-sitter-package/dev/queries/highlights.scm');
+  writeFixture('.release-assets/tree-sitter-package/dev/queries/injections.scm');
 
   run([
     'bun',
@@ -89,13 +92,18 @@ try {
 
   run([
     'bun',
-    'scripts/release/copy-release-artifact.ts',
+    'scripts/release/prepare-tree-sitter-runtime-package.ts',
     '.release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm',
-    '.release-assets/runtime/tree-sitter/tree-sitter-mate.wasm',
+    '.release-assets/raw-tree-sitter/darwin-arm64',
+    '.release-assets/tree-sitter-package',
   ]);
 
   assertFile('.release-assets/runtime/compiler/matec-runtime.js');
-  assertFile('.release-assets/runtime/tree-sitter/tree-sitter-mate.wasm');
+  assertFile('.release-assets/tree-sitter-package/dist/artifacts/wasm/index.js');
+  assertFile('.release-assets/tree-sitter-package/dist/artifacts/wasm/index.d.ts');
+  assertFile('.release-assets/tree-sitter-package/dist/artifacts/wasm/tree-sitter-mate.wasm');
+  assertFile('.release-assets/tree-sitter-package/dist/artifacts/queries/highlights.scm');
+  assertFile('.release-assets/tree-sitter-package/dist/artifacts/vendor/darwin-arm64/tree-sitter-mate');
 
   run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'current-sha', 'current-sha'], {
     GITHUB_OUTPUT: '.release-assets/current-release-head.out',
