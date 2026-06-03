@@ -25,9 +25,15 @@ function writeFixture(filePath: string, contents = 'fixture'): void {
   writeFileSync(filePath, contents);
 }
 
-function run(args: string[]): void {
-  const result = Bun.spawnSync(args, { stdout: 'inherit', stderr: 'inherit' });
+function run(args: string[], env: Record<string, string> = {}): void {
+  const result = Bun.spawnSync(args, { stdout: 'inherit', stderr: 'inherit', env: { ...process.env, ...env } });
   if (!result.success) fail(`Command failed: ${args.join(' ')}`);
+}
+
+function assertFileContains(filePath: string, value: string): void {
+  assertFile(filePath);
+  const contents = readFileSync(filePath, 'utf8');
+  if (!contents.includes(value)) fail(`Expected ${filePath} to contain: ${value}`);
 }
 
 const releaseAssetsDir = '.release-assets';
@@ -36,6 +42,8 @@ assertWorkflowContains('packages/compiler/dev/wasm/mate.wasm');
 assertWorkflowContains('packages/tree-sitter-mate/dev/tree-sitter-mate.wasm');
 assertWorkflowContains('packages/tree-sitter-mate/dist/artifacts/wasm/tree-sitter-mate.wasm');
 assertWorkflowContains('packages/tree-sitter-mate/dist/artifacts/vendor/darwin-arm64');
+assertWorkflowContains('release-preflight');
+assertWorkflowContains('needs.release-preflight.outputs.should_release');
 assertWorkflowExcludes('packages/tree-sitter-mate/npm');
 
 rmSync(releaseAssetsDir, { recursive: true, force: true });
@@ -88,6 +96,20 @@ try {
 
   assertFile('.release-assets/runtime/compiler/matec-runtime.js');
   assertFile('.release-assets/runtime/tree-sitter/tree-sitter-mate.wasm');
+
+  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'current-sha', 'current-sha'], {
+    GITHUB_OUTPUT: '.release-assets/current-release-head.out',
+  });
+  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'stale-sha', 'current-sha'], {
+    GITHUB_OUTPUT: '.release-assets/stale-release-head.out',
+  });
+  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_dispatch', 'manual-sha', 'current-sha'], {
+    GITHUB_OUTPUT: '.release-assets/manual-release-head.out',
+  });
+
+  assertFileContains('.release-assets/current-release-head.out', 'should_release=true');
+  assertFileContains('.release-assets/stale-release-head.out', 'should_release=false');
+  assertFileContains('.release-assets/manual-release-head.out', 'should_release=true');
 
   console.log('[release smoke] Artifact packaging contract passed');
 } finally {
