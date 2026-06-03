@@ -1,6 +1,6 @@
 {
   "name": "@getmate/tree-sitter-mate",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Mate tree-sitter runtime package (WASM + loader)",
   "type": "module",
   "main": "./dist/artifacts/wasm/index.js",

@@ -1,6 +1,6 @@
 {
   "name": "@getmate/compiler",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Mate compiler runtime and WASM artifacts",
   "main": "./dist/artifacts/wasm/index.js",
   "type": "module",

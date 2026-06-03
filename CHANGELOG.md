@@ -1,3 +1,48 @@
+# [0.8.0](https://github.com/getmatedev/mate/compare/v0.7.0...v0.8.0) (2026-06-03)
+
+
+### Bug Fixes
+
+* **ci:** include tree-sitter wasm in release assets ([c135d8c](https://github.com/getmatedev/mate/commit/c135d8c2921e62492b9e7b22ad72937202c3190d))
+* **ci:** pin tree-sitter cli install ([fccbc4c](https://github.com/getmatedev/mate/commit/fccbc4c7dc409e93948d185ca5542397ffcb10ed))
+* **ci:** prepare tree-sitter runtime for release ([1b1dc20](https://github.com/getmatedev/mate/commit/1b1dc204f94a9f0ffd2cad9146f1dfaa2939537b))
+* **ci:** resolve release artifact paths ([3fe19cf](https://github.com/getmatedev/mate/commit/3fe19cfb7b6d6dcb5406294eb92f932ace477340))
+* **ci:** skip stale release workflow runs ([af46cdd](https://github.com/getmatedev/mate/commit/af46cdd33506414250ed7cd7fcb01fed437f470e))
+* **ci:** unblock release workflow ([7db9416](https://github.com/getmatedev/mate/commit/7db94164c63fee91dfcf34f85bf85cb7fca1cfd0))
+* **ci:** update checkout action ([b149250](https://github.com/getmatedev/mate/commit/b149250f5340940a8390c15b546ca972c7eb8204))
+* **compiler:** build wasm runtime in release mode ([6bfebbf](https://github.com/getmatedev/mate/commit/6bfebbf164993e614992982839773959936885ba))
+* **compiler:** point rust dependency to grammar package ([3479a25](https://github.com/getmatedev/mate/commit/3479a25da3aba55be8cda424c00293448b3fd9ed))
+* **compiler:** prefer native runtime in node ([1ec6017](https://github.com/getmatedev/mate/commit/1ec60173d118bc438a12e5310fc20946e802941c))
+* **highlighter:** run tests with bun test ([4faec23](https://github.com/getmatedev/mate/commit/4faec2305da85a51de22c8594c2d65ffd8b509c8))
+* **highlighter:** stabilize monaco captures and mustache highlighting ([c4114b1](https://github.com/getmatedev/mate/commit/c4114b1bf0ce565fd1afa6ad8f536fae42dda40c))
+* **mate:** sync scaffold template dependency version ([235f05c](https://github.com/getmatedev/mate/commit/235f05c2d13411803de9bac8219f01a612b159e7))
+* **skills:** preserve markdown newlines in PR summaries ([59e9a1c](https://github.com/getmatedev/mate/commit/59e9a1cbc1178c1ed20c1794d3ae032c07957c9e))
+* **tree-sitter-mate:** fallback runtime entrypoints in build-dist ([0ff62a3](https://github.com/getmatedev/mate/commit/0ff62a3cb99c1a4ef946a2e3ea66fc6be7cbba7e))
+* **vscode-mate:** correct sample to valid Mate syntax ([4d7edb5](https://github.com/getmatedev/mate/commit/4d7edb5a647fbf81f794b166687fde8b706e99ed))
+* **vscode-mate:** relax VSCode engine requirement ([c42df1e](https://github.com/getmatedev/mate/commit/c42df1edbd71c532fb3e9890f74cfc0bf3e58d64))
+* **vscode-mate:** use valid extension name ([605a7c6](https://github.com/getmatedev/mate/commit/605a7c6a7c5cd99a54713e25f06dbfaaf930f4fc))
+
+
+### Features
+
+* **compiler:** lower mustache for-of blocks ([#59](https://github.com/getmatedev/mate/issues/59)) ([8c65797](https://github.com/getmatedev/mate/commit/8c657976dda69234a214b412bd8b3144279f5d12))
+* **compiler:** unify dist runtime and bundled installer ([f7d8035](https://github.com/getmatedev/mate/commit/f7d80359c5fed0c1b42fa21ed5a3e16e94cea606))
+* **mate:** make view command self-contained ([#60](https://github.com/getmatedev/mate/issues/60)) ([2957a25](https://github.com/getmatedev/mate/commit/2957a25643d7024836a8fce4e4df61bd8d362790))
+* **release:** rename native compiler binary to matec ([9f31f64](https://github.com/getmatedev/mate/commit/9f31f64504472cc918b42d794fb60911c4aae949))
+* **skills:** add governance and audit report templates ([dd459ca](https://github.com/getmatedev/mate/commit/dd459ca51042100f9a0de1dc85df8760943b2837))
+* **skills:** add mate component auditor skill ([3ec631d](https://github.com/getmatedev/mate/commit/3ec631de8678986e27e5aad6e0020eb1cedd9ab1))
+* **skills:** add mate language audit governance workflows ([#66](https://github.com/getmatedev/mate/issues/66)) ([8115517](https://github.com/getmatedev/mate/commit/8115517eb3a61b233fac2df6351bd6404acaa9de))
+* **skills:** add mate language foundation skill ([ad25fac](https://github.com/getmatedev/mate/commit/ad25face73d28af226f8cbea091b8a8e107db295))
+* **skills:** add mate spec governance skill ([22e3e58](https://github.com/getmatedev/mate/commit/22e3e58fe62601fb2ea6196fe73fbfb633c3572f))
+* **skills:** enforce local mate CLI in auditor workflow ([4fa62d5](https://github.com/getmatedev/mate/commit/4fa62d57d21181ecc0c590b973de8fe87ad5729d))
+* **tree-sitter:** refactor runtime package and captures api ([ad15a4a](https://github.com/getmatedev/mate/commit/ad15a4a554dbc8d5ff0a2f58c91227dcc50bdf72))
+* **vscode-mate:** add baseline TextMate grammar ([c04d666](https://github.com/getmatedev/mate/commit/c04d666c943aac94bd1e40179d55a0c1d073329a))
+* **vscode-mate:** add extension and file icons ([494f9ac](https://github.com/getmatedev/mate/commit/494f9ac8a8a9ddeeede0d124605a69f4c91af602))
+* **vscode-mate:** align grammar scopes with highlighter semantics ([65d5dc7](https://github.com/getmatedev/mate/commit/65d5dc79851bbb6338e528cf2ab18fb5c645ab58))
+* **vscode-mate:** refine extension and file icon assets ([c9ec55e](https://github.com/getmatedev/mate/commit/c9ec55eb4d0b289d02051fddf8c58d5688481245))
+* **vscode-mate:** register mate language configuration ([99bde9d](https://github.com/getmatedev/mate/commit/99bde9d9a25721da7c2d9a5f73f656569f607744))
+* **vscode-mate:** scaffold extension package entrypoint ([76240e6](https://github.com/getmatedev/mate/commit/76240e67efa60bb3ffeef0bf2c37a5cbb8edc4ef))
+
 # [0.7.0](https://github.com/getmatedev/mate/compare/v0.6.0...v0.7.0) (2026-05-24)
 
 
