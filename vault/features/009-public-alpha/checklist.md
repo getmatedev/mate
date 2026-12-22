@@ -1,0 +1,67 @@
+# 009-public-alpha Checklist
+
+Coordinator: https://github.com/getmatedev/mate/issues/102
+
+## Scope and Decisions
+
+- Execute the public-alpha milestones for `mate`, `website`, and `templates`.
+- Retain Apache-2.0 for Mate and MIT for the website.
+- The user selected MIT for the templates repository and starter code.
+- Use the canonical versioned starter in `getmatedev/templates`, with a synchronized bundled copy in the CLI.
+- Verify public artifacts on `darwin-arm64`, `linux-x64-gnu`, and `win32-x64-msvc`.
+- Completion includes actual public access, release/deployment evidence, and at least three external trial reports.
+
+## Git Setup
+
+- [~] F0. Prepare `feature/public-alpha` in all three repositories and commit the checklist baseline.
+  - Created: 2026-12-22T17:20:00Z
+  - Branches created in all three repositories.
+  - Templates starts from `feature/templates-monorepo-release-e2e`.
+  - The user authorized commits, push, PR creation, and merges after successful validation in all three repositories.
+
+## Implementation
+
+- [ ] F1. Add MIT licensing to templates and prepare repository onboarding and reproducible bug reporting.
+  - Created: 2026-12-22T17:20:00Z
+  - Issues: `templates#2`, `mate#108`, `website#16`.
+  - Validation: review license propagation, current setup instructions, and issue-form structure.
+- [ ] F2. Implement the experimental release-channel policy and public artifact inventory.
+  - Created: 2026-12-22T17:20:00Z
+  - Issues: `mate#65`, `mate#109`.
+  - Validation: unit tests for release gating/configuration behavior and workflow review.
+- [ ] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
+  - Created: 2026-12-22T17:20:00Z
+  - Issues: `templates#3`, `mate#107`.
+  - Validation: package/manifest consistency, drift rejection, compatibility metadata, and generated-project behavior.
+- [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
+  - Created: 2026-12-22T17:20:00Z
+  - Issues: `website#16`, `website#17`.
+  - Validation: supported example behavior, browser runtime assets, and deployed page/playground smoke checks.
+- [ ] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
+  - Created: 2026-12-22T17:20:00Z
+  - Issues: `mate#23`, `mate#110`.
+  - Validation: exact original regression and create/dev/build/preview acceptance evidence using published artifacts.
+
+## Publication and Completion
+
+- [ ] F6. Integrate reviewed changes, open the repositories, publish compatible artifacts, and verify public access/deployment.
+  - Created: 2026-12-22T17:20:00Z
+  - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
+- [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
+  - Created: 2026-12-22T17:20:00Z
+  - Issue: `mate#103`.
+  - Validation: actual tester reports and linked follow-up dispositions.
+
+## Working Tree Notes
+
+- Existing Mate memory edits belong to the public-alpha planning work.
+- Existing website work includes deletion of `public/favicon.svg` and untracked `.DS_Store` files; preserve these and exclude them from alpha commits.
+- Local builds are disabled by the current agent instructions. Record any verification that cannot run under that constraint.
+- The required pre-PR gate `bun run test:ci` invokes a Storybook build. This conflicts with the local-build prohibition and currently blocks the publication gate.
+- Mark an item complete only with implementation, verification, and commit references. External tester evidence must come from real reports.
+
+## Progress Log
+
+- 2026-12-22T17:20:00Z — F0 — pending — Inspected all three working trees, created feature branches, recorded the selected MIT license, and received git workflow authorization.
+
+Related: [[docs/release/public-alpha]]

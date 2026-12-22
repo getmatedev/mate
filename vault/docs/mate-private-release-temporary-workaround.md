@@ -35,3 +35,9 @@ npx mate --version
 ## Owner note
 
 Keep this workaround only while GitHub Release assets remain private/unreachable for anonymous installs.
+
+## Public Alpha Follow-up
+
+[mate#109](https://github.com/getmatedev/mate/issues/109) tracks anonymous artifact access and reevaluation of this workaround as part of the public-alpha release inventory.
+
+Related: [[docs/release/public-alpha]]
