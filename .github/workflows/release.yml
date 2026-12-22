@@ -211,22 +211,18 @@ jobs:
           bun scripts/release/package-tree-sitter-artifact.ts linux-x64-gnu .release-assets/bin/bin-tree-sitter-linux-x64-gnu/tree-sitter-mate "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
           bun scripts/release/package-tree-sitter-artifact.ts win32-x64-msvc .release-assets/bin/bin-tree-sitter-win32-x64-msvc/tree-sitter-mate.exe "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
 
-      - name: Bundle darwin-arm64 binary in npm package
+      - name: Bundle supported native targets in Mate CLI package
         run: |
-          rm -rf packages/mate/vendor/darwin-arm64
-          mkdir -p packages/mate/vendor
-          cp -R .release-assets/raw/darwin-arm64 packages/mate/vendor/darwin-arm64
+          rm -rf packages/mate/vendor
+          for TARGET in darwin-arm64 linux-x64-gnu win32-x64-msvc; do
+            EXE=matec
+            if [ "$TARGET" = win32-x64-msvc ]; then EXE=matec.exe; fi
+            mkdir -p "packages/mate/vendor/$TARGET"
+            cp ".release-assets/raw/$TARGET/$EXE" "packages/mate/vendor/$TARGET/$EXE"
+          done
 
-      - name: Bundle darwin-arm64 binary in compiler runtime package
-        run: |
-          rm -rf packages/compiler/dist/artifacts/vendor/darwin-arm64
-          mkdir -p packages/compiler/dist/artifacts/vendor
-          cp -R .release-assets/raw/darwin-arm64 packages/compiler/dist/artifacts/vendor/darwin-arm64
-
-      - name: Inject compiler runtime WASM package artifacts
-        run: |
-          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.js packages/compiler/dist/artifacts/wasm/matec-runtime.js
-          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm packages/compiler/dist/artifacts/wasm/matec.wasm
+      - name: Prepare complete compiler runtime package
+        run: bun scripts/release/prepare-compiler-runtime-package.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.js .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/raw
 
       - name: Bundle Mate JS/WASM runtime in npm package
         run: |
@@ -235,7 +231,7 @@ jobs:
 
       - name: Inject tree-sitter WASM runtime package artifact
         run: |
-          bun scripts/release/prepare-tree-sitter-runtime-package.ts .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm .release-assets/raw-tree-sitter/darwin-arm64
+          bun scripts/release/prepare-tree-sitter-runtime-package.ts .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm .release-assets/raw-tree-sitter
 
       - name: Build playground package
         run: bun run --filter @getmate/playground build

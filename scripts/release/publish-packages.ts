@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { getReleaseChannel, RELEASE_PACKAGES } from './release-policy';
+import { validatePackedFiles } from './runtime-package';
 
 const version = process.argv[2] ?? '';
 const channel = getReleaseChannel(version);
@@ -11,6 +12,10 @@ for (const target of RELEASE_PACKAGES) {
   if (metadata.name !== target.name || metadata.version !== version) {
     throw new Error(`Release metadata mismatch in ${target.path}`);
   }
+  const packed = spawnSync('npm', ['pack', target.path, '--json', '--dry-run', '--ignore-scripts'], { encoding: 'utf8' });
+  if (packed.status !== 0) throw new Error(`Cannot inspect ${target.name}: ${packed.stderr}`);
+  const [report] = JSON.parse(packed.stdout);
+  validatePackedFiles(metadata, report.files.map((file: { path: string }) => file.path));
 }
 
 for (const target of RELEASE_PACKAGES) {
