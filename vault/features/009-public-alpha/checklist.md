@@ -13,15 +13,16 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 
 ## Git Setup
 
-- [~] F0. Prepare `feature/public-alpha` in all three repositories and commit the checklist baseline.
+- [x] F0. Prepare `feature/public-alpha` in all three repositories and commit the checklist baseline.
   - Created: 2026-12-22T17:20:00Z
+  - Commits: 30e80d6
   - Branches created in all three repositories.
   - Templates starts from `feature/templates-monorepo-release-e2e`.
   - The user authorized commits, push, PR creation, and merges after successful validation in all three repositories.
 
 ## Implementation
 
-- [ ] F1. Add MIT licensing to templates and prepare repository onboarding and reproducible bug reporting.
+- [~] F1. Add MIT licensing to templates and prepare repository onboarding and reproducible bug reporting.
   - Created: 2026-12-22T17:20:00Z
   - Issues: `templates#2`, `mate#108`, `website#16`.
   - Validation: review license propagation, current setup instructions, and issue-form structure.
