@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "test": "node --test src/preview-name.test.js",
     "build": "tsc && vite build",
     "preview": "vite preview",
     "prepublishOnly": "bun run build"
