@@ -52,6 +52,12 @@ jobs:
       - name: Bootstrap workspace
         run: bun run setup -- --yes
 
+      - name: Run compiler regression tests
+        run: cargo test --manifest-path packages/compiler/dev/Cargo.toml
+
+      - name: Run playground unit tests
+        run: bun run --filter @getmate/playground test
+
       - name: Run Grammar Tests
         run: bun run --cwd packages/tree-sitter-mate/dev test:grammar
 

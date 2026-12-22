@@ -8,6 +8,9 @@ Mate templates are HTML-like with embedded mustache expressions and control bloc
 
 - Interpolation: `{expression}`
 - Allowed in text and attribute contexts.
+- Nesting does not change expression or event semantics: expressions inside
+  descendant elements must be lowered just like expressions in direct children.
+  Nested conditional blocks must also be visited rather than emitted as source text.
 
 Example:
 
@@ -48,3 +51,6 @@ Example:
   - `tests/src/if-multiple/if-multiple.mate`
 - Grammar source:
   - `packages/tree-sitter-mate/dev/grammar.mustache.js`
+- Nested lowering and regression coverage:
+  - `packages/compiler/dev/src/strategies/lit_strategy/html_visitor.rs`
+  - Issue #23; release verification status is recorded in `known-gaps.md`.
