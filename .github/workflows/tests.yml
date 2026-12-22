@@ -2,9 +2,9 @@ name: Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, beta]
   pull_request:
-    branches: [main]
+    branches: [main, beta]
 
 jobs:
   test:
@@ -39,6 +39,9 @@ jobs:
 
       - name: Validate release packaging contract
         run: bun scripts/release/smoke-test-artifact-packaging.ts
+
+      - name: Validate release policy
+        run: bun run test:release
 
       - name: Run doctor checks
         run: bun run doctor -- --yes

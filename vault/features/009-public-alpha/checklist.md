@@ -22,11 +22,13 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 
 ## Implementation
 
-- [~] F1. Add MIT licensing to templates and prepare repository onboarding and reproducible bug reporting.
+- [x] F1. Add MIT licensing to templates and prepare repository onboarding and reproducible bug reporting.
   - Created: 2026-12-22T17:20:00Z
+  - Commits: mate `9507742`, templates `057d8ec`, website `66eacec`.
+  - Verified: `bun run test` in templates passed; documentation, license files, and issue templates reviewed; `git diff --check` passed in all repositories.
   - Issues: `templates#2`, `mate#108`, `website#16`.
   - Validation: review license propagation, current setup instructions, and issue-form structure.
-- [ ] F2. Implement the experimental release-channel policy and public artifact inventory.
+- [~] F2. Implement the experimental release-channel policy and public artifact inventory.
   - Created: 2026-12-22T17:20:00Z
   - Issues: `mate#65`, `mate#109`.
   - Validation: unit tests for release gating/configuration behavior and workflow review.
