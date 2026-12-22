@@ -33,7 +33,9 @@
     "test": "node --test test/**/*.test.js",
     "sync:template-versions": "node scripts/sync-template-versions.js",
     "check:template-versions": "node scripts/sync-template-versions.js --check",
-    "prepack": "node scripts/sync-template-versions.js"
+    "sync:template-source": "node scripts/sync-template-source.js",
+    "check:template-source": "node scripts/sync-template-source.js --check",
+    "prepack": "node scripts/sync-template-versions.js && node scripts/sync-template-source.js --check"
   },
   "keywords": [],
   "author": "Walter Zalazar (https://github.com/wzalazar)",

@@ -64,6 +64,23 @@ jobs:
       - name: Check Mate template dependency sync
         run: bun run --filter @getmate/mate check:template-versions
 
+      - name: Check bundled starter provenance
+        id: starter-source
+        run: |
+          bun run --filter @getmate/mate check:template-source
+          node -e "console.log('revision=' + require('./packages/mate/templates/default/source.json').revision)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout canonical starter revision
+        uses: actions/checkout@v4
+        with:
+          repository: getmatedev/templates
+          ref: ${{ steps.starter-source.outputs.revision }}
+          path: .canonical-templates
+          persist-credentials: false
+
+      - name: Compare starter with canonical source
+        run: bun run --filter @getmate/mate check:template-source --source "$GITHUB_WORKSPACE/.canonical-templates"
+
       - name: Smoke test local Mate CLI entrypoint
         run: |
           node packages/mate/bin/mate.js --version

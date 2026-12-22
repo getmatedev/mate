@@ -28,14 +28,19 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Verified: `bun run test` in templates passed; documentation, license files, and issue templates reviewed; `git diff --check` passed in all repositories.
   - Issues: `templates#2`, `mate#108`, `website#16`.
   - Validation: review license propagation, current setup instructions, and issue-form structure.
-- [~] F2. Implement the experimental release-channel policy and public artifact inventory.
+- [x] F2. Implement the experimental release-channel policy and public artifact inventory.
   - Created: 2026-12-22T17:20:00Z
+  - Commits: 64e18fd
+  - Verified: five release-policy unit tests passed and release artifact packaging smoke passed. Branch settings and actual publication are tracked in F6.
   - Issues: `mate#65`, `mate#109`.
   - Validation: unit tests for release gating/configuration behavior and workflow review.
-- [ ] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
+- [~] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
   - Created: 2026-12-22T17:20:00Z
   - Issues: `templates#3`, `mate#107`.
   - Validation: package/manifest consistency, drift rejection, compatibility metadata, and generated-project behavior.
+  - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
+  - Verified: template validation and packaging regression passed; all 40 Mate CLI tests passed; canonical-source and injected-version checks passed.
+  - Pending: actual template browser compatibility/E2E evidence requires the prohibited build step; keep this item in progress.
 - [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
   - Created: 2026-12-22T17:20:00Z
   - Issues: `website#16`, `website#17`.
@@ -61,10 +66,14 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - Existing website work includes deletion of `public/favicon.svg` and untracked `.DS_Store` files; preserve these and exclude them from alpha commits.
 - Local builds are disabled by the current agent instructions. Record any verification that cannot run under that constraint.
 - The required pre-PR gate `bun run test:ci` invokes a Storybook build. This conflicts with the local-build prohibition and currently blocks the publication gate.
+- The required `bun run --filter @getmate/tree-sitter-mate test` also invokes a build. It cannot run under the same instruction. The highlighter gate passed.
 - Mark an item complete only with implementation, verification, and commit references. External tester evidence must come from real reports.
 
 ## Progress Log
 
 - 2026-12-22T17:20:00Z — F0 — pending — Inspected all three working trees, created feature branches, recorded the selected MIT license, and received git workflow authorization.
+- 2026-12-22T17:53:22Z — F1 — mate `9507742`, templates `057d8ec`, website `66eacec` — Added MIT licensing, contributor onboarding, and reproducible reporting templates.
+- 2026-12-22T17:53:22Z — F2 — `64e18fd` — Added beta/stable publication policy, branch promotion guard, version synchronization, artifact inventory, and passing release tests.
+- 2026-12-22T17:53:22Z — F3 — templates `cc01d6b` — Fixed release archives including local node_modules; verified committed-source packaging, checksums, and rejection of uncommitted source.
 
 Related: [[docs/release/public-alpha]]

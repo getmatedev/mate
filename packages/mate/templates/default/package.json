@@ -1,6 +1,7 @@
 {
   "name": "mate-app",
   "private": true,
+  "license": "MIT",
   "version": "0.0.1",
   "type": "module",
   "engines": {
@@ -14,6 +15,6 @@
   },
   "dependencies": {},
   "devDependencies": {
-    "@getmate/mate": "^0.7.0"
+    "@getmate/mate": "^0.8.0"
   }
 }
