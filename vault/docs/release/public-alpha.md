@@ -38,7 +38,8 @@ Existing [mate#23](https://github.com/getmatedev/mate/issues/23) and [mate#65](h
 - Release evidence must cover `darwin-arm64`, `linux-x64-gnu`, and `win32-x64-msvc`, using public artifacts and clean environments.
 - The coordinator defines six npm packages, native archives and checksums, browser JS/WASM assets, starter artifacts, website/playground delivery, and contributor documentation.
 - The user selected MIT for the templates repository and starter code on 2026-12-22. `templates#2` tracks adding the license and carrying it into distributed/generated starters.
-- Issue #65 owns release-channel policy. The public-alpha product stage must be mapped explicitly to the chosen package channel and exact versions.
+- The implemented release configuration maps `beta` to prerelease versions and the npm `beta` tag, and `main` to stable versions and `latest`. The public-alpha product stage uses that experimental channel. GitHub branch settings and live publication evidence remain tracked in #65 and the execution checklist.
+- Starter distribution now records the canonical commit and file digests; CI compares the bundled copy with that revision. Template archives are generated from committed source to exclude local dependency installations and build output. See the implementation checklist for commit/test evidence and remaining verification.
 
 ## Verification Snapshot
 

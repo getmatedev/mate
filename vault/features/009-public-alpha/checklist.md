@@ -36,6 +36,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Validation: unit tests for release gating/configuration behavior and workflow review.
 - [~] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
   - Created: 2026-12-22T17:20:00Z
+  - Commits: mate `1aa9597`, templates `cc01d6b`.
   - Issues: `templates#3`, `mate#107`.
   - Validation: package/manifest consistency, drift rejection, compatibility metadata, and generated-project behavior.
   - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
@@ -75,5 +76,32 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-22T17:53:22Z — F1 — mate `9507742`, templates `057d8ec`, website `66eacec` — Added MIT licensing, contributor onboarding, and reproducible reporting templates.
 - 2026-12-22T17:53:22Z — F2 — `64e18fd` — Added beta/stable publication policy, branch promotion guard, version synchronization, artifact inventory, and passing release tests.
 - 2026-12-22T17:53:22Z — F3 — templates `cc01d6b` — Fixed release archives including local node_modules; verified committed-source packaging, checksums, and rejection of uncommitted source.
+- 2026-12-22T17:55:40Z — F3 — mate `1aa9597` — Synced the canonical starter, added provenance/drift checks, and passed all 40 CLI tests. Browser compatibility verification is blocked by the local-build prohibition.
+
+## Verification and Handoff
+
+Passed:
+
+- Mate: `bun run test:release` (5 tests).
+- Mate: `bun scripts/release/smoke-test-artifact-packaging.ts`.
+- Mate: `bun run --filter @getmate/mate test` (40 tests).
+- Mate: `bun run --filter @getmate/mate check:template-source --source /Users/walter/Documents/getmate/templates`.
+- Mate: `bun run --filter @getmate/mate check:template-versions`.
+- Mate: `bun run --filter @getmate/highlighter test` (1 test).
+- Templates: `bun run test` (manifest validation and 1 packaging regression test).
+
+Blocked before push/PR publication:
+
+- `bun run test:ci` builds Storybook.
+- `bun run --filter @getmate/tree-sitter-mate test` builds the grammar/runtime.
+- Template browser compatibility tests build the generated application.
+- The global agent instruction prohibits builds, while the repository requires the full gate before push/PR updates. Resolve that instruction conflict before continuing publication.
+
+Next:
+
+1. Complete F3 browser compatibility validation and the required pre-PR gate once builds are permitted by the agent environment.
+2. Continue F4 website/runtime alignment and F5 regression/platform validation.
+3. Verify installation behavior carefully: the Mate install script currently reports that the compiler installer API is disabled, and release CI bundles only the Darwin native binary into npm packages. Public native downloads and Linux/Windows CLI behavior require explicit validation.
+4. Push the canonical templates revision before the Mate change that references it, then complete source opening, branch-policy settings, release/deployment evidence, and external trials through F6/F7.
 
 Related: [[docs/release/public-alpha]]
