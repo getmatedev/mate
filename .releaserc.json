@@ -1,5 +1,5 @@
 {
-  "branches": ["main"],
+  "branches": ["main", { "name": "beta", "prerelease": true, "channel": "beta" }],
   "plugins": [
     "@semantic-release/commit-analyzer",
     "@semantic-release/release-notes-generator",
@@ -7,8 +7,8 @@
       "@semantic-release/exec",
       {
         "verifyConditionsCmd": "npm whoami",
-        "prepareCmd": "bun scripts/release/sync-workspace-versions.ts ${nextRelease.version} && bun scripts/release/prepare-release-assets.ts ${nextRelease.version}",
-        "publishCmd": "npm publish ./packages/compiler --access public && npm publish ./packages/tree-sitter-mate --access public && npm publish ./packages/highlighter --access public && npm publish ./packages/mate --access public && npm publish ./packages/playground --access public && npm publish ./packages/vite-mate-plugin --access public"
+        "prepareCmd": "bun scripts/release/sync-workspace-versions.ts ${nextRelease.version} && bun run --filter @getmate/mate sync:template-versions && bun install --lockfile-only --ignore-scripts && bun scripts/release/prepare-release-assets.ts ${nextRelease.version}",
+        "publishCmd": "bun scripts/release/publish-packages.ts ${nextRelease.version}"
       }
     ],
     [
@@ -29,6 +29,8 @@
       "@semantic-release/git",
       {
         "assets": [
+          "bun.lock",
+          "packages/mate/templates/default/package.json",
           "packages/highlighter/package.json",
           "packages/jest-transformer/package.json",
           "packages/mate/package.json",

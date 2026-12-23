@@ -1,5 +1,6 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
+import { copyExecutable } from './runtime-package';
 
 function fail(message: string): never {
   console.error(`[release] ${message}`);
@@ -46,7 +47,7 @@ rmSync(targetDir, { recursive: true, force: true });
 mkdirSync(targetDir, { recursive: true });
 
 const binaryName = target.startsWith('win32-') ? 'tree-sitter-mate.exe' : 'tree-sitter-mate';
-cpSync(binaryPath, path.join(targetDir, binaryName));
+copyExecutable(binaryPath, path.join(targetDir, binaryName));
 cpSync(grammarWasmPath, path.join(targetDir, 'tree-sitter-mate.wasm'));
 
 console.log(`[release] Packaged tree-sitter ${target} into ${targetDir}`);

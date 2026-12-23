@@ -1,6 +1,7 @@
 import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
+import { copyExecutable } from './runtime-package';
 
 function fail(message: string): never {
   console.error(`[release] ${message}`);
@@ -54,7 +55,7 @@ rmSync(targetDir, { recursive: true, force: true });
 mkdirSync(targetDir, { recursive: true });
 
 const binaryName = target.startsWith('win32-') ? 'matec.exe' : 'matec';
-cpSync(binaryPath, path.join(targetDir, binaryName));
+copyExecutable(binaryPath, path.join(targetDir, binaryName));
 cpSync(compilerWasmPath, path.join(targetDir, 'mate.wasm'));
 cpSync(grammarWasmPath, path.join(targetDir, 'tree-sitter-mate.wasm'));
 

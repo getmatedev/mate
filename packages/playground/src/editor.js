@@ -1,5 +1,8 @@
 import * as monaco from 'monaco-editor';
 import { Matec } from '@getmate/mate';
+import { createPreviewNameFactory } from './preview-name.js';
+
+const nextPreviewName = createPreviewNameFactory();
 
 export const updateLayout = (monacoEditor, editor) => {
   const lineHeight = monacoEditor.getOptions().get(monaco.editor.EditorOption.lineHeight);
@@ -13,7 +16,7 @@ export const updateLayout = (monacoEditor, editor) => {
 export const compileCode = async (mateCode) => {
   const { compile } = await Matec();
   const componentName = 'custom-component'
-  const componentNameTimestamp = `${componentName}-${Date.now()}`;
+  const componentNameTimestamp = nextPreviewName();
   const parsedCodeTimestamp = compile(mateCode, componentNameTimestamp);
   const parsedCode = compile(mateCode, componentName);
 
@@ -37,7 +40,7 @@ export const compileCode = async (mateCode) => {
 
 export const showPreview = async (monacoEditor, doc, sandbox) => {
   const { compile } = await Matec();
-  const componentName = `custom-component-${Date.now()}`;
+  const componentName = nextPreviewName();
   const code = monacoEditor.getValue();
   const parsedCode = compile(code, componentName);
 

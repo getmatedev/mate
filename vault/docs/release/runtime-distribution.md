@@ -12,18 +12,27 @@ Mate CLI binaries are built per target and packaged with stable target names:
 
 Release artifacts follow:
 
-- `mate-v<version>-<target>.<ext>`
+- `matec-v<version>-<target>.<ext>`
 - `tree-sitter-mate-v<version>-<target>.<ext>`
 
-The npm package bundles `darwin-arm64` by default and uses installer fallback for other targets.
+For the public alpha, release assembly bundles all three native targets in the
+npm packages. The current Mate installer API is disabled, so anonymous access to
+GitHub assets alone does not provide an installation fallback. Bundling increases
+package size but makes the installed CLI independent of that missing installer.
+
+Native files are written with executable permissions even when downloaded CI
+artifacts have lost their original mode. A future installer-based distribution
+must be verified on every target before bundled binaries can be removed.
 
 ## Tree-sitter runtime strategy (`@getmate/tree-sitter-mate`)
 
 Published package source is `packages/tree-sitter-mate/` and contains runtime-only files under `dist/`:
 
-- `index.js` (WASM loader helpers)
-- `tree-sitter-mate.wasm`
-- `README.md`
+- `dist/artifacts/wasm/index.js` and `index.d.ts`
+- `dist/artifacts/wasm/tree-sitter-mate.wasm`
+- `dist/artifacts/queries/*`
+- `dist/artifacts/vendor/<target>/tree-sitter-mate(.exe)`
+- `dist/bin/tree-sitter-mate.js`
 
 The WASM file is injected during release CI from the built grammar output.
 
@@ -37,5 +46,22 @@ Published package source is `packages/compiler/` with runtime artifacts assemble
 - `dist/artifacts/wasm/matec-runtime.js`
 - `dist/artifacts/wasm/matec.wasm`
 - `dist/artifacts/vendor/<target>/matec(.exe)`
+- `dist/bin/matec.js`
 
-`build:dist` assembles runtime WASM artifacts and a bundled local CLI binary into `dist/`.
+`build:dist` assembles development output for the local target. Release CI uses
+`scripts/release/prepare-compiler-runtime-package.ts` to assemble the API wrapper,
+CLI launcher, already-built WASM, and all native targets in a fresh checkout.
+Development and release assembly share wrapper generation in `runtime-package.ts`.
+
+## Publication verification
+
+The publisher inspects `npm pack --dry-run --ignore-scripts` output for every
+package before publishing any of them. Declared `main`, `module`, `types`, `bin`,
+and `exports` paths must be present, including wildcard exports.
+
+The published compiler `0.8.0` package was observed missing its API entrypoint and
+CLI launcher despite declaring both. Unit tests now exercise fresh package
+assembly, an actual Node API import, native launcher execution with a fixture,
+and packed-file validation. A corrected release is required for consumers.
+
+Related: [[docs/release/public-alpha]], [[docs/mate-private-release-temporary-workaround]]

@@ -1,7 +1,7 @@
 {
   "name": "@getmate/highlighter",
   "version": "0.8.0",
-  "main": "highlight.js",
+  "main": "./src/core.node.js",
   "scripts": {
     "test": "bun test",
     "mate": "bun ./src/cli.js",

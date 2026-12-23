@@ -2,14 +2,14 @@ name: Tests
 
 on:
   push:
-    branches: [main]
+    branches: [main, beta]
   pull_request:
-    branches: [main]
+    branches: [main, beta]
 
 jobs:
   test:
     name: Run Tree-sitter Grammar Tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout repository
@@ -40,6 +40,9 @@ jobs:
       - name: Validate release packaging contract
         run: bun scripts/release/smoke-test-artifact-packaging.ts
 
+      - name: Validate release policy
+        run: bun run test:release
+
       - name: Run doctor checks
         run: bun run doctor -- --yes
 
@@ -49,8 +52,18 @@ jobs:
       - name: Bootstrap workspace
         run: bun run setup -- --yes
 
+      - name: Run compiler regression tests
+        run: cargo test --manifest-path packages/compiler/dev/Cargo.toml
+
+      - name: Run playground unit tests
+        run: bun run --filter @getmate/playground test
+
       - name: Run Grammar Tests
         run: bun run --cwd packages/tree-sitter-mate/dev test:grammar
+
+      - name: Install Playwright browser
+        working-directory: tests
+        run: bunx playwright install --with-deps chromium
 
       - name: Run Tests
         run: bun run test:ci
@@ -61,6 +74,23 @@ jobs:
       - name: Check Mate template dependency sync
         run: bun run --filter @getmate/mate check:template-versions
 
+      - name: Check bundled starter provenance
+        id: starter-source
+        run: |
+          bun run --filter @getmate/mate check:template-source
+          node -e "console.log('revision=' + require('./packages/mate/templates/default/source.json').revision)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout canonical starter revision
+        uses: actions/checkout@v4
+        with:
+          repository: getmatedev/templates
+          ref: ${{ steps.starter-source.outputs.revision }}
+          path: .canonical-templates
+          persist-credentials: false
+
+      - name: Compare starter with canonical source
+        run: bun run --filter @getmate/mate check:template-source --source "$GITHUB_WORKSPACE/.canonical-templates"
+
       - name: Smoke test local Mate CLI entrypoint
         run: |
           node packages/mate/bin/mate.js --version
@@ -70,9 +100,6 @@ jobs:
 
       - name: Run Vite plugin tests
         run: bun run --filter @getmate/vite-plugin test
-
-      - name: Install Playwright browser
-        run: bunx playwright install chromium
 
       - name: Run Playwright tests
         run: bun run --filter tests test:playwright

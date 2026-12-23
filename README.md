@@ -8,7 +8,35 @@ This monorepo contains:
 - tooling packages (Vite plugin, Jest transformer, highlighter)
 - a playground and Storybook-based tests
 
-## Requirements
+## Try Mate
+
+Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
+
+```bash
+bunx --package @getmate/mate@0.8.0 mate create my-app
+cd my-app
+bun install
+bun pm trust @getmate/mate @getmate/compiler
+bun run dev
+```
+
+To generate production output and serve its preview:
+
+```bash
+bun run build
+bun run preview
+```
+
+The native release targets are macOS ARM64, Linux x64 GNU, and Windows x64 MSVC.
+Package installation and required native downloads must complete before using
+the compiler. The source toolchains below are for compiler contributors.
+
+Public-alpha readiness, release compatibility, and verification evidence are
+tracked in [the coordinator](https://github.com/getmatedev/mate/issues/102).
+See [known language gaps](vault/docs/language/mate-spec/known-gaps.md) and
+[external testing guidance](docs/public-alpha-testing.md) when reporting results.
+
+## Requirements for Compiler Development
 
 - Bun
 - Rust toolchain (`rustup`, `cargo`)

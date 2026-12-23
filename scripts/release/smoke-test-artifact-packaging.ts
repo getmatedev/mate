@@ -104,6 +104,7 @@ try {
   assertFile('.release-assets/tree-sitter-package/dist/artifacts/wasm/tree-sitter-mate.wasm');
   assertFile('.release-assets/tree-sitter-package/dist/artifacts/queries/highlights.scm');
   assertFile('.release-assets/tree-sitter-package/dist/artifacts/vendor/darwin-arm64/tree-sitter-mate');
+  assertFile('.release-assets/tree-sitter-package/dist/bin/tree-sitter-mate.js');
 
   run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'current-sha', 'current-sha'], {
     GITHUB_OUTPUT: '.release-assets/current-release-head.out',

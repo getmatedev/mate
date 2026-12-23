@@ -18,11 +18,15 @@ permissions:
   pull-requests: write
   id-token: write
 
+concurrency:
+  group: mate-release
+  cancel-in-progress: false
+
 jobs:
   release-preflight:
     name: Release preflight
-    runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main') }}
+    runs-on: ubuntu-24.04
+    if: ${{ (github.event_name == 'workflow_dispatch' && (github.ref_name == 'main' || github.ref_name == 'beta')) || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'beta')) }}
     outputs:
       should_release: ${{ steps.check-release-head.outputs.should_release }}
 
@@ -30,18 +34,19 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.13
 
-      - name: Resolve current default branch SHA
-        id: current-default-branch
+      - name: Resolve current release branch SHA
+        id: current-release-branch
+        env:
+          RELEASE_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
         run: |
-          DEFAULT_BRANCH='${{ github.event.repository.default_branch }}'
-          CURRENT_SHA=$(git ls-remote https://github.com/${{ github.repository }} "refs/heads/$DEFAULT_BRANCH" | cut -f1)
+          CURRENT_SHA=$(git ls-remote https://github.com/${{ github.repository }} "refs/heads/$RELEASE_BRANCH" | cut -f1)
           echo "sha=$CURRENT_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Check release head
@@ -50,7 +55,21 @@ jobs:
           bun scripts/release/check-release-head.ts \
             '${{ github.event_name }}' \
             '${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}' \
-            '${{ steps.current-default-branch.outputs.sha }}'
+            '${{ steps.current-release-branch.outputs.sha }}' \
+            '${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}'
+
+      - name: Setup npm authentication
+        if: ${{ steps.check-release-head.outputs.should_release == 'true' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Verify publication credentials before building
+        if: ${{ steps.check-release-head.outputs.should_release == 'true' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm whoami
 
   build-binaries:
     name: Build ${{ matrix.target }} binary
@@ -65,7 +84,7 @@ jobs:
             binary_path: packages/compiler/dev/target/release/matec
             tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate
           - target: linux-x64-gnu
-            os: ubuntu-latest
+            os: ubuntu-24.04
             binary_path: packages/compiler/dev/target/release/matec
             tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate
           - target: win32-x64-msvc
@@ -105,7 +124,7 @@ jobs:
 
   build-wasm-assets:
     name: Build WASM assets
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: release-preflight
     if: ${{ needs.release-preflight.outputs.should_release == 'true' }}
 
@@ -148,7 +167,7 @@ jobs:
 
   release:
     name: semantic-release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [release-preflight, build-binaries, build-wasm-assets]
     if: ${{ needs.release-preflight.outputs.should_release == 'true' }}
 
@@ -205,22 +224,18 @@ jobs:
           bun scripts/release/package-tree-sitter-artifact.ts linux-x64-gnu .release-assets/bin/bin-tree-sitter-linux-x64-gnu/tree-sitter-mate "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
           bun scripts/release/package-tree-sitter-artifact.ts win32-x64-msvc .release-assets/bin/bin-tree-sitter-win32-x64-msvc/tree-sitter-mate.exe "$TREE_SITTER_WASM" .release-assets/raw-tree-sitter
 
-      - name: Bundle darwin-arm64 binary in npm package
+      - name: Bundle supported native targets in Mate CLI package
         run: |
-          rm -rf packages/mate/vendor/darwin-arm64
-          mkdir -p packages/mate/vendor
-          cp -R .release-assets/raw/darwin-arm64 packages/mate/vendor/darwin-arm64
+          rm -rf packages/mate/vendor
+          for TARGET in darwin-arm64 linux-x64-gnu win32-x64-msvc; do
+            EXE=matec
+            if [ "$TARGET" = win32-x64-msvc ]; then EXE=matec.exe; fi
+            mkdir -p "packages/mate/vendor/$TARGET"
+            cp ".release-assets/raw/$TARGET/$EXE" "packages/mate/vendor/$TARGET/$EXE"
+          done
 
-      - name: Bundle darwin-arm64 binary in compiler runtime package
-        run: |
-          rm -rf packages/compiler/dist/artifacts/vendor/darwin-arm64
-          mkdir -p packages/compiler/dist/artifacts/vendor
-          cp -R .release-assets/raw/darwin-arm64 packages/compiler/dist/artifacts/vendor/darwin-arm64
-
-      - name: Inject compiler runtime WASM package artifacts
-        run: |
-          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.js packages/compiler/dist/artifacts/wasm/matec-runtime.js
-          bun scripts/release/copy-release-artifact.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm packages/compiler/dist/artifacts/wasm/matec.wasm
+      - name: Prepare complete compiler runtime package
+        run: bun scripts/release/prepare-compiler-runtime-package.ts .release-assets/wasm/packages/compiler/dev/wasm/mate.js .release-assets/wasm/packages/compiler/dev/wasm/mate.wasm .release-assets/raw
 
       - name: Bundle Mate JS/WASM runtime in npm package
         run: |
@@ -229,7 +244,7 @@ jobs:
 
       - name: Inject tree-sitter WASM runtime package artifact
         run: |
-          bun scripts/release/prepare-tree-sitter-runtime-package.ts .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm .release-assets/raw-tree-sitter/darwin-arm64
+          bun scripts/release/prepare-tree-sitter-runtime-package.ts .release-assets/wasm/packages/tree-sitter-mate/dev/tree-sitter-mate.wasm .release-assets/raw-tree-sitter
 
       - name: Build playground package
         run: bun run --filter @getmate/playground build
@@ -238,4 +253,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: ${{ github.event_name == 'workflow_run' && 'bun run release' || (inputs.dry_run && 'bun run release:dry-run' || 'bun run release') }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          RELEASE_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
+        run: |
+          # workflow_run uses the default branch context; publish for the tested branch.
+          export GITHUB_REF="refs/heads/$RELEASE_BRANCH"
+          export GITHUB_REF_NAME="$RELEASE_BRANCH"
+          ${{ github.event_name == 'workflow_run' && 'bun run release' || (inputs.dry_run && 'bun run release:dry-run' || 'bun run release') }}

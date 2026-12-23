@@ -18,3 +18,26 @@ This document tracks language behavior that is expected by design but not fully 
   - In this environment, runtime verification may fail when native `matec` binary is not installed.
 - Impact:
   - Toolchain readiness must be validated (`mate setup`) before running strict audits.
+
+## Gap 003 - Nested element lowering (#23)
+
+- Expected:
+  - Interpolation and event handlers remain reactive at any element depth.
+- Current release evidence:
+  - Browser verification with the unchanged `0.8.0` compiler WASM reproduces
+    literal `{count}` inside `<strong>` in the original counter case.
+  - The test uses a locally assembled API wrapper because the published compiler
+    package is missing its declared JavaScript entrypoint.
+- Cause:
+  - `HtmlASTVisitor::visit_element` emits unrecognized child nodes verbatim;
+    nested `element` and `mustache_block_if` nodes previously took that path.
+- Action:
+  - Recurse through nested elements and dispatch nested conditionals.
+  - Rust regression tests and the website browser regression cover the behavior.
+- Status:
+  - Resolved in regenerated local native/WASM artifacts: Cargo regression tests,
+    Jest tests, and the Chromium Storybook interaction passed on 2026-12-23.
+  - Fixture: `tests/src/x-counter-nested/`.
+  - Published `0.8.0` remains affected; corrected package publication is pending.
+
+Related: [[docs/release/public-alpha]]

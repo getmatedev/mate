@@ -1,0 +1,154 @@
+# 009-public-alpha Checklist
+
+Coordinator: https://github.com/getmatedev/mate/issues/102
+
+## Scope and Decisions
+
+- Execute the public-alpha milestones for `mate`, `website`, and `templates`.
+- Retain Apache-2.0 for Mate and MIT for the website.
+- The user selected MIT for the templates repository and starter code.
+- Use the canonical versioned starter in `getmatedev/templates`, with a synchronized bundled copy in the CLI.
+- Verify public artifacts on `darwin-arm64`, `linux-x64-gnu`, and `win32-x64-msvc`.
+- Completion includes actual public access, release/deployment evidence, and at least three external trial reports.
+
+## Git Setup
+
+- [x] F0. Prepare `feature/public-alpha` in all three repositories and commit the checklist baseline.
+  - Created: 2026-12-22T17:20:00Z
+  - Commits: 30e80d6
+  - Branches created in all three repositories.
+  - Templates starts from `feature/templates-monorepo-release-e2e`.
+  - The user authorized commits, push, PR creation, and merges after successful validation in all three repositories.
+
+## Implementation
+
+- [x] F1. Add MIT licensing to templates and prepare repository onboarding and reproducible bug reporting.
+  - Created: 2026-12-22T17:20:00Z
+  - Commits: mate `9507742`, templates `057d8ec`, website `66eacec`.
+  - Verified: `bun run test` in templates passed; documentation, license files, and issue templates reviewed; `git diff --check` passed in all repositories.
+  - Issues: `templates#2`, `mate#108`, `website#16`.
+  - Validation: review license propagation, current setup instructions, and issue-form structure.
+- [x] F2. Implement the experimental release-channel policy and public artifact inventory.
+  - Created: 2026-12-22T17:20:00Z
+  - Commits: 64e18fd, aa3b0ad.
+  - Verified: nine release-policy/runtime-package tests passed and release artifact packaging smoke passed. Branch settings and corrected runtime publication are tracked in F6.
+  - Issues: `mate#65`, `mate#109`.
+  - Validation: unit tests for release gating/configuration behavior and workflow review.
+- [ ] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
+  - Created: 2026-12-22T17:20:00Z
+  - Commits: mate `1aa9597`, templates `cc01d6b`, `ff506d6`.
+  - Issues: `templates#3`, `mate#107`.
+  - Validation: package/manifest consistency, drift rejection, compatibility metadata, and generated-project behavior.
+  - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
+  - Verified: template validation and packaging regression passed; all 40 Mate CLI tests passed; canonical-source and injected-version checks passed.
+  - Verified candidate: all six runtime packages were packed from the regenerated local workspaces and installed in an isolated starter; production build, preview, and nested-counter interaction passed. Candidate overrides prevent transitive fallback to unchanged npm 0.8.0.
+  - Pending: repeat against the corrected public release, align template release/main branches, and publish the canonical starter archive.
+- [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
+  - Created: 2026-12-22T17:20:00Z
+  - Commits: mate `9160742`, website `4d2a78d`.
+  - Issues: `website#16`, `website#17`.
+  - Validation: supported example behavior, browser runtime assets, and deployed page/playground smoke checks.
+  - Implemented: Matec API migration, installation-first documentation, explicit runtime-version constraints, interactive browser checks, unique preview names, and stale-edit suppression.
+  - Verified: two playground unit tests and all six website browser checks passed against production output using regenerated compiler/playground dist aliases. The editing check also asserts no uncaught page errors.
+  - Pending: pin the corrected published package set and verify public production deployment. Unchanged npm 0.8.0 remains affected.
+- [~] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
+  - Created: 2026-12-22T17:20:00Z
+  - Commits: mate `89015a9` (source correction and Rust regression tests).
+  - Issues: `mate#23`, `mate#110`.
+  - Validation: exact original regression and create/dev/build/preview acceptance evidence using published artifacts.
+  - Reproduced: the exact #23 markup renders literal `{count}` inside `strong` with unchanged 0.8.0 WASM.
+  - Verified locally on 2026-12-23: recursive nested-element/conditional lowering passes all five Cargo tests and the new Jest/Chromium Storybook regression after native/WASM regeneration.
+  - Required local gates passed: `CI=1 bun run test:ci` (25 Jest tests, 14 browser stories), grammar/runtime tests (4), and highlighter tests (1). Published-artifact/platform validation remains pending.
+  - Inspected: downloaded 0.8.0 binaries identify as Darwin ARM64, Linux x86-64 GNU, and Windows x86-64. The assembled Darwin launcher and real Node WASM API smoke passed; this is not Linux/Windows execution evidence.
+
+## Publication and Completion
+
+- [ ] F6. Integrate reviewed changes, open the repositories, publish compatible artifacts, and verify public access/deployment.
+  - Created: 2026-12-22T17:20:00Z
+  - Source access completed: all three repositories are public and anonymous clones succeeded.
+  - Templates licensing: PR #4 merged after `Validate template manifests` passed; merge commit `00b99da`. Local alpha branch includes that baseline through `280deb4`.
+  - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
+- [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
+  - Created: 2026-12-22T17:20:00Z
+  - Issue: `mate#103`.
+  - Validation: actual tester reports and linked follow-up dispositions.
+
+## Working Tree Notes
+
+- Existing Mate memory edits belong to the public-alpha planning work.
+- Existing website work includes deletion of `public/favicon.svg` and untracked `.DS_Store` files; preserve these and exclude them from alpha commits.
+- The user approved a build exception for this plan on 2026-12-23. It is saved in the global `AGENTS.md` and is authorized in the active instructions for this execution.
+- Run native/WASM regeneration and the mandatory gates, including `bun run test:ci` and `bun run --filter @getmate/tree-sitter-mate test`, under that scoped exception.
+- Mark an item complete only with implementation, verification, and commit references. External tester evidence must come from real reports.
+
+## Progress Log
+
+- 2026-12-22T17:20:00Z — F0 — pending — Inspected all three working trees, created feature branches, recorded the selected MIT license, and received git workflow authorization.
+- 2026-12-22T17:53:22Z — F1 — mate `9507742`, templates `057d8ec`, website `66eacec` — Added MIT licensing, contributor onboarding, and reproducible reporting templates.
+- 2026-12-22T17:53:22Z — F2 — `64e18fd` — Added beta/stable publication policy, branch promotion guard, version synchronization, artifact inventory, and passing release tests.
+- 2026-12-22T17:53:22Z — F3 — templates `cc01d6b` — Fixed release archives including local node_modules; verified committed-source packaging, checksums, and rejection of uncommitted source.
+- 2026-12-22T17:55:40Z — F3 — mate `1aa9597` — Synced the canonical starter, added provenance/drift checks, and passed all 40 CLI tests. Browser compatibility verification is blocked by the local-build prohibition.
+- 2026-12-22T18:03:18Z — F4 — pending — Continued independent website/runtime work on user request; production build gates remain pending.
+- 2026-12-23T15:45:33Z — F2/F4/F5 — `aa3b0ad`, `9160742`, `89015a9`, website `4d2a78d` — Repaired runtime assembly and preview registration, prepared the nested-lowering correction, and verified candidate browser behavior.
+- 2026-12-23T15:45:33Z — F6 — templates `f5c5ee8`, `00b99da`, `280deb4` — Integrated MIT through PR #4 with a passing manifest CI check; opened all three repositories and verified anonymous source access.
+- 2026-12-23T16:57:49Z — F4/F5 — pending — User approved the scoped build exception and the global rule was updated. Confirmed the exception is authorized in the active instructions; resume regeneration and validation.
+- 2026-12-23T17:13:12Z — F5 — pending — Regenerated grammar/compiler/playground, passed five Rust tests, and passed all mandatory local gates. Added the exact nested-counter fixture and reviewed the normalized self-closing-tag snapshot change.
+- 2026-12-23 — F3 — templates `ff506d6` — Passed isolated packed-candidate installation, production build/preview, and nested-counter interaction; manifest and packaging checks passed. Transitive dependency overrides keep the candidate graph free of the defective registry runtime.
+- 2026-12-23 — F5 — pending — PR #111 run `51395473095` installed a different Chromium revision from root-level bunx. Scoped browser installation to the tests workspace; repeated all three mandatory local gates successfully before the next push.
+- 2026-12-23 — F5/F6 — `935085a` — The browser-version correction exposed unsupported Ubuntu 26.04 in run `51397791130`. Pinned Linux test/release runners to Ubuntu 24.04 and supplied the setup-node authentication variable to the semantic-release publish step.
+
+## Verification and Handoff
+
+Initial implementation checks:
+
+- Mate: `bun run test:release` (5 tests).
+- Mate: `bun scripts/release/smoke-test-artifact-packaging.ts`.
+- Mate: `bun run --filter @getmate/mate test` (40 tests).
+- Mate: `bun run --filter @getmate/mate check:template-source --source /Users/walter/Documents/getmate/templates`.
+- Mate: `bun run --filter @getmate/mate check:template-versions`.
+- Mate: `bun run --filter @getmate/highlighter test` (1 test).
+- Templates: `bun run test` (manifest validation and 1 packaging regression test).
+
+Historical continuation checks before regeneration:
+
+- `bun run test:release`: 9 passed, including fresh compiler package import/launcher execution and missing-export/native-target rejection.
+- `bun scripts/release/smoke-test-artifact-packaging.ts`: passed with grammar CLI launcher verification.
+- `bun run --filter @getmate/playground test`: 2 passed.
+- `bun run --filter @getmate/highlighter test`: passed.
+- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:4184 bun run test:e2e --grep-invert 'nested counter' --workers=1`: 5 passed using a temporary candidate configuration. This was not the complete production gate.
+- The separate nested-counter browser regression failed as expected for the old WASM: expected `0`, received `{count}`. It remains a normal failing regression test, not a skipped test.
+- Real existing 0.8.0 WASM loaded through the repaired wrapper in Node, and the Darwin native CLI launcher printed help successfully.
+- `rustfmt --emit stdout` parsed the modified Rust source; this does not replace compilation or Cargo tests.
+- Templates PR #4: `Validate template manifests` passed in GitHub Actions. The pre-existing compatibility job was skipped by its actor condition; the licensing/documentation PR used the manifest check.
+
+Candidate browser setup used the existing npm 0.8.0 JS/WASM artifacts, downloaded
+0.8.0 native archives, a newly assembled API/CLI wrapper, and current playground
+source. The temporary Astro configuration aliased the candidate and excluded
+web-tree-sitter from dependency optimization so its WASM retained the correct
+URL. The source Rust correction was not present in that old WASM.
+
+Runtime and production validation to execute under the approved exception:
+
+- `bun run test:ci` builds Storybook.
+- `bun run --filter @getmate/tree-sitter-mate test` builds the grammar/runtime.
+- Template browser compatibility tests build the generated application.
+- The scoped exception is saved in the global agent rule and active for this plan.
+- The templates licensing/documentation PR used that repository's existing, non-building manifest validation. Its result is not runtime compatibility evidence for the broader template changes.
+
+Latest candidate verification:
+
+- `MATE_CANDIDATE_MANIFEST=<six-local-tarball-manifest> bun run test:compat` in templates: 1 browser test passed after a clean install, production build, and preview; nested `strong` changed from `0` to `1`.
+- `bun run test` in templates: manifest validation and the committed-source packaging regression passed.
+- `CI=1 bun run test:ci`: 25 Jest tests and 14 Chromium Storybook interactions passed again.
+- `bun run --filter @getmate/tree-sitter-mate test`: 4 passed; `bun run --filter @getmate/highlighter test`: 1 passed.
+- Root-level `bunx playwright --version` resolved 1.52.0 locally, while the same command in `tests` resolved the locked 1.60.0. CI browser installation now uses that workspace.
+- These local tarballs retain candidate version 0.8.0; they are not the unchanged packages available from npm and are not publication evidence.
+
+Next:
+
+1. Finish PR #111 CI validation and merge into beta; compiler regeneration and local production/pre-PR gates have passed.
+2. Publish the corrected package set, then update the website candidate pins and overrides to that exact release. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
+3. Complete template browser compatibility, main/release branch alignment, standalone template publication, and Linux/Windows execution evidence. The existing templates PR #1 still needs real compatibility verification before main integration; its previous compatibility job was actor-filtered.
+4. The canonical licensing revision is now public. Complete remaining integration, branch-policy settings, release/deployment evidence, and three real external trial reports through F6/F7.
+
+Related: [[docs/release/public-alpha]]

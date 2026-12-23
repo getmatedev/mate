@@ -1,0 +1,6 @@
+let count = 0
+
+<section class="counter">
+  <p class="counter-value">Clicks: <strong>{count}</strong></p>
+  <button onclick={count++}>Increment</button>
+</section>

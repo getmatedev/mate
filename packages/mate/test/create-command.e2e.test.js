@@ -27,11 +27,14 @@ test('create command scaffolds a runnable vite project', async () => {
   await access(path.join(appDir, 'mate.config.mjs'), constants.R_OK);
   await access(path.join(appDir, 'src', 'app.mate'), constants.R_OK);
   await access(path.join(appDir, 'src', 'counter.mate'), constants.R_OK);
-  await access(path.join(appDir, 'src', 'main.ts'), constants.R_OK);
+  await access(path.join(appDir, 'LICENSE'), constants.R_OK);
+  await access(path.join(appDir, 'README.md'), constants.R_OK);
+  await access(path.join(appDir, 'source.json'), constants.R_OK);
   await access(path.join(appDir, 'public', 'mate-logo.png'), constants.R_OK);
 
-  const mainContent = await readFile(path.join(appDir, 'src', 'main.ts'), 'utf8');
-  assert.match(mainContent, /app\.mate/);
+  const entryContent = await readFile(path.join(appDir, 'index.html'), 'utf8');
+  assert.match(entryContent, /src="\/src\/app\.mate"/);
+  assert.match(await readFile(path.join(appDir, 'LICENSE'), 'utf8'), /MIT License/);
 
   const mateConfigContent = await readFile(path.join(appDir, 'mate.config.mjs'), 'utf8');
   assert.match(mateConfigContent, /@getmate\/mate\/config/);
@@ -50,6 +53,7 @@ test('create command scaffolds a runnable vite project', async () => {
   assert.equal(packageContent.scripts.mate, 'mate');
   assert.equal(packageContent.engines.bun, '>=1.3.13');
   assert.equal(packageContent.version, '0.0.1');
+  assert.equal(packageContent.license, 'MIT');
   assert.equal(packageContent.devDependencies['@getmate/vite-plugin'], undefined);
   assert.equal(packageContent.devDependencies.vite, undefined);
   assert.equal(packageContent.devDependencies['@getmate/mate'], `^${matePackage.version}`);
