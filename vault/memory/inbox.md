@@ -36,9 +36,8 @@ Learned: Explicit bidirectional links reduce memory drift and make retrieval mor
 ## 2026-12-23 - Capture verifier exit-status follow-up
 Type: context
 Source: agent
-Related: [[features/009-public-alpha/checklist]]
+Related: [[features/009-public-alpha/checklist]], [[docs/release/public-alpha#Capture Verification Exit Status]]
 
-What: The existing highlighter capture verifier sets `process.exitCode = 1` on failure but its `finally` block unconditionally calls `process.exit(0)`.
-Why: Source inspection during alpha CI verification found that this wrapper can mask a failed capture comparison; a successful job exit alone is insufficient evidence for this specific check.
-Where: `packages/highlighter/scripts/verify-captures.js:46-51`.
-Learned: Preserve the failure exit status in a follow-up and verify failure propagation before relying on this wrapper as a release gate. No failure-path execution was performed in this continuation.
+What: Resolved in `568606a`; promoted the verified root cause and regression evidence to [[docs/release/public-alpha#Capture Verification Exit Status]].
+Why: Real subprocess tests now verify failure propagation and successful cleanup, replacing the earlier source-only finding.
+Where: `packages/highlighter/scripts/verify-captures.js` and its colocated test.

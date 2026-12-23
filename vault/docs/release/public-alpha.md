@@ -139,10 +139,12 @@ also passed. The first manually dispatched beta release stopped in credential
 preflight: [run 51401013878](https://github.com/getmatedev/mate/actions/runs/51401013878)
 returned `E401` / `401 Unauthorized` for `https://registry.npmjs.org/-/whoami`.
 
-Why: The existing repository `NPM_TOKEN` secret is rejected by npm. Build and
+Why: npm rejected the repository `NPM_TOKEN` used by that run. Build and
 publication jobs were skipped, so this attempt produced no corrected public artifacts.
-The maintainer must replace the secret with a valid publishing credential before
-release verification can continue. Its precise expiry/revocation cause is unknown.
+The maintainer has since replaced the secret; GitHub reports its update at
+`2026-12-23T20:03:36Z`. The replacement passed authentication in run `51427564461`;
+the subsequent publish failure and recovery state are recorded below.
+The original token's precise expiry/revocation cause is unknown.
 
 Where: Repository Actions secret `NPM_TOKEN`; `.github/workflows/release.yml`.
 
@@ -153,5 +155,65 @@ testing, branch protections, starter publication, deployment, and external trial
 
 Published handoff: [coordinator update](https://github.com/getmatedev/mate/issues/102#issuecomment-8003219192)
 and [artifact issue update](https://github.com/getmatedev/mate/issues/109#issuecomment-8003220052).
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## Beta Publish Requires Interactive 2FA
+
+What: [Release run 51427564461](https://github.com/getmatedev/mate/actions/runs/51427564461)
+passed npm authentication, all three native builds, WASM assembly, and packed-file
+validation. Publishing the first package, `@getmate/compiler@0.9.0-beta.1`, failed
+with `EOTP`: npm required a one-time password. That version returned HTTP 404 from
+the public registry after the failure.
+
+Why: A valid identity token is not sufficient evidence of unattended publication
+authorization. The token's 2FA-bypass setting and package publishing policy need
+maintainer verification; their actual settings have not been inspected.
+
+Where: `.github/workflows/release.yml`, `scripts/release/publish-packages.ts`, and
+the npm token/package settings.
+
+Learned: semantic-release already pushed commit
+`22dd4def198d236bcd0186a7ea3813ba71012ee2` and tag `v0.9.0-beta.1` before npm
+publication failed. There is no corresponding published GitHub release. Preserve
+that history and use a subsequent beta after a tested corrective commit and
+publication authorization are ready; do not treat the tag as release evidence.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## Capture Verification Exit Status
+
+What: Removed the unconditional successful process exit from the capture verifier
+and added a real subprocess regression covering comparison failure, early capture
+failure, successful execution, and server cleanup.
+
+Why: `process.exit(0)` in `finally` overrode `process.exitCode = 1`, hiding failures
+from CI. The new regression failed before the correction and passed afterward.
+
+Where: `packages/highlighter/scripts/verify-captures.js`, its colocated test, and
+`.github/workflows/tests.yml`; implementation commit `568606a`.
+
+Learned: Both highlighter tests pass, and the actual Node/browser comparison
+matches all 26 captures. CI now explicitly runs the highlighter unit suite before
+the real capture comparison.
+
+Related: [[features/009-public-alpha/checklist]], [[memory/inbox#2026-12-23 - Capture verifier exit-status follow-up]].
+
+## Trusted Publishing Follow-up
+
+What: Created [mate#112](https://github.com/getmatedev/mate/issues/112),
+`ci(release): migrate npm publishing to Trusted Publishing (OIDC)`, with the
+`enhancement` label and Public Alpha milestone, referencing #102, #65, and #109.
+
+Why: The user requested durable tracking of the migration ahead of npm's announced
+January 2027 revocation of tokens allowing direct publishing without 2FA.
+
+Where: `.github/workflows/release.yml`, `.releaserc.json`, package metadata, and
+the six npm package Trusted Publisher settings. The issue records acceptance
+criteria for OIDC publication, provenance, trigger/channel verification, and
+removing obsolete tokens only after successful validation.
+
+Learned: `npm whoami` does not validate Trusted Publishing permissions; both existing
+token-dependent gates must be replaced as part of the migration.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
