@@ -25,7 +25,7 @@ concurrency:
 jobs:
   release-preflight:
     name: Release preflight
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     if: ${{ (github.event_name == 'workflow_dispatch' && (github.ref_name == 'main' || github.ref_name == 'beta')) || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'beta')) }}
     outputs:
       should_release: ${{ steps.check-release-head.outputs.should_release }}
@@ -84,7 +84,7 @@ jobs:
             binary_path: packages/compiler/dev/target/release/matec
             tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate
           - target: linux-x64-gnu
-            os: ubuntu-latest
+            os: ubuntu-24.04
             binary_path: packages/compiler/dev/target/release/matec
             tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate
           - target: win32-x64-msvc
@@ -124,7 +124,7 @@ jobs:
 
   build-wasm-assets:
     name: Build WASM assets
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: release-preflight
     if: ${{ needs.release-preflight.outputs.should_release == 'true' }}
 
@@ -167,7 +167,7 @@ jobs:
 
   release:
     name: semantic-release
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [release-preflight, build-binaries, build-wasm-assets]
     if: ${{ needs.release-preflight.outputs.should_release == 'true' }}
 
@@ -253,6 +253,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           RELEASE_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
         run: |
           # workflow_run uses the default branch context; publish for the tested branch.

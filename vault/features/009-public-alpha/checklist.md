@@ -95,6 +95,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-23T17:13:12Z — F5 — pending — Regenerated grammar/compiler/playground, passed five Rust tests, and passed all mandatory local gates. Added the exact nested-counter fixture and reviewed the normalized self-closing-tag snapshot change.
 - 2026-12-23 — F3 — templates `ff506d6` — Passed isolated packed-candidate installation, production build/preview, and nested-counter interaction; manifest and packaging checks passed. Transitive dependency overrides keep the candidate graph free of the defective registry runtime.
 - 2026-12-23 — F5 — pending — PR #111 run `51395473095` installed a different Chromium revision from root-level bunx. Scoped browser installation to the tests workspace; repeated all three mandatory local gates successfully before the next push.
+- 2026-12-23 — F5/F6 — `935085a` — The browser-version correction exposed unsupported Ubuntu 26.04 in run `51397791130`. Pinned Linux test/release runners to Ubuntu 24.04 and supplied the setup-node authentication variable to the semantic-release publish step.
 
 ## Verification and Handoff
 
