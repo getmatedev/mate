@@ -1,3 +1,21 @@
+# [0.9.0-beta.1](https://github.com/getmatedev/mate/compare/v0.8.0...v0.9.0-beta.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **ci:** install Chromium before the Storybook test gate ([5bea67b](https://github.com/getmatedev/mate/commit/5bea67b734562767f7ac712a1160d16689b20ada))
+* **ci:** install the workspace Playwright browser revision ([935085a](https://github.com/getmatedev/mate/commit/935085aad84f4e015ac69f53ced6725cbca51658))
+* **ci:** pin supported Linux runners and release authentication ([da634c4](https://github.com/getmatedev/mate/commit/da634c4f5f16761349ea67178fe8fa575c929cc1))
+* **compiler:** lower nested template expressions recursively ([89015a9](https://github.com/getmatedev/mate/commit/89015a93b00328a32068df845aa88a946eca79ae))
+* **playground:** avoid duplicate and stale preview registrations ([9160742](https://github.com/getmatedev/mate/commit/9160742fcb2c680fd661f5f16a666ce00f00c41b))
+* **release:** assemble complete runtime packages before publishing ([aa3b0ad](https://github.com/getmatedev/mate/commit/aa3b0ad498b0fffc58d3fe8219ef98592d5fc586))
+
+
+### Features
+
+* **release:** add beta policy and public artifact inventory ([64e18fd](https://github.com/getmatedev/mate/commit/64e18fd90955de0fe4b2c47c6500825a48f858a6))
+* **templates:** synchronize canonical starter with provenance checks ([1aa9597](https://github.com/getmatedev/mate/commit/1aa9597e9a8ec063338fa83a9a0fd68b98de85ea))
+
 # [0.8.0](https://github.com/getmatedev/mate/compare/v0.7.0...v0.8.0) (2026-06-03)
 
 

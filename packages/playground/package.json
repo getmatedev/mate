@@ -1,6 +1,6 @@
 {
   "name": "@getmate/playground",
-  "version": "0.8.0",
+  "version": "0.9.0-beta.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -23,10 +23,10 @@
     "lit": "^3.3.0",
     "monaco-editor": "^0.52.2",
     "monaco-languages": "^2.11.1",
-    "@getmate/tree-sitter-mate": "*",
+    "@getmate/tree-sitter-mate": "0.9.0-beta.1",
     "web-tree-sitter": "^0.25.3",
-    "@getmate/mate": "*",
-    "@getmate/highlighter": "*"
+    "@getmate/mate": "0.9.0-beta.1",
+    "@getmate/highlighter": "0.9.0-beta.1"
   },
   "main": "./dist/playground.js",
   "module": "./dist/playground.js",

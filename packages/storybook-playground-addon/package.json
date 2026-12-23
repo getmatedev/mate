@@ -1,6 +1,6 @@
 {
   "name": "@getmate/storybook-playground-addon",
-  "version": "0.8.0",
+  "version": "0.9.0-beta.1",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
@@ -19,6 +19,6 @@
     "@vitejs/plugin-react": "^4.0.0",
     "typescript": "^5.0.0",
     "vite": "^4.0.0",
-    "@getmate/playground": "*"
+    "@getmate/playground": "0.9.0-beta.1"
   }
 }
