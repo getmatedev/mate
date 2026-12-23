@@ -32,3 +32,12 @@ What: Added a dedicated `/mate-memory` command and made task-close relation link
 Why: The session required a way to force synchronization and consistently generate relationships across memory notes.
 Where: `.opencode/commands/mate-memory.md`, `.opencode/skills/mate-memory-keeper/SKILL.md`, `AGENTS.md`.
 Learned: Explicit bidirectional links reduce memory drift and make retrieval more reliable.
+
+## 2026-12-23 - Capture verifier exit-status follow-up
+Type: context
+Source: agent
+Related: [[features/009-public-alpha/checklist]], [[docs/release/public-alpha#Capture Verification Exit Status]]
+
+What: Resolved in `568606a`; promoted the verified root cause and regression evidence to [[docs/release/public-alpha#Capture Verification Exit Status]].
+Why: Real subprocess tests now verify failure propagation and successful cleanup, replacing the earlier source-only finding.
+Where: `packages/highlighter/scripts/verify-captures.js` and its colocated test.

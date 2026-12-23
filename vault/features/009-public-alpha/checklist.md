@@ -36,7 +36,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Validation: unit tests for release gating/configuration behavior and workflow review.
 - [ ] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: mate `1aa9597`, templates `cc01d6b`, `ff506d6`.
+  - Commits: mate `1aa9597`, templates `cc01d6b`, `ff506d6`, `30cc51f`.
   - Issues: `templates#3`, `mate#107`.
   - Validation: package/manifest consistency, drift rejection, compatibility metadata, and generated-project behavior.
   - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
@@ -45,7 +45,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Pending: repeat against the corrected public release, align template release/main branches, and publish the canonical starter archive.
 - [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: mate `9160742`, website `4d2a78d`.
+  - Commits: mate `9160742`, website `4d2a78d`, `1668bb1`.
   - Issues: `website#16`, `website#17`.
   - Validation: supported example behavior, browser runtime assets, and deployed page/playground smoke checks.
   - Implemented: Matec API migration, installation-first documentation, explicit runtime-version constraints, interactive browser checks, unique preview names, and stale-edit suppression.
@@ -53,13 +53,14 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Pending: pin the corrected published package set and verify public production deployment. Unchanged npm 0.8.0 remains affected.
 - [~] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: mate `89015a9` (source correction and Rust regression tests).
+  - Commits: mate `89015a9` (source correction), `8c27870` (regenerated-runtime regression), `5bea67b`, `935085a`, `da634c4` (CI environment corrections), `568606a` (capture failure propagation).
   - Issues: `mate#23`, `mate#110`.
   - Validation: exact original regression and create/dev/build/preview acceptance evidence using published artifacts.
   - Reproduced: the exact #23 markup renders literal `{count}` inside `strong` with unchanged 0.8.0 WASM.
   - Verified locally on 2026-12-23: recursive nested-element/conditional lowering passes all five Cargo tests and the new Jest/Chromium Storybook regression after native/WASM regeneration.
   - Required local gates passed: `CI=1 bun run test:ci` (25 Jest tests, 14 browser stories), grammar/runtime tests (4), and highlighter tests (1). Published-artifact/platform validation remains pending.
   - Inspected: downloaded 0.8.0 binaries identify as Darwin ARM64, Linux x86-64 GNU, and Windows x86-64. The assembled Darwin launcher and real Node WASM API smoke passed; this is not Linux/Windows execution evidence.
+  - Capture-verifier test plan: run the real CLI against isolated command fixtures; assert nonzero status on capture/comparison failure, stop after an early failure, and release the server for the next invocation. Then run the actual Node/browser comparison and wire the regression into CI.
 
 ## Publication and Completion
 
@@ -67,6 +68,10 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Created: 2026-12-22T17:20:00Z
   - Source access completed: all three repositories are public and anonymous clones succeeded.
   - Templates licensing: PR #4 merged after `Validate template manifests` passed; merge commit `00b99da`. Local alpha branch includes that baseline through `280deb4`.
+  - Mate integration: PR #111 merged into beta as `bb52dd3`; PR run `51398912715` and post-merge run `51399988666` both passed.
+  - Publication blocker: replacement-token authentication passed in run `51427564461`, as did all native/WASM builds and package validation. npm then rejected compiler publication with `EOTP`; maintainer must verify unattended publication authorization.
+  - Partial release state: beta and `v0.9.0-beta.1` point to semantic-release commit `22dd4de`, but the compiler version returns npm 404 and no GitHub release exists. Preserve the tag/history and use a subsequent beta after correction.
+  - Follow-up: [mate#112](https://github.com/getmatedev/mate/issues/112) tracks migration to Trusted Publishing with OIDC; decision/context in [[docs/release/public-alpha#Trusted Publishing Follow-up]].
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
 - [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
   - Created: 2026-12-22T17:20:00Z
@@ -94,8 +99,13 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-23T16:57:49Z — F4/F5 — pending — User approved the scoped build exception and the global rule was updated. Confirmed the exception is authorized in the active instructions; resume regeneration and validation.
 - 2026-12-23T17:13:12Z — F5 — pending — Regenerated grammar/compiler/playground, passed five Rust tests, and passed all mandatory local gates. Added the exact nested-counter fixture and reviewed the normalized self-closing-tag snapshot change.
 - 2026-12-23 — F3 — templates `ff506d6` — Passed isolated packed-candidate installation, production build/preview, and nested-counter interaction; manifest and packaging checks passed. Transitive dependency overrides keep the candidate graph free of the defective registry runtime.
-- 2026-12-23 — F5 — pending — PR #111 run `51395473095` installed a different Chromium revision from root-level bunx. Scoped browser installation to the tests workspace; repeated all three mandatory local gates successfully before the next push.
-- 2026-12-23 — F5/F6 — `935085a` — The browser-version correction exposed unsupported Ubuntu 26.04 in run `51397791130`. Pinned Linux test/release runners to Ubuntu 24.04 and supplied the setup-node authentication variable to the semantic-release publish step.
+- 2026-12-23 — F5 — `935085a` — PR #111 run `51395473095` installed a different Chromium revision from root-level bunx. Scoped browser installation to the tests workspace; repeated all three mandatory local gates successfully before the next push.
+- 2026-12-23 — F5/F6 — `da634c4` — The browser-version correction exposed unsupported Ubuntu 26.04 in run `51397791130`. Pinned Linux test/release runners to Ubuntu 24.04 and supplied the setup-node authentication variable to the semantic-release publish step.
+- 2026-12-23 — F3/F4 — templates `30cc51f`, website `1668bb1` — Pinned compatibility/browser CI to Ubuntu 24.04 for their locked Playwright 1.60.0; commits remain local pending the corrected public runtime release.
+- 2026-12-23 — F6 — `bb52dd3` — Merged PR #111 after all checks passed; post-merge beta Tests passed. Dispatched release `51401013878`, which stopped before builds/publication because npm rejected the existing token with E401.
+- 2026-12-23 — F6 — issue #112 — Created the requested OIDC migration issue with enhancement label, Public Alpha milestone, and links to #102/#65/#109. Verified replacement-token update metadata; authentication remains untested.
+- 2026-12-23 — F5 — `568606a` — Reproduced the capture verifier's false-success exit with a real subprocess test, removed the overriding exit(0), and passed the highlighter suite (2 tests) plus the real 26-capture comparison. Added explicit unit-test CI wiring.
+- 2026-12-23 — F6 — run `51427564461` — Replacement token passed preflight; all three native builds and WASM assembly succeeded. First npm publish failed with EOTP after semantic-release created commit/tag `22dd4de` / `v0.9.0-beta.1`.
 
 ## Verification and Handoff
 
@@ -143,11 +153,12 @@ Latest candidate verification:
 - `bun run --filter @getmate/tree-sitter-mate test`: 4 passed; `bun run --filter @getmate/highlighter test`: 1 passed.
 - Root-level `bunx playwright --version` resolved 1.52.0 locally, while the same command in `tests` resolved the locked 1.60.0. CI browser installation now uses that workspace.
 - These local tarballs retain candidate version 0.8.0; they are not the unchanged packages available from npm and are not publication evidence.
+- Capture verifier corrected and verified in `568606a`: both failure paths now return status 1, success returns 0, and the real Node/browser comparison matches 26 captures. See [[docs/release/public-alpha#Capture Verification Exit Status]].
 
 Next:
 
-1. Finish PR #111 CI validation and merge into beta; compiler regeneration and local production/pre-PR gates have passed.
-2. Publish the corrected package set, then update the website candidate pins and overrides to that exact release. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
+1. Resolve npm's EOTP publication requirement by verifying the token and package publishing policy; authentication now passes. Track the subsequent OIDC migration in #112.
+2. Integrate the tested capture-verifier fix and publish the next beta, preserving the existing incomplete v0.9.0-beta.1 tag. Verify the public package set before pinning website/templates to it. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
 3. Complete template browser compatibility, main/release branch alignment, standalone template publication, and Linux/Windows execution evidence. The existing templates PR #1 still needs real compatibility verification before main integration; its previous compatibility job was actor-filtered.
 4. The canonical licensing revision is now public. Complete remaining integration, branch-policy settings, release/deployment evidence, and three real external trial reports through F6/F7.
 
