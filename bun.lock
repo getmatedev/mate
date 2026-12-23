@@ -21,14 +21,14 @@
     },
     "packages/compiler": {
       "name": "@getmate/compiler",
-      "version": "0.7.0",
+      "version": "0.9.0-beta.1",
       "bin": {
         "matec": "./dist/bin/matec.js",
       },
     },
     "packages/highlighter": {
       "name": "@getmate/highlighter",
-      "version": "0.7.0",
+      "version": "0.9.0-beta.1",
       "dependencies": {
         "@getmate/tree-sitter-mate": "*",
         "kleur": "^4.1.5",
@@ -47,28 +47,28 @@
     },
     "packages/jest-transformer": {
       "name": "@getmate/jest-transformer",
-      "version": "0.7.0",
+      "version": "0.9.0-beta.1",
       "dependencies": {
         "@getmate/mate": "*",
       },
     },
     "packages/mate": {
       "name": "@getmate/mate",
-      "version": "0.7.0",
+      "version": "0.9.0-beta.1",
       "bin": {
         "mate": "bin/mate.js",
       },
       "dependencies": {
-        "@getmate/compiler": "*",
-        "@getmate/tree-sitter-mate": "*",
-        "@getmate/vite-plugin": "*",
+        "@getmate/compiler": "0.9.0-beta.1",
+        "@getmate/tree-sitter-mate": "0.9.0-beta.1",
+        "@getmate/vite-plugin": "0.9.0-beta.1",
         "lit": "^3.3.1",
         "vite": "^8.0.12",
       },
     },
     "packages/playground": {
       "name": "@getmate/playground",
-      "version": "0.7.0",
+      "version": "0.9.0-beta.1",
       "dependencies": {
         "@getmate/highlighter": "*",
         "@getmate/mate": "*",
@@ -87,7 +87,7 @@
     },
     "packages/storybook-playground-addon": {
       "name": "@getmate/storybook-playground-addon",
-      "version": "0.7.0",
+      "version": "0.9.0-beta.1",
       "devDependencies": {
         "@getmate/playground": "*",
         "@storybook/preview-api": "^8.6.12",
@@ -105,7 +105,7 @@
     },
     "packages/tree-sitter-mate": {
       "name": "@getmate/tree-sitter-mate",
-      "version": "0.7.0",
+      "version": "0.9.0-beta.1",
       "bin": {
         "tree-sitter-mate": "./dist/bin/tree-sitter-mate.js",
       },
@@ -116,9 +116,9 @@
     },
     "packages/vite-mate-plugin": {
       "name": "@getmate/vite-plugin",
-      "version": "0.7.0",
+      "version": "0.9.0-beta.1",
       "dependencies": {
-        "@getmate/mate": "*",
+        "@getmate/mate": "0.9.0-beta.1",
       },
     },
     "packages/vscode-mate": {
@@ -127,7 +127,7 @@
     },
     "tests": {
       "name": "tests",
-      "version": "0.7.0",
+      "version": "0.9.0-beta.1",
       "dependencies": {
         "@storybook/preview-api": "^8.6.12",
         "lit": "^3.2.1",
