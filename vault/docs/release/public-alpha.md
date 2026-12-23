@@ -41,7 +41,7 @@ Existing [mate#23](https://github.com/getmatedev/mate/issues/23) and [mate#65](h
 - The implemented release configuration maps `beta` to prerelease versions and the npm `beta` tag, and `main` to stable versions and `latest`. The public-alpha product stage uses that experimental channel. GitHub branch settings and live publication evidence remain tracked in #65 and the execution checklist.
 - Starter distribution now records the canonical commit and file digests; CI compares the bundled copy with that revision. Template archives are generated from committed source to exclude local dependency installations and build output. See the implementation checklist for commit/test evidence and remaining verification.
 
-## Verification Snapshot
+## Initial Tracking Snapshot
 
 The tracking setup was verified on 2026-12-22:
 
@@ -58,4 +58,34 @@ The tracking setup was verified on 2026-12-22:
 - The templates branch starts from the existing `feature/templates-monorepo-release-e2e` work; review that history when preparing its integration.
 - The user authorized commits, pushes, PRs, and merges after successful validation for this implementation.
 
-Related: [[docs/memory/README]], [[docs/mate-private-release-temporary-workaround]], [[features/009-public-alpha/checklist]]
+## Public Source Access
+
+- `getmatedev/mate` is now public with Apache-2.0 licensing.
+- `getmatedev/website` is now public with MIT licensing.
+- Anonymous HTTP retrieval of both default-branch READMEs and the existing Mate
+  `v0.8.0` release checksum asset succeeded after the visibility changes.
+- Shallow, no-checkout clones of both repositories succeeded from an isolated
+  environment with Git credential configuration and interactive prompts disabled.
+- `getmatedev/templates` is now public with MIT licensing, integrated through
+  [PR #4](https://github.com/getmatedev/templates/pull/4) after its manifest-validation
+  CI check passed. An anonymous full checkout and license retrieval succeeded.
+- The CLI starter provenance now references the public licensing merge commit
+  `00b99dabd81d10e6246f1e2bea22a6dab0bab8fc`, rather than an unpublished local commit.
+- Public source access is separate from corrected runtime publication: the
+  compiler `0.8.0` package was found missing its API/CLI entrypoints, and #23 is
+  still reproducible with its unchanged WASM.
+
+## Runtime Findings
+
+- Fresh runtime package assembly and packed-entrypoint validation are implemented
+  in `scripts/release/runtime-package.ts`; native binaries for all supported
+  targets are required before publication. See [[docs/release/runtime-distribution]].
+- Playground preview identifiers now include a sequence number and ignore stale
+  edit results; this prevents duplicate custom-element registration during rapid edits.
+- Nested interpolation remains a release gap until rebuilt compiler artifacts pass
+  the regression. See [[docs/language/mate-spec/known-gaps]].
+- Browser verification used a locally assembled compiler wrapper with the existing
+  `0.8.0` WASM and current playground source. Those results are candidate evidence,
+  not proof that the unchanged npm package or deployed website is fixed.
+
+Related: [[docs/memory/README]], [[docs/mate-private-release-temporary-workaround]], [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]], [[docs/language/mate-spec/known-gaps]]

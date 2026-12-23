@@ -30,31 +30,41 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Validation: review license propagation, current setup instructions, and issue-form structure.
 - [x] F2. Implement the experimental release-channel policy and public artifact inventory.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: 64e18fd
-  - Verified: five release-policy unit tests passed and release artifact packaging smoke passed. Branch settings and actual publication are tracked in F6.
+  - Commits: 64e18fd, aa3b0ad.
+  - Verified: nine release-policy/runtime-package tests passed and release artifact packaging smoke passed. Branch settings and corrected runtime publication are tracked in F6.
   - Issues: `mate#65`, `mate#109`.
   - Validation: unit tests for release gating/configuration behavior and workflow review.
-- [~] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
+- [ ] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
   - Created: 2026-12-22T17:20:00Z
   - Commits: mate `1aa9597`, templates `cc01d6b`.
   - Issues: `templates#3`, `mate#107`.
   - Validation: package/manifest consistency, drift rejection, compatibility metadata, and generated-project behavior.
   - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
   - Verified: template validation and packaging regression passed; all 40 Mate CLI tests passed; canonical-source and injected-version checks passed.
-  - Pending: actual template browser compatibility/E2E evidence requires the prohibited build step; keep this item in progress.
-- [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
+  - Pending: production template compatibility/E2E evidence requires the prohibited build step; deferred while independent website work proceeds.
+- [~] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
   - Created: 2026-12-22T17:20:00Z
+  - Commits: mate `9160742`, website `4d2a78d`.
   - Issues: `website#16`, `website#17`.
   - Validation: supported example behavior, browser runtime assets, and deployed page/playground smoke checks.
+  - Implemented: Matec API migration, installation-first documentation, explicit runtime-version constraints, interactive browser checks, unique preview names, and stale-edit suppression.
+  - Verified: two playground unit tests and five selected browser checks passed against the local runtime candidate. The editing check also asserts no uncaught page errors.
+  - Pending: pin the corrected published package set and verify production output/deployment. The normal nested-interpolation browser test remains failing against the old WASM.
 - [ ] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
   - Created: 2026-12-22T17:20:00Z
+  - Commits: mate `89015a9` (source correction and Rust regression tests).
   - Issues: `mate#23`, `mate#110`.
   - Validation: exact original regression and create/dev/build/preview acceptance evidence using published artifacts.
+  - Reproduced: the exact #23 markup renders literal `{count}` inside `strong` with unchanged 0.8.0 WASM.
+  - Prepared: recursive nested-element/conditional lowering and two Rust tests, wired into CI. Rust syntax parsing passed; Cargo tests and regenerated native/WASM validation are pending.
+  - Inspected: downloaded 0.8.0 binaries identify as Darwin ARM64, Linux x86-64 GNU, and Windows x86-64. The assembled Darwin launcher and real Node WASM API smoke passed; this is not Linux/Windows execution evidence.
 
 ## Publication and Completion
 
 - [ ] F6. Integrate reviewed changes, open the repositories, publish compatible artifacts, and verify public access/deployment.
   - Created: 2026-12-22T17:20:00Z
+  - Source access completed: all three repositories are public and anonymous clones succeeded.
+  - Templates licensing: PR #4 merged after `Validate template manifests` passed; merge commit `00b99da`. Local alpha branch includes that baseline through `280deb4`.
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
 - [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
   - Created: 2026-12-22T17:20:00Z
@@ -77,10 +87,13 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-22T17:53:22Z — F2 — `64e18fd` — Added beta/stable publication policy, branch promotion guard, version synchronization, artifact inventory, and passing release tests.
 - 2026-12-22T17:53:22Z — F3 — templates `cc01d6b` — Fixed release archives including local node_modules; verified committed-source packaging, checksums, and rejection of uncommitted source.
 - 2026-12-22T17:55:40Z — F3 — mate `1aa9597` — Synced the canonical starter, added provenance/drift checks, and passed all 40 CLI tests. Browser compatibility verification is blocked by the local-build prohibition.
+- 2026-12-22T18:03:18Z — F4 — pending — Continued independent website/runtime work on user request; production build gates remain pending.
+- 2026-12-23T15:45:33Z — F2/F4/F5 — `aa3b0ad`, `9160742`, `89015a9`, website `4d2a78d` — Repaired runtime assembly and preview registration, prepared the nested-lowering correction, and verified candidate browser behavior.
+- 2026-12-23T15:45:33Z — F6 — templates `f5c5ee8`, `00b99da`, `280deb4` — Integrated MIT through PR #4 with a passing manifest CI check; opened all three repositories and verified anonymous source access.
 
 ## Verification and Handoff
 
-Passed:
+Initial implementation checks:
 
 - Mate: `bun run test:release` (5 tests).
 - Mate: `bun scripts/release/smoke-test-artifact-packaging.ts`.
@@ -90,18 +103,37 @@ Passed:
 - Mate: `bun run --filter @getmate/highlighter test` (1 test).
 - Templates: `bun run test` (manifest validation and 1 packaging regression test).
 
-Blocked before push/PR publication:
+Continuation checks:
+
+- `bun run test:release`: 9 passed, including fresh compiler package import/launcher execution and missing-export/native-target rejection.
+- `bun scripts/release/smoke-test-artifact-packaging.ts`: passed with grammar CLI launcher verification.
+- `bun run --filter @getmate/playground test`: 2 passed.
+- `bun run --filter @getmate/highlighter test`: passed.
+- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:4184 bun run test:e2e --grep-invert 'nested counter' --workers=1`: 5 passed using a temporary candidate configuration. This was not the complete production gate.
+- The separate nested-counter browser regression failed as expected for the old WASM: expected `0`, received `{count}`. It remains a normal failing regression test, not a skipped test.
+- Real existing 0.8.0 WASM loaded through the repaired wrapper in Node, and the Darwin native CLI launcher printed help successfully.
+- `rustfmt --emit stdout` parsed the modified Rust source; this does not replace compilation or Cargo tests.
+- Templates PR #4: `Validate template manifests` passed in GitHub Actions. The pre-existing compatibility job was skipped by its actor condition; the licensing/documentation PR used the manifest check.
+
+Candidate browser setup used the existing npm 0.8.0 JS/WASM artifacts, downloaded
+0.8.0 native archives, a newly assembled API/CLI wrapper, and current playground
+source. The temporary Astro configuration aliased the candidate and excluded
+web-tree-sitter from dependency optimization so its WASM retained the correct
+URL. The source Rust correction was not present in that old WASM.
+
+Blocked runtime and production validation:
 
 - `bun run test:ci` builds Storybook.
 - `bun run --filter @getmate/tree-sitter-mate test` builds the grammar/runtime.
 - Template browser compatibility tests build the generated application.
-- The global agent instruction prohibits builds, while the repository requires the full gate before push/PR updates. Resolve that instruction conflict before continuing publication.
+- The global agent instruction prohibits builds, while the Mate monorepo requires the full gate before its push/PR updates. Resolve that instruction conflict before publishing the runtime implementation.
+- The templates licensing/documentation PR used that repository's existing, non-building manifest validation. Its result is not runtime compatibility evidence for the broader template changes.
 
 Next:
 
-1. Complete F3 browser compatibility validation and the required pre-PR gate once builds are permitted by the agent environment.
-2. Continue F4 website/runtime alignment and F5 regression/platform validation.
-3. Verify installation behavior carefully: the Mate install script currently reports that the compiler installer API is disabled, and release CI bundles only the Darwin native binary into npm packages. Public native downloads and Linux/Windows CLI behavior require explicit validation.
-4. Push the canonical templates revision before the Mate change that references it, then complete source opening, branch-policy settings, release/deployment evidence, and external trials through F6/F7.
+1. Regenerate the compiler artifacts and run Cargo tests, #23 browser verification, and the required production/pre-PR gates once builds are permitted by the agent environment.
+2. Publish the corrected package set, then update the website candidate pins and overrides to that exact release. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
+3. Complete template browser compatibility, main/release branch alignment, standalone template publication, and Linux/Windows execution evidence. The existing templates PR #1 still needs real compatibility verification before main integration; its previous compatibility job was actor-filtered.
+4. The canonical licensing revision is now public. Complete remaining integration, branch-policy settings, release/deployment evidence, and three real external trial reports through F6/F7.
 
 Related: [[docs/release/public-alpha]]

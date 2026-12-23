@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "getmatedev/templates",
-  "revision": "cc01d6bed1fcbcc6af8f8881f56d09f995a574cb",
+  "revision": "00b99dabd81d10e6246f1e2bea22a6dab0bab8fc",
   "version": "0.1.0",
   "mateVersionRange": ">=0.7.0 <1.0.0",
   "files": {
