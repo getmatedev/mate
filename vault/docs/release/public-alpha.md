@@ -193,6 +193,11 @@ from CI. The new regression failed before the correction and passed afterward.
 Where: `packages/highlighter/scripts/verify-captures.js`, its colocated test, and
 `.github/workflows/tests.yml`; implementation commit `568606a`.
 
+Integration: [PR #113](https://github.com/getmatedev/mate/pull/113) merged into beta
+as `0e874b87208c4016e4115182482be2ae46ede7ae` after
+[CI run 51429318916](https://github.com/getmatedev/mate/actions/runs/51429318916)
+passed, including the new highlighter regression and real capture comparison.
+
 Learned: Both highlighter tests pass, and the actual Node/browser comparison
 matches all 26 captures. CI now explicitly runs the highlighter unit suite before
 the real capture comparison.

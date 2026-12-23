@@ -70,7 +70,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Templates licensing: PR #4 merged after `Validate template manifests` passed; merge commit `00b99da`. Local alpha branch includes that baseline through `280deb4`.
   - Mate integration: PR #111 merged into beta as `bb52dd3`; PR run `51398912715` and post-merge run `51399988666` both passed.
   - Publication blocker: replacement-token authentication passed in run `51427564461`, as did all native/WASM builds and package validation. npm then rejected compiler publication with `EOTP`; maintainer must verify unattended publication authorization.
-  - Partial release state: beta and `v0.9.0-beta.1` point to semantic-release commit `22dd4de`, but the compiler version returns npm 404 and no GitHub release exists. Preserve the tag/history and use a subsequent beta after correction.
+  - Partial release state: `v0.9.0-beta.1` points to semantic-release preparation commit `22dd4de`, but the compiler version returns npm 404 and no GitHub release exists. Preserve the tag/history and use a subsequent beta after correction.
+  - Follow-up integration: PR #113 merged into beta as `0e874b8` after CI run `51429318916` passed; the capture-verifier fix and failure-path test are integrated.
   - Follow-up: [mate#112](https://github.com/getmatedev/mate/issues/112) tracks migration to Trusted Publishing with OIDC; decision/context in [[docs/release/public-alpha#Trusted Publishing Follow-up]].
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
 - [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
@@ -106,6 +107,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-23 — F6 — issue #112 — Created the requested OIDC migration issue with enhancement label, Public Alpha milestone, and links to #102/#65/#109. Verified replacement-token update metadata; authentication remains untested.
 - 2026-12-23 — F5 — `568606a` — Reproduced the capture verifier's false-success exit with a real subprocess test, removed the overriding exit(0), and passed the highlighter suite (2 tests) plus the real 26-capture comparison. Added explicit unit-test CI wiring.
 - 2026-12-23 — F6 — run `51427564461` — Replacement token passed preflight; all three native builds and WASM assembly succeeded. First npm publish failed with EOTP after semantic-release created commit/tag `22dd4de` / `v0.9.0-beta.1`.
+- 2026-12-23 — F5/F6 — `0e874b8` — Merged capture-verifier PR #113 after all required local gates and CI run `51429318916` passed. Publication remains blocked by npm's interactive 2FA requirement; awaiting maintainer confirmation of the token configuration.
 
 ## Verification and Handoff
 
@@ -158,7 +160,7 @@ Latest candidate verification:
 Next:
 
 1. Resolve npm's EOTP publication requirement by verifying the token and package publishing policy; authentication now passes. Track the subsequent OIDC migration in #112.
-2. Integrate the tested capture-verifier fix and publish the next beta, preserving the existing incomplete v0.9.0-beta.1 tag. Verify the public package set before pinning website/templates to it. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
+2. Once publication authorization is resolved and the post-merge beta checks pass, publish the next beta with the integrated capture-verifier fix, preserving the incomplete v0.9.0-beta.1 tag. Verify the public package set before pinning website/templates to it. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
 3. Complete template browser compatibility, main/release branch alignment, standalone template publication, and Linux/Windows execution evidence. The existing templates PR #1 still needs real compatibility verification before main integration; its previous compatibility job was actor-filtered.
 4. The canonical licensing revision is now public. Complete remaining integration, branch-policy settings, release/deployment evidence, and three real external trial reports through F6/F7.
 
