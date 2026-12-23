@@ -36,7 +36,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Validation: unit tests for release gating/configuration behavior and workflow review.
 - [ ] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: mate `1aa9597`, templates `cc01d6b`, `ff506d6`.
+  - Commits: mate `1aa9597`, templates `cc01d6b`, `ff506d6`, `30cc51f`.
   - Issues: `templates#3`, `mate#107`.
   - Validation: package/manifest consistency, drift rejection, compatibility metadata, and generated-project behavior.
   - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
@@ -45,7 +45,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Pending: repeat against the corrected public release, align template release/main branches, and publish the canonical starter archive.
 - [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: mate `9160742`, website `4d2a78d`.
+  - Commits: mate `9160742`, website `4d2a78d`, `1668bb1`.
   - Issues: `website#16`, `website#17`.
   - Validation: supported example behavior, browser runtime assets, and deployed page/playground smoke checks.
   - Implemented: Matec API migration, installation-first documentation, explicit runtime-version constraints, interactive browser checks, unique preview names, and stale-edit suppression.
@@ -53,7 +53,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Pending: pin the corrected published package set and verify public production deployment. Unchanged npm 0.8.0 remains affected.
 - [~] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: mate `89015a9` (source correction and Rust regression tests).
+  - Commits: mate `89015a9` (source correction), `8c27870` (regenerated-runtime regression), `5bea67b`, `935085a`, `da634c4` (CI environment corrections).
   - Issues: `mate#23`, `mate#110`.
   - Validation: exact original regression and create/dev/build/preview acceptance evidence using published artifacts.
   - Reproduced: the exact #23 markup renders literal `{count}` inside `strong` with unchanged 0.8.0 WASM.
@@ -67,6 +67,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Created: 2026-12-22T17:20:00Z
   - Source access completed: all three repositories are public and anonymous clones succeeded.
   - Templates licensing: PR #4 merged after `Validate template manifests` passed; merge commit `00b99da`. Local alpha branch includes that baseline through `280deb4`.
+  - Mate integration: PR #111 merged into beta as `bb52dd3`; PR run `51398912715` and post-merge run `51399988666` both passed.
+  - Blocker: beta release `51401013878` failed credential preflight with npm `E401`. Replace the repository's `NPM_TOKEN` secret before retrying; no artifact build or publication occurred in that run.
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
 - [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
   - Created: 2026-12-22T17:20:00Z
@@ -94,8 +96,10 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-23T16:57:49Z — F4/F5 — pending — User approved the scoped build exception and the global rule was updated. Confirmed the exception is authorized in the active instructions; resume regeneration and validation.
 - 2026-12-23T17:13:12Z — F5 — pending — Regenerated grammar/compiler/playground, passed five Rust tests, and passed all mandatory local gates. Added the exact nested-counter fixture and reviewed the normalized self-closing-tag snapshot change.
 - 2026-12-23 — F3 — templates `ff506d6` — Passed isolated packed-candidate installation, production build/preview, and nested-counter interaction; manifest and packaging checks passed. Transitive dependency overrides keep the candidate graph free of the defective registry runtime.
-- 2026-12-23 — F5 — pending — PR #111 run `51395473095` installed a different Chromium revision from root-level bunx. Scoped browser installation to the tests workspace; repeated all three mandatory local gates successfully before the next push.
-- 2026-12-23 — F5/F6 — `935085a` — The browser-version correction exposed unsupported Ubuntu 26.04 in run `51397791130`. Pinned Linux test/release runners to Ubuntu 24.04 and supplied the setup-node authentication variable to the semantic-release publish step.
+- 2026-12-23 — F5 — `935085a` — PR #111 run `51395473095` installed a different Chromium revision from root-level bunx. Scoped browser installation to the tests workspace; repeated all three mandatory local gates successfully before the next push.
+- 2026-12-23 — F5/F6 — `da634c4` — The browser-version correction exposed unsupported Ubuntu 26.04 in run `51397791130`. Pinned Linux test/release runners to Ubuntu 24.04 and supplied the setup-node authentication variable to the semantic-release publish step.
+- 2026-12-23 — F3/F4 — templates `30cc51f`, website `1668bb1` — Pinned compatibility/browser CI to Ubuntu 24.04 for their locked Playwright 1.60.0; commits remain local pending the corrected public runtime release.
+- 2026-12-23 — F6 — `bb52dd3` — Merged PR #111 after all checks passed; post-merge beta Tests passed. Dispatched release `51401013878`, which stopped before builds/publication because npm rejected the existing token with E401.
 
 ## Verification and Handoff
 
@@ -143,11 +147,12 @@ Latest candidate verification:
 - `bun run --filter @getmate/tree-sitter-mate test`: 4 passed; `bun run --filter @getmate/highlighter test`: 1 passed.
 - Root-level `bunx playwright --version` resolved 1.52.0 locally, while the same command in `tests` resolved the locked 1.60.0. CI browser installation now uses that workspace.
 - These local tarballs retain candidate version 0.8.0; they are not the unchanged packages available from npm and are not publication evidence.
+- Follow-up from source inspection: the capture verifier's unconditional exit(0) can mask failures; preserve and verify its failure status before treating that wrapper as a reliable gate. See [[memory/inbox#2026-12-23 - Capture verifier exit-status follow-up]].
 
 Next:
 
-1. Finish PR #111 CI validation and merge into beta; compiler regeneration and local production/pre-PR gates have passed.
-2. Publish the corrected package set, then update the website candidate pins and overrides to that exact release. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
+1. Maintainer replaces the rejected repository `NPM_TOKEN` secret. PR #111 is merged and its post-merge beta Tests are green.
+2. Retry the beta release, verify the corrected public package set, then update website candidate pins and overrides to that exact release. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
 3. Complete template browser compatibility, main/release branch alignment, standalone template publication, and Linux/Windows execution evidence. The existing templates PR #1 still needs real compatibility verification before main integration; its previous compatibility job was actor-filtered.
 4. The canonical licensing revision is now public. Complete remaining integration, branch-policy settings, release/deployment evidence, and three real external trial reports through F6/F7.
 
