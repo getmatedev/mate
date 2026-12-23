@@ -61,6 +61,9 @@ jobs:
       - name: Run Grammar Tests
         run: bun run --cwd packages/tree-sitter-mate/dev test:grammar
 
+      - name: Install Playwright browser
+        run: bunx playwright install --with-deps chromium
+
       - name: Run Tests
         run: bun run test:ci
 
@@ -96,9 +99,6 @@ jobs:
 
       - name: Run Vite plugin tests
         run: bun run --filter @getmate/vite-plugin test
-
-      - name: Install Playwright browser
-        run: bunx playwright install chromium
 
       - name: Run Playwright tests
         run: bun run --filter tests test:playwright

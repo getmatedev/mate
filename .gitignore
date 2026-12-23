@@ -18,6 +18,7 @@ tesis-typst/main.pdf
 # Local automation/runtime logs
 .opencode/tmp/
 .release-assets/
+tests/test-results/
 
 # Obsidian shared vault
 vault/.obsidian/workspace.json
