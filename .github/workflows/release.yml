@@ -58,6 +58,19 @@ jobs:
             '${{ steps.current-release-branch.outputs.sha }}' \
             '${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}'
 
+      - name: Setup npm authentication
+        if: ${{ steps.check-release-head.outputs.should_release == 'true' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - name: Verify publication credentials before building
+        if: ${{ steps.check-release-head.outputs.should_release == 'true' }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm whoami
+
   build-binaries:
     name: Build ${{ matrix.target }} binary
     needs: release-preflight
