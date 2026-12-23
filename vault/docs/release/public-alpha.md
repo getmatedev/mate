@@ -90,8 +90,25 @@ The tracking setup was verified on 2026-12-22:
 - Nested interpolation now passes Rust, Jest, and Chromium Storybook checks after
   native/WASM regeneration. Corrected package publication is pending; see
   [[docs/language/mate-spec/known-gaps]].
-- Browser verification used a locally assembled compiler wrapper with the existing
-  `0.8.0` WASM and current playground source. Those results are candidate evidence,
+- Latest browser verification passed all six website checks against production
+  output using regenerated compiler/playground dist aliases. An isolated starter
+  installed six locally packed runtime candidates, built production output, and
+  passed the nested-counter interaction. Those results are candidate evidence,
   not proof that the unchanged npm package or deployed website is fixed.
 
 Related: [[docs/memory/README]], [[docs/mate-private-release-temporary-workaround]], [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]], [[docs/language/mate-spec/known-gaps]]
+
+## Dependency Resolution During Validation
+
+What: Candidate starter installs need overrides for all related Mate tarballs;
+browser installation must run from the `tests` workspace that owns Playwright.
+
+Why: Direct candidate dependencies alone allowed transitive registry compiler
+`0.8.0` to re-enter the starter and fail on its missing API entrypoint. PR #111
+run `51395473095` installed Chromium revision 1260 from a root-level `bunx`,
+while the locked Storybook runner required revision 1223 through Playwright 1.60.0.
+
+Where: `templates/tests/e2e/default-counter.spec.js` and
+`.github/workflows/tests.yml` (`working-directory: tests`).
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].

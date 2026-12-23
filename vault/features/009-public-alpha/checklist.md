@@ -36,20 +36,21 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Validation: unit tests for release gating/configuration behavior and workflow review.
 - [ ] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: mate `1aa9597`, templates `cc01d6b`.
+  - Commits: mate `1aa9597`, templates `cc01d6b`, `ff506d6`.
   - Issues: `templates#3`, `mate#107`.
   - Validation: package/manifest consistency, drift rejection, compatibility metadata, and generated-project behavior.
   - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
   - Verified: template validation and packaging regression passed; all 40 Mate CLI tests passed; canonical-source and injected-version checks passed.
-  - Pending: production template compatibility/E2E evidence requires the prohibited build step; deferred while independent website work proceeds.
+  - Verified candidate: all six runtime packages were packed from the regenerated local workspaces and installed in an isolated starter; production build, preview, and nested-counter interaction passed. Candidate overrides prevent transitive fallback to unchanged npm 0.8.0.
+  - Pending: repeat against the corrected public release, align template release/main branches, and publish the canonical starter archive.
 - [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
   - Created: 2026-12-22T17:20:00Z
   - Commits: mate `9160742`, website `4d2a78d`.
   - Issues: `website#16`, `website#17`.
   - Validation: supported example behavior, browser runtime assets, and deployed page/playground smoke checks.
   - Implemented: Matec API migration, installation-first documentation, explicit runtime-version constraints, interactive browser checks, unique preview names, and stale-edit suppression.
-  - Verified: two playground unit tests and five selected browser checks passed against the local runtime candidate. The editing check also asserts no uncaught page errors.
-  - Pending: pin the corrected published package set and verify production output/deployment. The normal nested-interpolation browser test remains failing against the old WASM.
+  - Verified: two playground unit tests and all six website browser checks passed against production output using regenerated compiler/playground dist aliases. The editing check also asserts no uncaught page errors.
+  - Pending: pin the corrected published package set and verify public production deployment. Unchanged npm 0.8.0 remains affected.
 - [~] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
   - Created: 2026-12-22T17:20:00Z
   - Commits: mate `89015a9` (source correction and Rust regression tests).
@@ -92,6 +93,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-23T15:45:33Z — F6 — templates `f5c5ee8`, `00b99da`, `280deb4` — Integrated MIT through PR #4 with a passing manifest CI check; opened all three repositories and verified anonymous source access.
 - 2026-12-23T16:57:49Z — F4/F5 — pending — User approved the scoped build exception and the global rule was updated. Confirmed the exception is authorized in the active instructions; resume regeneration and validation.
 - 2026-12-23T17:13:12Z — F5 — pending — Regenerated grammar/compiler/playground, passed five Rust tests, and passed all mandatory local gates. Added the exact nested-counter fixture and reviewed the normalized self-closing-tag snapshot change.
+- 2026-12-23 — F3 — templates `ff506d6` — Passed isolated packed-candidate installation, production build/preview, and nested-counter interaction; manifest and packaging checks passed. Transitive dependency overrides keep the candidate graph free of the defective registry runtime.
+- 2026-12-23 — F5 — pending — PR #111 run `51395473095` installed a different Chromium revision from root-level bunx. Scoped browser installation to the tests workspace; repeated all three mandatory local gates successfully before the next push.
 
 ## Verification and Handoff
 
@@ -105,7 +108,7 @@ Initial implementation checks:
 - Mate: `bun run --filter @getmate/highlighter test` (1 test).
 - Templates: `bun run test` (manifest validation and 1 packaging regression test).
 
-Continuation checks:
+Historical continuation checks before regeneration:
 
 - `bun run test:release`: 9 passed, including fresh compiler package import/launcher execution and missing-export/native-target rejection.
 - `bun scripts/release/smoke-test-artifact-packaging.ts`: passed with grammar CLI launcher verification.
@@ -131,9 +134,18 @@ Runtime and production validation to execute under the approved exception:
 - The scoped exception is saved in the global agent rule and active for this plan.
 - The templates licensing/documentation PR used that repository's existing, non-building manifest validation. Its result is not runtime compatibility evidence for the broader template changes.
 
+Latest candidate verification:
+
+- `MATE_CANDIDATE_MANIFEST=<six-local-tarball-manifest> bun run test:compat` in templates: 1 browser test passed after a clean install, production build, and preview; nested `strong` changed from `0` to `1`.
+- `bun run test` in templates: manifest validation and the committed-source packaging regression passed.
+- `CI=1 bun run test:ci`: 25 Jest tests and 14 Chromium Storybook interactions passed again.
+- `bun run --filter @getmate/tree-sitter-mate test`: 4 passed; `bun run --filter @getmate/highlighter test`: 1 passed.
+- Root-level `bunx playwright --version` resolved 1.52.0 locally, while the same command in `tests` resolved the locked 1.60.0. CI browser installation now uses that workspace.
+- These local tarballs retain candidate version 0.8.0; they are not the unchanged packages available from npm and are not publication evidence.
+
 Next:
 
-1. Regenerate compiler artifacts and run Cargo tests, #23 browser verification, and the required production/pre-PR gates under the approved build exception.
+1. Finish PR #111 CI validation and merge into beta; compiler regeneration and local production/pre-PR gates have passed.
 2. Publish the corrected package set, then update the website candidate pins and overrides to that exact release. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
 3. Complete template browser compatibility, main/release branch alignment, standalone template publication, and Linux/Windows execution evidence. The existing templates PR #1 still needs real compatibility verification before main integration; its previous compatibility job was actor-filtered.
 4. The canonical licensing revision is now public. Complete remaining integration, branch-policy settings, release/deployment evidence, and three real external trial reports through F6/F7.
