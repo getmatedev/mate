@@ -42,7 +42,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
   - Verified: template validation and packaging regression passed; all 40 Mate CLI tests passed; canonical-source and injected-version checks passed.
   - Pending: production template compatibility/E2E evidence requires the prohibited build step; deferred while independent website work proceeds.
-- [~] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
+- [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
   - Created: 2026-12-22T17:20:00Z
   - Commits: mate `9160742`, website `4d2a78d`.
   - Issues: `website#16`, `website#17`.
@@ -50,13 +50,14 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Implemented: Matec API migration, installation-first documentation, explicit runtime-version constraints, interactive browser checks, unique preview names, and stale-edit suppression.
   - Verified: two playground unit tests and five selected browser checks passed against the local runtime candidate. The editing check also asserts no uncaught page errors.
   - Pending: pin the corrected published package set and verify production output/deployment. The normal nested-interpolation browser test remains failing against the old WASM.
-- [ ] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
+- [~] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
   - Created: 2026-12-22T17:20:00Z
   - Commits: mate `89015a9` (source correction and Rust regression tests).
   - Issues: `mate#23`, `mate#110`.
   - Validation: exact original regression and create/dev/build/preview acceptance evidence using published artifacts.
   - Reproduced: the exact #23 markup renders literal `{count}` inside `strong` with unchanged 0.8.0 WASM.
-  - Prepared: recursive nested-element/conditional lowering and two Rust tests, wired into CI. Rust syntax parsing passed; Cargo tests and regenerated native/WASM validation are pending.
+  - Verified locally on 2026-12-23: recursive nested-element/conditional lowering passes all five Cargo tests and the new Jest/Chromium Storybook regression after native/WASM regeneration.
+  - Required local gates passed: `CI=1 bun run test:ci` (25 Jest tests, 14 browser stories), grammar/runtime tests (4), and highlighter tests (1). Published-artifact/platform validation remains pending.
   - Inspected: downloaded 0.8.0 binaries identify as Darwin ARM64, Linux x86-64 GNU, and Windows x86-64. The assembled Darwin launcher and real Node WASM API smoke passed; this is not Linux/Windows execution evidence.
 
 ## Publication and Completion
@@ -75,9 +76,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 
 - Existing Mate memory edits belong to the public-alpha planning work.
 - Existing website work includes deletion of `public/favicon.svg` and untracked `.DS_Store` files; preserve these and exclude them from alpha commits.
-- Local builds are disabled by the current agent instructions. Record any verification that cannot run under that constraint.
-- The required pre-PR gate `bun run test:ci` invokes a Storybook build. This conflicts with the local-build prohibition and currently blocks the publication gate.
-- The required `bun run --filter @getmate/tree-sitter-mate test` also invokes a build. It cannot run under the same instruction. The highlighter gate passed.
+- The user approved a build exception for this plan on 2026-12-23. It is saved in the global `AGENTS.md` and is authorized in the active instructions for this execution.
+- Run native/WASM regeneration and the mandatory gates, including `bun run test:ci` and `bun run --filter @getmate/tree-sitter-mate test`, under that scoped exception.
 - Mark an item complete only with implementation, verification, and commit references. External tester evidence must come from real reports.
 
 ## Progress Log
@@ -90,6 +90,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-22T18:03:18Z — F4 — pending — Continued independent website/runtime work on user request; production build gates remain pending.
 - 2026-12-23T15:45:33Z — F2/F4/F5 — `aa3b0ad`, `9160742`, `89015a9`, website `4d2a78d` — Repaired runtime assembly and preview registration, prepared the nested-lowering correction, and verified candidate browser behavior.
 - 2026-12-23T15:45:33Z — F6 — templates `f5c5ee8`, `00b99da`, `280deb4` — Integrated MIT through PR #4 with a passing manifest CI check; opened all three repositories and verified anonymous source access.
+- 2026-12-23T16:57:49Z — F4/F5 — pending — User approved the scoped build exception and the global rule was updated. Confirmed the exception is authorized in the active instructions; resume regeneration and validation.
+- 2026-12-23T17:13:12Z — F5 — pending — Regenerated grammar/compiler/playground, passed five Rust tests, and passed all mandatory local gates. Added the exact nested-counter fixture and reviewed the normalized self-closing-tag snapshot change.
 
 ## Verification and Handoff
 
@@ -121,17 +123,17 @@ source. The temporary Astro configuration aliased the candidate and excluded
 web-tree-sitter from dependency optimization so its WASM retained the correct
 URL. The source Rust correction was not present in that old WASM.
 
-Blocked runtime and production validation:
+Runtime and production validation to execute under the approved exception:
 
 - `bun run test:ci` builds Storybook.
 - `bun run --filter @getmate/tree-sitter-mate test` builds the grammar/runtime.
 - Template browser compatibility tests build the generated application.
-- The global agent instruction prohibits builds, while the Mate monorepo requires the full gate before its push/PR updates. Resolve that instruction conflict before publishing the runtime implementation.
+- The scoped exception is saved in the global agent rule and active for this plan.
 - The templates licensing/documentation PR used that repository's existing, non-building manifest validation. Its result is not runtime compatibility evidence for the broader template changes.
 
 Next:
 
-1. Regenerate the compiler artifacts and run Cargo tests, #23 browser verification, and the required production/pre-PR gates once builds are permitted by the agent environment.
+1. Regenerate compiler artifacts and run Cargo tests, #23 browser verification, and the required production/pre-PR gates under the approved build exception.
 2. Publish the corrected package set, then update the website candidate pins and overrides to that exact release. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
 3. Complete template browser compatibility, main/release branch alignment, standalone template publication, and Linux/Windows execution evidence. The existing templates PR #1 still needs real compatibility verification before main integration; its previous compatibility job was actor-filtered.
 4. The canonical licensing revision is now public. Complete remaining integration, branch-policy settings, release/deployment evidence, and three real external trial reports through F6/F7.

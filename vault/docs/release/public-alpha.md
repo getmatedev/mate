@@ -57,6 +57,11 @@ The tracking setup was verified on 2026-12-22:
 - Working branch in each repository: `feature/public-alpha`.
 - The templates branch starts from the existing `feature/templates-monorepo-release-e2e` work; review that history when preparing its integration.
 - The user authorized commits, pushes, PRs, and merges after successful validation for this implementation.
+- On 2026-12-23, the user authorized a global-agent-rule exception for builds
+  required by this public-alpha plan, including native/WASM regeneration,
+  production previews, and mandatory validation gates. The exception was saved
+  in `~/.config/opencode/AGENTS.md` and is authorized in the active instructions
+  for this execution. Regeneration and the required validation gates can proceed.
 
 ## Public Source Access
 
@@ -82,8 +87,9 @@ The tracking setup was verified on 2026-12-22:
   targets are required before publication. See [[docs/release/runtime-distribution]].
 - Playground preview identifiers now include a sequence number and ignore stale
   edit results; this prevents duplicate custom-element registration during rapid edits.
-- Nested interpolation remains a release gap until rebuilt compiler artifacts pass
-  the regression. See [[docs/language/mate-spec/known-gaps]].
+- Nested interpolation now passes Rust, Jest, and Chromium Storybook checks after
+  native/WASM regeneration. Corrected package publication is pending; see
+  [[docs/language/mate-spec/known-gaps]].
 - Browser verification used a locally assembled compiler wrapper with the existing
   `0.8.0` WASM and current playground source. Those results are candidate evidence,
   not proof that the unchanged npm package or deployed website is fixed.

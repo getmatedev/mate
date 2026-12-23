@@ -53,4 +53,5 @@ Example:
   - `packages/tree-sitter-mate/dev/grammar.mustache.js`
 - Nested lowering and regression coverage:
   - `packages/compiler/dev/src/strategies/lit_strategy/html_visitor.rs`
+  - `tests/src/x-counter-nested/x-counter-nested.mate`, its Jest tests, and its Storybook interaction.
   - Issue #23; release verification status is recorded in `known-gaps.md`.

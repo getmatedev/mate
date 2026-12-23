@@ -35,7 +35,9 @@ This document tracks language behavior that is expected by design but not fully 
   - Recurse through nested elements and dispatch nested conditionals.
   - Rust regression tests and the website browser regression cover the behavior.
 - Status:
-  - Source correction is prepared; verification against regenerated native/WASM
-    artifacts is pending. Keep #23 open until those checks pass.
+  - Resolved in regenerated local native/WASM artifacts: Cargo regression tests,
+    Jest tests, and the Chromium Storybook interaction passed on 2026-12-23.
+  - Fixture: `tests/src/x-counter-nested/`.
+  - Published `0.8.0` remains affected; corrected package publication is pending.
 
 Related: [[docs/release/public-alpha]]
