@@ -4,25 +4,26 @@ Feature work targets `beta`; promotion to `main` comes from `beta` in this repos
 During public alpha, **only `beta` publishes**, using prerelease versions and the
 npm `beta` tag. Main hosts the source and automatic-release workflow, but its
 manual and automatic runs cannot publish. The stable/latest mapping remains
-defined for future use and requires an explicit reviewed policy change to enable.
+defined for future use and requires an explicit maintainer-approved policy change
+to enable, tracked after alpha in [#129](https://github.com/getmatedev/mate/issues/129).
 
 ## Integration setup
 
 1. Establish the permanent `beta` branch from the current `main` history.
 2. Integrate the workflow and configuration changes through the feature-to-beta
    and beta-to-main promotion path.
-3. Configure main protection to require PRs, approvals, `Only beta can target main`,
-   and the Tests workflow checks. Block force pushes/deletion and configure bypass
-   according to the repository administration policy.
+3. Configure main protection to require PRs with zero required human approvals,
+   `Only beta can target main`, and the Tests workflow checks. Require up-to-date
+   branches, enforce the rules for administrators, and block force pushes/deletion.
 4. Verify beta publication and main's no-publication behavior with actual workflow runs.
 
 Repository settings are separate from the workflow files; record their verification
 in [issue #65](https://github.com/getmatedev/mate/issues/65).
 
 Current alpha protection requires a PR, the main-source guard, and all four Tests
-checks, with up-to-date branches and administrator enforcement. The independent
-review count remains zero because only the maintainer is currently a collaborator;
-the requested human-approval requirement is still pending an available reviewer.
+checks, with up-to-date branches and administrator enforcement. The maintainer
+explicitly chose zero required human approvals; appointing an independent reviewer
+is not a prerequisite. Code-owner reviews and last-push approval are not required.
 Beta blocks deletion and force pushes while allowing normal CI version commits.
 
 ## Artifact contract
