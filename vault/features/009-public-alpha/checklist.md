@@ -42,7 +42,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
   - Verified: template validation and packaging regression passed; all 40 Mate CLI tests passed; canonical-source and injected-version checks passed.
   - Verified candidate: all six runtime packages were packed from the regenerated local workspaces and installed in an isolated starter; production build, preview, and nested-counter interaction passed. Candidate overrides prevent transitive fallback to unchanged npm 0.8.0.
-  - Pending: repeat against the corrected public release, align template release/main branches, and publish the canonical starter archive.
+  - Verified public package: `MATE_VERSION=0.9.0-beta.2 bun run test:compat` passed clean registry installation, production build/preview, and nested-counter interaction on Darwin ARM64.
+  - Pending: align canonical beta compatibility metadata and template release/main branches, then publish the canonical starter archive.
 - [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
   - Created: 2026-12-22T17:20:00Z
   - Commits: mate `9160742`, website `4d2a78d`, `1668bb1`.
@@ -60,6 +61,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Verified locally on 2026-12-23: recursive nested-element/conditional lowering passes all five Cargo tests and the new Jest/Chromium Storybook regression after native/WASM regeneration.
   - Required local gates passed: `CI=1 bun run test:ci` (25 Jest tests, 14 browser stories), grammar/runtime tests (4), and highlighter tests (1). Published-artifact/platform validation remains pending.
   - Inspected: downloaded 0.8.0 binaries identify as Darwin ARM64, Linux x86-64 GNU, and Windows x86-64. The assembled Darwin launcher and real Node WASM API smoke passed; this is not Linux/Windows execution evidence.
+  - Public 0.9.0-beta.2 smoke: Darwin native compiler/grammar help succeeded; isolated public npm CLI create/install/build succeeded; standalone starter production preview and nested-counter interaction passed. Complete dev/HMR and Linux/Windows execution evidence remain pending.
   - Capture-verifier test plan: run the real CLI against isolated command fixtures; assert nonzero status on capture/comparison failure, stop after an early failure, and release the server for the next invocation. Then run the actual Node/browser comparison and wire the regression into CI.
 
 ## Publication and Completion
@@ -69,7 +71,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Source access completed: all three repositories are public and anonymous clones succeeded.
   - Templates licensing: PR #4 merged after `Validate template manifests` passed; merge commit `00b99da`. Local alpha branch includes that baseline through `280deb4`.
   - Mate integration: PR #111 merged into beta as `bb52dd3`; PR run `51398912715` and post-merge run `51399988666` both passed.
-  - Publication blocker: replacement-token authentication passed in run `51427564461`, as did all native/WASM builds and package validation. npm then rejected compiler publication with `EOTP`; maintainer must verify unattended publication authorization.
+  - Publication completed: run `52032979988` published `v0.9.0-beta.2` (commit `ab98a99`) with all six npm packages on `beta`, six native archives, checksums, and inventory. Anonymous downloads, package entrypoints/targets/dependency alignment, and all native-archive checksums passed verification.
   - Partial release state: `v0.9.0-beta.1` points to semantic-release preparation commit `22dd4de`, but the compiler version returns npm 404 and no GitHub release exists. Preserve the tag/history and use a subsequent beta after correction.
   - Follow-up integration: PR #113 merged into beta as `0e874b8` after CI run `51429318916` passed; the capture-verifier fix and failure-path test are integrated.
   - Follow-up: [mate#112](https://github.com/getmatedev/mate/issues/112) tracks migration to Trusted Publishing with OIDC; decision/context in [[docs/release/public-alpha#Trusted Publishing Follow-up]].
@@ -108,6 +110,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-23 — F5 — `568606a` — Reproduced the capture verifier's false-success exit with a real subprocess test, removed the overriding exit(0), and passed the highlighter suite (2 tests) plus the real 26-capture comparison. Added explicit unit-test CI wiring.
 - 2026-12-23 — F6 — run `51427564461` — Replacement token passed preflight; all three native builds and WASM assembly succeeded. First npm publish failed with EOTP after semantic-release created commit/tag `22dd4de` / `v0.9.0-beta.1`.
 - 2026-12-23 — F5/F6 — `0e874b8` — Merged capture-verifier PR #113 after all required local gates and CI run `51429318916` passed. Publication remains blocked by npm's interactive 2FA requirement; awaiting maintainer confirmation of the token configuration.
+- 2026-12-27T00:54:47Z — F3/F5/F6 — `ab98a99` — Run `52032979988` published 0.9.0-beta.2 after the credential update. Verified six public npm tarballs and six native archive checksums; Darwin native help, public CLI create/install/build, and standalone nested-counter production preview passed.
 
 ## Verification and Handoff
 
@@ -157,11 +160,19 @@ Latest candidate verification:
 - These local tarballs retain candidate version 0.8.0; they are not the unchanged packages available from npm and are not publication evidence.
 - Capture verifier corrected and verified in `568606a`: both failure paths now return status 1, success returns 0, and the real Node/browser comparison matches 26 captures. See [[docs/release/public-alpha#Capture Verification Exit Status]].
 
+Public release verification:
+
+- `v0.9.0-beta.2` is published and all six package `beta` tags resolve to `0.9.0-beta.2`; stable `latest` remains `0.8.0`.
+- Public tarballs contain their declared entrypoints and all three required native targets where applicable. Internal Mate dependencies use the same exact version.
+- All six native archives were downloaded anonymously and matched `checksums.txt`.
+- Darwin ARM64, Node.js `v22.22.0`, Bun `1.3.13`: native tools launch; registry CLI creates an app that installs and builds successfully.
+- `MATE_VERSION=0.9.0-beta.2 bun run test:compat`: 1 Chromium test passed with production build/preview and nested-counter interaction.
+
 Next:
 
-1. Resolve npm's EOTP publication requirement by verifying the token and package publishing policy; authentication now passes. Track the subsequent OIDC migration in #112.
-2. Once publication authorization is resolved and the post-merge beta checks pass, publish the next beta with the integrated capture-verifier fix, preserving the incomplete v0.9.0-beta.1 tag. Verify the public package set before pinning website/templates to it. Unchanged compiler 0.8.0 is not deployable through its declared npm entrypoint.
-3. Complete template browser compatibility, main/release branch alignment, standalone template publication, and Linux/Windows execution evidence. The existing templates PR #1 still needs real compatibility verification before main integration; its previous compatibility job was actor-filtered.
-4. The canonical licensing revision is now public. Complete remaining integration, branch-policy settings, release/deployment evidence, and three real external trial reports through F6/F7.
+1. Pin website dependencies to the verified beta and validate production output/deployment.
+2. Update canonical starter beta compatibility metadata, integrate templates PR #1 plus the alpha follow-up, publish the standalone starter, and synchronize its released provenance into the CLI.
+3. Complete the public-artifact create/dev/HMR/build/preview matrix on all three targets; only Darwin partial execution evidence exists so far.
+4. Complete branch-policy settings, OIDC follow-up #112, deployment evidence, and three real external trial reports through F6/F7. The historical v0.9.0-beta.1 tag remains an unpublished attempt.
 
 Related: [[docs/release/public-alpha]]

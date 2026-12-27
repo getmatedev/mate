@@ -62,6 +62,8 @@ and `exports` paths must be present, including wildcard exports.
 The published compiler `0.8.0` package was observed missing its API entrypoint and
 CLI launcher despite declaring both. Unit tests now exercise fresh package
 assembly, an actual Node API import, native launcher execution with a fixture,
-and packed-file validation. A corrected release is required for consumers.
+and packed-file validation. The corrected `0.9.0-beta.2` release passed anonymous
+tarball/entrypoint/target checks and public starter build/preview validation;
+see [[docs/release/public-alpha#Public Beta 0.9.0-beta.2 Verification]].
 
 Related: [[docs/release/public-alpha]], [[docs/mate-private-release-temporary-workaround]]
