@@ -24,6 +24,24 @@ Native files are written with executable permissions even when downloaded CI
 artifacts have lost their original mode. A future installer-based distribution
 must be verified on every target before bundled binaries can be removed.
 
+### Approved public-alpha scope
+
+What: On 2026-12-27, the maintainer approved keeping all three native targets
+bundled in npm for the public alpha and moving the download-installer criterion
+from [#109](https://github.com/getmatedev/mate/issues/109) to post-alpha work.
+
+Why: The bundled path already passes clean-install and create/dev/HMR/build/preview
+checks on every supported target. Larger npm packages are the accepted tradeoff;
+implementing a second installation path is not an alpha completion requirement.
+
+Where: Artifact issue [#109](https://github.com/getmatedev/mate/issues/109),
+coordinator [#102](https://github.com/getmatedev/mate/issues/102), and post-alpha
+follow-up [#126](https://github.com/getmatedev/mate/issues/126), which retains the
+original installer requirement and is outside the alpha milestone. Deferring it
+does not claim that the disabled installer works.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/public-alpha]].
+
 ## Tree-sitter runtime strategy (`@getmate/tree-sitter-mate`)
 
 Published package source is `packages/tree-sitter-mate/` and contains runtime-only files under `dist/`:
