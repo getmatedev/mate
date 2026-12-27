@@ -1,6 +1,6 @@
 {
   "name": "@getmate/vite-plugin",
-  "version": "0.9.0-beta.2",
+  "version": "0.9.0-beta.3",
   "description": "Vite plugin for compiling Mate components",
   "main": "index.js",
   "type": "module",
@@ -30,6 +30,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@getmate/mate": "0.9.0-beta.2"
+    "@getmate/mate": "0.9.0-beta.3"
   }
 }

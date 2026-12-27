@@ -1,3 +1,10 @@
+# [0.9.0-beta.3](https://github.com/getmatedev/mate/compare/v0.9.0-beta.2...v0.9.0-beta.3) (2026-12-27)
+
+
+### Bug Fixes
+
+* **templates:** sync the published canonical starter 0.1.1 ([d1210fd](https://github.com/getmatedev/mate/commit/d1210fd6a2bcbd9378b0e68b52ba11c33c6ddef1))
+
 # [0.9.0-beta.2](https://github.com/getmatedev/mate/compare/v0.9.0-beta.1...v0.9.0-beta.2) (2026-12-27)
 
 
