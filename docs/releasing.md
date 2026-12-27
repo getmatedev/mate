@@ -56,9 +56,24 @@ and permit automatic provenance generation.
 
 The preflight checks the runner context, OIDC request fields, toolchain minimums,
 and registry configuration. `npm publish` verifies the package trust bindings;
-neither `npm whoami` nor a dry run proves OIDC publish authorization. After a real
-OIDC release and artifact/provenance verification, remove the obsolete repository
-`NPM_TOKEN` secret and revoke that token in npm.
+neither `npm whoami` nor a dry run proves OIDC publish authorization. Retire the
+repository `NPM_TOKEN` secret and its npm token after real OIDC publication and
+artifact/provenance verification, once every active release workflow has migrated.
+The default branch's workflow must be checked separately from beta.
+
+### Verified beta rollout
+
+[Release 0.9.0-beta.3](https://github.com/getmatedev/mate/releases/tag/v0.9.0-beta.3)
+was published by [manual OIDC run 52055946843](https://github.com/getmatedev/mate/actions/runs/52055946843).
+All six npm connections report Valid. Registry signatures and provenance were
+verified using `npm audit signatures --json --include-attestations` with npm
+11.21.0, including each package's workflow, source commit, and artifact digest.
+
+The existing workflow on the default `main` branch still references `NPM_TOKEN`.
+Its migration/promotion, automatic-trigger verification, and token retirement
+remain tracked in [#112](https://github.com/getmatedev/mate/issues/112) and
+[#65](https://github.com/getmatedev/mate/issues/65). The old credential remains
+available to that workflow until those prerequisites are resolved.
 
 Reference: https://docs.npmjs.com/trusted-publishers/
 

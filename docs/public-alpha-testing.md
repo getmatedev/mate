@@ -37,7 +37,7 @@ Link trial reports from [the external testing tracker](https://github.com/getmat
 Maintainers can reproduce the public-artifact installation check with:
 
 ```bash
-MATE_VERSION=0.9.0-beta.2 bun run test:public-install
+MATE_VERSION=0.9.0-beta.3 bun run test:public-install
 ```
 
 The command copies its test harness to a temporary directory, installs the public
@@ -47,10 +47,14 @@ regression. It writes JSON/JUnit evidence under `.release-validation/<target>/`.
 The existing Tests workflow runs the check on all three advertised targets; its
 manual `public_version` input selects an exact newer release for revalidation.
 
-The complete `0.9.0-beta.2` matrix passed on Darwin ARM64, Ubuntu 24.04 x64, and
-Windows Server 2025 x64 in [run 52039679765](https://github.com/getmatedev/mate/actions/runs/52039679765).
+The complete `0.9.0-beta.3` matrix passed on Darwin ARM64, Ubuntu 24.04 x64, and
+Windows Server 2025 x64 in [run 52056841072](https://github.com/getmatedev/mate/actions/runs/52056841072).
 Per-target JSON/JUnit reports and the exact environment/version matrix are linked
 from [issue #110](https://github.com/getmatedev/mate/issues/110).
+
+This version was published through OIDC and includes canonical starter 0.1.1.
+All six packages have verified registry signatures and provenance attestations
+bound to the [release workflow](https://github.com/getmatedev/mate/actions/runs/52055946843).
 
 Mate is experimental. Use the released language documentation and the
 [known-gap list](../vault/docs/language/mate-spec/known-gaps.md) as the support

@@ -66,4 +66,9 @@ and packed-file validation. The corrected `0.9.0-beta.2` release passed anonymou
 tarball/entrypoint/target checks and public starter build/preview validation;
 see [[docs/release/public-alpha#Public Beta 0.9.0-beta.2 Verification]].
 
+The subsequent OIDC release `0.9.0-beta.3` passed the same public artifact checks,
+registry-signature/provenance verification for all six packages, and the full
+three-target create/dev/HMR/build/preview matrix. It includes canonical starter
+0.1.1; see [[docs/release/public-alpha#Public OIDC Beta 0.9.0-beta.3 Verification]].
+
 Related: [[docs/release/public-alpha]], [[docs/mate-private-release-temporary-workaround]]

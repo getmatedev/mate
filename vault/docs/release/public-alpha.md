@@ -156,9 +156,9 @@ Related: [[features/009-public-alpha/checklist]], [[docs/release/public-alpha#We
 
 ## Website Runtime and Docker Validation
 
-What: Prepared the website with the published 0.9.0-beta.2 runtime set, removed
-obsolete runtime overrides, and aligned the deployment image with Node.js 22 and
-Bun 1.3.13 using the frozen lockfile. CI exercises both Astro preview and Docker.
+What: The website uses the published 0.9.0-beta.3 runtime set and a Node.js 22 /
+Bun 1.3.13 deployment image with a frozen lockfile. CI exercises both Astro preview
+and Docker.
 
 Why: Dokploy deploys the Docker image, so successful Astro preview tests alone
 were insufficient. Container tests exposed Nginx directory redirects that dropped
@@ -180,8 +180,14 @@ The production checks cover the displayed version, home counter, playground
 loading/editing, nested-counter reactivity, redirect origin/query preservation,
 and installation/reporting documentation. Deployment succeeded independently
 of the release-commit failure recorded below.
-Website issues #16 and #17 are closed; evidence is linked in the
+Website issues #16 and #17 are closed; initial evidence is linked in the
 [coordinator](https://github.com/getmatedev/mate/issues/102#issuecomment-8110477442).
+
+OIDC beta follow-up: Website `da6ba1b` / PR #21 merged as `26edbdb` after CI
+`52057969138` passed. Post-merge CI `52058264188` and release `52058264195` passed,
+publishing website v1.2.1. Its public deployment now displays Mate 0.9.0-beta.3;
+all six production browser checks passed in 6.5 seconds. The guide and lockfile
+select the same verified runtime and CLI containing starter 0.1.1.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
@@ -241,10 +247,12 @@ now main, matching the release configuration. Four tests and public browser
 compatibility passed. Repository release `v1.0.0` published starter `0.1.1` in
 run `52040945929`; anonymous archive/checksum/metadata verification and browser
 build/preview of the downloaded archive passed. CLI source sync `d1210fd` uses the
-manifest's exact revision and passes all 40 CLI tests; its next npm publication
-remains pending OIDC setup.
-The templates Public Alpha milestone was closed after verifying zero open issues;
-the remaining CLI publication is tracked in Mate #107.
+manifest's exact revision and passes all 40 CLI tests. Public CLI 0.9.0-beta.3 now
+ships that snapshot: all ten downloaded starter-file digests match its canonical
+provenance, and the injected Mate dependency is `^0.9.0-beta.3`. Public
+create/dev/HMR/build/preview checks passed on all three targets in run `52056841072`.
+The templates Public Alpha milestone is closed; Mate #107's publication criteria
+are now verified as well; #107 is closed.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
@@ -264,8 +272,8 @@ PR #115 merged into beta as `e4a3ff7aa867ee992334cb799d9f397a7fa72afd` after
 all four checks in run `52046105127` passed. Manual dry run
 [52048545010](https://github.com/getmatedev/mate/actions/runs/52048545010) passed
 all three native builds, WASM assembly, and semantic-release with Node v22.23.5 and
-npm 11.21.0. The calculated next version is 0.9.0-beta.3. Prepare, tag creation,
-and publishing were explicitly skipped; no beta.3 release was published.
+npm 11.21.0. That dry run calculated 0.9.0-beta.3 and skipped prepare/tag/publish.
+The subsequent real publication and provenance verification are recorded below.
 
 The merge tree was verified identical to the green PR head. Post-merge Tests
 `52047669667` passed all four jobs after retrying Darwin. Its first attempt was
@@ -273,10 +281,21 @@ cancelled after 15 minutes without acquiring a hosted runner; GitHub's annotatio
 reported macOS ARM64 capacity constraints. The retry passed the complete public
 installation workflow. The separate Darwin native release build also passed.
 
-Learned: The local npm CLI has no authenticated administrator session and the npm
-website requests interactive browser verification. Package-level Trusted Publisher
-configuration must be confirmed by the maintainer before live OIDC validation.
-The old secret remains stored until a successful OIDC release is verified.
+Package setup: The maintainer authenticated in the connected npm browser and
+completed separate 2FA confirmations for all six packages: `@getmate/mate`,
+`@getmate/compiler`, `@getmate/tree-sitter-mate`, `@getmate/highlighter`,
+`@getmate/playground`, and `@getmate/vite-plugin`. All six connections are saved
+for GitHub Actions repository `getmatedev/mate`,
+workflow `release.yml`, with an empty environment and direct `npm publish` allowed.
+The label is `Mate release workflow`; dist-tag management was not granted.
+After real publication, all six npm settings pages report **Valid**, with the
+expected repository/workflow and direct-publish permission. The initial deadline
+of `2026-12-29T04:05:00Z` was met by the successful 2026-12-27 publication.
+
+Credential retirement remains pending: the workflow currently on default `main`
+still references `NPM_TOKEN`/`NODE_AUTH_TOKEN` and `npm whoami`, verified through
+the GitHub contents API. The secret and its npm token remain for that active
+consumer until main's workflow is migrated and the automatic path is verified.
 
 Mate's main branch policy remains pending: its current settings do not require
 reviews or checks, the only listed collaborator is the maintainer, and its package
@@ -287,10 +306,50 @@ main branch has not yet received the promotion.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
+## Public OIDC Beta 0.9.0-beta.3 Verification
+
+What: [Release run 52055946843](https://github.com/getmatedev/mate/actions/runs/52055946843)
+published all six packages as 0.9.0-beta.3 using OIDC with no npm publishing-token
+environment variables. All `beta` tags resolve to that version; `latest` remains
+0.8.0. The [GitHub prerelease](https://github.com/getmatedev/mate/releases/tag/v0.9.0-beta.3)
+contains six native archives, checksums, and the starter-aware inventory.
+
+Why: Saved publisher configuration and a dry run did not prove authorization,
+public artifact availability, or provenance. This validates the real publication.
+
+Where: Tested source `c2d75bdc3f6e84994d170676370df4bb7b3c1755`; release-preparation
+commit/tag `cc0c3bd9871e671dd7e4633d4e236280f41291bc`; the exact
+[inventory](https://github.com/getmatedev/mate/releases/download/v0.9.0-beta.3/release-inventory.json).
+
+Verification:
+
+- Anonymous downloads of all six npm tarballs passed integrity, entrypoint,
+  bundled-target, repository metadata, and exact internal-dependency checks.
+- All six native archives matched their published SHA-256 checksums.
+- The public CLI contains starter 0.1.1 from canonical revision `95d69af`; all ten
+  normalized file digests and the injected beta.3 dependency match.
+- An isolated consumer ran npm 11.21.0 `audit signatures --json --include-attestations`
+  successfully: no invalid or missing signatures. All six Mate provenance bundles
+  match their tarball digests, source commit, `.github/workflows/release.yml`, beta
+  ref, GitHub-hosted builder, and run `52055946843/attempts/1`.
+- [Matrix run 52056841072](https://github.com/getmatedev/mate/actions/runs/52056841072)
+  passed all four jobs. Downloaded reports confirm native execution and public
+  create/dev/HMR/build/preview using starter 0.1.1 on Darwin 25.6.0 ARM64,
+  Ubuntu 24.04 x64 GNU, and Windows 10.0.26100 x64 MSVC, all with Bun 1.3.13.
+  An additional isolated local Darwin run passed in 10.1 seconds.
+
+Learned: npm initially needed about a minute to expose accepted publications.
+Attestations correctly reference the tested workflow source commit, while the
+release tag references semantic-release's later version-preparation commit.
+Manual OIDC is verified; main promotion, automatic release validation, and final
+legacy-token retirement remain tracked in #65/#112.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
 ## Alpha Onboarding Version Pin
 
 What: Updated the root README's create/install commands to the verified
-0.9.0-beta.2 package set and linked the trial guide directly to the deployed
+0.9.0-beta.3 package set and linked the trial guide directly to the deployed
 version-pinned installation page.
 
 Why: The README still selected 0.8.0 despite the repaired public beta and deployed
