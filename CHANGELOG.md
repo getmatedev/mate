@@ -1,3 +1,11 @@
+# [0.9.0-beta.5](https://github.com/getmatedev/mate/compare/v0.9.0-beta.4...v0.9.0-beta.5) (2026-12-27)
+
+
+### Bug Fixes
+
+* **ci:** pin the supported Darwin ARM64 runner ([adac126](https://github.com/getmatedev/mate/commit/adac12673ce159b5dc2c2c36f2c2deb336b9d695))
+* **release:** publish from a native beta workflow context ([cf44af3](https://github.com/getmatedev/mate/commit/cf44af32cbfba55c3ca4bd98b8ed6ad1841de1e0))
+
 # [0.9.0-beta.4](https://github.com/getmatedev/mate/compare/v0.9.0-beta.3...v0.9.0-beta.4) (2026-12-27)
 
 
