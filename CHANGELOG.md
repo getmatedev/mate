@@ -1,3 +1,10 @@
+# [0.9.0-beta.2](https://github.com/getmatedev/mate/compare/v0.9.0-beta.1...v0.9.0-beta.2) (2026-12-27)
+
+
+### Bug Fixes
+
+* **highlighter:** preserve capture verification failures ([568606a](https://github.com/getmatedev/mate/commit/568606a99f5b56395cf936e35b9bc0daee1f3fdd))
+
 # [0.9.0-beta.1](https://github.com/getmatedev/mate/compare/v0.8.0...v0.9.0-beta.1) (2026-12-23)
 
 
