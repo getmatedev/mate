@@ -262,8 +262,17 @@ Rollout decision (2026-12-27): The maintainer delegated the channel choice and
 accepted the recommended beta-only policy during public alpha. Main will host
 the updated source and workflow, while stable/latest publication stays disabled
 until an explicit later policy change. Workflow, readiness, and publisher guards
-are implemented; 19 release tests and artifact smoke checks pass. Promotion and
-live automatic beta publication remain the next integration steps.
+are implemented in `27c4d2f` and merged through PR #119 as `2737ba3`; all 19 release
+tests, artifact smoke, mandatory local gates, and PR CI passed. Promotion PR #120
+merged as `455a8d0c60f90e3e36591c1543e325a43908fe97` after both Tests runs and the
+main-source guard passed. Main dispatch `52081033619` with dry_run=false skipped
+all publication/build jobs; latest remains 0.8.0. Automatic beta publication is
+the next live gate.
+
+Permanent-branch preservation: GitHub's repository setting automatically deletes
+merged head branches. Beta now has a basic protection rule blocking deletion and
+force pushes, with no PR/check restriction on its normal release-version commits.
+This preserves the permanent publication branch during beta-to-main promotion.
 
 Source-identity finding: GitHub's workflow_run event defaults GITHUB_SHA/GITHUB_REF
 to the default branch. npm 11.21.0 uses GITHUB_WORKFLOW_REF for the workflow
@@ -307,17 +316,19 @@ After real publication, all six npm settings pages report **Valid**, with the
 expected repository/workflow and direct-publish permission. The initial deadline
 of `2026-12-29T04:05:00Z` was met by the successful 2026-12-27 publication.
 
-Credential retirement remains pending: the workflow currently on default `main`
-still references `NPM_TOKEN`/`NODE_AUTH_TOKEN` and `npm whoami`, verified through
-the GitHub contents API. The secret and its npm token remain for that active
-consumer until main's workflow is migrated and the automatic path is verified.
+Credential retirement remains pending automatic-path verification. Main now hosts
+the OIDC workflow, and both supported branch workflows omit legacy npm credentials.
+The npm account has one listed token named `mate-github-release`; opening its
+details requests maintainer 2FA. Revoke it after the real automatic beta publication
+is verified, and remove the repository NPM_TOKEN secret.
 
-Mate's main branch policy remains pending: its current settings do not require
-reviews or checks, the only listed collaborator is the maintainer, and its package
-release-commit strategy must be resolved before enforcing rules its automation
-cannot meet. The approved tag-only change applies to the website release workflow.
-The enhanced contributor guide and release workflow remain on beta; the default
-main branch has not yet received the promotion.
+Main now requires PRs, five GitHub Actions checks (main-source guard plus the four
+Tests jobs), strict freshness, and administrator enforcement. Force pushes and
+deletion are disabled. Required independent approvals remain zero while the
+maintainer is the sole collaborator; the human-review requirement in #65 is not
+claimed complete. Beta's minimal protection permits its CI version commits.
+The enhanced contributor guide, issue template, and alpha README are anonymously
+accessible from main after promotion.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 

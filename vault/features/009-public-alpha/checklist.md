@@ -90,12 +90,13 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - OIDC/starter integration: PR #115 merged as `e4a3ff7` after all four checks in run `52046105127` passed; its merge tree is identical to the green head. Post-merge Tests `52047669667` passed all four jobs after retrying Darwin's hosted-runner acquisition failure. GitHub cancelled the first attempt after 15 minutes without executing any steps and reported macOS ARM64 capacity constraints.
   - Dry run completed: `52048545010` passed all three native builds, WASM assembly, and semantic-release with Node v22.23.5/npm 11.21.0; it calculated 0.9.0-beta.3 and skipped prepare/tag/publish.
   - Real OIDC completed: run `52055946843` published beta.3 from source `c2d75bd`, with release-preparation commit `cc0c3bd`. Six public packages, six native archive checksums, starter 0.1.1, and all six signed provenance bundles passed verification. Matrix `52056841072` is fully green on all three targets. See [[docs/release/public-alpha#Public OIDC Beta 0.9.0-beta.3 Verification]].
-  - Token retirement prerequisite: the workflow currently on main still references NPM_TOKEN/NODE_AUTH_TOKEN and npm whoami. Its automatic-path migration and legacy-token retirement remain pending; the active credential has not been removed.
+  - Token retirement prerequisite: main now hosts the OIDC workflow. Automatic beta publication must be verified before removing the stored credential; npm token details/revocation require another maintainer 2FA confirmation.
   - Approved rollout decision: keep npm publication beta-only during the public alpha while promoting the source/workflow to main. Stable/latest publication requires a later explicit policy change.
   - Test plan for this rollout: pure beta-only branch/version boundaries; reject stable publication before filesystem/registry work; map automatic releases to the exact checked-out/tested SHA while preserving the workflow definition identity; live main dispatch must skip publishing; a successful beta push must produce verified OIDC provenance through workflow_run.
   - Beta-only implementation: reproduced the old main-acceptance behavior with two failing regressions. All 19 release tests now pass, including source-identity boundaries and real publisher rejection before package I/O. Artifact smoke covers current/stale/manual beta heads and rejection of both main triggers. Live promotion/automatic validation remains pending.
+  - Integration: `27c4d2f` merged into beta through #119 as `2737ba3` after CI `52078752533` passed. Promotion #120 merged as `455a8d0` after all checks passed; beta survived repository auto-deletion through its minimal protection. Main dispatch `52081033619` with dry_run=false skipped all jobs, confirming no stable publication.
   - Website release correction completed: user-approved tag/GitHub release-only publication shipped in `9936ca8` / PR #20, merge `6a8f00a`. Release run `52051688026` published website v1.2.0; main and the tag point to the merge commit with PR protection intact. PR/post-merge CI passed both Astro and Docker checks; all 6 public-site checks passed in 5.3s. Website #19 and its Public Alpha milestone are closed. See [[docs/release/public-alpha#Website Release Protection Conflict]].
-  - Branch-policy prerequisite: main currently requires neither reviews nor checks; the only listed collaborator is the maintainer. Resolve release-commit handling and review availability before enforcing incompatible requirements. The improved contributor entry point and automatic workflow still await beta-to-main promotion (#65/#108).
+  - Branch protection: main requires PRs, the source guard plus all four Tests checks from GitHub Actions, strict freshness, and administrator enforcement; deletion/force pushes are blocked. Independent approvals remain zero because the maintainer is the sole collaborator; the requested human-review requirement remains pending in #65. Default-main onboarding files are now anonymously accessible.
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
 - [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
   - Created: 2026-12-22T17:20:00Z
@@ -150,6 +151,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-27 — F6 — Verified the saved @getmate/vite-plugin connection after the final 2FA confirmation. All 6 package bindings are saved with direct publishing permitted; proceeding to real OIDC publication from the green beta head c2d75bd.
 - 2026-12-27T04:24:06Z — F3/F6 — `cc0c3bd` — OIDC run `52055946843` published 0.9.0-beta.3 and starter 0.1.1. Verified anonymous artifacts, all starter digests, six signed provenance bindings, and all three platform reports from green matrix `52056841072`; all npm connections now show Valid.
 - 2026-12-27T04:42:55Z — F4/F6 — website `da6ba1b`, `26edbdb` — Integrated the verified beta.3 set through PR #21, with green CI and website release v1.2.1. Six production browser checks passed; #107 is closed with published-starter evidence. Automatic/main migration and token retirement remain pending.
+- 2026-12-27 — F6 — `27c4d2f`, `2737ba3` — Implemented the approved beta-only guards and tested-source provenance mapping. All 19 release tests and required gates passed; #119 merged. Protected permanent beta against automatic deletion and opened promotion #120.
+- 2026-12-27T08:24:07Z — F6 — `455a8d0` — Promoted beta to main through #120 with green Tests/source guard. Main now enforces PRs and five checks, including for admins; independent review remains pending. Explicit main publication dispatch skipped all jobs; latest stayed 0.8.0. Preparing a beta checkpoint push to verify the automatic OIDC path.
 
 ## Verification and Handoff
 
@@ -218,7 +221,8 @@ Latest integration verification (2026-12-27):
 
 Next:
 
-1. Complete Mate's compatible branch-policy settings, main promotion, automatic OIDC validation, and legacy-token retirement through F6/#65/#112. Main still uses the old credential; beta's real OIDC publication and deployed beta.3 onboarding are verified.
-2. Collect three real external trial reports through F7. The historical v0.9.0-beta.1 tag remains an unpublished attempt.
+1. Verify automatic beta OIDC publication from the migrated default-main workflow and retire the legacy npm credential after that success.
+2. Resolve the independent-reviewer prerequisite for main approvals in #65.
+3. Collect three real external trial reports through F7. The historical v0.9.0-beta.1 tag remains an unpublished attempt.
 
 Related: [[docs/release/public-alpha]]
