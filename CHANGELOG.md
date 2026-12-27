@@ -1,3 +1,10 @@
+# [0.9.0-beta.4](https://github.com/getmatedev/mate/compare/v0.9.0-beta.3...v0.9.0-beta.4) (2026-12-27)
+
+
+### Bug Fixes
+
+* **release:** gate alpha publishing and bind the tested source ([27c4d2f](https://github.com/getmatedev/mate/commit/27c4d2f1e166250685c9677825157d87bc2183a2))
+
 # [0.9.0-beta.3](https://github.com/getmatedev/mate/compare/v0.9.0-beta.2...v0.9.0-beta.3) (2026-12-27)
 
 
