@@ -76,8 +76,11 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 
 ## Publication and Completion
 
-- [~] F6. Integrate validated changes, open the repositories, publish compatible artifacts, and verify public access/deployment.
+- [x] F6. Integrate validated changes, open the repositories, publish compatible artifacts, and verify public access/deployment.
   - Created: 2026-12-22T17:20:00Z
+  - Commits: mate `662398a`, `4fe8302`, `8cae8ac`, `d73dfc8`; templates `95d69af`; website `26edbdb`.
+  - Completed: 2026-12-27, under the approved beta-only, bundled-distribution, zero-required-human-approval scope.
+  - Closure evidence: #131 merged after promotion Tests `52162064976` passed all four jobs in attempt 4 and source guard `52162064927` passed. The promoted tree matches the tested beta head; post-merge main Tests `52177750424` also passed all four jobs. #65, #109, and #112 are closed. Installer #126 and stable activation #129 remain outside the alpha milestone.
   - Source access completed: all three repositories are public and anonymous clones succeeded.
   - Templates licensing: PR #4 merged after `Validate template manifests` passed; merge commit `00b99da`. Local alpha branch includes that baseline through `280deb4`.
   - Mate integration: PR #111 merged into beta as `bb52dd3`; PR run `51398912715` and post-merge run `51399988666` both passed.
@@ -104,11 +107,14 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Branch protection: main requires PRs, the source guard plus all four Tests checks from GitHub Actions, strict freshness, and administrator enforcement; deletion/force pushes are blocked. The maintainer explicitly chose zero required human approvals and removed the independent-reviewer prerequisite. A live query confirmed zero required approvals, no mandatory code-owner review, and no last-push approval. Decision: [[docs/release/public-alpha#Required Review Policy]]. Default-main onboarding files are anonymously accessible.
   - Artifact scope completed: the maintainer approved bundled native binaries as the alpha distribution and deferred the original download-installer criterion to #126, outside the alpha milestone. #109 is closed against that approved scope; the unimplemented installer requirement is preserved in the follow-up. Decision: [[docs/release/runtime-distribution#Approved public-alpha scope]].
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
-- [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
+- [~] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
   - Created: 2026-12-22T17:20:00Z
   - Issue: `mate#103`.
   - Validation: actual tester reports and linked follow-up dispositions.
   - Published a trial invitation with the verified beta.2 installation, playground, inventory, and reporting requirements: https://github.com/getmatedev/mate/issues/103#issuecomment-8110672371. Three independent external reports remain required; maintainer CI/browser checks do not count.
+  - Current trial set: Mate `0.9.0-beta.3` with canonical starter `0.1.1`, matching the deployed guide and main README. Public guide/report-link readiness is verified in #103.
+  - Published the F7 invitation and copyable report template after F6 completion: https://github.com/getmatedev/mate/issues/103#issuecomment-8131608732.
+  - Verified external reports: 0 of 3. Await actual participant submissions, then link dispositions for findings and publish an evidence-based feedback summary.
 
 ## Working Tree Notes
 
@@ -166,6 +172,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-27 — F6 — `5fd9bb1`, `5d04799`, `0c29ab6` — Integrated the completed OIDC/token-retirement evidence through #124/#125 and closed #112. Main post-merge Tests `52119115158` passed all four jobs in attempt 3 after two Darwin runner-acquisition cancellations; the coordinator's handoff now records the successful final result.
 - 2026-12-27 — F6 — The maintainer explicitly approved keeping all three native targets bundled for alpha and moving download-installer work to a later task. Created #126 outside the alpha milestone, preserved the original criterion there, updated the coordinator, and closed #109 against the approved bundled-distribution scope. Related: [[docs/release/runtime-distribution#Approved public-alpha scope]].
 - 2026-12-27 — F6 — The maintainer explicitly declined a required reviewer. Verified that main already uses zero required human approvals while requiring PRs, the source guard and four Tests checks, strict freshness, administrator enforcement, and blocked force pushes/deletion. Recorded the approved policy and removed the pending-reviewer prerequisite. Related: [[docs/release/public-alpha#Required Review Policy]].
+- 2026-12-27 — F6 — `4fe8302`, `8cae8ac`, `d73dfc8` — The maintainer-triggered Darwin retry completed promotion run `52162064976` successfully in attempt 4. Merged #131 with its exact tested head, verified the identical promoted tree and current protection settings, and closed #65 after documenting the approved zero-required-review policy. Post-merge main Tests `52177750424` passed all four jobs. F6 is complete; #126/#129 are post-alpha follow-ups. Related: [[docs/release/public-alpha#Required Review Policy]].
+- 2026-12-27 — F7 — baseline `d73dfc8` — Started external trial collection using the version-pinned beta.3/starter 0.1.1 guide and published a copyable report template in #103. There are still zero verified independent reports; the coordinator and alpha milestone remain open for actual submissions and triage.
 
 ## Verification and Handoff
 
@@ -241,11 +249,12 @@ Automatic OIDC completion verification (2026-12-27):
 
 Next:
 
-1. Finish documenting #65 against the approved beta-only, zero-required-review policy; stable activation remains post-alpha work requiring an explicit later decision.
-2. Collect three real external trial reports through F7. The historical v0.9.0-beta.1 tag remains an unpublished attempt.
+1. Invite the external trial participants to the beta.3/starter 0.1.1 workflow and collect three real reports in #103.
+2. Triage each actionable finding, link its disposition, and summarize evidence-based priorities in #102 before closing the alpha milestone.
 
 Post-alpha: implement and validate the download installer in #126 before
-reconsidering bundled native assets. #109, automatic OIDC publication,
+reconsidering bundled native assets; stable activation is tracked in #129 and
+requires an explicit later maintainer decision. Technical delivery, #65/#109/#112,
 three-target verification, and legacy-token retirement are complete.
 
 Related: [[docs/release/public-alpha]]
