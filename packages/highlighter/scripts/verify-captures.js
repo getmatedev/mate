@@ -48,7 +48,6 @@ const main = async () => {
     process.exitCode = 1;
   } finally {
     await server.close();
-    process.exit(0);
   }
 };
 

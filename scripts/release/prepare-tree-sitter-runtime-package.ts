@@ -1,5 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
+import { copyExecutable, copyNativeTargets, writeNativeLauncher } from './runtime-package';
+import { RELEASE_TARGETS } from './release-policy';
 
 function fail(message: string): never {
   console.error(`[release] ${message}`);
@@ -43,7 +45,7 @@ const runtimeTemplateDir = path.join(packageRoot, 'scripts/runtime-template');
 const queriesSourceDir = path.join(packageRoot, 'dev/queries');
 const wasmTargetDir = path.join(packageRoot, 'dist/artifacts/wasm');
 const queriesTargetDir = path.join(packageRoot, 'dist/artifacts/queries');
-const vendorTargetDir = path.join(packageRoot, 'dist/artifacts/vendor/darwin-arm64');
+const vendorTargetDir = path.join(packageRoot, 'dist/artifacts/vendor');
 
 if (!existsSync(path.join(runtimeTemplateDir, 'index.js'))) fail('Runtime template index.js not found');
 if (!existsSync(path.join(runtimeTemplateDir, 'index.d.ts'))) fail('Runtime template index.d.ts not found');
@@ -60,7 +62,13 @@ cpSync(grammarWasmPath, path.join(wasmTargetDir, 'tree-sitter-mate.wasm'), { for
 rmSync(queriesTargetDir, { recursive: true, force: true });
 cpSync(queriesSourceDir, queriesTargetDir, { recursive: true, force: true });
 
-rmSync(vendorTargetDir, { recursive: true, force: true });
-cpSync(vendorSourceDir, vendorTargetDir, { recursive: true, force: true });
+const singleTarget = path.basename(path.resolve(vendorSourceDir));
+if (RELEASE_TARGETS.includes(singleTarget)) {
+  const executable = singleTarget.startsWith('win32-') ? 'tree-sitter-mate.exe' : 'tree-sitter-mate';
+  copyExecutable(path.join(vendorSourceDir, executable), path.join(vendorTargetDir, singleTarget, executable));
+} else {
+  copyNativeTargets(vendorSourceDir, vendorTargetDir, 'tree-sitter-mate');
+}
+writeNativeLauncher(packageRoot, 'tree-sitter-mate');
 
 console.log('[release] Prepared tree-sitter runtime package artifacts');

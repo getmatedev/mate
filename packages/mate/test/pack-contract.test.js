@@ -29,6 +29,9 @@ test('published tarball includes public mate package surface', async () => {
   assert.ok(packedFiles.has('config.js'));
   assert.ok(packedFiles.has('scripts/install.js'));
   assert.ok(packedFiles.has('templates/default/package.json'));
+  assert.ok(packedFiles.has('templates/default/LICENSE'));
+  assert.ok(packedFiles.has('templates/default/README.md'));
+  assert.ok(packedFiles.has('templates/default/source.json'));
 
   assert.equal(packedFiles.has('test/api-contract.test.js'), false);
   assert.equal(packedFiles.has('test/runtime-delegate.test.js'), false);

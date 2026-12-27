@@ -40,6 +40,9 @@ impl HtmlVisitor for HtmlASTVisitor {
     fn visit_element(&mut self, node: Node, source_code: &str) {
       for child in node.children(&mut node.walk()) {
           match child.kind() {
+            "element" => {
+              self.visit_element(child, source_code);
+            },
             "start_tag" => {
               self.visit_start_tag(child, source_code);
             },
@@ -57,6 +60,9 @@ impl HtmlVisitor for HtmlASTVisitor {
             },
             "mustache_block_for_of" => {
               self.visit_mustache_block_for_of(child, source_code);
+            },
+            "mustache_block_if" => {
+              self.visit_mustache_block_if(child, source_code);
             },
             _ => {
               self.html.push_str(self.get_node_text(child, source_code));
@@ -571,5 +577,37 @@ impl HtmlWalker {
         }
       }
     }
+  }
+}
+
+#[cfg(test)]
+mod tests {
+  use crate::compile_mate;
+
+  #[test]
+  fn nested_counter_interpolation_is_lowered_once() {
+    let source = r#"let count = 0
+<section class="counter">
+  <p class="counter-value">Clicks: <strong>{count}</strong></p>
+  <button onclick={count++}>Increment</button>
+</section>"#;
+    let output = compile_mate(source, "nested-counter");
+    assert!(output.contains("<strong>${this.count}</strong>"));
+    assert!(output.contains("@click=${() => this.count++}"));
+    assert_eq!(output.matches("<strong>").count(), 1);
+    assert!(!output.contains("<strong>{count}</strong>"));
+  }
+
+  #[test]
+  fn nested_conditionals_and_event_bindings_are_lowered() {
+    let source = r#"let visible = true
+let count = 0
+<main><section>{#if visible}<div><button onclick={count++}>{count}</button></div>{/if}</section></main>"#;
+    let output = compile_mate(source, "nested-condition");
+    assert!(output.contains("this.visible"));
+    assert!(output.contains("${this.count}"));
+    assert!(output.contains("@click=${() => this.count++}"));
+    assert!(!output.contains("{#if visible}"));
+    assert_eq!(output.matches("<button").count(), 1);
   }
 }

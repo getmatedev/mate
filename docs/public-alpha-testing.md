@@ -1,0 +1,65 @@
+# Public Alpha Testing
+
+The [public-alpha coordinator](https://github.com/getmatedev/mate/issues/102)
+tracks readiness, artifact versions, supported targets, and verification evidence.
+Use the exact published version recorded for your trial; record it in the report.
+
+## Trial workflow
+
+1. Follow the version-pinned installation and project-creation instructions on [the public website](https://getmate.dev/docs/get-started).
+2. Record the CLI version with `bun run mate --version` in the generated project.
+3. Start development with `bun run dev`, open the displayed URL, and click the counter.
+4. Change the counter text, save, and check that the running application updates.
+5. Run `bun run build`, then `bun run preview`, and verify the counter again.
+6. Try a small component using syntax documented for the selected compiler version.
+7. Report both successful steps and failures, including documentation that was unclear.
+
+The advertised native targets are `darwin-arm64`, `linux-x64-gnu`, and
+`win32-x64-msvc`. A platform is considered verified only when its result is linked
+from [the installation validation issue](https://github.com/getmatedev/mate/issues/110).
+
+## What to include
+
+- Exact Mate/compiler/playground and starter versions, where relevant.
+- Operating system and architecture, Node.js version, Bun version, and browser.
+- Whether this was a clean installation or an upgrade.
+- Commands and steps, the smallest reproducing component, and relevant output.
+- Expected behavior and actual behavior, including successful parts of the trial.
+- The release/artifact URL and links to any related existing issues.
+
+File compiler and CLI reports in [Mate](https://github.com/getmatedev/mate/issues/new/choose),
+starter reports in [Templates](https://github.com/getmatedev/templates/issues/new/choose),
+and website reports in [Website](https://github.com/getmatedev/website/issues/new/choose).
+Link trial reports from [the external testing tracker](https://github.com/getmatedev/mate/issues/103).
+
+## Current scope
+
+Maintainers can reproduce the public-artifact installation check with:
+
+```bash
+MATE_VERSION=0.9.0-beta.3 bun run test:public-install
+```
+
+The command copies its test harness to a temporary directory, installs the public
+CLI in an isolated consumer environment, and verifies native downloads, checksums,
+create/install, dev/HMR, production build, preview, and the exact nested-counter
+regression. It writes JSON/JUnit evidence under `.release-validation/<target>/`.
+The existing Tests workflow runs the check on all three advertised targets; its
+manual `public_version` input selects an exact newer release for revalidation.
+
+The complete `0.9.0-beta.3` matrix passed on Darwin ARM64, Ubuntu 24.04 x64, and
+Windows Server 2025 x64 in [run 52056841072](https://github.com/getmatedev/mate/actions/runs/52056841072).
+Per-target JSON/JUnit reports and the exact environment/version matrix are linked
+from [issue #110](https://github.com/getmatedev/mate/issues/110).
+
+This version was published through OIDC and includes canonical starter 0.1.1.
+All six packages have verified registry signatures and provenance attestations
+bound to the [release workflow](https://github.com/getmatedev/mate/actions/runs/52055946843).
+
+Mate is experimental. Use the released language documentation and the
+[known-gap list](../vault/docs/language/mate-spec/known-gaps.md) as the support
+reference. Props, slots, routing, and other open design proposals need their own
+implementation and verification before examples should rely on them.
+
+Maintainers reproduce actionable findings, link duplicates, and prioritize
+installation and starter failures before extending the language surface.

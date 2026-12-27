@@ -1,0 +1,103 @@
+# Release Workflow
+
+Feature work targets `beta`; promotion to `main` comes from `beta` in this repository.
+During public alpha, **only `beta` publishes**, using prerelease versions and the
+npm `beta` tag. Main hosts the source and automatic-release workflow, but its
+manual and automatic runs cannot publish. The stable/latest mapping remains
+defined for future use and requires an explicit reviewed policy change to enable.
+
+## Integration setup
+
+1. Establish the permanent `beta` branch from the current `main` history.
+2. Integrate the workflow and configuration changes through the feature-to-beta
+   and beta-to-main promotion path.
+3. Configure main protection to require PRs, approvals, `Only beta can target main`,
+   and the Tests workflow checks. Block force pushes/deletion and configure bypass
+   according to the repository administration policy.
+4. Verify beta publication and main's no-publication behavior with actual workflow runs.
+
+Repository settings are separate from the workflow files; record their verification
+in [issue #65](https://github.com/getmatedev/mate/issues/65).
+
+## Artifact contract
+
+Release CI builds native binaries for macOS ARM64, Linux x64 GNU, and Windows x64
+MSVC, plus the compiler/grammar WASM assets. A successful Tests push run on this
+repository's beta branch triggers release preparation for its exact tested commit;
+stale automatic runs and pull-request runs are skipped.
+
+For workflow_run, GitHub's default GITHUB_SHA points at main. The release runner
+checks the actual checkout against the triggering tested SHA, then supplies that
+SHA and beta ref to semantic-release/npm. GITHUB_WORKFLOW_REF and GITHUB_WORKFLOW_SHA
+remain unchanged so provenance distinguishes the workflow definition on main
+from the package source on beta. Manual beta dispatch retains its beta workflow
+definition identity.
+
+Beta-only checks exist in the workflow gate, readiness/head policy, and publisher
+boundary. Stable versions are rejected before package inspection or registry
+mutation. Re-enabling stable releases requires updating those guards and their
+tests, rather than changing a run input or supplying an npm token.
+
+`release-inventory.json` accompanies the release archives and `checksums.txt`.
+It records exact package versions, channel, native download URLs, and canonical
+starter provenance. Internal workspace package dependencies are pinned to the
+same release version so prereleases resolve as one compatible package set.
+
+The starter provenance file is required before publication. Missing target assets
+or provenance make preparation fail instead of producing an incomplete inventory.
+
+## Trusted Publishing setup
+
+Before enabling an OIDC release, configure a GitHub Actions Trusted Publisher in
+the npm settings of each of these packages:
+
+- `@getmate/compiler`
+- `@getmate/tree-sitter-mate`
+- `@getmate/highlighter`
+- `@getmate/mate`
+- `@getmate/playground`
+- `@getmate/vite-plugin`
+
+Use organization `getmatedev`, repository `mate`, workflow filename `release.yml`,
+and allow direct `npm publish`. Leave the environment name empty: the release job
+does not select a GitHub environment. Configure the publishers when the workflow
+is ready; npm requires the first successful publication within two days of setup.
+
+The workflow grants `id-token: write`, installs npm `11.21.0` with Node.js 22, and
+publishes without `NPM_TOKEN` or `NODE_AUTH_TOKEN`. GitHub tags and assets continue
+to use the built-in `GITHUB_TOKEN`. Public packages declare the same repository
+and permit automatic provenance generation.
+
+The preflight checks the runner context, OIDC request fields, toolchain minimums,
+and registry configuration. `npm publish` verifies the package trust bindings;
+neither `npm whoami` nor a dry run proves OIDC publish authorization. Retire the
+repository `NPM_TOKEN` secret and its npm token after real OIDC publication and
+artifact/provenance verification, once every active release workflow has migrated.
+The default branch's workflow must be checked separately from beta.
+
+### Verified beta rollout
+
+[Release 0.9.0-beta.3](https://github.com/getmatedev/mate/releases/tag/v0.9.0-beta.3)
+was published by [manual OIDC run 52055946843](https://github.com/getmatedev/mate/actions/runs/52055946843).
+All six npm connections report Valid. Registry signatures and provenance were
+verified using `npm audit signatures --json --include-attestations` with npm
+11.21.0, including each package's workflow, source commit, and artifact digest.
+
+The existing workflow on the default `main` branch still references `NPM_TOKEN`.
+Its migration/promotion, automatic-trigger verification, and token retirement
+remain tracked in [#112](https://github.com/getmatedev/mate/issues/112) and
+[#65](https://github.com/getmatedev/mate/issues/65). The old credential remains
+available to that workflow until those prerequisites are resolved.
+
+Reference: https://docs.npmjs.com/trusted-publishers/
+
+## Local verification
+
+```bash
+bun run test:release
+bun scripts/release/smoke-test-artifact-packaging.ts
+```
+
+Before public promotion, link anonymous download checks, the clean-install matrix,
+and the deployed playground package versions in the
+[alpha coordinator](https://github.com/getmatedev/mate/issues/102).

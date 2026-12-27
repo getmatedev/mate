@@ -2,6 +2,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { createReleaseInventory } from './release-policy';
 
 function fail(message: string): never {
   console.error(`[release] ${message}`);
@@ -76,3 +77,12 @@ if (statSync(rawTreeSitterRoot, { throwIfNoEntry: false })) {
 
 writeFileSync(path.join(publishRoot, 'checksums.txt'), `${checksums.join('\n')}\n`, 'utf8');
 console.log('[release] Wrote checksums.txt');
+
+const template = JSON.parse(readFileSync('packages/mate/templates/default/source.json', 'utf8'));
+const inventory = createReleaseInventory(version, targets, template);
+for (const asset of inventory.assets) {
+  if (!statSync(path.join(publishRoot, asset.file), { throwIfNoEntry: false })?.isFile()) {
+    fail(`Inventory artifact is missing: ${asset.file}`);
+  }
+}
+writeFileSync(path.join(publishRoot, 'release-inventory.json'), `${JSON.stringify(inventory, null, 2)}\n`, 'utf8');

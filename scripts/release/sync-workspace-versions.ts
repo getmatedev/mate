@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { synchronizePackage } from './release-policy';
 
 const TARGETS = [
   'packages/mate/package.json',
@@ -24,6 +25,8 @@ if (!version) {
   fail('Missing version argument. Usage: bun scripts/release/sync-workspace-versions.ts <version>');
 }
 
+const packageNames = new Set(TARGETS.map((target) => JSON.parse(readFileSync(path.resolve(target), 'utf8')).name));
+
 for (const relPath of TARGETS) {
   const filePath = path.resolve(relPath);
   const json = JSON.parse(readFileSync(filePath, 'utf8'));
@@ -32,7 +35,7 @@ for (const relPath of TARGETS) {
     continue;
   }
 
-  json.version = version;
-  writeFileSync(filePath, `${JSON.stringify(json, null, 2)}\n`, 'utf8');
+  const updated = synchronizePackage(json, version, packageNames);
+  writeFileSync(filePath, `${JSON.stringify(updated, null, 2)}\n`, 'utf8');
   console.log(`[release] Synced ${relPath} -> ${version}`);
 }

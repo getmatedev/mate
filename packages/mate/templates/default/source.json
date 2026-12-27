@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "repository": "getmatedev/templates",
+  "revision": "95d69afd7232b5a94667f1166ba2d36f9d3edc3c",
+  "version": "0.1.1",
+  "mateVersionRange": ">=0.9.0-beta.2 <1.0.0",
+  "files": {
+    "LICENSE": "8c6a239f8c44088e76d0f0b19e8a198f37c545c19e3f1eb15f295e8a4c981c61",
+    "README.md": "78128d6cf6c941285c7adefb36c9e57fc25867287fe7eab7ee77a82120cc7e5a",
+    "index.html": "90dc25e90533d5a5a1cca0ef15612163666178974a8a46cf60cde081e4632693",
+    "mate.config.mjs": "a82cdda9e0257c55c5847a61d5d12ff509c723cc8b399c5018b6c71a927f8efc",
+    "package.json": "865ae95fbb5ec483573458ddab45f2520cc154b0ef1926e62178b61446c1854d",
+    "public/mate-logo.png": "677616d85c50347f59b97ce5b032321d37d185be9387cf52c57a948a930b4ae2",
+    "src/app.mate": "6cbf41c1cd55c388c9df46c0f9b6f6899f1a51e1adaccaf45e5cf275b9776722",
+    "src/counter.mate": "43628912a13f21ffe7ee13dab31140afac85dc62b9161db9d17a6d736c5cd339",
+    "src/style.css": "f4c3b50f8570511676d7289719adc6daf8d053ead24a5eb3a0fdc8bece8ce584",
+    "template.json": "84f5fea9f651d4802c715b61ab15a3b968aedaa5ac65fb483858b027ac90b48e"
+  }
+}

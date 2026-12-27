@@ -201,11 +201,16 @@ export const createPlayground = async(playgroundId, snippet) => {
           });
           
 
+          let editRevision = 0;
           mateEditor.onDidChangeModelContent(async () => {
+            const revision = ++editRevision;
             const code = mateEditor.getValue();
             await treeSitter.loadCode(code);
+            if (revision !== editRevision) return;
             await treeSitterCaptures.loadCode(code);
+            if (revision !== editRevision) return;
             const webComponentCodes = await compileCode(code)
+            if (revision !== editRevision) return;
 
             webComponentEditor.setValue(webComponentCodes.current.webComponentCode);
             refreshSandbox(iframeDoc, sandboxContainer, webComponentCodes.timestamped.componentName, webComponentCodes.timestamped.webComponentCode);

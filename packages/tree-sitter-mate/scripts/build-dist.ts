@@ -1,6 +1,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { copyExecutable, writeNativeLauncher } from '../../../scripts/release/runtime-package';
 
 const packageRoot = path.resolve(import.meta.dir, '..');
 const devRoot = path.join(packageRoot, 'dev');
@@ -69,16 +70,14 @@ if (!existsSync(wasmPath)) {
   fail(`Missing wasm output: ${wasmPath}. Run \`bun run --cwd dev build\` first.`);
 }
 
-if (!existsSync(distRoot)) {
-  fail(`Runtime dist directory not found: ${distRoot}`);
-}
+mkdirSync(distRoot, { recursive: true });
 
 const runtimeIndexSource = resolveExistingPath(
-  [runtimeIndexLegacySource, runtimeIndexTarget, runtimeIndexTemplateSource],
+  [runtimeIndexTemplateSource, runtimeIndexLegacySource, runtimeIndexTarget],
   'Runtime entrypoint',
 );
 const runtimeTypesSource = resolveExistingPath(
-  [runtimeTypesLegacySource, runtimeTypesTarget, runtimeTypesTemplateSource],
+  [runtimeTypesTemplateSource, runtimeTypesLegacySource, runtimeTypesTarget],
   'Runtime types entrypoint',
 );
 
@@ -96,11 +95,11 @@ const runtimeIndexContent = readFileSync(runtimeIndexSource, 'utf8').replace(
   '../queries/injections.scm',
 );
 writeFileSync(runtimeIndexTarget, runtimeIndexContent, 'utf8');
-if (runtimeIndexSource !== runtimeIndexTarget) {
+if (runtimeIndexSource === runtimeIndexLegacySource) {
   rmSync(runtimeIndexSource, { force: true });
 }
 cpSync(runtimeTypesSource, runtimeTypesTarget, { force: true });
-if (runtimeTypesSource !== runtimeTypesTarget) {
+if (runtimeTypesSource === runtimeTypesLegacySource) {
   rmSync(runtimeTypesSource, { force: true });
 }
 
@@ -124,6 +123,7 @@ if (!target) {
 const localBinaryPath = buildLocalCliBinary();
 const targetVendorDir = path.join(distVendorPath, target);
 mkdirSync(targetVendorDir, { recursive: true });
-cpSync(localBinaryPath, path.join(targetVendorDir, bundledBinaryName()), { force: true });
+copyExecutable(localBinaryPath, path.join(targetVendorDir, bundledBinaryName()));
+writeNativeLauncher(packageRoot, 'tree-sitter-mate');
 
 console.log('[tree-sitter-mate build] dist wasm, queries, and local vendor binary updated');

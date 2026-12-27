@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { accessSync, constants, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { prepareCompilerRuntimePackage, validatePackedFiles } from './runtime-package';
+
+const repositoryRoot = path.resolve(import.meta.dir, '../..');
+
+test('fresh compiler packages contain an importable API, executable launcher, and each native target', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'mate-runtime-package-'));
+  const packageRoot = path.join(root, 'compiler');
+  const artifacts = path.join(root, 'artifacts');
+  const targets = ['darwin-arm64', 'linux-x64-gnu', 'win32-x64-msvc'];
+  const metadata = {
+    ...JSON.parse(readFileSync(path.join(repositoryRoot, 'packages/compiler/package.json'), 'utf8')),
+    version: '0.8.1',
+  };
+  function run(command: string, args: string[], cwd = packageRoot) {
+    const result = spawnSync(command, args, { cwd, encoding: 'utf8' });
+    assert.equal(result.status, 0, result.stderr);
+    return result.stdout.trim();
+  }
+  try {
+    mkdirSync(path.join(packageRoot, 'dev/runtime'), { recursive: true });
+    mkdirSync(artifacts);
+    cpSync(path.join(repositoryRoot, 'packages/compiler/dev/runtime/index.js'), path.join(packageRoot, 'dev/runtime/index.js'));
+    writeFileSync(path.join(packageRoot, 'package.json'), JSON.stringify(metadata));
+    writeFileSync(path.join(artifacts, 'mate.wasm'), 'wasm fixture');
+    writeFileSync(path.join(artifacts, 'mate.js'), `export default async ({ locateFile }) => {
+      if (!locateFile('matec.wasm').endsWith('/matec.wasm')) throw new Error('Wrong WASM path');
+      let pointer = 0;
+      const strings = new Map();
+      return {
+        lengthBytesUTF8: (value) => value.length,
+        _malloc: () => ++pointer,
+        stringToUTF8: (value, address) => strings.set(address, value),
+        _parse_component: (source, name) => { strings.set(++pointer, strings.get(name) + ':' + strings.get(source)); return pointer; },
+        UTF8ToString: (address) => strings.get(address),
+        _free: (address) => strings.delete(address),
+        _free_string: (address) => strings.delete(address)
+      };
+    };`);
+    for (const target of targets) {
+      const directory = path.join(artifacts, target);
+      mkdirSync(directory);
+      const executable = target.startsWith('win32') ? 'matec.exe' : 'matec';
+      // Uploaded artifacts can arrive without executable permissions.
+      writeFileSync(path.join(directory, executable), '#!/usr/bin/env node\nconsole.log("native:" + process.argv.slice(2).join(" "));\n', { mode: 0o644 });
+    }
+    prepareCompilerRuntimePackage(packageRoot, path.join(artifacts, 'mate.js'), path.join(artifacts, 'mate.wasm'), artifacts);
+
+    writeFileSync(path.join(packageRoot, 'verify.mjs'), `import { Matec, version } from '@getmate/compiler';
+      console.log(version + ':' + (await Matec()).compile('source', 'component'));`);
+    assert.equal(run('node', ['verify.mjs']), '0.8.1:component:source');
+    for (const target of targets) {
+      const executable = target.startsWith('win32') ? 'matec.exe' : 'matec';
+      accessSync(path.join(packageRoot, 'dist/artifacts/vendor', target, executable), constants.X_OK);
+    }
+    if (process.platform !== 'win32') {
+      assert.equal(run('node', ['dist/bin/matec.js', '--help']), 'native:--help');
+    }
+    const [packed] = JSON.parse(run('npm', ['pack', '--json', '--dry-run', '--ignore-scripts']));
+    validatePackedFiles(metadata, packed.files.map((file) => file.path));
+    assert.ok(packed.files.some((file) => file.path === 'dist/artifacts/wasm/matec.wasm'));
+    assert.ok(packed.files.some((file) => file.path === 'dist/bin/matec.js'));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('publication rejects missing API, bin, type, and wildcard export files', () => {
+  const metadata = {
+    name: 'fixture', main: './index.js', types: './index.d.ts',
+    bin: { fixture: 'bin/fixture.js' },
+    exports: { '.': { import: './index.js' }, './queries/*': './queries/*' },
+  };
+  const files = ['index.js', 'index.d.ts', 'bin/fixture.js', 'queries/highlights.scm'];
+  assert.doesNotThrow(() => validatePackedFiles(metadata, files));
+  for (const missing of files) {
+    assert.throws(() => validatePackedFiles(metadata, files.filter((file) => file !== missing)), /Missing packed entrypoint/);
+  }
+});
+
+test('compiler assembly rejects incomplete native artifacts before writing package output', () => {
+  const root = mkdtempSync(path.join(tmpdir(), 'mate-runtime-missing-'));
+  try {
+    assert.throws(() => prepareCompilerRuntimePackage(root, 'missing.js', 'missing.wasm', root), /Missing runtime artifact/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('runtime packages require all declared native targets in their tarballs', () => {
+  const packages = [
+    ['@getmate/mate', 'vendor', 'matec'],
+    ['@getmate/compiler', 'dist/artifacts/vendor', 'matec'],
+    ['@getmate/tree-sitter-mate', 'dist/artifacts/vendor', 'tree-sitter-mate'],
+  ];
+  for (const [name, directory, binary] of packages) {
+    const files = [
+      `${directory}/darwin-arm64/${binary}`,
+      `${directory}/linux-x64-gnu/${binary}`,
+      `${directory}/win32-x64-msvc/${binary}.exe`,
+    ];
+    assert.doesNotThrow(() => validatePackedFiles({ name }, files));
+    assert.throws(() => validatePackedFiles({ name }, files.filter((file) => !file.includes('linux-x64-gnu'))), /linux-x64-gnu/);
+  }
+});
