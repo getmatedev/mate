@@ -38,6 +38,8 @@ This document tracks language behavior that is expected by design but not fully 
   - Resolved in regenerated local native/WASM artifacts: Cargo regression tests,
     Jest tests, and the Chromium Storybook interaction passed on 2026-12-23.
   - Fixture: `tests/src/x-counter-nested/`.
-  - Published `0.8.0` remains affected; corrected package publication is pending.
+  - Published `0.8.0` remains affected. Public `0.9.0-beta.2` passed the standalone
+    starter production build/preview and nested-counter `0` to `1` browser check
+    on 2026-12-27, using registry packages rather than workspace runtime aliases.
 
 Related: [[docs/release/public-alpha]]

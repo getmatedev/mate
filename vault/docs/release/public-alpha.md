@@ -88,7 +88,8 @@ The tracking setup was verified on 2026-12-22:
 - Playground preview identifiers now include a sequence number and ignore stale
   edit results; this prevents duplicate custom-element registration during rapid edits.
 - Nested interpolation now passes Rust, Jest, and Chromium Storybook checks after
-  native/WASM regeneration. Corrected package publication is pending; see
+  native/WASM regeneration. Public package `0.9.0-beta.2` also passes the standalone
+  starter production build/preview and nested-counter interaction; see
   [[docs/language/mate-spec/known-gaps]].
 - Latest browser verification passed all six website checks against production
   output using regenerated compiler/playground dist aliases. An isolated starter
@@ -113,6 +114,40 @@ Where: `templates/tests/e2e/default-counter.spec.js` and
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
+## Public Installation Matrix
+
+What: Added an isolated consumer harness to the existing Tests workflow for Darwin
+ARM64, Ubuntu x64 GNU, and Windows x64 MSVC, with exact-version selection and
+JSON/JUnit evidence for each target.
+
+Why: Source-workspace tests and artifact downloads do not establish that a public
+installation can execute native tools and complete create/dev/HMR/build/preview.
+
+Where: `tests/public-install/`, `scripts/release/run-public-install.ts`, and
+`.github/workflows/tests.yml`. Run `MATE_VERSION=0.9.0-beta.2 bun run test:public-install`.
+
+Learned: The harness installs its test runner outside the monorepo and uses a
+separate consumer home/cache/configuration with npm/GitHub credentials omitted.
+It checks dependency paths stay within that consumer, executes native compilation
+and parsing, and verifies the exact #23 fixture plus HMR without a document reload.
+Four pure boundary tests and the complete Darwin run passed locally; the Linux and
+Windows executions require the matrix CI results before completion is claimed.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## Website Deployment Integration
+
+What: The user confirmed Dokploy automatically deploys `getmate.dev` when changes
+merge into the website repository's `main` branch.
+
+Why: Website integration should use its existing build/E2E checks before merge,
+then verify the public site after Dokploy deploys that commit.
+
+Where: Website `.github/workflows/ci.yml`, `Dockerfile`, and the existing Dokploy
+repository integration. The Dokploy configuration itself was described by the user.
+
+Related: [[features/009-public-alpha/checklist]].
+
 ## Linux Runner and Publication Environment
 
 What: Linux test/release runners use Ubuntu 24.04, and the semantic-release step
@@ -130,7 +165,7 @@ uses the same locked Playwright version and now pins its CI runner as well.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
-## Beta Integration and Publication Blocker
+## Beta Integration and Initial Authentication Failure
 
 What: [PR #111](https://github.com/getmatedev/mate/pull/111) merged into `beta` at
 `bb52dd3b91f86a5e357b647b8159cbc9c518d83b` after all PR checks passed. The
@@ -148,17 +183,15 @@ The original token's precise expiry/revocation cause is unknown.
 
 Where: Repository Actions secret `NPM_TOKEN`; `.github/workflows/release.yml`.
 
-Next: After credential replacement, rerun the beta release from the verified ref,
-verify all six public packages/native assets, then select those exact versions for
-the website and template compatibility workflow. Finish public-artifact platform
-testing, branch protections, starter publication, deployment, and external trials.
+Resolution: A subsequent credential update and release retry succeeded on
+2026-12-27. See the public beta verification below for the exact published set.
 
 Published handoff: [coordinator update](https://github.com/getmatedev/mate/issues/102#issuecomment-8003219192)
 and [artifact issue update](https://github.com/getmatedev/mate/issues/109#issuecomment-8003220052).
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
-## Beta Publish Requires Interactive 2FA
+## Historical Beta Publication 2FA Failure
 
 What: [Release run 51427564461](https://github.com/getmatedev/mate/actions/runs/51427564461)
 passed npm authentication, all three native builds, WASM assembly, and packed-file
@@ -166,20 +199,60 @@ validation. Publishing the first package, `@getmate/compiler@0.9.0-beta.1`, fail
 with `EOTP`: npm required a one-time password. That version returned HTTP 404 from
 the public registry after the failure.
 
-Why: A valid identity token is not sufficient evidence of unattended publication
-authorization. The token's 2FA-bypass setting and package publishing policy need
-maintainer verification; their actual settings have not been inspected.
+Why: A valid identity token was not sufficient evidence of unattended publication
+authorization. The token/package settings were not inspected directly; successful
+publication was subsequently verified after the maintainer updated the credential.
 
 Where: `.github/workflows/release.yml`, `scripts/release/publish-packages.ts`, and
 the npm token/package settings.
 
 Learned: semantic-release already pushed commit
 `22dd4def198d236bcd0186a7ea3813ba71012ee2` and tag `v0.9.0-beta.1` before npm
-publication failed. There is no corresponding published GitHub release. Preserve
-that history and use a subsequent beta after a tested corrective commit and
-publication authorization are ready; do not treat the tag as release evidence.
+publication failed. There is no corresponding published GitHub release. That tag
+was preserved; corrected publication completed as `v0.9.0-beta.2`.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## Public Beta 0.9.0-beta.2 Verification
+
+What: [Release run 52032979988](https://github.com/getmatedev/mate/actions/runs/52032979988)
+succeeded after the credential update recorded at `2026-12-27T00:40:26Z`.
+[v0.9.0-beta.2](https://github.com/getmatedev/mate/releases/tag/v0.9.0-beta.2)
+was published from preparation commit `ab98a99e48ac515da77d718cde4bda2de3709baa`.
+
+Why: This resolves the authentication/2FA publication blocker and makes the
+corrected runtime available for public-alpha installation and website integration.
+
+Where: All six npm packages use version `0.9.0-beta.2` and tag `beta`; `latest`
+remains `0.8.0`. The release contains six native archives, `checksums.txt`, and
+[release-inventory.json](https://github.com/getmatedev/mate/releases/download/v0.9.0-beta.2/release-inventory.json).
+
+Verification on 2026-12-27:
+
+- Anonymous downloads of all six npm tarballs succeeded. Tarball integrity,
+  declared entrypoints, bundled targets, and exact internal dependency versions
+  were checked from the downloaded files.
+- Anonymous downloads of all six native archives succeeded and each SHA-256
+  matched the published checksum file.
+- Darwin ARM64 native `matec --help` and `tree-sitter-mate --help` succeeded.
+- In an isolated directory, the public npm CLI reported the expected version,
+  created an app, installed its dependencies, and built production output.
+  Environment: Node.js `v22.22.0`, Bun `1.3.13`, Darwin ARM64.
+- `MATE_VERSION=0.9.0-beta.2 bun run test:compat` in templates passed: clean public
+  package installation, production build/preview, and nested-counter `0` to `1`.
+
+Learned: npm accepted all publishes but initially returned 404 while processing
+them. Registry availability and actual tarball downloads were verified afterward;
+workflow success alone was not used as public-availability evidence.
+
+Published evidence: [coordinator](https://github.com/getmatedev/mate/issues/102#issuecomment-8108036513)
+and [artifact tracker](https://github.com/getmatedev/mate/issues/109#issuecomment-8108036942).
+
+Next: Align website and canonical starter metadata with the published beta, finish
+the complete public-install platform matrix, and publish/deploy the remaining
+deliverables. Linux/Windows downloads and builds are not execution evidence.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]], [[docs/language/mate-spec/known-gaps]].
 
 ## Capture Verification Exit Status
 
@@ -192,6 +265,11 @@ from CI. The new regression failed before the correction and passed afterward.
 
 Where: `packages/highlighter/scripts/verify-captures.js`, its colocated test, and
 `.github/workflows/tests.yml`; implementation commit `568606a`.
+
+Integration: [PR #113](https://github.com/getmatedev/mate/pull/113) merged into beta
+as `0e874b87208c4016e4115182482be2ae46ede7ae` after
+[CI run 51429318916](https://github.com/getmatedev/mate/actions/runs/51429318916)
+passed, including the new highlighter regression and real capture comparison.
 
 Learned: Both highlighter tests pass, and the actual Node/browser comparison
 matches all 26 captures. CI now explicitly runs the highlighter unit suite before
