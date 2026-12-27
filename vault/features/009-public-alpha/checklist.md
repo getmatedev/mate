@@ -88,7 +88,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - OIDC implementation preparation passed 14 release tests and package smoke checks. A live administrative npm session is unavailable; the maintainer must confirm package-level Trusted Publisher configuration before live publication.
   - OIDC/starter integration: PR #115 merged as `e4a3ff7` after all four checks in run `52046105127` passed; its merge tree is identical to the green head. Post-merge Tests `52047669667` passed all four jobs after retrying Darwin's hosted-runner acquisition failure. GitHub cancelled the first attempt after 15 minutes without executing any steps and reported macOS ARM64 capacity constraints.
   - Dry run completed: `52048545010` passed all three native builds, WASM assembly, and semantic-release with Node v22.23.5/npm 11.21.0; it calculates 0.9.0-beta.3. Prepare/tag/publish were skipped. Package trust configuration and a real OIDC publication remain unverified.
-  - Website release blocker: post-merge Release `52047669929` failed with GH006 because its generated version/changelog commit attempted a direct push to protected main. Website #19 tracks the release-metadata policy decision. See [[docs/release/public-alpha#Website Release Protection Conflict]].
+  - Website release correction completed: user-approved tag/GitHub release-only publication shipped in `9936ca8` / PR #20, merge `6a8f00a`. Release run `52051688026` published website v1.2.0; main and the tag point to the merge commit with PR protection intact. PR/post-merge CI passed both Astro and Docker checks; all 6 public-site checks passed in 5.3s. Website #19 and its Public Alpha milestone are closed. See [[docs/release/public-alpha#Website Release Protection Conflict]].
   - Branch-policy prerequisite: main currently requires neither reviews nor checks; the only listed collaborator is the maintainer. Resolve release-commit handling and review availability before enforcing incompatible requirements. The improved contributor entry point and automatic workflow still await beta-to-main promotion (#65/#108).
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
 - [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
@@ -134,6 +134,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-27 — F6 — run `52048545010` — OIDC release dry run passed all build/preflight/release-calculation jobs and selected 0.9.0-beta.3 without creating its tag or publishing. Recorded website release blocker #19 and closed website #16/#17 with linked public browser evidence.
 - 2026-12-27 — F1/F6 — Found the root README still selecting broken 0.8.0. Aligned create/install commands with the verified beta and linked the trial guide to the deployed version-pinned instructions. See [[docs/release/public-alpha#Alpha Onboarding Version Pin]].
 - 2026-12-27 — F6/F7 — Retried the cancelled post-merge Darwin job after GitHub reported runner capacity constraints; run `52047669667` is fully green. Published the external trial invitation in #103 without counting automated checks as tester reports.
+- 2026-12-27 — F6 — User approved the recommended tag/GitHub release-only policy for website #19. Implementing explicit analyzer/notes/GitHub plugins, a development-version placeholder, and historical-changelog documentation before validating the actual release.
+- 2026-12-27T03:38:13Z — F6 — website `9936ca8`, `6a8f00a` — Published website v1.2.0 in run `52051688026` with main still requiring PRs and both main/tag at the merge commit. Post-merge CI and all six production checks passed; closed website #19 and the website milestone with linked evidence.
 
 ## Verification and Handoff
 
@@ -198,12 +200,12 @@ Latest integration verification (2026-12-27):
 - `bun run --filter @getmate/tree-sitter-mate test`: 4 passed.
 - `bun run --filter @getmate/highlighter test`: 2 passed.
 - Release dry run `52048545010`: all six jobs passed; native builds include all three advertised targets.
+- Website release v1.2.0: PR CI `52051461385` and post-merge CI `52051688064` passed both Astro and Docker suites. Release `52051688026` passed, main/tag commit and protected-branch policy were verified, and all 6 public browser checks passed in 5.3 seconds.
 
 Next:
 
-1. Resolve the website release-commit/protected-main conflict; public Dokploy deployment is verified.
-2. Confirm the six npm Trusted Publisher settings, then publish the next CLI with starter 0.1.1. The dry run passed; verify real publication/provenance and repeat the public matrix for that exact version.
-3. Complete compatible branch-policy settings and the release-channel promotion evidence through F6/#65/#112.
-4. Collect three real external trial reports through F7. The historical v0.9.0-beta.1 tag remains an unpublished attempt.
+1. Confirm the six npm Trusted Publisher settings, then publish the next CLI with starter 0.1.1. The dry run passed; verify real publication/provenance and repeat the public matrix for that exact version.
+2. Complete Mate's compatible branch-policy settings and release-channel promotion evidence through F6/#65/#112. The website's tag-only release policy is implemented and verified separately.
+3. Collect three real external trial reports through F7. The historical v0.9.0-beta.1 tag remains an unpublished attempt.
 
 Related: [[docs/release/public-alpha]]
