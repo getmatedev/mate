@@ -102,6 +102,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Hosted CI completed: beta.5 matrix `52095892781` attempt 2 and main post-promotion `52094378902` attempt 3 passed all four jobs. Downloaded beta.5 reports confirm native execution, exact public versions, starter 0.1.1, dev/HMR, and build/preview on all three targets. Earlier Darwin attempts failed runner acquisition before executing steps; targeted retries completed without changing the required checks.
   - Website release correction completed: user-approved tag/GitHub release-only publication shipped in `9936ca8` / PR #20, merge `6a8f00a`. Release run `52051688026` published website v1.2.0; main and the tag point to the merge commit with PR protection intact. PR/post-merge CI passed both Astro and Docker checks; all 6 public-site checks passed in 5.3s. Website #19 and its Public Alpha milestone are closed. See [[docs/release/public-alpha#Website Release Protection Conflict]].
   - Branch protection: main requires PRs, the source guard plus all four Tests checks from GitHub Actions, strict freshness, and administrator enforcement; deletion/force pushes are blocked. Independent approvals remain zero because the maintainer is the sole collaborator; the requested human-review requirement remains pending in #65. Default-main onboarding files are now anonymously accessible.
+  - Artifact scope completed: the maintainer approved bundled native binaries as the alpha distribution and deferred the original download-installer criterion to #126, outside the alpha milestone. #109 is closed against that approved scope; the unimplemented installer requirement is preserved in the follow-up. Decision: [[docs/release/runtime-distribution#Approved public-alpha scope]].
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
 - [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
   - Created: 2026-12-22T17:20:00Z
@@ -162,6 +163,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-27T10:31:49Z — F6 — `cf44af3`, `adac126`, `576a977`, `86d2e24`, `662398a` — Restored the automatic pipeline with a native beta publisher and published beta.5. Verified six public packages/provenance bindings, native archive checksums, binary aliases, and starter 0.1.1; removed the unused repository NPM_TOKEN secret. npm token revocation remains behind maintainer 2FA.
 - 2026-12-27 — F6 — Rechecked both remaining CI runs and repository secret absence. Retried main's Darwin job after confirming a hosted-runner acquisition failure; main attempt 3 and beta.5 attempt 2 are queued. npm's individual token-deletion page still awaits maintainer 2FA. Related: [[docs/release/public-alpha#OIDC Publication Preparation]].
 - 2026-12-27 — F6 — Verified npm's `deleted 1 token` confirmation and empty token list after maintainer 2FA; repository Actions secrets are also empty. Both pending CI runs are now fully green. Downloaded all three beta.5 installation reports and reran the three mandatory local gates successfully before the evidence handoff. Related: [[docs/release/public-alpha#OIDC Publication Preparation]].
+- 2026-12-27 — F6 — `5fd9bb1`, `5d04799`, `0c29ab6` — Integrated the completed OIDC/token-retirement evidence through #124/#125 and closed #112. Main post-merge Tests `52119115158` passed all four jobs in attempt 3 after two Darwin runner-acquisition cancellations; the coordinator's handoff now records the successful final result.
+- 2026-12-27 — F6 — The maintainer explicitly approved keeping all three native targets bundled for alpha and moving download-installer work to a later task. Created #126 outside the alpha milestone, preserved the original criterion there, updated the coordinator, and closed #109 against the approved bundled-distribution scope. Related: [[docs/release/runtime-distribution#Approved public-alpha scope]].
 
 ## Verification and Handoff
 
@@ -237,8 +240,11 @@ Automatic OIDC completion verification (2026-12-27):
 
 Next:
 
-1. Resolve #109's remaining installer criterion against the documented bundled-binary policy. Automatic OIDC publication, three-target verification, and legacy-token retirement are complete.
-2. Resolve the independent-reviewer prerequisite for main approvals in #65.
-3. Collect three real external trial reports through F7. The historical v0.9.0-beta.1 tag remains an unpublished attempt.
+1. Resolve the independent-reviewer prerequisite for main approvals in #65.
+2. Collect three real external trial reports through F7. The historical v0.9.0-beta.1 tag remains an unpublished attempt.
+
+Post-alpha: implement and validate the download installer in #126 before
+reconsidering bundled native assets. #109, automatic OIDC publication,
+three-target verification, and legacy-token retirement are complete.
 
 Related: [[docs/release/public-alpha]]

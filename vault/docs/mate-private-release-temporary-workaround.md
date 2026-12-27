@@ -41,6 +41,11 @@ actual platform evidence; public repository visibility by itself is insufficient
 
 ## Public Alpha Follow-up
 
-[mate#109](https://github.com/getmatedev/mate/issues/109) tracks anonymous artifact access and reevaluation of this workaround as part of the public-alpha release inventory.
+[mate#109](https://github.com/getmatedev/mate/issues/109) is closed with verified
+anonymous artifact access and the maintainer-approved bundled distribution.
+Download-based installation is deferred to post-alpha
+[mate#126](https://github.com/getmatedev/mate/issues/126), outside the alpha milestone.
+The accepted size/reliability tradeoff is recorded in
+[[docs/release/runtime-distribution#Approved public-alpha scope]].
 
 Related: [[docs/release/public-alpha]], [[docs/release/runtime-distribution]]
