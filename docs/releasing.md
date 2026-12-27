@@ -19,19 +19,31 @@ defined for future use and requires an explicit reviewed policy change to enable
 Repository settings are separate from the workflow files; record their verification
 in [issue #65](https://github.com/getmatedev/mate/issues/65).
 
+Current alpha protection requires a PR, the main-source guard, and all four Tests
+checks, with up-to-date branches and administrator enforcement. The independent
+review count remains zero because only the maintainer is currently a collaborator;
+the requested human-approval requirement is still pending an available reviewer.
+Beta blocks deletion and force pushes while allowing normal CI version commits.
+
 ## Artifact contract
 
 Release CI builds native binaries for macOS ARM64, Linux x64 GNU, and Windows x64
 MSVC, plus the compiler/grammar WASM assets. A successful Tests push run on this
-repository's beta branch triggers release preparation for its exact tested commit;
-stale automatic runs and pull-request runs are skipped.
+repository's beta branch triggers a dispatcher on main. It dispatches this workflow
+on beta with `tested_sha`; the native beta run verifies that its SHA still matches
+both that tested SHA and the current beta head before building or publishing.
+Stale automatic runs and pull-request runs are skipped.
 
-For workflow_run, GitHub's default GITHUB_SHA points at main. The release runner
-checks the actual checkout against the triggering tested SHA, then supplies that
-SHA and beta ref to semantic-release/npm. GITHUB_WORKFLOW_REF and GITHUB_WORKFLOW_SHA
-remain unchanged so provenance distinguishes the workflow definition on main
-from the package source on beta. Manual beta dispatch retains its beta workflow
-definition identity.
+The dispatcher uses the built-in GitHub token with actions:write and contents:read,
+without an OIDC minting permission. The publisher has its normal native beta OIDC
+identity. Dispatch/control runs and publisher runs use separate concurrency groups.
+
+GitHub workflow_run certificates identify the default branch. Rewriting GITHUB_SHA
+or GITHUB_REF cannot change that signed identity and npm rejects the resulting
+mismatched provenance. The publisher therefore requires a native beta
+workflow_dispatch context and leaves every GitHub identity variable unchanged.
+The automatic path uses GitHub's documented workflow_dispatch API rather than
+disabling provenance validation or falling back to an npm publishing token.
 
 Beta-only checks exist in the workflow gate, readiness/head policy, and publisher
 boundary. Stable versions are rejected before package inspection or registry
@@ -83,11 +95,12 @@ All six npm connections report Valid. Registry signatures and provenance were
 verified using `npm audit signatures --json --include-attestations` with npm
 11.21.0, including each package's workflow, source commit, and artifact digest.
 
-The existing workflow on the default `main` branch still references `NPM_TOKEN`.
-Its migration/promotion, automatic-trigger verification, and token retirement
-remain tracked in [#112](https://github.com/getmatedev/mate/issues/112) and
-[#65](https://github.com/getmatedev/mate/issues/65). The old credential remains
-available to that workflow until those prerequisites are resolved.
+Promotion [#120](https://github.com/getmatedev/mate/pull/120) migrated the default
+main workflow to OIDC with beta-only publication. A manual main dispatch with
+`dry_run=false` was fully skipped in [run 52081033619](https://github.com/getmatedev/mate/actions/runs/52081033619),
+and latest remains 0.8.0. Both supported branch workflows now omit legacy npm
+credentials. Automatic beta publication and final token retirement remain tracked
+in [#112](https://github.com/getmatedev/mate/issues/112).
 
 Reference: https://docs.npmjs.com/trusted-publishers/
 

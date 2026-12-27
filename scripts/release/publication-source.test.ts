@@ -10,21 +10,27 @@ import { getPublicationChannel } from './release-policy';
 const mainSha = 'a'.repeat(40);
 const betaSha = 'b'.repeat(40);
 
-test('automatic publication binds the tested source while retaining the actual workflow definition', () => {
+test('publication rejects a workflow_run identity instead of rewriting its signed source', () => {
   const original = {
     GITHUB_REF: 'refs/heads/main', GITHUB_REF_NAME: 'main', GITHUB_SHA: mainSha,
     GITHUB_WORKFLOW_REF: 'getmatedev/mate/.github/workflows/release.yml@refs/heads/main',
     GITHUB_WORKFLOW_SHA: mainSha, GITHUB_EVENT_NAME: 'workflow_run',
   };
-  const result = publicationEnvironment(original, 'beta', betaSha, betaSha);
-  assert.equal(result.GITHUB_REF, 'refs/heads/beta');
-  assert.equal(result.GITHUB_REF_NAME, 'beta');
-  assert.equal(result.GITHUB_SHA, betaSha);
-  assert.equal(result.GITHUB_WORKFLOW_REF, original.GITHUB_WORKFLOW_REF);
-  assert.equal(result.GITHUB_WORKFLOW_SHA, mainSha);
-  assert.equal(result.GITHUB_EVENT_NAME, 'workflow_run');
+  assert.throws(() => publicationEnvironment(original, 'beta', betaSha, betaSha), /native beta/);
   assert.equal(original.GITHUB_SHA, mainSha);
   assert.equal(original.GITHUB_REF, 'refs/heads/main');
+});
+
+test('native beta publication preserves every GitHub identity field', () => {
+  const original = {
+    GITHUB_REF: 'refs/heads/beta', GITHUB_REF_NAME: 'beta', GITHUB_SHA: betaSha,
+    GITHUB_WORKFLOW_REF: 'getmatedev/mate/.github/workflows/release.yml@refs/heads/beta',
+    GITHUB_WORKFLOW_SHA: betaSha, GITHUB_EVENT_NAME: 'workflow_dispatch',
+  };
+  const result = publicationEnvironment(original, 'beta', betaSha, betaSha);
+  for (const key of Object.keys(original)) assert.equal(result[key], original[key]);
+  assert.throws(() => publicationEnvironment({ ...original, GITHUB_SHA: mainSha }, 'beta', betaSha, betaSha), /native beta/);
+  assert.throws(() => publicationEnvironment({ ...original, GITHUB_EVENT_NAME: 'workflow_run' }, 'beta', betaSha, betaSha), /native beta/);
 });
 
 test('publication source rejects a mismatched checkout, invalid commit, and non-beta branch', () => {
@@ -33,7 +39,7 @@ test('publication source rejects a mismatched checkout, invalid commit, and non-
     assert.throws(() => publicationEnvironment({}, 'beta', source, source), /checked-out/);
   }
   assert.throws(() => publicationEnvironment({}, 'main', mainSha, mainSha), /only.*beta/);
-  const manual = { GITHUB_WORKFLOW_REF: 'getmatedev/mate/.github/workflows/release.yml@refs/heads/beta', GITHUB_SHA: betaSha };
+  const manual = { GITHUB_WORKFLOW_REF: 'getmatedev/mate/.github/workflows/release.yml@refs/heads/beta', GITHUB_SHA: betaSha, GITHUB_REF: 'refs/heads/beta', GITHUB_EVENT_NAME: 'workflow_dispatch' };
   assert.equal(publicationEnvironment(manual, 'beta', betaSha, betaSha).GITHUB_WORKFLOW_REF, manual.GITHUB_WORKFLOW_REF);
 });
 
