@@ -36,7 +36,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Validation: unit tests for release gating/configuration behavior and workflow review.
 - [ ] F3. Publish the canonical starter contract and implement versioned bundled-copy synchronization.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: mate `1aa9597`, templates `cc01d6b`, `ff506d6`, `30cc51f`.
+  - Commits: mate `1aa9597`, `d1210fd`; templates `cc01d6b`, `ff506d6`, `30cc51f`, `6914b58`, `e0e893e`, `95d69af`.
   - Issues: `templates#3`, `mate#107`.
   - Validation: package/manifest consistency, drift rejection, compatibility metadata, and generated-project behavior.
   - Implemented: committed-source packaging, provenance/digests, CLI synchronization, license propagation, drift checks, and compatibility CI wiring.
@@ -44,6 +44,9 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Verified candidate: all six runtime packages were packed from the regenerated local workspaces and installed in an isolated starter; production build, preview, and nested-counter interaction passed. Candidate overrides prevent transitive fallback to unchanged npm 0.8.0.
   - Verified public package: `MATE_VERSION=0.9.0-beta.2 bun run test:compat` passed clean registry installation, production build/preview, and nested-counter interaction on Darwin ARM64.
   - Pending: align canonical beta compatibility metadata and template release/main branches, then publish the canonical starter archive.
+  - Compatibility test plan: reject the old range for the verified beta, assert the canonical tested version is admitted, check unsupported/invalid versions, and preserve the selected tested version in release metadata before rerunning browser compatibility.
+  - Template 0.1.1 compatibility and tested-version metadata passed 4 tests, frozen installation, packaging, and browser CI. PRs #5 and #1 are merged; templates main is now the default/release branch.
+  - Published: templates repository release v1.0.0 contains starter 0.1.1. Anonymous downloads, checksum, metadata, extraction, and the downloaded starter's build/preview/counter passed. CLI source sync `d1210fd` matches manifest revision `95d69af` and all 40 CLI tests pass. Including that snapshot in the next public CLI beta remains pending OIDC setup.
 - [ ] F4. Align website runtime dependencies, displayed versions, examples, and installation guidance.
   - Created: 2026-12-22T17:20:00Z
   - Commits: mate `9160742`, website `4d2a78d`, `1668bb1`.
@@ -52,9 +55,10 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Implemented: Matec API migration, installation-first documentation, explicit runtime-version constraints, interactive browser checks, unique preview names, and stale-edit suppression.
   - Verified: two playground unit tests and all six website browser checks passed against production output using regenerated compiler/playground dist aliases. The editing check also asserts no uncaught page errors.
   - Pending: pin the corrected published package set and verify public production deployment. Unchanged npm 0.8.0 remains affected.
-- [~] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
+  - Current implementation: website pins public 0.9.0-beta.2 without legacy overrides; the Node.js 22/Bun frozen-lockfile Docker image and all six browser checks pass locally. Docker testing found and fixed origin-losing Nginx redirects. PR CI, merge, and live Dokploy deployment verification remain pending.
+- [x] F5. Verify the nested-markup regression and implement clean-install validation across supported targets.
   - Created: 2026-12-22T17:20:00Z
-  - Commits: mate `89015a9` (source correction), `8c27870` (regenerated-runtime regression), `5bea67b`, `935085a`, `da634c4` (CI environment corrections), `568606a` (capture failure propagation).
+  - Commits: mate `89015a9` (source correction), `8c27870` (regenerated-runtime regression), `5bea67b`, `935085a`, `da634c4` (CI environment corrections), `568606a` (capture failure propagation), `09568fd`, `bd25939`, `ee5e864`, `c8b74df`, `4c6c0a0` (public matrix and integration).
   - Issues: `mate#23`, `mate#110`.
   - Validation: exact original regression and create/dev/build/preview acceptance evidence using published artifacts.
   - Reproduced: the exact #23 markup renders literal `{count}` inside `strong` with unchanged 0.8.0 WASM.
@@ -67,10 +71,11 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Local public matrix verification: all 4 pure boundary tests passed, and the complete public 0.9.0-beta.2 Darwin create/dev/HMR/build/preview/native-execution check passed. Linux/Windows CI evidence is pending. Design: [[docs/release/public-alpha#Public Installation Matrix]].
   - Matrix CI run `52037750217`: Linux passed the complete flow. Windows passed native execution and CLI create/install but failed to render the dev counter; browser/server diagnostics are being collected. Artifact upload also needs explicit hidden-directory inclusion for `.release-validation/`.
   - Windows diagnosis from run `52038450380`: the browser trace shows HTTP 404 for Vite's own `/@vite/client`, with consumer paths using the Windows `RUNNER~1` alias. Canonical temporary paths and an explicit dev-client availability assertion are under validation; artifacts now upload correctly.
+  - Completed: all three platform jobs and core CI passed in run `52039679765`; PR #114 merged as `4c6c0a0`. Downloaded JSON reports confirm public 0.9.0-beta.2 native execution, CLI create/install, exact nested-counter behavior, dev/HMR without document reload, production build/preview, and no uncaught browser errors. Runner temp directories resolved the Windows harness path issue.
 
 ## Publication and Completion
 
-- [ ] F6. Integrate reviewed changes, open the repositories, publish compatible artifacts, and verify public access/deployment.
+- [~] F6. Integrate reviewed changes, open the repositories, publish compatible artifacts, and verify public access/deployment.
   - Created: 2026-12-22T17:20:00Z
   - Source access completed: all three repositories are public and anonymous clones succeeded.
   - Templates licensing: PR #4 merged after `Validate template manifests` passed; merge commit `00b99da`. Local alpha branch includes that baseline through `280deb4`.
@@ -79,6 +84,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Partial release state: `v0.9.0-beta.1` points to semantic-release preparation commit `22dd4de`, but the compiler version returns npm 404 and no GitHub release exists. Preserve the tag/history and use a subsequent beta after correction.
   - Follow-up integration: PR #113 merged into beta as `0e874b8` after CI run `51429318916` passed; the capture-verifier fix and failure-path test are integrated.
   - Follow-up: [mate#112](https://github.com/getmatedev/mate/issues/112) tracks migration to Trusted Publishing with OIDC; decision/context in [[docs/release/public-alpha#Trusted Publishing Follow-up]].
+  - OIDC test plan: validate supported Node/npm boundaries, expected GitHub repository/context, required OIDC request fields, and rejection of legacy npm-token fallback. Live publication remains the authorization test after npm Trusted Publisher configuration is confirmed.
+  - OIDC implementation preparation passed 14 release tests and package smoke checks. A live administrative npm session is unavailable; the maintainer must confirm package-level Trusted Publisher configuration before live publication.
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
 - [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
   - Created: 2026-12-22T17:20:00Z

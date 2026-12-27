@@ -2,6 +2,11 @@
   "name": "@getmate/playground",
   "version": "0.9.0-beta.2",
   "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/getmatedev/mate.git"
+  },
   "scripts": {
     "dev": "vite",
     "test": "node --test src/preview-name.test.js",

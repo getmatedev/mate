@@ -130,8 +130,14 @@ Learned: The harness installs its test runner outside the monorepo and uses a
 separate consumer home/cache/configuration with npm/GitHub credentials omitted.
 It checks dependency paths stay within that consumer, executes native compilation
 and parsing, and verifies the exact #23 fixture plus HMR without a document reload.
-Four pure boundary tests and the complete Darwin run passed locally; the Linux and
-Windows executions require the matrix CI results before completion is claimed.
+Four pure boundary tests passed locally. All three public-install jobs and the
+core test job passed in [run 52039679765](https://github.com/getmatedev/mate/actions/runs/52039679765);
+PR #114 merged as `4c6c0a0`. Reports confirm native compilation/parsing, isolated
+registry installation, CLI create, dev/HMR, build/preview, and the #23 interaction.
+Windows initially used the `RUNNER~1` temporary-path alias and Vite's dev client
+returned 404. Using `RUNNER_TEMP` fixed the harness path; `realpathSync` alone did
+not expand that alias. Explicit hidden-file inclusion preserves the generated CI
+reports under `.release-validation/`.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
@@ -147,6 +153,70 @@ Where: Website `.github/workflows/ci.yml`, `Dockerfile`, and the existing Dokplo
 repository integration. The Dokploy configuration itself was described by the user.
 
 Related: [[features/009-public-alpha/checklist]].
+
+## Website Runtime and Docker Validation
+
+What: Prepared the website with the published 0.9.0-beta.2 runtime set, removed
+obsolete runtime overrides, and aligned the deployment image with Node.js 22 and
+Bun 1.3.13 using the frozen lockfile. CI exercises both Astro preview and Docker.
+
+Why: Dokploy deploys the Docker image, so successful Astro preview tests alone
+were insufficient. Container tests exposed Nginx directory redirects that dropped
+the external port; relative redirects now preserve the client's origin, including
+HTTPS at the reverse proxy. The browser regression also checks origin and query
+preservation.
+
+Where: Website `package.json`, `bun.lock`, `Dockerfile`, `nginx.conf`, CI, the
+getting-started page, and browser tests. The guide pins the installed CLI version
+explicitly so a later beta does not silently change the selected artifact set.
+
+Learned: All six browser checks passed against both the normal production preview
+and the built deployment container after the redirect correction. Public deployment
+verification follows CI and merge; no live-site completion is claimed yet.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## Canonical Starter Beta Compatibility
+
+What: Starter 0.1.1 declares `>=0.9.0-beta.2 <1.0.0`, records
+`testedMateVersion: 0.9.0-beta.2`, validates requested versions before testing or
+packaging, and includes that tested version in the release manifest.
+
+Why: The previous stable-only range did not admit the verified beta. A regression
+test reproduced that mismatch before the manifest correction. CI also exposed an
+old lockfile entry for a removed `@getmate/mate@^0.7.0` scaffold dependency; the
+lockfile was synchronized and frozen installation now passes.
+
+Where: `getmatedev/templates` commits `6914b58` and `e0e893e`, PR #5 merged into the
+bootstrap branch, and PR #1 merged into main as `95d69af`. The default branch is
+now main, matching the release configuration. Four tests and public browser
+compatibility passed. Repository release `v1.0.0` published starter `0.1.1` in
+run `52040945929`; anonymous archive/checksum/metadata verification and browser
+build/preview of the downloaded archive passed. CLI source sync `d1210fd` uses the
+manifest's exact revision and passes all 40 CLI tests; its next npm publication
+remains pending OIDC setup.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## OIDC Publication Preparation
+
+What: Prepared OIDC-only npm publication with npm 11.21.0, matching repository
+metadata, automatic provenance, and a tested readiness check replacing both
+`npm whoami` gates. Legacy npm-token environment variables are rejected.
+
+Why: The public-alpha release needs a durable publishing path before the announced
+January 2027 token revocation. Readiness checks validate the runner/toolchain;
+only an actual npm publish verifies the registered package trust bindings.
+
+Where: `.github/workflows/release.yml`, `.releaserc.json`, publisher-environment
+helpers/tests under `scripts/release/`, package metadata, and `docs/releasing.md`.
+
+Learned: The local npm CLI has no authenticated administrator session and the npm
+website requests interactive browser verification. Package-level Trusted Publisher
+configuration must be confirmed by the maintainer before live OIDC validation.
+The old secret remains stored until a successful OIDC release is verified.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
 ## Linux Runner and Publication Environment
 
@@ -248,9 +318,9 @@ workflow success alone was not used as public-availability evidence.
 Published evidence: [coordinator](https://github.com/getmatedev/mate/issues/102#issuecomment-8108036513)
 and [artifact tracker](https://github.com/getmatedev/mate/issues/109#issuecomment-8108036942).
 
-Next: Align website and canonical starter metadata with the published beta, finish
-the complete public-install platform matrix, and publish/deploy the remaining
-deliverables. Linux/Windows downloads and builds are not execution evidence.
+Follow-up: The complete three-target installation matrix subsequently passed, as
+recorded above. Website deployment and publishing the next CLI with the released
+starter snapshot/OIDC remain in progress.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]], [[docs/language/mate-spec/known-gaps]].
 

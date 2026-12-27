@@ -32,7 +32,37 @@ same release version so prereleases resolve as one compatible package set.
 The starter provenance file is required before publication. Missing target assets
 or provenance make preparation fail instead of producing an incomplete inventory.
 
-## Verification
+## Trusted Publishing setup
+
+Before enabling an OIDC release, configure a GitHub Actions Trusted Publisher in
+the npm settings of each of these packages:
+
+- `@getmate/compiler`
+- `@getmate/tree-sitter-mate`
+- `@getmate/highlighter`
+- `@getmate/mate`
+- `@getmate/playground`
+- `@getmate/vite-plugin`
+
+Use organization `getmatedev`, repository `mate`, workflow filename `release.yml`,
+and allow direct `npm publish`. Leave the environment name empty: the release job
+does not select a GitHub environment. Configure the publishers when the workflow
+is ready; npm requires the first successful publication within two days of setup.
+
+The workflow grants `id-token: write`, installs npm `11.21.0` with Node.js 22, and
+publishes without `NPM_TOKEN` or `NODE_AUTH_TOKEN`. GitHub tags and assets continue
+to use the built-in `GITHUB_TOKEN`. Public packages declare the same repository
+and permit automatic provenance generation.
+
+The preflight checks the runner context, OIDC request fields, toolchain minimums,
+and registry configuration. `npm publish` verifies the package trust bindings;
+neither `npm whoami` nor a dry run proves OIDC publish authorization. After a real
+OIDC release and artifact/provenance verification, remove the obsolete repository
+`NPM_TOKEN` secret and revoke that token in npm.
+
+Reference: https://docs.npmjs.com/trusted-publishers/
+
+## Local verification
 
 ```bash
 bun run test:release
