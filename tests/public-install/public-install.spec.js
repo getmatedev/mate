@@ -23,7 +23,10 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
   const env = installEnvironment(process.env, root);
   const report = { version, target, os: release(), node: process.version, steps: [], packages: {}, archives: [] };
   const pageErrors = [];
-  page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('pageerror', (error) => {
+    pageErrors.push(error.message);
+    console.error(`Browser error: ${error.message}`);
+  });
   let server;
   try {
     mkdirSync(env.HOME, { recursive: true });
@@ -131,6 +134,9 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
   } catch (error) {
     report.status = 'failed';
     report.error = error.message;
+    report.pageErrors = pageErrors;
+    report.serverLogs = server?.logs();
+    console.error(JSON.stringify(report, null, 2));
     throw error;
   } finally {
     await stopServer(server);

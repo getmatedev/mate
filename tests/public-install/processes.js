@@ -57,7 +57,7 @@ export async function startServer(script, cwd, env) {
   child.stdout.on('data', (data) => { output += data; });
   child.stderr.on('data', (data) => { output += data; });
   child.once('error', (error) => { failure = error; });
-  const server = { child, url };
+  const server = { child, url, logs: () => output };
   try {
     for (let attempt = 0; attempt < 120; attempt++) {
       if (failure || child.exitCode !== null) throw new Error(failure?.message ?? output);

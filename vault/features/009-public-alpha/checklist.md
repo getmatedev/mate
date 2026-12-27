@@ -65,6 +65,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Capture-verifier test plan: run the real CLI against isolated command fixtures; assert nonzero status on capture/comparison failure, stop after an early failure, and release the server for the next invocation. Then run the actual Node/browser comparison and wire the regression into CI.
   - Public-matrix test plan: pure target/version/checksum/environment boundary tests; isolated registry CLI installation and native archive execution; exact nested-counter dev/HMR/build/preview interactions; uploaded per-target JSON/JUnit evidence. Reuse the existing Tests workflow with Darwin ARM64, Ubuntu x64, and Windows x64 jobs.
   - Local public matrix verification: all 4 pure boundary tests passed, and the complete public 0.9.0-beta.2 Darwin create/dev/HMR/build/preview/native-execution check passed. Linux/Windows CI evidence is pending. Design: [[docs/release/public-alpha#Public Installation Matrix]].
+  - Matrix CI run `52037750217`: Linux passed the complete flow. Windows passed native execution and CLI create/install but failed to render the dev counter; browser/server diagnostics are being collected. Artifact upload also needs explicit hidden-directory inclusion for `.release-validation/`.
 
 ## Publication and Completion
 

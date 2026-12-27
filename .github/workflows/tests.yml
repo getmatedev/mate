@@ -157,3 +157,5 @@ jobs:
         with:
           name: public-install-${{ matrix.target }}
           path: .release-validation/
+          include-hidden-files: true
+          if-no-files-found: error
