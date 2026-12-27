@@ -152,7 +152,7 @@ then verify the public site after Dokploy deploys that commit.
 Where: Website `.github/workflows/ci.yml`, `Dockerfile`, and the existing Dokploy
 repository integration. The Dokploy configuration itself was described by the user.
 
-Related: [[features/009-public-alpha/checklist]].
+Related: [[features/009-public-alpha/checklist]], [[docs/release/public-alpha#Website Release Protection Conflict]].
 
 ## Website Runtime and Docker Validation
 
@@ -171,10 +171,37 @@ getting-started page, and browser tests. The guide pins the installed CLI versio
 explicitly so a later beta does not silently change the selected artifact set.
 
 Learned: All six browser checks passed against both the normal production preview
-and the built deployment container after the redirect correction. Public deployment
-verification follows CI and merge; no live-site completion is claimed yet.
+and the built deployment container after the redirect correction. Website PR #18
+merged as `4e98166e90b888105d6153723a09ba4e55e23649` after CI run `52046782185`
+passed. Post-merge CI `52047669977` also passed. On 2026-12-27, the public site
+reported Mate 0.9.0-beta.2 and all six checks passed with
+`PLAYWRIGHT_BASE_URL=https://getmate.dev CI=1 bun run test:e2e` (8.3 seconds).
+The production checks cover the displayed version, home counter, playground
+loading/editing, nested-counter reactivity, redirect origin/query preservation,
+and installation/reporting documentation. Deployment succeeded independently
+of the release-commit failure recorded below.
+Website issues #16 and #17 are closed; evidence is linked in the
+[coordinator](https://github.com/getmatedev/mate/issues/102#issuecomment-8110477442).
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## Website Release Protection Conflict
+
+What: The website's post-merge Release run `52047669929` failed when
+`@semantic-release/git` tried to push its generated version/changelog commit to
+protected main. GitHub returned `GH006: Changes must be made through a pull request`.
+
+Why: The existing release configuration writes directly to the release branch,
+while the branch policy requires changes through PRs. Authentication succeeded;
+the failure was authorization to update the branch, before a release was published.
+
+Where: Website `package.json`, `.github/workflows/release.yml`, and main branch
+protection. The attempted version was 1.2.0; no corresponding tag exists.
+[Website #19](https://github.com/getmatedev/website/issues/19) tracks the decision
+between release PRs that retain source version/changelog updates and tag/GitHub
+release-only publication. Both approaches preserve main's PR requirement.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/public-alpha#Website Deployment Integration]].
 
 ## Canonical Starter Beta Compatibility
 
@@ -195,6 +222,8 @@ run `52040945929`; anonymous archive/checksum/metadata verification and browser
 build/preview of the downloaded archive passed. CLI source sync `d1210fd` uses the
 manifest's exact revision and passes all 40 CLI tests; its next npm publication
 remains pending OIDC setup.
+The templates Public Alpha milestone was closed after verifying zero open issues;
+the remaining CLI publication is tracked in Mate #107.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
@@ -210,18 +239,36 @@ only an actual npm publish verifies the registered package trust bindings.
 
 Where: `.github/workflows/release.yml`, `.releaserc.json`, publisher-environment
 helpers/tests under `scripts/release/`, package metadata, and `docs/releasing.md`.
+PR #115 merged into beta as `e4a3ff7aa867ee992334cb799d9f397a7fa72afd` after
+all four checks in run `52046105127` passed. Manual dry run
+[52048545010](https://github.com/getmatedev/mate/actions/runs/52048545010) passed
+all three native builds, WASM assembly, and semantic-release with Node v22.23.5 and
+npm 11.21.0. The calculated next version is 0.9.0-beta.3. Prepare, tag creation,
+and publishing were explicitly skipped; no beta.3 release was published.
+
+The merge tree was verified identical to the green PR head. Post-merge Tests
+`52047669667` passed core, Linux, and Windows; its Darwin job was still waiting
+for a hosted runner at the latest inspection. GitHub reported macOS ARM64 capacity
+constraints in the release run. The separate Darwin native release build passed.
 
 Learned: The local npm CLI has no authenticated administrator session and the npm
 website requests interactive browser verification. Package-level Trusted Publisher
 configuration must be confirmed by the maintainer before live OIDC validation.
 The old secret remains stored until a successful OIDC release is verified.
 
+Main branch policy remains pending: its current settings do not require reviews
+or checks, the only listed collaborator is the maintainer, and the release-commit
+strategy must be resolved before enforcing rules that its automation cannot meet.
+The enhanced contributor guide and release workflow remain on beta; the default
+main branch has not yet received the promotion.
+
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
 ## Linux Runner and Publication Environment
 
-What: Linux test/release runners use Ubuntu 24.04, and the semantic-release step
-receives `NODE_AUTH_TOKEN` as well as `NPM_TOKEN` from the existing publication secret.
+What: Linux test/release runners use Ubuntu 24.04. Before the OIDC migration, the
+semantic-release step received both `NODE_AUTH_TOKEN` and `NPM_TOKEN` from the
+publication secret. PR #115 removed that token-based publication configuration.
 
 Why: After correcting Playwright resolution, run `51397791130` failed because
 `ubuntu-latest` selected Ubuntu 26.04, unsupported by locked Playwright 1.60.0.
