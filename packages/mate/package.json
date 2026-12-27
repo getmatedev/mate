@@ -49,7 +49,6 @@
   },
   "homepage": "https://github.com/getmatedev/mate#readme",
   "publishConfig": {
-    "access": "public",
-    "provenance": false
+    "access": "public"
   }
 }

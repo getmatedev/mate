@@ -47,6 +47,11 @@ regression. It writes JSON/JUnit evidence under `.release-validation/<target>/`.
 The existing Tests workflow runs the check on all three advertised targets; its
 manual `public_version` input selects an exact newer release for revalidation.
 
+The complete `0.9.0-beta.2` matrix passed on Darwin ARM64, Ubuntu 24.04 x64, and
+Windows Server 2025 x64 in [run 52039679765](https://github.com/getmatedev/mate/actions/runs/52039679765).
+Per-target JSON/JUnit reports and the exact environment/version matrix are linked
+from [issue #110](https://github.com/getmatedev/mate/issues/110).
+
 Mate is experimental. Use the released language documentation and the
 [known-gap list](../vault/docs/language/mate-spec/known-gaps.md) as the support
 reference. Props, slots, routing, and other open design proposals need their own

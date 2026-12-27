@@ -77,6 +77,9 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
     const bootstrapRequire = createRequire(path.join(bootstrap, 'package.json'));
     const cli = path.join(path.dirname(bootstrapRequire.resolve('@getmate/mate')), 'bin', 'mate.js');
     assert.equal(run('node', [cli, '--version'], root, env), version);
+    const delegatedOutput = path.join(root, 'delegated-counter.js');
+    run('node', [cli, fixturePath, '--output', delegatedOutput], root, env);
+    assert.ok(readFileSync(delegatedOutput, 'utf8').includes('<strong>${this.count}</strong>'));
     run('node', [cli, 'create', 'consumer-app'], root, env);
     const app = path.join(root, 'consumer-app');
     const packageFile = path.join(app, 'package.json');
