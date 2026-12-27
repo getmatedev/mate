@@ -196,10 +196,31 @@ while the branch policy requires changes through PRs. Authentication succeeded;
 the failure was authorization to update the branch, before a release was published.
 
 Where: Website `package.json`, `.github/workflows/release.yml`, and main branch
-protection. The attempted version was 1.2.0; no corresponding tag exists.
-[Website #19](https://github.com/getmatedev/website/issues/19) tracks the decision
-between release PRs that retain source version/changelog updates and tag/GitHub
-release-only publication. Both approaches preserve main's PR requirement.
+protection. The failed attempt calculated 1.2.0 but created no corresponding tag.
+[Website #19](https://github.com/getmatedev/website/issues/19) tracks the correction.
+The user approved tag/GitHub release-only publication on 2026-12-27. Website
+releases will derive versions from Git tags and publish their notes on GitHub;
+the private manifest uses a fixed `0.0.0-development` placeholder and the existing
+changelog becomes historical. Removing the git/changelog/npm release plugins
+preserves main's PR requirement and the existing built-in-token workflow.
+
+Resolution: Website commit `9936ca8` merged through PR #20 as
+`6a8f00a9708a427b78a9066d37a297b6bb08a696` after PR CI `52051461385` passed both
+Astro and Docker browser suites. Post-merge CI `52051688064` also passed.
+[Release run 52051688026](https://github.com/getmatedev/website/actions/runs/52051688026)
+published [v1.2.0](https://github.com/getmatedev/website/releases/tag/v1.2.0), verified
+anonymously. Both main and the tag still point to the merge commit, and the branch
+still requires PRs with force pushes/deletion disabled. The actual release logs
+load only analyzer/notes/GitHub plugins and publish the tag and notes successfully.
+
+Production verification: All six checks passed in 5.3 seconds using
+`PLAYWRIGHT_BASE_URL=https://getmate.dev CI=1 bun run test:e2e`. The site's
+Last-Modified advanced to `2026-12-27T03:38:43Z` after the merge. The Mate runtime
+remains 0.9.0-beta.2, independently of website release 1.2.0.
+
+Website #19 and its Public Alpha milestone are closed after verifying every
+acceptance criterion and zero open milestone issues. Evidence is linked in the
+[coordinator](https://github.com/getmatedev/mate/issues/102#issuecomment-8111076602).
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/public-alpha#Website Deployment Integration]].
 
@@ -257,9 +278,10 @@ website requests interactive browser verification. Package-level Trusted Publish
 configuration must be confirmed by the maintainer before live OIDC validation.
 The old secret remains stored until a successful OIDC release is verified.
 
-Main branch policy remains pending: its current settings do not require reviews
-or checks, the only listed collaborator is the maintainer, and the release-commit
-strategy must be resolved before enforcing rules that its automation cannot meet.
+Mate's main branch policy remains pending: its current settings do not require
+reviews or checks, the only listed collaborator is the maintainer, and its package
+release-commit strategy must be resolved before enforcing rules its automation
+cannot meet. The approved tag-only change applies to the website release workflow.
 The enhanced contributor guide and release workflow remain on beta; the default
 main branch has not yet received the promotion.
 
