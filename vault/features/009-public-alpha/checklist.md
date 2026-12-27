@@ -63,6 +63,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Inspected: downloaded 0.8.0 binaries identify as Darwin ARM64, Linux x86-64 GNU, and Windows x86-64. The assembled Darwin launcher and real Node WASM API smoke passed; this is not Linux/Windows execution evidence.
   - Public 0.9.0-beta.2 smoke: Darwin native compiler/grammar help succeeded; isolated public npm CLI create/install/build succeeded; standalone starter production preview and nested-counter interaction passed. Complete dev/HMR and Linux/Windows execution evidence remain pending.
   - Capture-verifier test plan: run the real CLI against isolated command fixtures; assert nonzero status on capture/comparison failure, stop after an early failure, and release the server for the next invocation. Then run the actual Node/browser comparison and wire the regression into CI.
+  - Public-matrix test plan: pure target/version/checksum/environment boundary tests; isolated registry CLI installation and native archive execution; exact nested-counter dev/HMR/build/preview interactions; uploaded per-target JSON/JUnit evidence. Reuse the existing Tests workflow with Darwin ARM64, Ubuntu x64, and Windows x64 jobs.
+  - Local public matrix verification: all 4 pure boundary tests passed, and the complete public 0.9.0-beta.2 Darwin create/dev/HMR/build/preview/native-execution check passed. Linux/Windows CI evidence is pending. Design: [[docs/release/public-alpha#Public Installation Matrix]].
 
 ## Publication and Completion
 
@@ -85,6 +87,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 
 - Existing Mate memory edits belong to the public-alpha planning work.
 - Existing website work includes deletion of `public/favicon.svg` and untracked `.DS_Store` files; preserve these and exclude them from alpha commits.
+- Website deployment uses the existing Dokploy integration triggered by merges into website main; require its PR CI to pass and verify getmate.dev after deployment. See [[docs/release/public-alpha#Website Deployment Integration]].
 - The user approved a build exception for this plan on 2026-12-23. It is saved in the global `AGENTS.md` and is authorized in the active instructions for this execution.
 - Run native/WASM regeneration and the mandatory gates, including `bun run test:ci` and `bun run --filter @getmate/tree-sitter-mate test`, under that scoped exception.
 - Mark an item complete only with implementation, verification, and commit references. External tester evidence must come from real reports.

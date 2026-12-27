@@ -114,6 +114,40 @@ Where: `templates/tests/e2e/default-counter.spec.js` and
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 
+## Public Installation Matrix
+
+What: Added an isolated consumer harness to the existing Tests workflow for Darwin
+ARM64, Ubuntu x64 GNU, and Windows x64 MSVC, with exact-version selection and
+JSON/JUnit evidence for each target.
+
+Why: Source-workspace tests and artifact downloads do not establish that a public
+installation can execute native tools and complete create/dev/HMR/build/preview.
+
+Where: `tests/public-install/`, `scripts/release/run-public-install.ts`, and
+`.github/workflows/tests.yml`. Run `MATE_VERSION=0.9.0-beta.2 bun run test:public-install`.
+
+Learned: The harness installs its test runner outside the monorepo and uses a
+separate consumer home/cache/configuration with npm/GitHub credentials omitted.
+It checks dependency paths stay within that consumer, executes native compilation
+and parsing, and verifies the exact #23 fixture plus HMR without a document reload.
+Four pure boundary tests and the complete Darwin run passed locally; the Linux and
+Windows executions require the matrix CI results before completion is claimed.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## Website Deployment Integration
+
+What: The user confirmed Dokploy automatically deploys `getmate.dev` when changes
+merge into the website repository's `main` branch.
+
+Why: Website integration should use its existing build/E2E checks before merge,
+then verify the public site after Dokploy deploys that commit.
+
+Where: Website `.github/workflows/ci.yml`, `Dockerfile`, and the existing Dokploy
+repository integration. The Dokploy configuration itself was described by the user.
+
+Related: [[features/009-public-alpha/checklist]].
+
 ## Linux Runner and Publication Environment
 
 What: Linux test/release runners use Ubuntu 24.04, and the semantic-release step

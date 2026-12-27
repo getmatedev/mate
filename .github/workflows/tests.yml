@@ -5,6 +5,13 @@ on:
     branches: [main, beta]
   pull_request:
     branches: [main, beta]
+  workflow_dispatch:
+    inputs:
+      public_version:
+        description: Exact public Mate version to validate
+        type: string
+        required: true
+        default: '0.9.0-beta.2'
 
 jobs:
   test:
@@ -42,6 +49,9 @@ jobs:
 
       - name: Validate release policy
         run: bun run test:release
+
+      - name: Validate public-install helper boundaries
+        run: bun test tests/public-install/helpers.test.js
 
       - name: Run doctor checks
         run: bun run doctor -- --yes
@@ -109,3 +119,41 @@ jobs:
 
       - name: Compare Node and browser captures
         run: bun run --filter @getmate/highlighter mate:capture:verify
+
+  public-install:
+    name: Public install (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            target: darwin-arm64
+          - os: ubuntu-24.04
+            target: linux-x64-gnu
+          - os: windows-latest
+            target: win32-x64-msvc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+      - name: Verify isolated public installation
+        env:
+          MATE_VERSION: ${{ inputs.public_version || '0.9.0-beta.2' }}
+          MATE_INSTALL_TARGET: ${{ matrix.target }}
+        run: bun run test:public-install
+      - name: Upload installation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-install-${{ matrix.target }}
+          path: .release-validation/

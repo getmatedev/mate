@@ -34,6 +34,19 @@ Link trial reports from [the external testing tracker](https://github.com/getmat
 
 ## Current scope
 
+Maintainers can reproduce the public-artifact installation check with:
+
+```bash
+MATE_VERSION=0.9.0-beta.2 bun run test:public-install
+```
+
+The command copies its test harness to a temporary directory, installs the public
+CLI in an isolated consumer environment, and verifies native downloads, checksums,
+create/install, dev/HMR, production build, preview, and the exact nested-counter
+regression. It writes JSON/JUnit evidence under `.release-validation/<target>/`.
+The existing Tests workflow runs the check on all three advertised targets; its
+manual `public_version` input selects an exact newer release for revalidation.
+
 Mate is experimental. Use the released language documentation and the
 [known-gap list](../vault/docs/language/mate-spec/known-gaps.md) as the support
 reference. Props, slots, routing, and other open design proposals need their own
