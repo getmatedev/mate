@@ -76,7 +76,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 
 ## Publication and Completion
 
-- [~] F6. Integrate reviewed changes, open the repositories, publish compatible artifacts, and verify public access/deployment.
+- [~] F6. Integrate validated changes, open the repositories, publish compatible artifacts, and verify public access/deployment.
   - Created: 2026-12-22T17:20:00Z
   - Source access completed: all three repositories are public and anonymous clones succeeded.
   - Templates licensing: PR #4 merged after `Validate template manifests` passed; merge commit `00b99da`. Local alpha branch includes that baseline through `280deb4`.
@@ -91,7 +91,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Dry run completed: `52048545010` passed all three native builds, WASM assembly, and semantic-release with Node v22.23.5/npm 11.21.0; it calculated 0.9.0-beta.3 and skipped prepare/tag/publish.
   - Real OIDC completed: run `52055946843` published beta.3 from source `c2d75bd`, with release-preparation commit `cc0c3bd`. Six public packages, six native archive checksums, starter 0.1.1, and all six signed provenance bundles passed verification. Matrix `52056841072` is fully green on all three targets. See [[docs/release/public-alpha#Public OIDC Beta 0.9.0-beta.3 Verification]].
   - Token retirement completed: automatic beta.5 publication and artifact/provenance checks passed. Repository Actions secret NPM_TOKEN was deleted and absence verified. After maintainer 2FA, npm confirmed `deleted 1 token` and zero remaining tokens, verifying account-side revocation of mate-github-release.
-  - Approved rollout decision: keep npm publication beta-only during the public alpha while promoting the source/workflow to main. Stable/latest publication requires a later explicit policy change.
+  - Approved rollout decision: keep npm publication beta-only during the public alpha while promoting the source/workflow to main. Stable/latest activation is tracked separately in post-alpha #129 and requires a later explicit maintainer decision.
   - Test plan for this rollout: pure beta-only branch/version boundaries; reject stable publication before filesystem/registry work; map automatic releases to the exact checked-out/tested SHA while preserving the workflow definition identity; live main dispatch must skip publishing; a successful beta push must produce verified OIDC provenance through workflow_run.
   - Initial beta-only implementation: reproduced the old main-acceptance behavior with two failing regressions. All 19 release tests passed, including source-identity boundaries and real publisher rejection before package I/O. Artifact smoke covered current/stale/manual beta heads and rejection of both main triggers. The later live validation exposed the identity issue corrected below.
   - Integration: `27c4d2f` merged into beta through #119 as `2737ba3` after CI `52078752533` passed. Promotion #120 merged as `455a8d0` after all checks passed; beta survived repository auto-deletion through its minimal protection. Main dispatch `52081033619` with dry_run=false skipped all jobs, confirming no stable publication.
@@ -101,7 +101,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Recovery completed: #122 (`cf44af3`, `adac126`, merge `576a977`) and promotion #123 (`86d2e24`) passed their CI and source guard. Release is active. Dispatcher `52094500272` automatically created native beta run `52094514710`, publishing beta.5 at `662398a` from tested source `576a977`. Public artifacts, all six signed provenance bindings, CLI binary aliases, and starter digests passed verification; latest remains 0.8.0. Hosted beta.5 matrix `52095892781` is fully green; local Darwin passed in 11.5s.
   - Hosted CI completed: beta.5 matrix `52095892781` attempt 2 and main post-promotion `52094378902` attempt 3 passed all four jobs. Downloaded beta.5 reports confirm native execution, exact public versions, starter 0.1.1, dev/HMR, and build/preview on all three targets. Earlier Darwin attempts failed runner acquisition before executing steps; targeted retries completed without changing the required checks.
   - Website release correction completed: user-approved tag/GitHub release-only publication shipped in `9936ca8` / PR #20, merge `6a8f00a`. Release run `52051688026` published website v1.2.0; main and the tag point to the merge commit with PR protection intact. PR/post-merge CI passed both Astro and Docker checks; all 6 public-site checks passed in 5.3s. Website #19 and its Public Alpha milestone are closed. See [[docs/release/public-alpha#Website Release Protection Conflict]].
-  - Branch protection: main requires PRs, the source guard plus all four Tests checks from GitHub Actions, strict freshness, and administrator enforcement; deletion/force pushes are blocked. Independent approvals remain zero because the maintainer is the sole collaborator; the requested human-review requirement remains pending in #65. Default-main onboarding files are now anonymously accessible.
+  - Branch protection: main requires PRs, the source guard plus all four Tests checks from GitHub Actions, strict freshness, and administrator enforcement; deletion/force pushes are blocked. The maintainer explicitly chose zero required human approvals and removed the independent-reviewer prerequisite. A live query confirmed zero required approvals, no mandatory code-owner review, and no last-push approval. Decision: [[docs/release/public-alpha#Required Review Policy]]. Default-main onboarding files are anonymously accessible.
   - Artifact scope completed: the maintainer approved bundled native binaries as the alpha distribution and deferred the original download-installer criterion to #126, outside the alpha milestone. #109 is closed against that approved scope; the unimplemented installer requirement is preserved in the follow-up. Decision: [[docs/release/runtime-distribution#Approved public-alpha scope]].
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
 - [ ] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
@@ -165,6 +165,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-27 — F6 — Verified npm's `deleted 1 token` confirmation and empty token list after maintainer 2FA; repository Actions secrets are also empty. Both pending CI runs are now fully green. Downloaded all three beta.5 installation reports and reran the three mandatory local gates successfully before the evidence handoff. Related: [[docs/release/public-alpha#OIDC Publication Preparation]].
 - 2026-12-27 — F6 — `5fd9bb1`, `5d04799`, `0c29ab6` — Integrated the completed OIDC/token-retirement evidence through #124/#125 and closed #112. Main post-merge Tests `52119115158` passed all four jobs in attempt 3 after two Darwin runner-acquisition cancellations; the coordinator's handoff now records the successful final result.
 - 2026-12-27 — F6 — The maintainer explicitly approved keeping all three native targets bundled for alpha and moving download-installer work to a later task. Created #126 outside the alpha milestone, preserved the original criterion there, updated the coordinator, and closed #109 against the approved bundled-distribution scope. Related: [[docs/release/runtime-distribution#Approved public-alpha scope]].
+- 2026-12-27 — F6 — The maintainer explicitly declined a required reviewer. Verified that main already uses zero required human approvals while requiring PRs, the source guard and four Tests checks, strict freshness, administrator enforcement, and blocked force pushes/deletion. Recorded the approved policy and removed the pending-reviewer prerequisite. Related: [[docs/release/public-alpha#Required Review Policy]].
 
 ## Verification and Handoff
 
@@ -240,7 +241,7 @@ Automatic OIDC completion verification (2026-12-27):
 
 Next:
 
-1. Resolve the independent-reviewer prerequisite for main approvals in #65.
+1. Finish documenting #65 against the approved beta-only, zero-required-review policy; stable activation remains post-alpha work requiring an explicit later decision.
 2. Collect three real external trial reports through F7. The historical v0.9.0-beta.1 tag remains an unpublished attempt.
 
 Post-alpha: implement and validate the download installer in #126 before
