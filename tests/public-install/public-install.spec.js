@@ -19,7 +19,7 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
   const target = detectTarget(process.platform, process.arch);
   assert.equal(target, process.env.MATE_INSTALL_TARGET);
   const archives = artifactNames(version, target);
-  const root = mkdtempSync(path.join(tmpdir(), 'mate-public-consumer-'));
+  const root = mkdtempSync(path.join(realpathSync(tmpdir()), 'mate-public-consumer-'));
   const env = installEnvironment(process.env, root);
   const report = { version, target, os: release(), node: process.version, steps: [], packages: {}, archives: [] };
   const pageErrors = [];
@@ -104,6 +104,7 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
     const counter = path.join(app, 'src/counter.mate');
     writeFileSync(counter, fixture);
     server = await startServer('dev', app, env);
+    assert.equal((await fetch(`${server.url}/@vite/client`)).status, 200, 'Vite development client must be served');
     await page.goto(server.url);
     const value = page.locator('.counter-value strong');
     await expect(value).toHaveText('0');

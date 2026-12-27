@@ -66,6 +66,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Public-matrix test plan: pure target/version/checksum/environment boundary tests; isolated registry CLI installation and native archive execution; exact nested-counter dev/HMR/build/preview interactions; uploaded per-target JSON/JUnit evidence. Reuse the existing Tests workflow with Darwin ARM64, Ubuntu x64, and Windows x64 jobs.
   - Local public matrix verification: all 4 pure boundary tests passed, and the complete public 0.9.0-beta.2 Darwin create/dev/HMR/build/preview/native-execution check passed. Linux/Windows CI evidence is pending. Design: [[docs/release/public-alpha#Public Installation Matrix]].
   - Matrix CI run `52037750217`: Linux passed the complete flow. Windows passed native execution and CLI create/install but failed to render the dev counter; browser/server diagnostics are being collected. Artifact upload also needs explicit hidden-directory inclusion for `.release-validation/`.
+  - Windows diagnosis from run `52038450380`: the browser trace shows HTTP 404 for Vite's own `/@vite/client`, with consumer paths using the Windows `RUNNER~1` alias. Canonical temporary paths and an explicit dev-client availability assertion are under validation; artifacts now upload correctly.
 
 ## Publication and Completion
 
