@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { getReleaseChannel, RELEASE_PACKAGES } from './release-policy';
+import { getPublicationChannel, RELEASE_PACKAGES } from './release-policy';
 import { validatePackedFiles } from './runtime-package';
 
 const version = process.argv[2] ?? '';
-const channel = getReleaseChannel(version);
+const channel = getPublicationChannel(version, process.env.RELEASE_BRANCH ?? process.env.GITHUB_REF_NAME ?? '');
 
 // Validate the entire set before the first registry mutation.
 for (const target of RELEASE_PACKAGES) {

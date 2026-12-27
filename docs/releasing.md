@@ -1,9 +1,10 @@
 # Release Workflow
 
 Feature work targets `beta`; promotion to `main` comes from `beta` in this repository.
-`main` publishes stable versions with npm tag `latest`. `beta` publishes versions
-such as `0.9.0-beta.1` with npm tag `beta`. Public alpha describes the product
-readiness stage; its experimental package channel is `beta`.
+During public alpha, **only `beta` publishes**, using prerelease versions and the
+npm `beta` tag. Main hosts the source and automatic-release workflow, but its
+manual and automatic runs cannot publish. The stable/latest mapping remains
+defined for future use and requires an explicit reviewed policy change to enable.
 
 ## Integration setup
 
@@ -13,7 +14,7 @@ readiness stage; its experimental package channel is `beta`.
 3. Configure main protection to require PRs, approvals, `Only beta can target main`,
    and the Tests workflow checks. Block force pushes/deletion and configure bypass
    according to the repository administration policy.
-4. Verify the configured protection and both channels with actual workflow runs.
+4. Verify beta publication and main's no-publication behavior with actual workflow runs.
 
 Repository settings are separate from the workflow files; record their verification
 in [issue #65](https://github.com/getmatedev/mate/issues/65).
@@ -21,8 +22,21 @@ in [issue #65](https://github.com/getmatedev/mate/issues/65).
 ## Artifact contract
 
 Release CI builds native binaries for macOS ARM64, Linux x64 GNU, and Windows x64
-MSVC, plus the compiler/grammar WASM assets. A completed Tests workflow triggers
-release preparation for its own branch; stale automatic runs are skipped.
+MSVC, plus the compiler/grammar WASM assets. A successful Tests push run on this
+repository's beta branch triggers release preparation for its exact tested commit;
+stale automatic runs and pull-request runs are skipped.
+
+For workflow_run, GitHub's default GITHUB_SHA points at main. The release runner
+checks the actual checkout against the triggering tested SHA, then supplies that
+SHA and beta ref to semantic-release/npm. GITHUB_WORKFLOW_REF and GITHUB_WORKFLOW_SHA
+remain unchanged so provenance distinguishes the workflow definition on main
+from the package source on beta. Manual beta dispatch retains its beta workflow
+definition identity.
+
+Beta-only checks exist in the workflow gate, readiness/head policy, and publisher
+boundary. Stable versions are rejected before package inspection or registry
+mutation. Re-enabling stable releases requires updating those guards and their
+tests, rather than changing a run input or supplying an npm token.
 
 `release-inventory.json` accompanies the release archives and `checksums.txt`.
 It records exact package versions, channel, native download URLs, and canonical
