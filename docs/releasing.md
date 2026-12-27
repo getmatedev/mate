@@ -99,8 +99,24 @@ Promotion [#120](https://github.com/getmatedev/mate/pull/120) migrated the defau
 main workflow to OIDC with beta-only publication. A manual main dispatch with
 `dry_run=false` was fully skipped in [run 52081033619](https://github.com/getmatedev/mate/actions/runs/52081033619),
 and latest remains 0.8.0. Both supported branch workflows now omit legacy npm
-credentials. Automatic beta publication and final token retirement remain tracked
-in [#112](https://github.com/getmatedev/mate/issues/112).
+credentials. The completed automatic-publication and token-retirement evidence is
+tracked in [#112](https://github.com/getmatedev/mate/issues/112).
+
+The corrected automatic chain is verified by dispatcher
+[52094500272](https://github.com/getmatedev/mate/actions/runs/52094500272) and native
+beta publisher [52094514710](https://github.com/getmatedev/mate/actions/runs/52094514710),
+which published 0.9.0-beta.5 with valid provenance. The repository NPM_TOKEN secret
+was removed, and the maintainer completed account-side revocation of
+`mate-github-release`. npm confirmed `deleted 1 token` and an empty token list;
+the repository Actions-secret list is also empty. Beta.4 remains a failed
+historical preparation tag.
+
+[Public-install matrix 52095892781](https://github.com/getmatedev/mate/actions/runs/52095892781)
+passed on all three supported targets for beta.5, including native execution,
+starter 0.1.1, dev/HMR, and build/preview. Post-promotion main Tests
+[52094378902](https://github.com/getmatedev/mate/actions/runs/52094378902) also passed.
+Earlier Darwin attempts failed runner acquisition before executing steps; the
+successful retries completed all normal checks.
 
 Reference: https://docs.npmjs.com/trusted-publishers/
 
