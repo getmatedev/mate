@@ -120,6 +120,16 @@ try {
   assertFileContains('.release-assets/stale-release-head.out', 'should_release=false');
   assertFileContains('.release-assets/manual-release-head.out', 'should_release=true');
 
+  for (const [head, current, tested, allowed] of [
+    ['tested-sha', 'tested-sha', 'tested-sha', 'true'],
+    ['new-sha', 'new-sha', 'tested-sha', 'false'],
+    ['tested-sha', 'new-sha', 'tested-sha', 'false'],
+  ]) {
+    const output = `.release-assets/dispatch-${head}-${current}.out`;
+    run(['bun', 'scripts/release/check-release-head.ts', 'workflow_dispatch', head, current, 'beta', tested], { GITHUB_OUTPUT: output });
+    assertFileContains(output, `should_release=${allowed}`);
+  }
+
   for (const event of ['workflow_run', 'workflow_dispatch']) {
     const output = `.release-assets/main-${event}.out`;
     run(['bun', 'scripts/release/check-release-head.ts', event, 'current-sha', 'current-sha', 'main'], { GITHUB_OUTPUT: output });

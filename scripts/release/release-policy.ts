@@ -26,9 +26,9 @@ export function getPublicationChannel(version: string, branch: string): 'beta' {
   return 'beta';
 }
 
-export function shouldRelease(eventName: string, branch: string, headSha: string, currentBranchSha: string): boolean {
+export function shouldRelease(eventName: string, branch: string, headSha: string, currentBranchSha: string, testedSha = ''): boolean {
   if (branch !== 'beta' || !headSha || !currentBranchSha) return false;
-  if (eventName === 'workflow_dispatch') return true;
+  if (eventName === 'workflow_dispatch') return !testedSha || (headSha === testedSha && headSha === currentBranchSha);
   return eventName === 'workflow_run' && headSha === currentBranchSha;
 }
 

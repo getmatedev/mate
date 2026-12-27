@@ -35,6 +35,13 @@ test('main promotions require the beta branch from the same repository', () => {
   assert.equal(canPromoteToMain('main', 'beta', 'someone/fork', 'getmatedev/mate'), false);
 });
 
+test('automatic dispatch must still point to the exact tested beta head', () => {
+  assert.equal(shouldRelease('workflow_dispatch', 'beta', 'tested', 'tested', 'tested'), true);
+  assert.equal(shouldRelease('workflow_dispatch', 'beta', 'new-head', 'new-head', 'tested'), false);
+  assert.equal(shouldRelease('workflow_dispatch', 'beta', 'tested', 'new-head', 'tested'), false);
+  assert.equal(shouldRelease('workflow_dispatch', 'main', 'tested', 'tested', 'tested'), false);
+});
+
 test('workspace release synchronization pins internal dependencies without mutating input', () => {
   const input = { version: '0.8.0', dependencies: { '@getmate/compiler': '*', lit: '^3.3.1' } };
   const result = synchronizePackage(input, '0.9.0-beta.1', new Set(['@getmate/compiler']));
