@@ -9,6 +9,10 @@ export const RELEASE_PACKAGES = [
 
 export const RELEASE_TARGETS = ['darwin-arm64', 'linux-x64-gnu', 'win32-x64-msvc'];
 
+export function assertPublicationBranch(branch: string): void {
+  if (branch !== 'beta') throw new Error('Public alpha publishes only from beta');
+}
+
 export function getReleaseChannel(version: string): 'latest' | 'beta' {
   if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-beta\.(0|[1-9]\d*))?$/.test(version)) {
     throw new Error(`Unsupported release version: ${version}`);
@@ -16,8 +20,14 @@ export function getReleaseChannel(version: string): 'latest' | 'beta' {
   return version.includes('-') ? 'beta' : 'latest';
 }
 
+export function getPublicationChannel(version: string, branch: string): 'beta' {
+  assertPublicationBranch(branch);
+  if (getReleaseChannel(version) !== 'beta') throw new Error('Public alpha publishes only beta prereleases');
+  return 'beta';
+}
+
 export function shouldRelease(eventName: string, branch: string, headSha: string, currentBranchSha: string): boolean {
-  if (!['main', 'beta'].includes(branch) || !headSha || !currentBranchSha) return false;
+  if (branch !== 'beta' || !headSha || !currentBranchSha) return false;
   if (eventName === 'workflow_dispatch') return true;
   return eventName === 'workflow_run' && headSha === currentBranchSha;
 }

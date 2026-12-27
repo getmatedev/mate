@@ -106,19 +106,25 @@ try {
   assertFile('.release-assets/tree-sitter-package/dist/artifacts/vendor/darwin-arm64/tree-sitter-mate');
   assertFile('.release-assets/tree-sitter-package/dist/bin/tree-sitter-mate.js');
 
-  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'current-sha', 'current-sha'], {
+  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'current-sha', 'current-sha', 'beta'], {
     GITHUB_OUTPUT: '.release-assets/current-release-head.out',
   });
-  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'stale-sha', 'current-sha'], {
+  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'stale-sha', 'current-sha', 'beta'], {
     GITHUB_OUTPUT: '.release-assets/stale-release-head.out',
   });
-  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_dispatch', 'manual-sha', 'current-sha'], {
+  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_dispatch', 'manual-sha', 'current-sha', 'beta'], {
     GITHUB_OUTPUT: '.release-assets/manual-release-head.out',
   });
 
   assertFileContains('.release-assets/current-release-head.out', 'should_release=true');
   assertFileContains('.release-assets/stale-release-head.out', 'should_release=false');
   assertFileContains('.release-assets/manual-release-head.out', 'should_release=true');
+
+  for (const event of ['workflow_run', 'workflow_dispatch']) {
+    const output = `.release-assets/main-${event}.out`;
+    run(['bun', 'scripts/release/check-release-head.ts', event, 'current-sha', 'current-sha', 'main'], { GITHUB_OUTPUT: output });
+    assertFileContains(output, 'should_release=false');
+  }
 
   console.log('[release smoke] Artifact packaging contract passed');
 } finally {

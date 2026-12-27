@@ -8,6 +8,7 @@ import { RELEASE_PACKAGES } from './release-policy';
 const environment = {
   GITHUB_ACTIONS: 'true',
   GITHUB_REPOSITORY: 'getmatedev/mate',
+  RELEASE_BRANCH: 'beta',
   ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.test/oidc',
   ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'request-token-fixture',
   GITHUB_TOKEN: 'github-api-token-fixture',
@@ -31,6 +32,12 @@ test('OIDC publication cannot silently fall back to an npm token', () => {
     assert.throws(() => assertOidcPublisherEnvironment({ ...environment, [key]: 'legacy-token-fixture' }, 'v22.24.0', '11.21.0'), /npm token/);
   }
   assert.equal(environment.GITHUB_TOKEN, 'github-api-token-fixture');
+});
+
+test('OIDC readiness rejects non-beta publishing during public alpha', () => {
+  for (const branch of ['main', 'feature/example', '']) {
+    assert.throws(() => assertOidcPublisherEnvironment({ ...environment, RELEASE_BRANCH: branch }, 'v22.24.0', '11.21.0'), /only.*beta/);
+  }
 });
 
 test('OIDC publication enforces documented Node and npm version boundaries', () => {

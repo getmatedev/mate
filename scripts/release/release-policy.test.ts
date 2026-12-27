@@ -16,11 +16,13 @@ test('stable and beta versions use distinct publication channels', () => {
   }
 });
 
-test('releases accept current heads on either release branch and reject unrelated branches', () => {
-  for (const branch of ['main', 'beta']) {
-    assert.equal(shouldRelease('workflow_run', branch, 'current', 'current'), true);
-    assert.equal(shouldRelease('workflow_run', branch, 'stale', 'current'), false);
-    assert.equal(shouldRelease('workflow_dispatch', branch, 'selected', 'current'), true);
+test('public alpha releases accept beta heads and reject main for both triggers', () => {
+  assert.equal(shouldRelease('workflow_run', 'beta', 'current', 'current'), true);
+  assert.equal(shouldRelease('workflow_run', 'beta', 'stale', 'current'), false);
+  assert.equal(shouldRelease('workflow_dispatch', 'beta', 'selected', 'current'), true);
+  for (const branch of ['main', 'feature/public-alpha', '']) {
+    assert.equal(shouldRelease('workflow_run', branch, 'same', 'same'), false);
+    assert.equal(shouldRelease('workflow_dispatch', branch, 'same', 'same'), false);
   }
   assert.equal(shouldRelease('workflow_run', 'feature/public-alpha', 'same', 'same'), false);
   assert.equal(shouldRelease('pull_request', 'main', 'same', 'same'), false);

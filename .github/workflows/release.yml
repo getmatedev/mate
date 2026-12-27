@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: [Tests]
     types: [completed]
+    branches: [beta]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -26,7 +27,7 @@ jobs:
   release-preflight:
     name: Release preflight
     runs-on: ubuntu-24.04
-    if: ${{ (github.event_name == 'workflow_dispatch' && (github.ref_name == 'main' || github.ref_name == 'beta')) || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.head_branch == 'main' || github.event.workflow_run.head_branch == 'beta')) }}
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/beta') || (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'beta' && github.event.workflow_run.head_repository.full_name == github.repository) }}
     outputs:
       should_release: ${{ steps.check-release-head.outputs.should_release }}
 
@@ -70,6 +71,8 @@ jobs:
 
       - name: Validate OIDC publication prerequisites
         if: ${{ steps.check-release-head.outputs.should_release == 'true' }}
+        env:
+          RELEASE_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
         run: bun scripts/release/verify-oidc-publisher.ts
 
   build-binaries:
@@ -249,8 +252,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || github.ref_name }}
-        run: |
-          # workflow_run uses the default branch context; publish for the tested branch.
-          export GITHUB_REF="refs/heads/$RELEASE_BRANCH"
-          export GITHUB_REF_NAME="$RELEASE_BRANCH"
-          ${{ github.event_name == 'workflow_run' && 'bun run release' || (inputs.dry_run && 'bun run release:dry-run' || 'bun run release') }}
+          RELEASE_SOURCE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+        run: bun scripts/release/run-semantic-release.ts ${{ github.event_name == 'workflow_run' && 'publish' || (inputs.dry_run && 'dry-run' || 'publish') }}

@@ -258,6 +258,21 @@ Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distrib
 
 ## OIDC Publication Preparation
 
+Rollout decision (2026-12-27): The maintainer delegated the channel choice and
+accepted the recommended beta-only policy during public alpha. Main will host
+the updated source and workflow, while stable/latest publication stays disabled
+until an explicit later policy change. Workflow, readiness, and publisher guards
+are implemented; 19 release tests and artifact smoke checks pass. Promotion and
+live automatic beta publication remain the next integration steps.
+
+Source-identity finding: GitHub's workflow_run event defaults GITHUB_SHA/GITHUB_REF
+to the default branch. npm 11.21.0 uses GITHUB_WORKFLOW_REF for the workflow
+definition and GITHUB_SHA/GITHUB_REF for resolved source dependencies. The release
+runner preserves the former and binds the latter to the tested, checked-out beta
+commit before invoking semantic-release. Pure tests cover immutable workflow
+identity, source mismatch, malformed commit IDs, and branch restrictions; the
+publisher CLI test rejects stable/main attempts before filesystem or registry I/O.
+
 What: Prepared OIDC-only npm publication with npm 11.21.0, matching repository
 metadata, automatic provenance, and a tested readiness check replacing both
 `npm whoami` gates. Legacy npm-token environment variables are rejected.
