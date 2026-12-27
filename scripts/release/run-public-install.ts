@@ -8,7 +8,7 @@ const version = process.env.MATE_VERSION ?? '0.9.0-beta.2';
 const target = process.env.MATE_INSTALL_TARGET ?? detectTarget(process.platform, process.arch);
 artifactNames(version, target);
 if (target !== detectTarget(process.platform, process.arch)) throw new Error('Runner architecture does not match the requested installation target');
-const workspace = mkdtempSync(path.join(realpathSync(tmpdir()), 'mate-public-install-harness-'));
+const workspace = mkdtempSync(path.join(realpathSync(process.env.RUNNER_TEMP ?? tmpdir()), 'mate-public-install-harness-'));
 const source = path.resolve(import.meta.dir, '../../tests/public-install');
 const reportDirectory = path.resolve(process.env.MATE_REPORT_DIR ?? `.release-validation/${target}`);
 const env = { ...process.env, MATE_VERSION: version, MATE_INSTALL_TARGET: target };
