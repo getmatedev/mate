@@ -303,6 +303,13 @@ preservation/rejection and tested-head races. The dispatcher has only GitHub
 actions:write and contents:read; native publisher jobs retain their normal OIDC
 permission. GitHub documents workflow_dispatch as supported with GITHUB_TOKEN.
 
+Runner follow-up: PR #122's macos-latest job was cancelled after 15 minutes without
+acquiring a hosted runner, and its retry remained queued. Tests and native builds
+are being pinned to GitHub's documented macos-15 ARM64 image, retaining the full
+Darwin checks and architecture assertion. This changes the pinned runner OS, not
+the advertised architecture or required test coverage; availability and execution
+must still be verified in CI.
+
 What: Prepared OIDC-only npm publication with npm 11.21.0, matching repository
 metadata, automatic provenance, and a tested readiness check replacing both
 `npm whoami` gates. Legacy npm-token environment variables are rejected.

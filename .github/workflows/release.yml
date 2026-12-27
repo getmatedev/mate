@@ -112,7 +112,7 @@ jobs:
       matrix:
         include:
           - target: darwin-arm64
-            os: macos-latest
+            os: macos-15
             binary_path: packages/compiler/dev/target/release/matec
             tree_sitter_binary_path: packages/tree-sitter-mate/dev/target/release/tree-sitter-mate
           - target: linux-x64-gnu
