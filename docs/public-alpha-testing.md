@@ -6,7 +6,7 @@ Use the exact published version recorded for your trial; record it in the report
 
 ## Trial workflow
 
-1. Follow the installation and project-creation instructions in the root README.
+1. Follow the version-pinned installation and project-creation instructions on [the public website](https://getmate.dev/docs/get-started).
 2. Record the CLI version with `bun run mate --version` in the generated project.
 3. Start development with `bun run dev`, open the displayed URL, and click the counter.
 4. Change the counter text, save, and check that the running application updates.

@@ -86,7 +86,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Follow-up: [mate#112](https://github.com/getmatedev/mate/issues/112) tracks migration to Trusted Publishing with OIDC; decision/context in [[docs/release/public-alpha#Trusted Publishing Follow-up]].
   - OIDC test plan: validate supported Node/npm boundaries, expected GitHub repository/context, required OIDC request fields, and rejection of legacy npm-token fallback. Live publication remains the authorization test after npm Trusted Publisher configuration is confirmed.
   - OIDC implementation preparation passed 14 release tests and package smoke checks. A live administrative npm session is unavailable; the maintainer must confirm package-level Trusted Publisher configuration before live publication.
-  - OIDC/starter integration: PR #115 merged as `e4a3ff7` after all four checks in run `52046105127` passed; its merge tree is identical to the green head. Post-merge Tests `52047669667` passed core/Linux/Windows while Darwin was still waiting for a hosted runner at the latest inspection.
+  - OIDC/starter integration: PR #115 merged as `e4a3ff7` after all four checks in run `52046105127` passed; its merge tree is identical to the green head. Post-merge Tests `52047669667` passed all four jobs after retrying Darwin's hosted-runner acquisition failure. GitHub cancelled the first attempt after 15 minutes without executing any steps and reported macOS ARM64 capacity constraints.
   - Dry run completed: `52048545010` passed all three native builds, WASM assembly, and semantic-release with Node v22.23.5/npm 11.21.0; it calculates 0.9.0-beta.3. Prepare/tag/publish were skipped. Package trust configuration and a real OIDC publication remain unverified.
   - Website release blocker: post-merge Release `52047669929` failed with GH006 because its generated version/changelog commit attempted a direct push to protected main. Website #19 tracks the release-metadata policy decision. See [[docs/release/public-alpha#Website Release Protection Conflict]].
   - Branch-policy prerequisite: main currently requires neither reviews nor checks; the only listed collaborator is the maintainer. Resolve release-commit handling and review availability before enforcing incompatible requirements. The improved contributor entry point and automatic workflow still await beta-to-main promotion (#65/#108).
@@ -95,6 +95,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Created: 2026-12-22T17:20:00Z
   - Issue: `mate#103`.
   - Validation: actual tester reports and linked follow-up dispositions.
+  - Published a trial invitation with the verified beta.2 installation, playground, inventory, and reporting requirements: https://github.com/getmatedev/mate/issues/103#issuecomment-8110672371. Three independent external reports remain required; maintainer CI/browser checks do not count.
 
 ## Working Tree Notes
 
@@ -131,6 +132,8 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-27 — F4 — website `4e98166` — Dokploy deployed the public beta-aligned site. All six production browser tests passed in 8.3s against https://getmate.dev; post-merge website CI passed. F4 is complete.
 - 2026-12-27 — F3/F6 — templates `95d69af` — Closed the templates Public Alpha milestone after verifying zero open issues and the published starter/handoff evidence. The next CLI publication remains tracked in Mate #107.
 - 2026-12-27 — F6 — run `52048545010` — OIDC release dry run passed all build/preflight/release-calculation jobs and selected 0.9.0-beta.3 without creating its tag or publishing. Recorded website release blocker #19 and closed website #16/#17 with linked public browser evidence.
+- 2026-12-27 — F1/F6 — Found the root README still selecting broken 0.8.0. Aligned create/install commands with the verified beta and linked the trial guide to the deployed version-pinned instructions. See [[docs/release/public-alpha#Alpha Onboarding Version Pin]].
+- 2026-12-27 — F6/F7 — Retried the cancelled post-merge Darwin job after GitHub reported runner capacity constraints; run `52047669667` is fully green. Published the external trial invitation in #103 without counting automated checks as tester reports.
 
 ## Verification and Handoff
 

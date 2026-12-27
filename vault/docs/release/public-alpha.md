@@ -247,9 +247,10 @@ npm 11.21.0. The calculated next version is 0.9.0-beta.3. Prepare, tag creation,
 and publishing were explicitly skipped; no beta.3 release was published.
 
 The merge tree was verified identical to the green PR head. Post-merge Tests
-`52047669667` passed core, Linux, and Windows; its Darwin job was still waiting
-for a hosted runner at the latest inspection. GitHub reported macOS ARM64 capacity
-constraints in the release run. The separate Darwin native release build passed.
+`52047669667` passed all four jobs after retrying Darwin. Its first attempt was
+cancelled after 15 minutes without acquiring a hosted runner; GitHub's annotation
+reported macOS ARM64 capacity constraints. The retry passed the complete public
+installation workflow. The separate Darwin native release build also passed.
 
 Learned: The local npm CLI has no authenticated administrator session and the npm
 website requests interactive browser verification. Package-level Trusted Publisher
@@ -261,6 +262,21 @@ or checks, the only listed collaborator is the maintainer, and the release-commi
 strategy must be resolved before enforcing rules that its automation cannot meet.
 The enhanced contributor guide and release workflow remain on beta; the default
 main branch has not yet received the promotion.
+
+Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## Alpha Onboarding Version Pin
+
+What: Updated the root README's create/install commands to the verified
+0.9.0-beta.2 package set and linked the trial guide directly to the deployed
+version-pinned installation page.
+
+Why: The README still selected 0.8.0 despite the repaired public beta and deployed
+website, sending readers to the known incomplete runtime. Exact installation
+keeps the generated project's dependency aligned with the CLI used to create it.
+
+Where: `README.md`, `docs/public-alpha-testing.md`, and the deployed getting-started
+page. The selected version is backed by the three-target public-install matrix.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
 

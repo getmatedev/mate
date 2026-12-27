@@ -11,11 +11,12 @@ This monorepo contains:
 ## Try Mate
 
 Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
+The verified public-alpha package set is `0.9.0-beta.2` on the beta channel.
 
 ```bash
-bunx --package @getmate/mate@0.8.0 mate create my-app
+bunx --package @getmate/mate@0.9.0-beta.2 mate create my-app
 cd my-app
-bun install
+bun add -d --exact @getmate/mate@0.9.0-beta.2
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev
 ```
