@@ -1,8 +1,9 @@
 {
   "name": "default",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Default Mate starter template with counter component",
-  "mateVersionRange": ">=0.7.0 <1.0.0",
+  "mateVersionRange": ">=0.9.0-beta.2 <1.0.0",
+  "testedMateVersion": "0.9.0-beta.2",
   "requiredFiles": [
     "LICENSE",
     "README.md",
