@@ -374,13 +374,33 @@ tokens. A fresh repository Actions-secret query also returned an empty list.
 
 Main now requires PRs, five GitHub Actions checks (main-source guard plus the four
 Tests jobs), strict freshness, and administrator enforcement. Force pushes and
-deletion are disabled. Required independent approvals remain zero while the
-maintainer is the sole collaborator; the human-review requirement in #65 is not
-claimed complete. Beta's minimal protection permits its CI version commits.
+deletion are disabled. The maintainer explicitly chose zero required human
+approvals; the earlier independent-reviewer prerequisite in #65 is removed.
+Beta's minimal protection permits its CI version commits.
 The enhanced contributor guide, issue template, and alpha README are anonymously
 accessible from main after promotion.
 
 Related: [[features/009-public-alpha/checklist]], [[docs/release/runtime-distribution]].
+
+## Required Review Policy
+
+What: On 2026-12-27, the maintainer declined a required reviewer. Main uses zero
+required human approvals as the approved policy, rather than waiting to appoint
+another collaborator.
+
+Why: The maintainer chose PR-based integration with mandatory CI as the merge
+requirements for this project.
+
+Where: `docs/releasing.md`, issue #65, and GitHub main-branch protection. A live
+query verified `required_approving_review_count: 0`, code-owner review and
+last-push approval disabled, all five required GitHub Actions checks, strict
+freshness, administrator enforcement, and blocked force pushes/deletion.
+
+The earlier stable/main publication criterion remains future work under the
+approved beta-only alpha policy. It is preserved in post-alpha
+[#129](https://github.com/getmatedev/mate/issues/129), outside the alpha milestone.
+
+Related: [[features/009-public-alpha/checklist]].
 
 ## Public OIDC Beta 0.9.0-beta.3 Verification
 
