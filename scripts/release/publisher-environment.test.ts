@@ -9,6 +9,8 @@ const environment = {
   GITHUB_ACTIONS: 'true',
   GITHUB_REPOSITORY: 'getmatedev/mate',
   RELEASE_BRANCH: 'beta',
+  GITHUB_REF: 'refs/heads/beta',
+  GITHUB_EVENT_NAME: 'workflow_dispatch',
   ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.test/oidc',
   ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'request-token-fixture',
   GITHUB_TOKEN: 'github-api-token-fixture',
@@ -38,6 +40,10 @@ test('OIDC readiness rejects non-beta publishing during public alpha', () => {
   for (const branch of ['main', 'feature/example', '']) {
     assert.throws(() => assertOidcPublisherEnvironment({ ...environment, RELEASE_BRANCH: branch }, 'v22.24.0', '11.21.0'), /only.*beta/);
   }
+});
+
+test('OIDC readiness rejects the default-branch workflow_run identity', () => {
+  assert.throws(() => assertOidcPublisherEnvironment({ ...environment, GITHUB_EVENT_NAME: 'workflow_run', GITHUB_REF: 'refs/heads/main' }, 'v22.24.0', '11.21.0'), /native beta/);
 });
 
 test('OIDC publication enforces documented Node and npm version boundaries', () => {
