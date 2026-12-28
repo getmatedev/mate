@@ -9,7 +9,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - The user selected MIT for the templates repository and starter code.
 - Use the canonical versioned starter in `getmatedev/templates`, with a synchronized bundled copy in the CLI.
 - Verify public artifacts on `darwin-arm64`, `linux-x64-gnu`, and `win32-x64-msvc`.
-- Completion includes actual public access, release/deployment evidence, and at least three external trial reports.
+- Completion includes actual public access, release/deployment evidence, and internal maintainer/agent validation with recorded outcomes and triage. The maintainer superseded the external-participant quota on 2026-12-28.
 
 ## Git Setup
 
@@ -107,14 +107,16 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
   - Branch protection: main requires PRs, the source guard plus all four Tests checks from GitHub Actions, strict freshness, and administrator enforcement; deletion/force pushes are blocked. The maintainer explicitly chose zero required human approvals and removed the independent-reviewer prerequisite. A live query confirmed zero required approvals, no mandatory code-owner review, and no last-push approval. Decision: [[docs/release/public-alpha#Required Review Policy]]. Default-main onboarding files are anonymously accessible.
   - Artifact scope completed: the maintainer approved bundled native binaries as the alpha distribution and deferred the original download-installer criterion to #126, outside the alpha milestone. #109 is closed against that approved scope; the unimplemented installer requirement is preserved in the follow-up. Decision: [[docs/release/runtime-distribution#Approved public-alpha scope]].
   - Validation: anonymous repository and artifact access, CI status, release inventory, and the platform matrix.
-- [~] F7. Collect three external trial reports, triage findings, and update milestones from verified evidence.
+- [~] F7. Validate the public alpha internally, triage findings, and update milestones from verified evidence.
   - Created: 2026-12-22T17:20:00Z
   - Issue: `mate#103`.
-  - Validation: actual tester reports and linked follow-up dispositions.
-  - Published a trial invitation with the verified beta.2 installation, playground, inventory, and reporting requirements: https://github.com/getmatedev/mate/issues/103#issuecomment-8110672371. Three independent external reports remain required; maintainer CI/browser checks do not count.
-  - Current trial set: Mate `0.9.0-beta.3` with canonical starter `0.1.1`, matching the deployed guide and main README. Public guide/report-link readiness is verified in #103.
-  - Published the F7 invitation and copyable report template after F6 completion: https://github.com/getmatedev/mate/issues/103#issuecomment-8131608732.
-  - Verified external reports: 0 of 3. Await actual participant submissions, then link dispositions for findings and publish an evidence-based feedback summary.
+  - Approved scope revision: on 2026-12-28 the maintainer chose internal maintainer/agent testing instead of requiring external participants. Decision: [[docs/release/public-alpha#Internal Validation Scope]].
+  - Validation plan: exact public versions and environments; isolated native/CLI create/dev/HMR/build/preview across all three targets; live website/playground browser scenarios; the exact nested-counter regression; tracked dispositions for actionable findings; an internal evidence summary in #102.
+  - Current primary set: Mate `0.9.0-beta.3` with canonical starter `0.1.1`, matching the deployed guide and main README. Beta.5 is additionally checked as a separate published artifact set.
+  - Historical external invitations: https://github.com/getmatedev/mate/issues/103#issuecomment-8110672371 and https://github.com/getmatedev/mate/issues/103#issuecomment-8131608732. Their participant quota is superseded, not represented as fulfilled by internal testing.
+  - Fresh internal results on 2026-12-28: isolated Darwin beta.3 workflow passed in 10.7s; beta.5 passed in 10.4s; all six deployed-site browser checks passed in 5.5s. Separate local JSON/JUnit reports are retained under `.release-validation/internal-2026-12-28-*`.
+  - Fresh three-target beta.3 CI validation `52358499901` passed all four jobs in attempt 2. Downloaded reports verify exact package/starter versions, both native tools, dev/HMR without reload, and build/preview on Darwin ARM64, Linux x64 GNU, and Windows x64 MSVC. The first Darwin attempt never acquired a runner; the targeted retry passed.
+  - Internal execution report: [[docs/release/internal-alpha-validation]].
 
 ## Working Tree Notes
 
@@ -123,7 +125,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - Website deployment uses the existing Dokploy integration triggered by merges into website main; require its PR CI to pass and verify getmate.dev after deployment. See [[docs/release/public-alpha#Website Deployment Integration]].
 - The user approved a build exception for this plan on 2026-12-23. It is saved in the global `AGENTS.md` and is authorized in the active instructions for this execution.
 - Run native/WASM regeneration and the mandatory gates, including `bun run test:ci` and `bun run --filter @getmate/tree-sitter-mate test`, under that scoped exception.
-- Mark an item complete only with implementation, verification, and commit references. External tester evidence must come from real reports.
+- Mark an item complete only with implementation, verification, and commit references. Identify internal local/CI executions as their actual evidence source and preserve historical scope changes explicitly.
 
 ## Progress Log
 
@@ -174,6 +176,7 @@ Coordinator: https://github.com/getmatedev/mate/issues/102
 - 2026-12-27 — F6 — The maintainer explicitly declined a required reviewer. Verified that main already uses zero required human approvals while requiring PRs, the source guard and four Tests checks, strict freshness, administrator enforcement, and blocked force pushes/deletion. Recorded the approved policy and removed the pending-reviewer prerequisite. Related: [[docs/release/public-alpha#Required Review Policy]].
 - 2026-12-27 — F6 — `4fe8302`, `8cae8ac`, `d73dfc8` — The maintainer-triggered Darwin retry completed promotion run `52162064976` successfully in attempt 4. Merged #131 with its exact tested head, verified the identical promoted tree and current protection settings, and closed #65 after documenting the approved zero-required-review policy. Post-merge main Tests `52177750424` passed all four jobs. F6 is complete; #126/#129 are post-alpha follow-ups. Related: [[docs/release/public-alpha#Required Review Policy]].
 - 2026-12-27 — F7 — baseline `d73dfc8` — Started external trial collection using the version-pinned beta.3/starter 0.1.1 guide and published a copyable report template in #103. There are still zero verified independent reports; the coordinator and alpha milestone remain open for actual submissions and triage.
+- 2026-12-28T18:25:44Z — F7 — baseline `7120e69` — The maintainer replaced the external-participant requirement with internal maintainer/agent validation. Updated the acceptance scope and started fresh public-package, deployed-site, and hosted three-target checks. Related: [[docs/release/public-alpha#Internal Validation Scope]].
 
 ## Verification and Handoff
 
@@ -249,8 +252,8 @@ Automatic OIDC completion verification (2026-12-27):
 
 Next:
 
-1. Invite the external trial participants to the beta.3/starter 0.1.1 workflow and collect three real reports in #103.
-2. Triage each actionable finding, link its disposition, and summarize evidence-based priorities in #102 before closing the alpha milestone.
+1. Integrate the internal-validation scope and completed execution report through the normal beta/main flow.
+2. Finish the #103/#102 evidence audit and close the revised alpha milestone; the covered scenarios have no observed blocking product defects.
 
 Post-alpha: implement and validate the download installer in #126 before
 reconsidering bundled native assets; stable activation is tracked in #129 and

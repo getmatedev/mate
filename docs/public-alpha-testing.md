@@ -2,9 +2,12 @@
 
 The [public-alpha coordinator](https://github.com/getmatedev/mate/issues/102)
 tracks readiness, artifact versions, supported targets, and verification evidence.
-Use the exact published version recorded for your trial; record it in the report.
+The maintainer approved internal maintainer/agent validation on 2026-12-28.
+Use exact published versions and record the environment, commands, results, and
+findings. Completion is based on internal execution and CI evidence; an external
+participant quota is not required.
 
-## Trial workflow
+## Internal validation workflow
 
 1. Follow the version-pinned installation and project-creation instructions on [the public website](https://getmate.dev/docs/get-started).
 2. Record the CLI version with `bun run mate --version` in the generated project.
@@ -30,7 +33,7 @@ from [the installation validation issue](https://github.com/getmatedev/mate/issu
 File compiler and CLI reports in [Mate](https://github.com/getmatedev/mate/issues/new/choose),
 starter reports in [Templates](https://github.com/getmatedev/templates/issues/new/choose),
 and website reports in [Website](https://github.com/getmatedev/website/issues/new/choose).
-Link trial reports from [the external testing tracker](https://github.com/getmatedev/mate/issues/103).
+Link execution reports and findings from [the internal validation tracker](https://github.com/getmatedev/mate/issues/103).
 
 ## Current scope
 
@@ -40,12 +43,26 @@ Maintainers can reproduce the public-artifact installation check with:
 MATE_VERSION=0.9.0-beta.3 bun run test:public-install
 ```
 
+Set `MATE_REPORT_DIR` to retain separate results when validating more than one
+version. The primary onboarding/site set is beta.3 with canonical starter 0.1.1;
+beta.5 has its own artifact and installation evidence.
+
 The command copies its test harness to a temporary directory, installs the public
 CLI in an isolated consumer environment, and verifies native downloads, checksums,
 create/install, dev/HMR, production build, preview, and the exact nested-counter
 regression. It writes JSON/JUnit evidence under `.release-validation/<target>/`.
 The existing Tests workflow runs the check on all three advertised targets; its
 manual `public_version` input selects an exact newer release for revalidation.
+
+Run the deployed-site suite from the website repository:
+
+```bash
+PLAYWRIGHT_BASE_URL=https://getmate.dev CI=1 bun run test:e2e
+```
+
+It verifies the displayed runtime, interactive home counter, playground loading
+and editing, nested-counter reactivity, redirect origin/query preservation, and
+installation/report links. Record local and hosted executions as internal evidence.
 
 The complete `0.9.0-beta.3` matrix passed on Darwin ARM64, Ubuntu 24.04 x64, and
 Windows Server 2025 x64 in [run 52056841072](https://github.com/getmatedev/mate/actions/runs/52056841072).
