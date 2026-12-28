@@ -2,17 +2,36 @@
 
 ## Decision
 
-What: The user approved a public-alpha milestone covering `getmatedev/mate`, `getmatedev/website`, and `getmatedev/templates`, with explicit artifact, onboarding, and external-testing requirements.
+What: The user approved a public-alpha milestone covering `getmatedev/mate`, `getmatedev/website`, and `getmatedev/templates`, with explicit artifact, onboarding, and validation requirements. On 2026-12-28, the maintainer replaced the external-participant requirement with internal maintainer/agent validation.
 
-Why: External installations and real usage should provide evidence for the next project priorities.
+Why: Clean public-artifact installations and real application/browser workflows provide evidence for release readiness and the next project priorities.
 
 Where: [Cross-repository coordinator](https://github.com/getmatedev/mate/issues/102) and the three milestones below. GitHub execution issues are the source of truth for delivery progress.
 
 Learned: Public source access, package availability, native release downloads, starter compatibility, and the deployed playground need separate verification. The website and templates repositories have readiness work beyond changing visibility.
 
+## Internal Validation Scope
+
+What: F7 is completed through internal maintainer/agent testing and CI evidence.
+The earlier requirement for three independent external testers is superseded by
+the maintainer's explicit 2026-12-28 decision.
+
+Why: The maintainer wants the project team and agent to exercise the alpha directly.
+Required evidence covers the exact public package/starter versions, clean
+installation and create/dev/HMR/build/preview on all advertised targets, the
+deployed website/playground, the nested-counter regression, and triage of findings.
+
+Where: Issue #103, coordinator #102, `docs/public-alpha-testing.md`, and
+[[features/009-public-alpha/checklist]]. Results identify internal local execution
+or hosted CI as their source. Earlier external invitations remain historical records.
+
+Related: [[docs/release/internal-alpha-validation]], [[docs/release/runtime-distribution]], [[features/009-public-alpha/checklist]].
+
 ## Milestones
 
-All three are named **Public Alpha — Open Source & External Testing**:
+All three are now named **Public Alpha — Open Source & Internal Validation**.
+They retain their original milestone IDs; the earlier name was
+**Public Alpha — Open Source & External Testing**.
 
 - [Mate](https://github.com/getmatedev/mate/milestone/1)
 - [Website](https://github.com/getmatedev/website/milestone/1)
@@ -24,7 +43,7 @@ All three are named **Public Alpha — Open Source & External Testing**:
 - [mate#109](https://github.com/getmatedev/mate/issues/109): compatible public package/native/WASM artifact set.
 - [mate#110](https://github.com/getmatedev/mate/issues/110): clean installs and starter workflows across the three advertised targets.
 - [mate#107](https://github.com/getmatedev/mate/issues/107): synchronize the CLI bundled starter with canonical template releases.
-- [mate#103](https://github.com/getmatedev/mate/issues/103): collect and triage at least three external trial reports.
+- [mate#103](https://github.com/getmatedev/mate/issues/103): execute internal alpha validation, record evidence, and triage findings.
 - [website#16](https://github.com/getmatedev/website/issues/16): public source and installation-first documentation.
 - [website#17](https://github.com/getmatedev/website/issues/17): hosted playground and runtime-version alignment.
 - [templates#2](https://github.com/getmatedev/templates/issues/2): license, default/release branch, and public-source readiness.
