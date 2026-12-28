@@ -35,7 +35,7 @@ the compiler. The source toolchains below are for compiler contributors.
 Public-alpha readiness, release compatibility, and verification evidence are
 tracked in [the coordinator](https://github.com/getmatedev/mate/issues/102).
 See [known language gaps](vault/docs/language/mate-spec/known-gaps.md) and
-[external testing guidance](docs/public-alpha-testing.md) when reporting results.
+[alpha validation guidance](docs/public-alpha-testing.md) when reporting results.
 
 ## Requirements for Compiler Development
 
