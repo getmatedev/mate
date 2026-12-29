@@ -12,6 +12,9 @@ Learned: Public source access, package availability, native release downloads, s
 
 ## Internal Validation Scope
 
+The follow-up CI efficiency work is tracked separately in
+[[docs/release/ci-efficiency]] and [[features/010-ci-efficiency/checklist]].
+
 What: F7 is completed through internal maintainer/agent testing and CI evidence.
 The earlier requirement for three independent external testers is superseded by
 the maintainer's explicit 2026-12-28 decision.
