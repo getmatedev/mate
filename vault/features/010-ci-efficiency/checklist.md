@@ -1,0 +1,58 @@
+# 010-ci-efficiency Checklist
+
+Tracking: https://github.com/getmatedev/mate/issues/134
+
+## Scope
+
+- Give documentation-only Mate changes a dependency-free, lightweight CI path.
+- Preserve the existing required check names and the main promotion guard.
+- Use full validation for product/configuration changes, manual runs, and uncertain change sets.
+- Calculate release necessity with the configured semantic-release dry run before native/WASM builds.
+- Preserve beta-only publication, tested-head checks, native OIDC identity, and package validation.
+- The maintainer approved the scoped build/test exception in the global agent instructions.
+
+## Execution
+
+- [x] F0. Create the dedicated branch and commit this baseline.
+  - Created: 2026-12-28T23:54:32Z
+  - Commits: `5cc3484`.
+- [x] F1. Implement conservative change detection and documentation-only CI routing.
+  - Created: 2026-12-28T23:54:32Z
+  - Commits: `03efea4`, `6d653ed`.
+  - Verified: the original workflow contract failed first; all 8 CI-policy tests pass, including real git comparisons, malformed event fallback, whitespace rejection, and a checkout without node_modules.
+  - Tests: documentation allowlist, mixed/unknown/deleted/renamed paths, malformed/missing event data, initial pushes, manual runs, real git merge-base/diffs, and classifier failures.
+  - Workflow contracts: static names for all three platform checks, an always-run required core gate, full checks for runtime changes, no workflow-level path filtering.
+- [x] F2. Plan releases before native/WASM builds using the configured semantic-release API.
+  - Created: 2026-12-28T23:54:32Z
+  - Commits: `e972a05`.
+  - Verified: 28 release tests pass, including actual semantic-release analysis in isolated repositories for default docs/no-release, fix/candidate, and configured docs/candidate cases. No prepare/publish markers, tags, or remote refs are changed by planning. Artifact packaging smoke passes.
+  - Tests: no-release/candidate/error results, dry-run configuration, unchanged environment, real local-repository commit analysis, no prepare/publish/tag mutations, and native-beta source guards for planning.
+- [x] F3. Document and validate the CI-efficiency implementation.
+  - Created: 2026-12-28T23:54:32Z
+  - Commits: `5254a2f`.
+  - Verified: 8 CI-policy tests, 28 release tests, artifact packaging smoke, and all three mandatory local gates passed. Gate logs: `mate-gates-VUYHZ8` in the session temporary directory.
+  - Gates: CI-policy and release tests; artifact packaging smoke; `CI=1 bun run test:ci`; grammar/runtime and highlighter tests.
+  - Live native-beta release planning and a future docs-only PR remain rollout observations after this workflow is merged; do not claim them as executed by unit tests.
+
+## PR Gate
+
+After the implementation checklist is complete, open the PR against beta and
+follow its remote full-validation checks to completion. A workflow/script change
+must select full validation. Record the actual results in the PR and #134; do not
+merge as part of the request to open a PR.
+
+## Decisions
+
+- Documentation allowlist: root README/CONTRIBUTING Markdown and Markdown under docs/ or vault/. Everything else defaults to full validation.
+- Explicit platform jobs retain their existing required names even when skipped; avoid conditional matrix expansion changing check names.
+- A failed classifier must fail the required core check rather than make every required job skip successfully.
+- The planner uses the repository configuration and only forces dry-run mode; it does not duplicate conventional-commit rules or change GitHub identity fields.
+
+## Progress Log
+
+- 2026-12-28T23:54:32Z — F0 — `5cc3484` — Started feature/ci-efficiency from beta with a clean working tree and verified the active scoped build exception.
+- 2026-12-29 — F1 — `03efea4`, `6d653ed` — Added fail-closed change detection, the dependency-free documentation route, static platform check names, and passing CLI/git/workflow regression tests.
+- 2026-12-29 — F2 — `e972a05` — Added native-context dry-run planning before builds, shared version validation, source consistency checks, and real analysis tests proving configured rules and publication side-effect exclusion.
+- 2026-12-29 — F3 — `5254a2f` — Documented the routing/guard contracts and rollout checks; all required local gates passed. Remote full-path PR validation is the next integration gate.
+
+Related: [[docs/release/ci-efficiency]], [[docs/release/public-alpha]], [[docs/release/runtime-distribution]].

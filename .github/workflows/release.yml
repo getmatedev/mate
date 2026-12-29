@@ -54,13 +54,15 @@ jobs:
     runs-on: ubuntu-24.04
     if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/beta' }}
     outputs:
-      should_release: ${{ steps.check-release-head.outputs.should_release }}
+      should_release: ${{ steps.plan.outputs.should_release }}
+      next_version: ${{ steps.plan.outputs.next_version }}
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -102,6 +104,19 @@ jobs:
         env:
           RELEASE_BRANCH: ${{ github.ref_name }}
         run: bun scripts/release/verify-oidc-publisher.ts
+
+      - name: Install release planning dependencies
+        if: ${{ steps.check-release-head.outputs.should_release == 'true' }}
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Plan release before building artifacts
+        id: plan
+        if: ${{ steps.check-release-head.outputs.should_release == 'true' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_BRANCH: ${{ github.ref_name }}
+          RELEASE_SOURCE_SHA: ${{ github.sha }}
+        run: bun scripts/release/run-semantic-release.ts plan
 
   build-binaries:
     name: Build ${{ matrix.target }} binary

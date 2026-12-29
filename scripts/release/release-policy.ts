@@ -1,3 +1,7 @@
+import { getReleaseChannel } from './release-version.mjs';
+
+export { getReleaseChannel } from './release-version.mjs';
+
 export const RELEASE_PACKAGES = [
   { name: '@getmate/compiler', path: './packages/compiler' },
   { name: '@getmate/tree-sitter-mate', path: './packages/tree-sitter-mate' },
@@ -11,13 +15,6 @@ export const RELEASE_TARGETS = ['darwin-arm64', 'linux-x64-gnu', 'win32-x64-msvc
 
 export function assertPublicationBranch(branch: string): void {
   if (branch !== 'beta') throw new Error('Public alpha publishes only from beta');
-}
-
-export function getReleaseChannel(version: string): 'latest' | 'beta' {
-  if (!/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-beta\.(0|[1-9]\d*))?$/.test(version)) {
-    throw new Error(`Unsupported release version: ${version}`);
-  }
-  return version.includes('-') ? 'beta' : 'latest';
 }
 
 export function getPublicationChannel(version: string, branch: string): 'beta' {
