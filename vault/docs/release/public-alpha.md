@@ -1,5 +1,9 @@
 # Public Alpha Tracking
 
+Post-alpha stable/latest activation is tracked in [[docs/release/stable-publication]]
+and [[features/011-stable-publication/checklist]]. The beta-only decisions below
+describe the alpha rollout; #129 owns the subsequent publication-policy change.
+
 ## Decision
 
 What: The user approved a public-alpha milestone covering `getmatedev/mate`, `getmatedev/website`, and `getmatedev/templates`, with explicit artifact, onboarding, and validation requirements. On 2026-12-28, the maintainer replaced the external-participant requirement with internal maintainer/agent validation.

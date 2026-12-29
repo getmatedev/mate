@@ -1,11 +1,16 @@
 # Release Workflow
 
 Feature work targets `beta`; promotion to `main` comes from `beta` in this repository.
-During public alpha, **only `beta` publishes**, using prerelease versions and the
-npm `beta` tag. Main hosts the source and automatic-release workflow, but its
-manual and automatic runs cannot publish. The stable/latest mapping remains
-defined for future use and requires an explicit maintainer-approved policy change
-to enable, tracked after alpha in [#129](https://github.com/getmatedev/mate/issues/129).
+The maintainer approved normal publication from `main` to npm `latest` in
+[#129](https://github.com/getmatedev/mate/issues/129). Beta continues to publish only
+beta prereleases to npm `beta`; cross-channel versions are rejected.
+
+The first normal release targets `0.9.0`, verified by configured analysis and an
+exact `expected_version` input before building. During this first-release rollout,
+automatic dispatch remains beta-only; main publication is explicitly dispatched
+after its Tests run passes. Automatic main dispatch and stable onboarding/runtime
+pins follow real artifact and clean-install verification. A normal 0.x release
+does not declare a 1.0 API-stability contract.
 
 ## Integration setup
 
@@ -15,25 +20,26 @@ to enable, tracked after alpha in [#129](https://github.com/getmatedev/mate/issu
 3. Configure main protection to require PRs with zero required human approvals,
    `Only beta can target main`, and the Tests workflow checks. Require up-to-date
    branches, enforce the rules for administrators, and block force pushes/deletion.
-4. Verify beta publication and main's no-publication behavior with actual workflow runs.
+4. Verify native beta/main publication, channel separation, and no-candidate skips with actual workflow runs.
 
 Repository settings are separate from the workflow files; record their verification
 in [issue #65](https://github.com/getmatedev/mate/issues/65).
 
-Current alpha protection requires a PR, the main-source guard, and all four Tests
+Current main protection requires a PR, the main-source guard, and all four Tests
 checks, with up-to-date branches and administrator enforcement. The maintainer
 explicitly chose zero required human approvals; appointing an independent reviewer
 is not a prerequisite. Code-owner reviews and last-push approval are not required.
-Beta blocks deletion and force pushes while allowing normal CI version commits.
+Beta also blocks deletion and force pushes.
 
 ## Artifact contract
 
 Release CI builds native binaries for macOS ARM64, Linux x64 GNU, and Windows x64
-MSVC, plus the compiler/grammar WASM assets. A successful Tests push run on this
-repository's beta branch triggers a dispatcher on main. It dispatches this workflow
-on beta with `tested_sha`; the native beta run verifies that its SHA still matches
-both that tested SHA and the current beta head before building or publishing.
-Stale automatic runs and pull-request runs are skipped.
+MSVC, plus the compiler/grammar WASM assets. Successful eligible Tests push runs
+trigger a dispatcher on main. It dispatches this workflow on the tested release
+branch with `tested_sha`; the native run verifies that its SHA still matches both
+that tested SHA and the current branch head. Publication rechecks the remote head
+after builds, before invoking semantic-release. Stale sources and PR runs cannot
+publish. During the first stable rollout, only beta pushes dispatch automatically.
 
 After head and OIDC readiness validation, preflight installs the locked release
 dependencies without lifecycle scripts and runs the configured semantic-release
@@ -41,6 +47,11 @@ API in dry-run mode. Its plan determines whether native/WASM builds are needed.
 No-release results skip those builds and the publication job; candidates retain
 the complete artifact preparation/publication pipeline. Planning errors fail the
 preflight, and candidate source/version validation must pass before builders run.
+
+For an explicitly selected version, supply `expected_version` with the native
+workflow dispatch. A different computed candidate fails preflight. The publication
+job passes the planned version as `EXPECTED_RELEASE_VERSION`; preparation and the
+publisher reject any drift before changing package files or the registry.
 
 Dry-run planning still verifies repository access and generates release notes;
 prepare, publish, channel mutation, success/fail hooks, and tag creation are
@@ -51,20 +62,27 @@ use the Tests workflow's manual dispatch for unconditional runtime validation.
 See [CI validation routes](ci-validation.md) for documentation-only test routing.
 
 The dispatcher uses the built-in GitHub token with actions:write and contents:read,
-without an OIDC minting permission. The publisher has its normal native beta OIDC
+without an OIDC minting permission. The publisher has its normal native-branch OIDC
 identity. Dispatch/control runs and publisher runs use separate concurrency groups.
 
 GitHub workflow_run certificates identify the default branch. Rewriting GITHUB_SHA
 or GITHUB_REF cannot change that signed identity and npm rejects the resulting
-mismatched provenance. The publisher therefore requires a native beta
+mismatched provenance. The publisher therefore requires a native main or beta
 workflow_dispatch context and leaves every GitHub identity variable unchanged.
+Its ref, ref name, source SHA, workflow ref, and workflow SHA must all agree.
 The automatic path uses GitHub's documented workflow_dispatch API rather than
 disabling provenance validation or falling back to an npm publishing token.
 
-Beta-only checks exist in the workflow gate, readiness/head policy, and publisher
-boundary. Stable versions are rejected before package inspection or registry
-mutation. Re-enabling stable releases requires updating those guards and their
-tests, rather than changing a run input or supplying an npm token.
+Branch/channel checks exist in the workflow gate, readiness/head policy, and
+publisher boundary. Main requires normal versions; beta requires beta prereleases.
+Mismatches are rejected before package inspection or registry mutation.
+
+Release preparation synchronizes package versions and internal dependencies only
+in the build workspace. The pipeline has no git/changelog release plugins and
+does not push source commits, so it respects main's PR-only protection. Published
+versions are recorded by tags, GitHub release notes, package metadata, and release
+inventories. Source manifests and the historical CHANGELOG do not necessarily
+contain the newest published version. Tags point to the exact tested source.
 
 `release-inventory.json` accompanies the release archives and `checksums.txt`.
 It records exact package versions, channel, native download URLs, and canonical
