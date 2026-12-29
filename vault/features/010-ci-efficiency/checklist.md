@@ -16,11 +16,13 @@ Tracking: https://github.com/getmatedev/mate/issues/134
 - [x] F0. Create the dedicated branch and commit this baseline.
   - Created: 2026-12-28T23:54:32Z
   - Commits: `5cc3484`.
-- [~] F1. Implement conservative change detection and documentation-only CI routing.
+- [x] F1. Implement conservative change detection and documentation-only CI routing.
   - Created: 2026-12-28T23:54:32Z
+  - Commits: `03efea4`, `6d653ed`.
+  - Verified: the original workflow contract failed first; all 8 CI-policy tests pass, including real git comparisons, malformed event fallback, whitespace rejection, and a checkout without node_modules.
   - Tests: documentation allowlist, mixed/unknown/deleted/renamed paths, malformed/missing event data, initial pushes, manual runs, real git merge-base/diffs, and classifier failures.
   - Workflow contracts: static names for all three platform checks, an always-run required core gate, full checks for runtime changes, no workflow-level path filtering.
-- [ ] F2. Plan releases before native/WASM builds using the configured semantic-release API.
+- [~] F2. Plan releases before native/WASM builds using the configured semantic-release API.
   - Created: 2026-12-28T23:54:32Z
   - Tests: no-release/candidate/error results, dry-run configuration, unchanged environment, real local-repository commit analysis, no prepare/publish/tag mutations, and native-beta source guards for planning.
 - [ ] F3. Document, validate, and open the CI-efficiency PR.
@@ -37,6 +39,7 @@ Tracking: https://github.com/getmatedev/mate/issues/134
 
 ## Progress Log
 
-- 2026-12-28T23:54:32Z — F0 — baseline pending — Started feature/ci-efficiency from beta with a clean working tree and verified the active scoped build exception.
+- 2026-12-28T23:54:32Z — F0 — `5cc3484` — Started feature/ci-efficiency from beta with a clean working tree and verified the active scoped build exception.
+- 2026-12-29 — F1 — `03efea4`, `6d653ed` — Added fail-closed change detection, the dependency-free documentation route, static platform check names, and passing CLI/git/workflow regression tests.
 
 Related: [[docs/release/public-alpha]], [[docs/release/runtime-distribution]].
