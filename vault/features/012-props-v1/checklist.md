@@ -17,10 +17,11 @@ recorded below; items are closed only after their commit references are availabl
 
 ## Checklist
 
-- [~] F0. Establish the branch, implementation contract, and validation plan.
+- [x] F0. Establish the branch, implementation contract, and validation plan.
   - Created: 2026-12-29T19:22:39Z
+  - Commits: 5a37e8b
   - Evidence: clean baseline `fff2b3b`; scoped build authorization recorded in `~/.config/opencode/AGENTS.md`.
-- [ ] F1. Add pure compiler analysis, props/default lowering, and diagnostics.
+- [~] F1. Add pure compiler analysis, props/default lowering, and diagnostics.
   - Created: 2026-12-29T19:22:39Z
   - Tests: supported declarations, separate public/internal metadata, invalid forms, duplicate/reserved names, writes, lexical shadowing, defaults, syntax errors.
   - Working-tree evidence: `model.rs`, `expression.rs`, props accessors, checked CLI and recoverable WASM diagnostics; Rust and runtime API tests pass.
@@ -68,5 +69,6 @@ and Storybook dependency/chunk warnings do not fail the gates.
 - 2026-12-29T19:42:33Z — F3 — Working tree: fixed regression-tested self-closing roots, conditional text interpolation and async callback shadowing/self-dependencies. Updated two existing snapshots only for preserved arrow-function whitespace.
 - 2026-12-29T19:42:33Z — F4 — Working tree: all required gates above passed; documented the v1 contract, CI coverage and scoped build approval. Commit-linked checklist completion is pending explicit publication instructions.
 - 2026-12-29T19:51:21Z — F0 — Maintainer requested a PR. Verified `beta` as the permitted feature base and `enhancement` as the existing type label; all three mandatory local pre-PR gates passed again.
+- 2026-12-29T19:51:21Z — F0 — `5a37e8b` records the checklist baseline; the tested implementation is being committed as one compiler/runtime/test contract.
 
 Related: [[docs/language/mate-spec/02-props]], [[docs/release/stable-publication]].

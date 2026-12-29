@@ -49,4 +49,15 @@ This document tracks language behavior that is expected by design but not fully 
     on 2026-12-29. The deployed website's 0.9.0 runtime also passed its nested
     counter and playground-editing browser scenarios.
 
-Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]]
+## Gap 004 - Explicit public props (#88)
+
+- Expected: [[docs/language/mate-spec/02-props]].
+- Current: implemented and locally verified in [[features/012-props-v1/checklist]]
+  on 2026-12-29; awaiting normal integration/publication.
+- Evidence: separate props metadata, default resets and read-only diagnostics;
+  compiler-owned imported-component bindings; 19 Rust tests, 3 WASM API tests,
+  and the parent/child Jest and Chromium interaction in `tests/src/x-props/`.
+- Deferred boundaries: TypeScript (#84), full manifest (#87), rest/rename/bindable
+  props, and reflection. These are explicit v1 boundaries, not supported syntax.
+
+Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]]

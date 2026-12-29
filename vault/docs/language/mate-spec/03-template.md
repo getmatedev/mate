@@ -46,6 +46,9 @@ Example:
 
 ## Evidence
 
+Imported Mate component inputs follow [[docs/language/mate-spec/02-props]], including
+property-valued static inputs and callback props.
+
 - Conditionals in fixtures/tests:
   - `tests/src/x-toggle/*.mate`
   - `tests/src/if-multiple/if-multiple.mate`

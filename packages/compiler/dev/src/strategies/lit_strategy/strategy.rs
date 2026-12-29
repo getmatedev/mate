@@ -6,6 +6,7 @@ use super::html_visitor::HtmlASTVisitor;
 use super::html_visitor::HtmlWalker;
 use super::js_visitor::JavaScriptASTVisitor;
 use super::js_visitor::JavaScriptWalker;
+use super::model::ComponentModel;
 
 fn resolve_shadow_mode(source_code: &str) -> &'static str {
   let mut selected_mode = "none";
@@ -58,10 +59,10 @@ pub struct LitComponentStrategy {
 }
 
 impl LitComponentStrategy {
-  pub fn new() -> Self {
+  pub fn new(model: ComponentModel) -> Self {
     Self {
-      js_walker: JavaScriptWalker::new(Box::new(JavaScriptASTVisitor::new())),
-      html_walker: HtmlWalker::new(Box::new(HtmlASTVisitor::new())),
+      html_walker: HtmlWalker::new(Box::new(HtmlASTVisitor::new(model.component_tags.clone()))),
+      js_walker: JavaScriptWalker::new(Box::new(JavaScriptASTVisitor::new(model))),
     }
   }
 }
