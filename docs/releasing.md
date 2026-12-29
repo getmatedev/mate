@@ -5,12 +5,11 @@ The maintainer approved normal publication from `main` to npm `latest` in
 [#129](https://github.com/getmatedev/mate/issues/129). Beta continues to publish only
 beta prereleases to npm `beta`; cross-channel versions are rejected.
 
-The first normal release targets `0.9.0`, verified by configured analysis and an
-exact `expected_version` input before building. During this first-release rollout,
-automatic dispatch remains beta-only; main publication is explicitly dispatched
-after its Tests run passes. Automatic main dispatch and stable onboarding/runtime
-pins follow real artifact and clean-install verification. A normal 0.x release
-does not declare a 1.0 API-stability contract.
+The first normal release, `0.9.0`, passed real publication, artifact/provenance,
+and clean-install verification on all three targets. Successful Tests pushes to
+both main and beta now dispatch native publication for that tested branch. An
+optional `expected_version` input can constrain a manually selected candidate
+before building. A normal 0.x release does not declare a 1.0 API-stability contract.
 
 ## Integration setup
 
@@ -39,7 +38,7 @@ trigger a dispatcher on main. It dispatches this workflow on the tested release
 branch with `tested_sha`; the native run verifies that its SHA still matches both
 that tested SHA and the current branch head. Publication rechecks the remote head
 after builds, before invoking semantic-release. Stale sources and PR runs cannot
-publish. During the first stable rollout, only beta pushes dispatch automatically.
+publish. Both main and beta pushes participate in automatic dispatch.
 
 After head and OIDC readiness validation, preflight installs the locked release
 dependencies without lifecycle scripts and runs the configured semantic-release
@@ -121,7 +120,23 @@ repository `NPM_TOKEN` secret and its npm token after real OIDC publication and
 artifact/provenance verification, once every active release workflow has migrated.
 The default branch's workflow must be checked separately from beta.
 
-### Verified beta rollout
+### Verified normal rollout
+
+[Release 0.9.0](https://github.com/getmatedev/mate/releases/tag/v0.9.0) was published
+by [native-main run 52448638226](https://github.com/getmatedev/mate/actions/runs/52448638226).
+The source, tag, and main head at publication were
+`3690c8601b60e679e695907d28418172bfd8642b`. All six packages are on latest, their
+internal dependencies are pinned to 0.9.0, and native archives/WASM/starter contents
+were verified. npm 11.21.0 signature auditing verified all six main/source/run
+attestations with no invalid or missing entries.
+
+[Public-install matrix 52449800871](https://github.com/getmatedev/mate/actions/runs/52449800871)
+passed on all three targets with exact version 0.9.0 and canonical starter 0.1.1.
+It is the default version for public-install checks and onboarding. The beta tag
+remains 0.9.0-beta.5. See `vault/docs/release/stable-publication.md` and #129 for
+the source/verification record and cross-repository deployment evidence.
+
+### Historical beta rollout
 
 [Release 0.9.0-beta.3](https://github.com/getmatedev/mate/releases/tag/v0.9.0-beta.3)
 was published by [manual OIDC run 52055946843](https://github.com/getmatedev/mate/actions/runs/52055946843).

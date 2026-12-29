@@ -11,12 +11,13 @@ This monorepo contains:
 ## Try Mate
 
 Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
-The verified public-alpha package set is `0.9.0-beta.3` on the beta channel.
+The verified package set is `0.9.0` on the latest channel. The public API continues
+to evolve during 0.x development.
 
 ```bash
-bunx --package @getmate/mate@0.9.0-beta.3 mate create my-app
+bunx --package @getmate/mate@0.9.0 mate create my-app
 cd my-app
-bun add -d --exact @getmate/mate@0.9.0-beta.3
+bun add -d --exact @getmate/mate@0.9.0
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev
 ```
@@ -32,10 +33,10 @@ The native release targets are macOS ARM64, Linux x64 GNU, and Windows x64 MSVC.
 Package installation and required native downloads must complete before using
 the compiler. The source toolchains below are for compiler contributors.
 
-Public-alpha readiness, release compatibility, and verification evidence are
-tracked in [the coordinator](https://github.com/getmatedev/mate/issues/102).
+Release compatibility and verification evidence are tracked in
+[the latest-publication rollout](https://github.com/getmatedev/mate/issues/129).
 See [known language gaps](vault/docs/language/mate-spec/known-gaps.md) and
-[alpha validation guidance](docs/public-alpha-testing.md) when reporting results.
+[release validation guidance](docs/public-alpha-testing.md) when reporting results.
 
 ## Requirements for Compiler Development
 

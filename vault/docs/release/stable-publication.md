@@ -101,7 +101,8 @@ Reports are retained under `.release-validation/ci-52449800871/`.
 - Canonical template: MATE_VERSION=0.9.0 passed locally (4 unit tests and 1 browser
   test) and in [hosted run 52449801306](https://github.com/getmatedev/templates/actions/runs/52449801306).
 
-Automatic main dispatch and final onboarding/deployment remain rollout work; the
-published version and the observed installation matrix are already verified.
+After that evidence, automatic main dispatch and 0.9.0 CI/onboarding pins are being
+integrated. Website 0.9.0 passed its six local production-preview scenarios; final
+cross-repository integration and deployed-site verification remain pending.
 
 Related: [[features/011-stable-publication/checklist]], [[docs/release/public-alpha]], [[docs/release/ci-efficiency]].
