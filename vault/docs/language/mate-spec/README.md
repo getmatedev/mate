@@ -11,6 +11,7 @@ This folder is the source of truth for Mate language behavior.
 ## Normative Sections
 
 - `01-state.md` - reactive and non-reactive state rules.
+- `02-props.md` - public inputs, defaults, ownership, and parent-to-child bindings.
 - `auditor-severity-contract.md` - strict `fail/toolchain`, `fail/component`, and `warning` criteria.
 - `03-template.md` - template syntax and rendering semantics.
 - `known-gaps.md` - expected vs current behavior mismatches.
@@ -24,4 +25,4 @@ This folder is the source of truth for Mate language behavior.
 ## Baseline
 
 - Version: `v0.1-draft`
-- Coverage: state, template semantics, auditor severity contract, and known gaps.
+- Coverage: state, public props, template semantics, auditor severity contract, and known gaps.

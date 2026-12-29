@@ -50,7 +50,7 @@ fn main() -> anyhow::Result<()> {
     let source_code = fs::read_to_string(&args.input)?;
     
     // Generate the Web Component code
-    let result = mate::compile_mate(&source_code, &component_name);
+    let result = mate::try_compile_mate(&source_code, &component_name)?;
     
     
     // Save the output file

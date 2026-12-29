@@ -1,0 +1,14 @@
+import { PropsChild as Child } from './x-props-child.mate'
+
+let count = 2
+let enabled = false
+let data = { value: 4 }
+let items = [1, 2]
+const onChange = next => count = next
+
+<main>
+  <Child label="Clicks &amp; values" count={count} enabled={enabled} data={data} items={items} onChange={onChange} data-testid="bound-child" />
+  <Child flag data-testid="default-child" />
+  <button data-testid="parent-increment" onclick={count++}>Increment from parent</button>
+  <button data-testid="reset" onclick={() => { count = undefined; enabled = undefined; data = undefined; }}>Restore defaults</button>
+</main>

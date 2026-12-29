@@ -18,3 +18,16 @@ test('Mate runtime compiles a simple template', async () => {
   assert.ok(output.length > 0);
   assert.ok(output.includes('hello-world'));
 });
+
+test('WASM returns actionable props diagnostics without aborting the compiler', async () => {
+  const runtime = await Matec();
+  for (const source of [
+    'let { count } = props()\n<button onclick={count++}>Bad</button>',
+    'let { count: renamed } = props()\n<p>Bad</p>',
+    'let { count }: Props = props()\n<p>Bad</p>',
+  ]) {
+    assert.throws(() => runtime.compile(source, 'invalid-props'), { name: 'SyntaxError', message: /Mate \d+:\d+:/ });
+  }
+  const output = runtime.compile('let { count = 0 } = props()\n<p>{count}</p>', 'valid-props');
+  assert.ok(output.includes('${this.count}'));
+});

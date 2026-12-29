@@ -1,0 +1,14 @@
+let { label = 'Default', count = 7, enabled = true, flag = false, data = { value: 10 }, items = [], onChange = () => {}, optional } = props()
+let local = 0
+
+<section>
+  <h2>{label}</h2>
+  <output data-testid="count">{count}</output>
+  <output data-testid="enabled">{String(enabled)}</output>
+  <output data-testid="data">{data?.value}</output>
+  <ul>{#for count of items}<li>{count}</li>{/for}</ul>
+  <output data-testid="after-loop">{count}</output>
+  <output data-testid="conditional">{#if count}{label}{else}{count}{/if}</output>
+  <button data-testid="child-increment" onclick={() => onChange(count + 1)}>Request increment</button>
+  <button data-testid="local-increment" onclick={local++}>Local: {local}</button>
+</section>

@@ -15,6 +15,7 @@ const title = 'Counter'
 
 1. `let` declares reactive state.
    - Changes to `let` values must update rendered output.
+   - The explicit `props()` declaration is the public-input exception; see [[docs/language/mate-spec/02-props]].
 2. `const` declares non-reactive values.
    - `const` is configuration/constant data and must not be reassigned.
 3. A `let` that depends on another changing variable behaves as computed reactive state.

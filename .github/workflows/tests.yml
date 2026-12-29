@@ -105,6 +105,10 @@ jobs:
         if: ${{ needs.changes.outputs.full_validation == 'true' }}
         run: cargo test --manifest-path packages/compiler/dev/Cargo.toml
 
+      - name: Run compiler runtime API tests
+        if: ${{ needs.changes.outputs.full_validation == 'true' }}
+        run: node --test packages/compiler/test/runtime-api.test.js
+
       - name: Run playground unit tests
         if: ${{ needs.changes.outputs.full_validation == 'true' }}
         run: bun run --filter @getmate/playground test
