@@ -43,10 +43,51 @@ before planning exactly as they do before publication.
 - Implementation [PR #135](https://github.com/getmatedev/mate/pull/135) passed
   [full validation](https://github.com/getmatedev/mate/actions/runs/52419328173)
   and merged into beta at `eb31bde54d794bfa59b9139d704462198eea5878`.
-- Live docs-only routing and native-beta preflight observations are post-merge checks;
-  they are not claimed as executed by the local fixtures.
+- Live observations are recorded below separately from local fixtures.
 - The maintainer authorized the live rollout and subsequent beta-to-main promotion
   after successful checks. `docs/ci-validation.md` defines the observed job/runner,
   source-SHA, planning, and no-publication evidence required before closing #134.
+
+### Documentation-only PR
+
+What: [PR #136](https://github.com/getmatedev/mate/pull/136), head
+`c50efd40ee17dec74cde8b6ccd544b5450bfb40e`, passed the real lightweight path in
+[Tests run 52426300740](https://github.com/getmatedev/mate/actions/runs/52426300740).
+It merged into beta at `d85304243aa23f91c60850355d4b2b7af3575ac5`.
+
+Why: Workflow fixtures cannot prove hosted-runner assignment or actual job skips.
+
+Where: The classifier logged `Allowlisted Markdown changes only: lightweight
+validation` and passed in 11 seconds. The required core check passed in 10 seconds,
+running its classification guard and CI-policy tests. Dependency installation,
+bootstrap, browsers, and every other full-only step were skipped.
+
+Learned: The Actions jobs API reported all three statically named public-install
+jobs as `skipped`, with empty steps and null `runner_id`/`runner_name`. This is
+direct evidence that the documentation PR did not reserve platform runners;
+queued or cancelled jobs would not satisfy that criterion.
+
+### Beta push and no-release planning
+
+What: Beta push [52426576765](https://github.com/getmatedev/mate/actions/runs/52426576765)
+repeated the lightweight route at `d85304243aa23f91c60850355d4b2b7af3575ac5`.
+Dispatcher [52426638555](https://github.com/getmatedev/mate/actions/runs/52426638555)
+then started native-beta [Release run 52426678665](https://github.com/getmatedev/mate/actions/runs/52426678665).
+
+Why: The live chain must prove that accepted tested heads still undergo commit
+analysis before any artifact builder receives a runner.
+
+Where: Tests passed with a 12-second lightweight core and three unassigned/skipped
+platform jobs. Release preflight ran successfully in 21 seconds. Its logs show
+identical tested/source SHAs, native beta planning, successful OIDC prerequisites,
+configured dry-run analysis, and `No candidate; native/WASM builds are unnecessary`.
+The native matrix, WASM builder, and publication job all have `skipped` conclusions,
+empty steps, and null runner identifiers. The newest prerelease/tag remains
+`v0.9.0-beta.5` at `662398a0ce5079ae867fbb08b25a95041ed67345`; latest remains `v0.8.0`.
+
+Learned: The skipped native matrix appears as a single unexpanded
+`Build ${{ matrix.target }} binary` job. This is expected because its job-level
+condition rejects a no-release plan before matrix expansion. Preflight itself
+must execute analysis; a skipped preflight would not establish this result.
 
 Related: [[features/010-ci-efficiency/checklist]], [[docs/release/public-alpha]].
