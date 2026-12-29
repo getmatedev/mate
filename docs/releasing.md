@@ -35,6 +35,21 @@ on beta with `tested_sha`; the native beta run verifies that its SHA still match
 both that tested SHA and the current beta head before building or publishing.
 Stale automatic runs and pull-request runs are skipped.
 
+After head and OIDC readiness validation, preflight installs the locked release
+dependencies without lifecycle scripts and runs the configured semantic-release
+API in dry-run mode. Its plan determines whether native/WASM builds are needed.
+No-release results skip those builds and the publication job; candidates retain
+the complete artifact preparation/publication pipeline. Planning errors fail the
+preflight, and candidate source/version validation must pass before builders run.
+
+Dry-run planning still verifies repository access and generates release notes;
+prepare, publish, channel mutation, success/fail hooks, and tag creation are
+skipped. Configuration verification hooks must remain usable before artifacts
+exist. A manual release dry run also skips builds when there is no candidate;
+use the Tests workflow's manual dispatch for unconditional runtime validation.
+
+See [CI validation routes](ci-validation.md) for documentation-only test routing.
+
 The dispatcher uses the built-in GitHub token with actions:write and contents:read,
 without an OIDC minting permission. The publisher has its normal native beta OIDC
 identity. Dispatch/control runs and publisher runs use separate concurrency groups.

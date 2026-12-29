@@ -22,13 +22,22 @@ Tracking: https://github.com/getmatedev/mate/issues/134
   - Verified: the original workflow contract failed first; all 8 CI-policy tests pass, including real git comparisons, malformed event fallback, whitespace rejection, and a checkout without node_modules.
   - Tests: documentation allowlist, mixed/unknown/deleted/renamed paths, malformed/missing event data, initial pushes, manual runs, real git merge-base/diffs, and classifier failures.
   - Workflow contracts: static names for all three platform checks, an always-run required core gate, full checks for runtime changes, no workflow-level path filtering.
-- [~] F2. Plan releases before native/WASM builds using the configured semantic-release API.
+- [x] F2. Plan releases before native/WASM builds using the configured semantic-release API.
   - Created: 2026-12-28T23:54:32Z
+  - Commits: `e972a05`.
+  - Verified: 28 release tests pass, including actual semantic-release analysis in isolated repositories for default docs/no-release, fix/candidate, and configured docs/candidate cases. No prepare/publish markers, tags, or remote refs are changed by planning. Artifact packaging smoke passes.
   - Tests: no-release/candidate/error results, dry-run configuration, unchanged environment, real local-repository commit analysis, no prepare/publish/tag mutations, and native-beta source guards for planning.
-- [ ] F3. Document, validate, and open the CI-efficiency PR.
+- [~] F3. Document and validate the CI-efficiency implementation.
   - Created: 2026-12-28T23:54:32Z
-  - Gates: CI-policy and release tests; artifact packaging smoke; `CI=1 bun run test:ci`; grammar/runtime and highlighter tests; required remote PR checks.
+  - Gates: CI-policy and release tests; artifact packaging smoke; `CI=1 bun run test:ci`; grammar/runtime and highlighter tests.
   - Live native-beta release planning and a future docs-only PR remain rollout observations after this workflow is merged; do not claim them as executed by unit tests.
+
+## PR Gate
+
+After the implementation checklist is complete, open the PR against beta and
+follow its remote full-validation checks to completion. A workflow/script change
+must select full validation. Record the actual results in the PR and #134; do not
+merge as part of the request to open a PR.
 
 ## Decisions
 
@@ -41,5 +50,6 @@ Tracking: https://github.com/getmatedev/mate/issues/134
 
 - 2026-12-28T23:54:32Z — F0 — `5cc3484` — Started feature/ci-efficiency from beta with a clean working tree and verified the active scoped build exception.
 - 2026-12-29 — F1 — `03efea4`, `6d653ed` — Added fail-closed change detection, the dependency-free documentation route, static platform check names, and passing CLI/git/workflow regression tests.
+- 2026-12-29 — F2 — `e972a05` — Added native-context dry-run planning before builds, shared version validation, source consistency checks, and real analysis tests proving configured rules and publication side-effect exclusion.
 
-Related: [[docs/release/public-alpha]], [[docs/release/runtime-distribution]].
+Related: [[docs/release/ci-efficiency]], [[docs/release/public-alpha]], [[docs/release/runtime-distribution]].
