@@ -3,7 +3,7 @@
 ## Approved scope
 
 What: The maintainer approved implementing latest publication before props (#88),
-with 0.9.0 as the first expected normal release, pending configured release analysis.
+with 0.9.0 as the first normal release, confirmed by configured analysis and publication.
 The scoped build exception includes Mate, website, and templates.
 
 Why: npm latest still points to 0.8.0 while the internally validated baseline is
@@ -43,7 +43,7 @@ changelog release plugins avoids a direct source push without weakening protecti
 Keeping this behavior consistent across beta/main also avoids merge-only version
 commits between channels. Package files are synchronized before npm pack validation.
 
-## First-release rollout
+## First-release rollout (completed)
 
 1. Integrate and test native-main publishing while automatic dispatch stays beta-only.
 2. Dispatch the successful main source with dry_run=false and expected_version=0.9.0.
@@ -101,8 +101,42 @@ Reports are retained under `.release-validation/ci-52449800871/`.
 - Canonical template: MATE_VERSION=0.9.0 passed locally (4 unit tests and 1 browser
   test) and in [hosted run 52449801306](https://github.com/getmatedev/templates/actions/runs/52449801306).
 
-After that evidence, automatic main dispatch and 0.9.0 CI/onboarding pins are being
-integrated. Website 0.9.0 passed its six local production-preview scenarios; final
-cross-repository integration and deployed-site verification remain pending.
+## Automatic publication and onboarding
 
-Related: [[features/011-stable-publication/checklist]], [[docs/release/public-alpha]], [[docs/release/ci-efficiency]].
+Mate [#143](https://github.com/getmatedev/mate/pull/143) and
+[#144](https://github.com/getmatedev/mate/pull/144) integrated automatic main/beta
+dispatch and 0.9.0 CI/onboarding defaults at main `987685f39b7b15ad97536161790ea253dd36ac9e`.
+Both beta-push and promotion full checks passed with the normal-version defaults.
+Native-beta [52454237443](https://github.com/getmatedev/mate/actions/runs/52454237443)
+ran the matching-source plan, found no candidate, and skipped all artifact/publication jobs.
+Post-main [Tests 52454683624](https://github.com/getmatedev/mate/actions/runs/52454683624)
+passed in attempt 2 after an ARM64 runner-acquisition cancellation. Its successful
+push automatically launched dispatcher [52456983630](https://github.com/getmatedev/mate/actions/runs/52456983630)
+and native-main [52457002680](https://github.com/getmatedev/mate/actions/runs/52457002680).
+The native plan used matching tested/current/source `987685f`, found no candidate,
+and skipped native/WASM/publication jobs. Both release branches' automatic paths
+are therefore observed, with latest=0.9.0 and beta=0.9.0-beta.5 reconfirmed for all
+six packages after these runs.
+
+Website [#22](https://github.com/getmatedev/website/pull/22) integrated the pinned
+0.9.0 runtime, matching six-package lockfile, and latest getting-started guidance.
+Main/tag v1.2.2 point to `19908c76e8c15c97baf904eae23b06a6c3be9593`.
+[Post-main CI 52453317057](https://github.com/getmatedev/website/actions/runs/52453317057)
+and [Release 52453317115](https://github.com/getmatedev/website/actions/runs/52453317115)
+passed. Local production preview passed 6 browser scenarios (15.5s); after Dokploy
+deployment, `PLAYWRIGHT_BASE_URL=https://getmate.dev CI=1 bun run test:e2e` passed
+all 6 scenarios (5.2s), including displayed version, home interaction, playground
+editing, nested reactivity, redirects, and installation links.
+
+Templates [#6](https://github.com/getmatedev/templates/pull/6) integrated normal
+0.9.0 compatibility guidance at `cf6ccacd23f38a9c4d1a854fa3263b164b48cfa0`.
+Post-main validation `52452961672`, compatibility `52452961813`, and release
+`52453090094` passed; the published starter remains the verified immutable 0.1.1.
+The separate exact-0.9.0 compatibility run is linked above.
+
+Final protection audit confirmed Mate main's five GitHub Actions app-bound checks,
+strict freshness, administrator enforcement, and zero required human approvals.
+Main and beta still block deletion and force pushes. All implementation PRs and
+cross-repository integration checks passed; #129 owns the final closure record.
+
+Related: [[features/011-stable-publication/checklist]], [[docs/release/public-alpha]], [[docs/release/ci-efficiency]], [[docs/language/mate-spec/known-gaps]].

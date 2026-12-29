@@ -40,6 +40,13 @@ This document tracks language behavior that is expected by design but not fully 
   - Fixture: `tests/src/x-counter-nested/`.
   - Published `0.8.0` remains affected. Public `0.9.0-beta.2` passed the standalone
     starter production build/preview and nested-counter `0` to `1` browser check
-    on 2026-12-27, using registry packages rather than workspace runtime aliases.
+     on 2026-12-27, using registry packages rather than workspace runtime aliases.
 
-Related: [[docs/release/public-alpha]]
+- Normal-release verification:
+  - Published `0.9.0` passed the same nested-counter regression through clean
+    public CLI create/dev/HMR/build/preview on all three supported native targets
+    in [run 52449800871](https://github.com/getmatedev/mate/actions/runs/52449800871)
+    on 2026-12-29. The deployed website's 0.9.0 runtime also passed its nested
+    counter and playground-editing browser scenarios.
+
+Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]]
