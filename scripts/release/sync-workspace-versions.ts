@@ -1,6 +1,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { synchronizePackage } from './release-policy';
+import { assertExpectedReleaseVersion, synchronizePackage } from './release-policy';
 
 const TARGETS = [
   'packages/mate/package.json',
@@ -24,6 +24,7 @@ const version = process.argv[2];
 if (!version) {
   fail('Missing version argument. Usage: bun scripts/release/sync-workspace-versions.ts <version>');
 }
+assertExpectedReleaseVersion(version, process.env.EXPECTED_RELEASE_VERSION ?? '');
 
 const packageNames = new Set(TARGETS.map((target) => JSON.parse(readFileSync(path.resolve(target), 'utf8')).name));
 

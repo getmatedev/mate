@@ -106,13 +106,15 @@ try {
   assertFile('.release-assets/tree-sitter-package/dist/artifacts/vendor/darwin-arm64/tree-sitter-mate');
   assertFile('.release-assets/tree-sitter-package/dist/bin/tree-sitter-mate.js');
 
-  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'current-sha', 'current-sha', 'beta'], {
+  const currentSha = 'a'.repeat(40);
+  const staleSha = 'b'.repeat(40);
+  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', currentSha, currentSha, 'beta'], {
     GITHUB_OUTPUT: '.release-assets/current-release-head.out',
   });
-  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', 'stale-sha', 'current-sha', 'beta'], {
+  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_run', staleSha, currentSha, 'beta'], {
     GITHUB_OUTPUT: '.release-assets/stale-release-head.out',
   });
-  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_dispatch', 'manual-sha', 'current-sha', 'beta'], {
+  run(['bun', 'scripts/release/check-release-head.ts', 'workflow_dispatch', currentSha, currentSha, 'beta'], {
     GITHUB_OUTPUT: '.release-assets/manual-release-head.out',
   });
 
@@ -121,9 +123,9 @@ try {
   assertFileContains('.release-assets/manual-release-head.out', 'should_release=true');
 
   for (const [head, current, tested, allowed] of [
-    ['tested-sha', 'tested-sha', 'tested-sha', 'true'],
-    ['new-sha', 'new-sha', 'tested-sha', 'false'],
-    ['tested-sha', 'new-sha', 'tested-sha', 'false'],
+    [currentSha, currentSha, currentSha, 'true'],
+    [staleSha, staleSha, currentSha, 'false'],
+    [currentSha, staleSha, currentSha, 'false'],
   ]) {
     const output = `.release-assets/dispatch-${head}-${current}.out`;
     run(['bun', 'scripts/release/check-release-head.ts', 'workflow_dispatch', head, current, 'beta', tested], { GITHUB_OUTPUT: output });
@@ -132,8 +134,8 @@ try {
 
   for (const event of ['workflow_run', 'workflow_dispatch']) {
     const output = `.release-assets/main-${event}.out`;
-    run(['bun', 'scripts/release/check-release-head.ts', event, 'current-sha', 'current-sha', 'main'], { GITHUB_OUTPUT: output });
-    assertFileContains(output, 'should_release=false');
+    run(['bun', 'scripts/release/check-release-head.ts', event, currentSha, currentSha, 'main'], { GITHUB_OUTPUT: output });
+    assertFileContains(output, 'should_release=true');
   }
 
   console.log('[release smoke] Artifact packaging contract passed');

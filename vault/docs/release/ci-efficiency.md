@@ -122,4 +122,4 @@ full pull-request checks for the same head. Confirm the pull-request run's event
 source, and full classification before merging; the earlier push checks alone do
 not prove that the main comparison was fully validated.
 
-Related: [[features/010-ci-efficiency/checklist]], [[docs/release/public-alpha]].
+Related: [[features/010-ci-efficiency/checklist]], [[docs/release/public-alpha]], [[docs/release/stable-publication]].

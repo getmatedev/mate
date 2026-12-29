@@ -25,7 +25,7 @@ test('release planning uses configured dry-run analysis and leaves the environme
 
 test('invalid or non-beta plans fail instead of silently skipping or injecting outputs', () => {
   for (const value of [null, undefined, {}, { releases: [] }, { nextRelease: {} }, { nextRelease: { version: '0.9.0' } }, { nextRelease: { version: '0.9.0-beta.6\ninjected=true' } }]) {
-    assert.throws(() => releasePlan(value));
+    assert.throws(() => releasePlan(value, 'beta'));
   }
   let output = '';
   writeReleasePlan({ shouldRelease: false, version: '' }, (value: string) => { output += value; });
@@ -35,11 +35,24 @@ test('invalid or non-beta plans fail instead of silently skipping or injecting o
 
 test('a planned candidate must refer to the validated source when supplied', async () => {
   const source = 'a'.repeat(40);
-  const context = { env: { RELEASE_SOURCE_SHA: source } };
+  const context = { env: { RELEASE_SOURCE_SHA: source, RELEASE_BRANCH: 'beta' } };
   assert.deepEqual(await planRelease(async () => ({ nextRelease: { version: '0.9.0-beta.6', gitHead: source } }), context), { shouldRelease: true, version: '0.9.0-beta.6' });
   for (const gitHead of [undefined, 'b'.repeat(40)]) {
     await assert.rejects(() => planRelease(async () => ({ nextRelease: { version: '0.9.0-beta.6', gitHead } }), context), /validated checkout/);
   }
+});
+
+test('main plans accept normal versions and enforce an explicitly expected candidate', async () => {
+  const source = 'a'.repeat(40);
+  const context = { env: { RELEASE_SOURCE_SHA: source, RELEASE_BRANCH: 'main', EXPECTED_RELEASE_VERSION: '0.9.0' } };
+  const result = (version: string) => async () => ({ nextRelease: { version, gitHead: source } });
+  assert.deepEqual(await planRelease(result('0.9.0'), context), { shouldRelease: true, version: '0.9.0' });
+  await assert.rejects(() => planRelease(result('1.0.0'), context), /expected/);
+  await assert.rejects(() => planRelease(result('0.9.0-beta.6'), context), /requires/);
+  assert.throws(() => releasePlan(false, 'feature/example'), /main or beta/);
+  let output = '';
+  writeReleasePlan({ shouldRelease: true, version: '0.9.0' }, (value: string) => { output += value; });
+  assert.equal(output, 'should_release=true\nnext_version=0.9.0\n');
 });
 
 test('native/WASM builds depend on candidate planning, not just branch acceptance', () => {
@@ -51,6 +64,9 @@ test('native/WASM builds depend on candidate planning, not just branch acceptanc
   assert.equal(plan.env.RELEASE_SOURCE_SHA, '${{ github.sha }}');
   assert.equal(preflight.steps[0].with['fetch-depth'], 0);
   assert.ok(preflight.steps.some((step: any) => step.run === 'bun install --frozen-lockfile --ignore-scripts'));
+  assert.equal(plan.env.EXPECTED_RELEASE_VERSION, '${{ inputs.expected_version }}');
+  const publication = workflow.jobs.release.steps.find((step: any) => step.name === 'Run semantic-release');
+  assert.equal(publication.env.EXPECTED_RELEASE_VERSION, '${{ needs.release-preflight.outputs.next_version }}');
   for (const name of ['build-binaries', 'build-wasm-assets', 'release']) {
     assert.equal(workflow.jobs[name].if, "${{ needs.release-preflight.outputs.should_release == 'true' }}");
   }
@@ -68,16 +84,18 @@ test('the planning CLI rejects a non-native publication context before analysis'
   assert.match(result.stderr, /native beta/);
 });
 
-test('real semantic-release analysis respects configured rules without preparing, publishing, or tagging', () => {
-  const require = createRequire(import.meta.url);
-  const releaseRequire = createRequire(require.resolve('semantic-release'));
-  const analyzer = releaseRequire.resolve('@semantic-release/commit-analyzer');
-  const exec = require.resolve('@semantic-release/exec');
-  for (const scenario of [
-    { message: 'docs: update guide', rules: undefined, expected: false },
-    { message: 'fix: correct behavior', rules: undefined, expected: true },
-    { message: 'docs: configured release', rules: [{ type: 'docs', release: 'patch' }], expected: true },
-  ]) {
+for (const scenario of [
+    { branch: 'beta', message: 'docs: update guide', rules: undefined, expected: false },
+    { branch: 'beta', message: 'fix: correct behavior', rules: undefined, expected: true },
+    { branch: 'beta', message: 'docs: configured release', rules: [{ type: 'docs', release: 'patch' }], expected: true },
+    { branch: 'main', message: 'docs: update guide', rules: undefined, expected: false },
+    { branch: 'main', message: 'fix: stable behavior', rules: undefined, expected: true },
+]) {
+  test(`real ${scenario.branch} analysis respects ${scenario.message} without publication side effects`, () => {
+    const require = createRequire(import.meta.url);
+    const releaseRequire = createRequire(require.resolve('semantic-release'));
+    const analyzer = releaseRequire.resolve('@semantic-release/commit-analyzer');
+    const exec = require.resolve('@semantic-release/exec');
     const root = mkdtempSync(path.join(tmpdir(), 'mate-release-plan-'));
     const work = path.join(root, 'work');
     const remote = path.join(root, 'remote.git');
@@ -91,6 +109,7 @@ test('real semantic-release analysis respects configured rules without preparing
       GIT_AUTHOR_NAME: 'CI fixture', GIT_AUTHOR_EMAIL: 'ci@example.invalid',
       GIT_COMMITTER_NAME: 'CI fixture', GIT_COMMITTER_EMAIL: 'ci@example.invalid',
       GITHUB_OUTPUT: path.join(root, 'outputs'),
+      RELEASE_BRANCH: scenario.branch,
     };
     const git = (...args: string[]) => {
       const result = spawnSync('git', args, { cwd: work, env, encoding: 'utf8' });
@@ -115,11 +134,11 @@ test('real semantic-release analysis respects configured rules without preparing
       git('commit', '-m', 'chore: baseline');
       git('tag', 'v1.0.0');
       git('push', 'origin', 'main', '--tags');
-      git('checkout', '-b', 'beta');
+      if (scenario.branch === 'beta') git('checkout', '-b', 'beta');
       writeFileSync(path.join(work, 'README.md'), 'Fixture\n');
       git('add', '.');
       git('commit', '-m', scenario.message);
-      git('push', 'origin', 'beta');
+      git('push', 'origin', scenario.branch);
       const beforeHead = git('rev-parse', 'HEAD');
       const beforeTags = git('tag', '--list');
       const beforeRemote = git('ls-remote', 'origin');
@@ -127,7 +146,7 @@ test('real semantic-release analysis respects configured rules without preparing
       assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
       const output = readFileSync(env.GITHUB_OUTPUT, 'utf8');
       assert.match(output, new RegExp(`^should_release=${scenario.expected}\\n`));
-      if (scenario.expected) assert.match(output, /next_version=\d+\.\d+\.\d+-beta\.\d+\n$/);
+      if (scenario.expected) assert.match(output, scenario.branch === 'beta' ? /next_version=\d+\.\d+\.\d+-beta\.\d+\n$/ : /next_version=\d+\.\d+\.\d+\n$/);
       else assert.match(output, /next_version=\n$/);
       assert.equal(existsSync(path.join(work, 'prepared')), false);
       assert.equal(existsSync(path.join(work, 'published')), false);
@@ -137,5 +156,5 @@ test('real semantic-release analysis respects configured rules without preparing
     } finally {
       rmSync(root, { recursive: true, force: true });
     }
-  }
-});
+  });
+}
