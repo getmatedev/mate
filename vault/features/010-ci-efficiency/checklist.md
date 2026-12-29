@@ -1,5 +1,7 @@
 # 010-ci-efficiency Checklist
 
+Tracking: https://github.com/getmatedev/mate/issues/134
+
 ## Scope
 
 - Give documentation-only Mate changes a dependency-free, lightweight CI path.
@@ -11,9 +13,10 @@
 
 ## Execution
 
-- [~] F0. Create the dedicated branch and commit this baseline.
+- [x] F0. Create the dedicated branch and commit this baseline.
   - Created: 2026-12-28T23:54:32Z
-- [ ] F1. Implement conservative change detection and documentation-only CI routing.
+  - Commits: `5cc3484`.
+- [~] F1. Implement conservative change detection and documentation-only CI routing.
   - Created: 2026-12-28T23:54:32Z
   - Tests: documentation allowlist, mixed/unknown/deleted/renamed paths, malformed/missing event data, initial pushes, manual runs, real git merge-base/diffs, and classifier failures.
   - Workflow contracts: static names for all three platform checks, an always-run required core gate, full checks for runtime changes, no workflow-level path filtering.
