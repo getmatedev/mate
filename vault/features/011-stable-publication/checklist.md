@@ -41,10 +41,12 @@ Tracking: https://github.com/getmatedev/mate/issues/129
   - Verified: Mate #143/#144 integrated automatic main/beta dispatch and 0.9.0 CI/onboarding after full checks. Website #22 integrated 0.9.0 with preview/Docker CI passing, tag v1.2.2 at `19908c7`, and 6 deployed https://getmate.dev scenarios passing in 5.2s. Templates #6 integrated compatibility guidance with post-main validation/compatibility/release workflows passing.
   - Enable successful-main-push dispatch after first publication evidence; retain no-candidate build skips.
   - Update Mate CI/onboarding, the compatible website runtime, and starter documentation/compatibility evidence. Preserve unrelated local website changes.
-- [~] F5. Verify deployed behavior and close the rollout with durable evidence.
+- [x] F5. Verify deployed behavior and close the rollout with durable evidence.
   - Created: 2026-12-29T02:29:10Z
+  - Commits: `c5206f0`.
   - Verified: full post-main Tests `52454683624` passed in attempt 2; automatic dispatcher `52456983630` and native-main `52457002680` passed with the exact tested source, no candidate, and skipped builders/publication. Automatic beta `52454237443` also passed with no candidate. All six npm channels and branch protections were reconfirmed; deployed website tests passed.
   - Verify every integration's CI, live site, latest/beta channel state, and branch protections; complete #129 only with actual evidence.
+  - Closed: #129 at 2026-12-29T05:42:31Z with [final evidence](https://github.com/getmatedev/mate/issues/129#issuecomment-8175766570).
 
 ## Progress Log
 
@@ -54,5 +56,6 @@ Tracking: https://github.com/getmatedev/mate/issues/129
 - 2026-12-29T04:39:02Z — F3 — `3690c86` — Stable matrix `52449800871` passed all targets, with downloaded reports inspected. Canonical template run `52449801306` and local stable consumer tests also passed. Automatic main dispatch and onboarding integration are next.
 - 2026-12-29T05:12:58Z — F4 — `3af4738`, `987685f` — Integrated automatic main dispatch and verified normal-release defaults through #143/#144. Website `19908c7`/v1.2.2 and templates `cf6ccac` are integrated; the deployed 0.9.0 site passed all six browser scenarios. Final automatic-main observation and closure remain in F5.
 - 2026-12-29T05:35:29Z — F5 — `987685f` — Verified automatic main dispatch/planning after successful post-main CI, preserved automatic beta no-release behavior, reconfirmed all six latest/beta tags and main/beta protection, and prepared the final closure evidence.
+- 2026-12-29T05:42:31Z — F5 — `c5206f0` — Recorded cross-repository deployment and automatic-publication evidence and closed #129 after every acceptance criterion was verified. All execution items are complete.
 
 Related: [[docs/release/stable-publication]], [[docs/release/public-alpha]], [[docs/release/ci-efficiency]].

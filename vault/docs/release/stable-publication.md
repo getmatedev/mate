@@ -6,8 +6,8 @@ What: The maintainer approved implementing latest publication before props (#88)
 with 0.9.0 as the first normal release, confirmed by configured analysis and publication.
 The scoped build exception includes Mate, website, and templates.
 
-Why: npm latest still points to 0.8.0 while the internally validated baseline is
-available as 0.9.0-beta.5. A normal 0.x release distributes that baseline while the
+Why: Before this rollout, npm latest pointed to 0.8.0 while the internally validated
+baseline was available as 0.9.0-beta.5. A normal 0.x release distributes that baseline while the
 language's public contract continues to evolve before 1.0.
 
 Where: [#129](https://github.com/getmatedev/mate/issues/129), `docs/releasing.md`,
@@ -64,7 +64,7 @@ mandatory local gates.
 
 What: [0.9.0](https://github.com/getmatedev/mate/releases/tag/v0.9.0) was published
 to latest by native-main [run 52448638226](https://github.com/getmatedev/mate/actions/runs/52448638226)
-on 2026-12-29. Both its tag and main remained at the tested source
+on 2026-12-29. At publication, its tag and main both pointed to the tested source
 `3690c8601b60e679e695907d28418172bfd8642b`; there was no release source commit.
 The beta channel remains at 0.9.0-beta.5 for all six packages.
 
@@ -137,6 +137,7 @@ The separate exact-0.9.0 compatibility run is linked above.
 Final protection audit confirmed Mate main's five GitHub Actions app-bound checks,
 strict freshness, administrator enforcement, and zero required human approvals.
 Main and beta still block deletion and force pushes. All implementation PRs and
-cross-repository integration checks passed; #129 owns the final closure record.
+cross-repository integration checks passed; [#129 closed on 2026-12-29](https://github.com/getmatedev/mate/issues/129#issuecomment-8175766570)
+with the final publication, installation, automation, and deployed-site evidence.
 
 Related: [[features/011-stable-publication/checklist]], [[docs/release/public-alpha]], [[docs/release/ci-efficiency]], [[docs/language/mate-spec/known-gaps]].
