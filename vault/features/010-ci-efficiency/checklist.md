@@ -32,16 +32,18 @@ Tracking: https://github.com/getmatedev/mate/issues/134
   - Commits: `5254a2f`.
   - Verified: 8 CI-policy tests, 28 release tests, artifact packaging smoke, and all three mandatory local gates passed. Gate logs: `mate-gates-VUYHZ8` in the session temporary directory.
   - Gates: CI-policy and release tests; artifact packaging smoke; `CI=1 bun run test:ci`; grammar/runtime and highlighter tests.
-  - Live native-beta release planning and a future docs-only PR remain rollout observations after this workflow is merged; do not claim them as executed by unit tests.
+  - At implementation handoff, live native-beta planning and a docs-only PR remained rollout observations; their subsequent real evidence is recorded under F4.
 - [x] F4. Verify the live documentation route and native-beta no-release plan.
   - Created: 2026-12-29T01:33:17Z
-  - Commits: `c50efd4`.
+  - Commits: `c50efd4`, `5d490e7`.
   - Verified: PR #136 at `c50efd4` passed Tests run `52426300740`: classifier 11s, lightweight core 10s, all three public-install jobs skipped with empty steps and no assigned runner. Merged as `d853042`.
   - Verified: beta push `52426576765` repeated the lightweight route; dispatcher `52426638555` launched native-beta `52426678665` at `d853042`. Preflight ran analysis with matching tested/source SHAs, found no candidate, and skipped native/WASM/publication jobs without assigned runners. Release/tag state is unchanged.
   - Observe the implementation's beta push, then a real documentation-only PR and its beta push. Preserve source SHAs and run/job evidence.
   - Require passing lightweight core checks, three skipped/unassigned public-install jobs, executed commit analysis, and skipped native/WASM/publication jobs for a no-release result.
-- [~] F5. Promote the verified workflows to main and close the rollout.
+- [x] F5. Promote the verified workflows to main and close the rollout.
   - Created: 2026-12-29T01:33:17Z
+  - Commits: `923b1e6`, `258be8c`.
+  - Verified: PR #138 promoted beta `2b30009` to main `258be8c` after guard run `52427496583` and full Tests run `52427496540` passed. Post-main full Tests `52428150421` passed every job; branch protection remains intact. #134 closed with [final evidence](https://github.com/getmatedev/mate/issues/134#issuecomment-8171046569).
   - Require the beta-source guard, full promotion validation, post-main validation, and final evidence in #134 before closure.
 
 ## PR Gate
@@ -70,5 +72,7 @@ a documentation-only PR, promote beta to main after passing checks, and close
 - 2026-12-29T01:33:17Z — F4 — Resumed rollout after #135 merged into beta; documented the live acceptance procedure and retained separate evidence requirements for planning and skipped jobs.
 - 2026-12-29T01:37:37Z — F4 — `c50efd4`, `d853042` — Merged documentation PR #136 after observing the lightweight route and unassigned platform jobs in run `52426300740`; native-beta analysis remains to be verified.
 - 2026-12-29T01:38:50Z — F4 — `c50efd4`, `d853042` — Verified the beta push and automatic native-beta no-release plan; every artifact builder/publication job was skipped without an assigned runner. F4 complete; F5 promotion is next.
+- 2026-12-29T01:49:19Z — F5 — `923b1e6`, `258be8c` — Synced main history through evidence PR #137 and merged promotion #138 at the exact tested head. Full pull-request checks and the source guard passed; post-main validation is pending.
+- 2026-12-29T01:55:36Z — F5 — `258be8c` — Post-main full validation passed in run `52428150421`, protection checks matched the approved policy, and #134 closed with live evidence. All execution items complete; final documentation records this verified result.
 
 Related: [[docs/release/ci-efficiency]], [[docs/release/public-alpha]], [[docs/release/runtime-distribution]].

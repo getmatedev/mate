@@ -90,4 +90,36 @@ Learned: The skipped native matrix appears as a single unexpanded
 condition rejects a no-release plan before matrix expansion. Preflight itself
 must execute analysis; a skipped preflight would not establish this result.
 
+### Main promotion
+
+What: [PR #138](https://github.com/getmatedev/mate/pull/138) promoted tested beta
+`2b300097142b79114ebf71d65143898276c91a65` into main as
+`258be8c47baf6e481847e9d191b2a50fc07505e5` on 2026-12-29.
+
+Why: The workflow implementation must reach the default branch after live routing
+and planning evidence, while preserving strict freshness and the beta-source guard.
+
+Where: [Main Merge Guard 52427496583](https://github.com/getmatedev/mate/actions/runs/52427496583)
+and [full Tests 52427496540](https://github.com/getmatedev/mate/actions/runs/52427496540)
+passed before the exact-head merge. The classifier selected full validation; core
+took 3m44s, Darwin 30s, Linux 39s, and Windows 52s. Evidence PR #137 also synchronized
+the previous main merge history without adding runtime changes.
+
+Post-main [Tests 52428150421](https://github.com/getmatedev/mate/actions/runs/52428150421)
+passed full classification and all jobs at `258be8c`: core 4m20s, Darwin 29s, Linux
+33s, and Windows 59s. The five app-bound required checks, strict freshness, admin
+enforcement, zero required approvals, and main/beta deletion/force-push protections
+were verified intact. [#134 was closed](https://github.com/getmatedev/mate/issues/134#issuecomment-8171046569)
+on 2026-12-29 after all acceptance and main-rollout criteria were verified.
+
+The earlier beta integration run `52424069218` exhausted ARM64 runner acquisition
+in two attempts before executing Darwin steps; its core/Linux/Windows jobs passed.
+It was not counted as successful full validation. Both the subsequent promotion
+and post-main runs actually executed and passed all three platform targets.
+
+Learned: A promotion can show both successful lightweight beta-push checks and
+full pull-request checks for the same head. Confirm the pull-request run's event,
+source, and full classification before merging; the earlier push checks alone do
+not prove that the main comparison was fully validated.
+
 Related: [[features/010-ci-efficiency/checklist]], [[docs/release/public-alpha]].
