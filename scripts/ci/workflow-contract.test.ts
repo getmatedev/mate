@@ -14,10 +14,14 @@ test('required checks keep static names and document routing cannot hide classif
     assert.equal(config.on[event]['paths-ignore'], undefined);
   }
   const core = config.jobs.test;
+  assert.equal(config.jobs.changes.steps[0].with['fetch-depth'], 0);
+  assert.equal(config.jobs.changes.outputs.full_validation, '${{ steps.scope.outputs.full_validation }}');
   assert.equal(core.name, 'Run Tree-sitter Grammar Tests');
   assert.equal(core.if, '${{ always() }}');
   assert.deepEqual(core.needs, ['changes']);
-  assert.ok(core.steps.some((step: any) => step.run === 'bun scripts/ci/check-validation-scope.ts' && !step.if));
+  const guard = core.steps.find((step: any) => step.run === 'bun scripts/ci/check-validation-scope.ts');
+  assert.ok(guard && !guard.if);
+  assert.deepEqual(guard.env, { CLASSIFICATION_RESULT: '${{ needs.changes.result }}', FULL_VALIDATION: '${{ needs.changes.outputs.full_validation }}' });
   assert.ok(core.steps.some((step: any) => step.run === 'bun run test:ci-policy' && !step.if));
   for (const [target, runner] of [['darwin-arm64', 'macos-15'], ['linux-x64-gnu', 'ubuntu-24.04'], ['win32-x64-msvc', 'windows-latest']]) {
     const job: any = Object.values(config.jobs).find((entry: any) => entry.name === `Public install (${target})`);

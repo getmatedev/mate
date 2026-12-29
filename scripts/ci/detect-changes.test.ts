@@ -28,6 +28,14 @@ test('real git comparisons handle PR divergence, renames, deletions, and missing
     assert.equal(push.fullValidation, false);
     checkDocumentationDiff(push, root);
     assert.equal(detectChanges('push', { before: initial, after: docs }, root, initial).fullValidation, true);
+    const eventPath = path.join(root, '.git/ci-event.json');
+    const outputPath = path.join(root, '.git/ci-output');
+    writeFileSync(eventPath, JSON.stringify({ before: initial, after: docs }));
+    const lightweight = spawnSync(process.execPath, [path.join(import.meta.dir, 'detect-changes.ts')], {
+      cwd: root, env: { ...env, GITHUB_EVENT_NAME: 'push', GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: docs, GITHUB_OUTPUT: outputPath }, encoding: 'utf8',
+    });
+    assert.equal(lightweight.status, 0, lightweight.stderr);
+    assert.equal(readFileSync(outputPath, 'utf8'), 'full_validation=false\n');
 
     git('checkout', 'main');
     writeFileSync(path.join(root, 'new-runtime.ts'), 'export const value = 2;\n');
@@ -53,6 +61,12 @@ test('real git comparisons handle PR divergence, renames, deletions, and missing
     const invalidDocs = detectChanges('push', { before: deleted, after: whitespace }, root, whitespace);
     assert.equal(invalidDocs.fullValidation, false);
     assert.throws(() => checkDocumentationDiff(invalidDocs, root), /whitespace/i);
+    writeFileSync(eventPath, JSON.stringify({ before: deleted, after: whitespace }));
+    const rejected = spawnSync(process.execPath, [path.join(import.meta.dir, 'detect-changes.ts')], {
+      cwd: root, env: { ...env, GITHUB_EVENT_NAME: 'push', GITHUB_EVENT_PATH: eventPath, GITHUB_SHA: whitespace, GITHUB_OUTPUT: outputPath }, encoding: 'utf8',
+    });
+    assert.equal(rejected.status, 1);
+    assert.match(rejected.stderr, /whitespace/);
 
     const output = path.join(root, 'output');
     const event = path.join(root, 'event.json');
