@@ -21,22 +21,26 @@ recorded below; items are closed only after their commit references are availabl
   - Created: 2026-12-29T19:22:39Z
   - Commits: 5a37e8b
   - Evidence: clean baseline `fff2b3b`; scoped build authorization recorded in `~/.config/opencode/AGENTS.md`.
-- [~] F1. Add pure compiler analysis, props/default lowering, and diagnostics.
+- [x] F1. Add pure compiler analysis, props/default lowering, and diagnostics.
   - Created: 2026-12-29T19:22:39Z
+  - Commits: 059ac25
   - Tests: supported declarations, separate public/internal metadata, invalid forms, duplicate/reserved names, writes, lexical shadowing, defaults, syntax errors.
-  - Working-tree evidence: `model.rs`, `expression.rs`, props accessors, checked CLI and recoverable WASM diagnostics; Rust and runtime API tests pass.
-- [ ] F2. Lower imported component tags and property bindings in the compiler.
+  - Evidence: `model.rs`, `expression.rs`, props accessors, checked CLI and recoverable WASM diagnostics; Rust and runtime API tests pass.
+- [x] F2. Lower imported component tags and property bindings in the compiler.
   - Created: 2026-12-29T19:22:39Z
+  - Commits: 059ac25
   - Tests: aliases, static/dynamic/bare props, callbacks, objects, nested expressions, native attributes, self-closing tags and nested children.
-  - Working-tree evidence: compiler-owned import/tag lowering; all input kinds and nested/root component cases covered by compiler and browser tests.
-- [ ] F3. Validate regenerated native/WASM and real component behavior.
+  - Evidence: compiler-owned import/tag lowering; all input kinds and nested/root component cases covered by compiler and browser tests.
+- [x] F3. Validate regenerated native/WASM and real component behavior.
   - Created: 2026-12-29T19:22:39Z
+  - Commits: 059ac25
   - Tests: CLI diagnostics, WASM error recovery, parent updates, undefined reset, null/false/zero, object identity, callbacks, per-instance defaults, shadowed names.
-  - Working-tree evidence: regenerated native/WASM artifacts; final Cargo, WASM API and `CI=1 bun run test:ci` runs passed.
-- [ ] F4. Complete documentation, CI coverage audit, and memory evidence.
+  - Evidence: regenerated native/WASM artifacts; final Cargo, WASM API and `CI=1 bun run test:ci` runs passed.
+- [x] F4. Complete documentation, CI coverage audit, and memory evidence.
   - Created: 2026-12-29T19:22:39Z
+  - Commits: 059ac25
   - Gates: Cargo regression tests; grammar corpus; compiler runtime tests; Jest/Storybook `bun run test:ci`; Vite plugin tests; highlighter tests.
-  - Working-tree evidence: contract and README updated; all new tests are covered by `.github/workflows/tests.yml`; commit references await an explicit commit request.
+  - Evidence: contract and README updated; all new tests are covered by `.github/workflows/tests.yml`; the atomic implementation commit records F1–F4.
 
 ## Validation evidence
 
@@ -70,5 +74,6 @@ and Storybook dependency/chunk warnings do not fail the gates.
 - 2026-12-29T19:42:33Z — F4 — Working tree: all required gates above passed; documented the v1 contract, CI coverage and scoped build approval. Commit-linked checklist completion is pending explicit publication instructions.
 - 2026-12-29T19:51:21Z — F0 — Maintainer requested a PR. Verified `beta` as the permitted feature base and `enhancement` as the existing type label; all three mandatory local pre-PR gates passed again.
 - 2026-12-29T19:51:21Z — F0 — `5a37e8b` records the checklist baseline; the tested implementation is being committed as one compiler/runtime/test contract.
+- 2026-12-29T19:53:02Z — F1/F2/F3/F4 — `059ac25` records the implementation, regression coverage, CI wiring and language contract. All checklist items now have commit evidence; the feature is ready for a PR to `beta`.
 
 Related: [[docs/language/mate-spec/02-props]], [[docs/release/stable-publication]].
