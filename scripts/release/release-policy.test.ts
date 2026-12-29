@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   canPromoteToMain,
+  assertExpectedReleaseVersion,
   createReleaseInventory,
   getReleaseChannel,
   shouldRelease,
@@ -11,22 +12,28 @@ import {
 test('stable and beta versions use distinct publication channels', () => {
   assert.equal(getReleaseChannel('0.9.0'), 'latest');
   assert.equal(getReleaseChannel('0.9.0-beta.1'), 'beta');
-  for (const value of ['', 'v0.9.0', '0.9.0-alpha.1', '0.9.0-beta.01', '0.9.0;exit']) {
+  for (const value of ['', 'v0.9.0', '0.9.0-alpha.1', '0.9.0-beta.01', '0.9.0;exit', '0.9.0\n']) {
     assert.throws(() => getReleaseChannel(value));
   }
 });
 
-test('public alpha releases accept beta heads and reject main for both triggers', () => {
-  assert.equal(shouldRelease('workflow_run', 'beta', 'current', 'current'), true);
-  assert.equal(shouldRelease('workflow_run', 'beta', 'stale', 'current'), false);
-  assert.equal(shouldRelease('workflow_dispatch', 'beta', 'selected', 'current'), true);
-  for (const branch of ['main', 'feature/public-alpha', '']) {
-    assert.equal(shouldRelease('workflow_run', branch, 'same', 'same'), false);
-    assert.equal(shouldRelease('workflow_dispatch', branch, 'same', 'same'), false);
+test('release triggers accept only current valid main/beta heads', () => {
+  const head = 'a'.repeat(40);
+  const stale = 'b'.repeat(40);
+  for (const branch of ['main', 'beta']) {
+    for (const event of ['workflow_run', 'workflow_dispatch']) {
+      assert.equal(shouldRelease(event, branch, head, head), true);
+      assert.equal(shouldRelease(event, branch, stale, head), false);
+      for (const invalid of ['', 'invalid', '0'.repeat(40), `${head}\n`]) {
+        assert.equal(shouldRelease(event, branch, invalid, invalid), false);
+      }
+    }
+    assert.equal(shouldRelease('pull_request', branch, head, head), false);
   }
-  assert.equal(shouldRelease('workflow_run', 'feature/public-alpha', 'same', 'same'), false);
-  assert.equal(shouldRelease('pull_request', 'main', 'same', 'same'), false);
-  assert.equal(shouldRelease('workflow_run', 'beta', '', ''), false);
+  for (const branch of ['feature/stable-publication', '']) {
+    assert.equal(shouldRelease('workflow_run', branch, head, head), false);
+    assert.equal(shouldRelease('workflow_dispatch', branch, head, head), false);
+  }
 });
 
 test('main promotions require the beta branch from the same repository', () => {
@@ -35,11 +42,21 @@ test('main promotions require the beta branch from the same repository', () => {
   assert.equal(canPromoteToMain('main', 'beta', 'someone/fork', 'getmatedev/mate'), false);
 });
 
-test('automatic dispatch must still point to the exact tested beta head', () => {
-  assert.equal(shouldRelease('workflow_dispatch', 'beta', 'tested', 'tested', 'tested'), true);
-  assert.equal(shouldRelease('workflow_dispatch', 'beta', 'new-head', 'new-head', 'tested'), false);
-  assert.equal(shouldRelease('workflow_dispatch', 'beta', 'tested', 'new-head', 'tested'), false);
-  assert.equal(shouldRelease('workflow_dispatch', 'main', 'tested', 'tested', 'tested'), false);
+test('automatic dispatch must still point to the exact tested release head', () => {
+  const tested = 'a'.repeat(40);
+  const newer = 'b'.repeat(40);
+  for (const branch of ['main', 'beta']) {
+    assert.equal(shouldRelease('workflow_dispatch', branch, tested, tested, tested), true);
+    assert.equal(shouldRelease('workflow_dispatch', branch, newer, newer, tested), false);
+    assert.equal(shouldRelease('workflow_dispatch', branch, tested, newer, tested), false);
+  }
+});
+
+test('expected release versions fail closed before preparation or publication', () => {
+  assert.doesNotThrow(() => assertExpectedReleaseVersion('0.9.0', '0.9.0'));
+  assert.doesNotThrow(() => assertExpectedReleaseVersion('0.9.0-beta.6', ''));
+  assert.throws(() => assertExpectedReleaseVersion('1.0.0', '0.9.0'), /expected/);
+  assert.throws(() => assertExpectedReleaseVersion('0.9.0', '0.9.0\ninjected=true'), /Unsupported/);
 });
 
 test('workspace release synchronization pins internal dependencies without mutating input', () => {

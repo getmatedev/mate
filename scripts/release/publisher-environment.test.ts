@@ -10,6 +10,7 @@ const environment = {
   GITHUB_REPOSITORY: 'getmatedev/mate',
   RELEASE_BRANCH: 'beta',
   GITHUB_REF: 'refs/heads/beta',
+  GITHUB_REF_NAME: 'beta',
   GITHUB_EVENT_NAME: 'workflow_dispatch',
   ACTIONS_ID_TOKEN_REQUEST_URL: 'https://example.test/oidc',
   ACTIONS_ID_TOKEN_REQUEST_TOKEN: 'request-token-fixture',
@@ -36,9 +37,11 @@ test('OIDC publication cannot silently fall back to an npm token', () => {
   assert.equal(environment.GITHUB_TOKEN, 'github-api-token-fixture');
 });
 
-test('OIDC readiness rejects non-beta publishing during public alpha', () => {
-  for (const branch of ['main', 'feature/example', '']) {
-    assert.throws(() => assertOidcPublisherEnvironment({ ...environment, RELEASE_BRANCH: branch }, 'v22.24.0', '11.21.0'), /only.*beta/);
+test('OIDC readiness accepts native main and rejects unsupported or mismatched branches', () => {
+  assert.doesNotThrow(() => assertOidcPublisherEnvironment({ ...environment, RELEASE_BRANCH: 'main', GITHUB_REF: 'refs/heads/main', GITHUB_REF_NAME: 'main' }, 'v22.24.0', '11.21.0'));
+  assert.throws(() => assertOidcPublisherEnvironment({ ...environment, RELEASE_BRANCH: 'main' }, 'v22.24.0', '11.21.0'), /native main/);
+  for (const branch of ['feature/example', '']) {
+    assert.throws(() => assertOidcPublisherEnvironment({ ...environment, RELEASE_BRANCH: branch }, 'v22.24.0', '11.21.0'), /main or beta/);
   }
 });
 

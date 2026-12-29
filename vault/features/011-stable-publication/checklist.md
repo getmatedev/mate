@@ -12,9 +12,10 @@ Tracking: https://github.com/getmatedev/mate/issues/129
 
 ## Execution
 
-- [~] F0. Initialize the branch and approved rollout checklist.
+- [x] F0. Initialize the branch and approved rollout checklist.
   - Created: 2026-12-29T02:29:10Z
-- [ ] F1. Support guarded native main/latest publication and beta prereleases.
+  - Commits: `65e9e57`.
+- [~] F1. Support guarded native main/latest publication and beta prereleases.
   - Created: 2026-12-29T02:29:10Z
   - Tests first: branch/channel matrix, native identity, stale/invalid tested sources, expected candidate/version mismatch, subprocess rejection before package or registry I/O, and real configured stable/beta analysis.
   - Release configuration prepares package versions only in the build workspace and publishes tags/assets without git/changelog source commits.

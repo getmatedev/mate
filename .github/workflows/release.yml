@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: [Tests]
     types: [completed]
+    # Enable automatic main dispatch after the first verified stable publication (#129).
     branches: [beta]
   workflow_dispatch:
     inputs:
@@ -13,7 +14,12 @@ on:
         type: boolean
         default: true
       tested_sha:
-        description: Expected tested beta SHA for automatic dispatch
+        description: Expected tested release SHA
+        required: false
+        type: string
+        default: ''
+      expected_version:
+        description: Require this exact candidate before building or publishing (optional)
         required: false
         type: string
         default: ''
@@ -29,10 +35,10 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  dispatch-tested-beta:
-    name: Dispatch tested beta release
+  dispatch-tested-release:
+    name: Dispatch tested release
     runs-on: ubuntu-24.04
-    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'beta' && github.event.workflow_run.head_repository.full_name == github.repository }}
+    if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.head_branch == 'beta' || github.event.workflow_run.head_branch == 'main') && github.event.workflow_run.head_repository.full_name == github.repository }}
     permissions:
       actions: write
       contents: read
@@ -43,16 +49,17 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.3.13
-      - name: Dispatch publication in the native beta context
+      - name: Dispatch publication in the native release-branch context
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
-        run: bun scripts/release/dispatch-tested-beta.ts
+          RELEASE_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: bun scripts/release/dispatch-tested-release.ts
 
   release-preflight:
     name: Release preflight
     runs-on: ubuntu-24.04
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/beta' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && (github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/main') }}
     outputs:
       should_release: ${{ steps.plan.outputs.should_release }}
       next_version: ${{ steps.plan.outputs.next_version }}
@@ -116,6 +123,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_BRANCH: ${{ github.ref_name }}
           RELEASE_SOURCE_SHA: ${{ github.sha }}
+          EXPECTED_RELEASE_VERSION: ${{ inputs.expected_version }}
         run: bun scripts/release/run-semantic-release.ts plan
 
   build-binaries:
@@ -296,4 +304,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_BRANCH: ${{ github.ref_name }}
           RELEASE_SOURCE_SHA: ${{ github.sha }}
+          EXPECTED_RELEASE_VERSION: ${{ needs.release-preflight.outputs.next_version }}
         run: bun scripts/release/run-semantic-release.ts ${{ inputs.dry_run && 'dry-run' || 'publish' }}

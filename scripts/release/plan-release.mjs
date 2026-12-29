@@ -1,20 +1,24 @@
 import { appendFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { getReleaseChannel } from './release-version.mjs';
+import { assertExpectedReleaseVersion, assertPublicationBranch, getPublicationChannel, getReleaseChannel } from './release-version.mjs';
 
-export function releasePlan(result) {
+export function releasePlan(result, branch) {
+  assertPublicationBranch(branch);
   if (result === false) return { shouldRelease: false, version: '' };
   const version = result?.nextRelease?.version;
-  if (typeof version !== 'string' || getReleaseChannel(version) !== 'beta') {
-    throw new Error('Release planning requires a valid beta prerelease candidate');
-  }
+  getPublicationChannel(version, branch);
   return { shouldRelease: true, version };
 }
 
 export async function planRelease(analyze, context) {
+  const branch = context.env?.RELEASE_BRANCH;
+  assertPublicationBranch(branch);
+  const expected = context.env?.EXPECTED_RELEASE_VERSION ?? '';
+  if (expected) getPublicationChannel(expected, branch);
   // Read the same repository configuration as publication; do not approximate commit rules.
   const result = await analyze({ dryRun: true }, context);
-  const plan = releasePlan(result);
+  const plan = releasePlan(result, branch);
+  if (plan.shouldRelease) assertExpectedReleaseVersion(plan.version, expected);
   const source = context.env?.RELEASE_SOURCE_SHA;
   if (plan.shouldRelease && source && result.nextRelease.gitHead !== source) {
     throw new Error('Planned release source differs from the validated checkout');
@@ -24,9 +28,9 @@ export async function planRelease(analyze, context) {
 
 export function writeReleasePlan(plan, append) {
   if (typeof plan.shouldRelease !== 'boolean') throw new Error('Invalid release plan');
-  const checked = plan.shouldRelease ? releasePlan({ nextRelease: { version: plan.version } }) : releasePlan(false);
-  if (plan.version !== checked.version) throw new Error('Invalid release plan version');
-  append(`should_release=${checked.shouldRelease}\nnext_version=${checked.version}\n`);
+  if (plan.shouldRelease) getReleaseChannel(plan.version);
+  else if (plan.version !== '') throw new Error('Invalid release plan version');
+  append(`should_release=${plan.shouldRelease}\nnext_version=${plan.version}\n`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

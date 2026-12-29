@@ -1,6 +1,6 @@
 import { getReleaseChannel } from './release-version.mjs';
 
-export { getReleaseChannel } from './release-version.mjs';
+export { getReleaseChannel, getPublicationChannel, assertPublicationBranch, assertExpectedReleaseVersion } from './release-version.mjs';
 
 export const RELEASE_PACKAGES = [
   { name: '@getmate/compiler', path: './packages/compiler' },
@@ -13,20 +13,14 @@ export const RELEASE_PACKAGES = [
 
 export const RELEASE_TARGETS = ['darwin-arm64', 'linux-x64-gnu', 'win32-x64-msvc'];
 
-export function assertPublicationBranch(branch: string): void {
-  if (branch !== 'beta') throw new Error('Public alpha publishes only from beta');
-}
-
-export function getPublicationChannel(version: string, branch: string): 'beta' {
-  assertPublicationBranch(branch);
-  if (getReleaseChannel(version) !== 'beta') throw new Error('Public alpha publishes only beta prereleases');
-  return 'beta';
+export function isReleaseCommit(value: string): boolean {
+  return value.length === 40 && /^[a-f0-9]{40}$/.test(value) && value !== '0'.repeat(40);
 }
 
 export function shouldRelease(eventName: string, branch: string, headSha: string, currentBranchSha: string, testedSha = ''): boolean {
-  if (branch !== 'beta' || !headSha || !currentBranchSha) return false;
-  if (eventName === 'workflow_dispatch') return !testedSha || (headSha === testedSha && headSha === currentBranchSha);
-  return eventName === 'workflow_run' && headSha === currentBranchSha;
+  if (!['main', 'beta'].includes(branch) || !isReleaseCommit(headSha) || !isReleaseCommit(currentBranchSha) || headSha !== currentBranchSha) return false;
+  if (eventName === 'workflow_dispatch') return !testedSha || headSha === testedSha;
+  return eventName === 'workflow_run';
 }
 
 export function canPromoteToMain(base: string, head: string, headRepository: string, repository: string): boolean {

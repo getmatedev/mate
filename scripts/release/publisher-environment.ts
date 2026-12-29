@@ -1,21 +1,21 @@
-import { assertPublicationBranch } from './release-policy';
+import { assertPublicationBranch, isReleaseCommit } from './release-policy';
 
 type Environment = Record<string, string | undefined>;
 
-function assertNativeBetaIdentity(env: Environment): void {
-  if (env.GITHUB_EVENT_NAME !== 'workflow_dispatch' || env.GITHUB_REF !== 'refs/heads/beta') {
-    throw new Error('Publishing requires a native beta workflow_dispatch identity');
+function assertNativeReleaseIdentity(env: Environment, branch: string): void {
+  if (env.GITHUB_EVENT_NAME !== 'workflow_dispatch' || env.GITHUB_REF !== `refs/heads/${branch}` || env.GITHUB_REF_NAME !== branch) {
+    throw new Error(`Publishing requires a native ${branch} workflow_dispatch identity`);
   }
 }
 
 export function publicationEnvironment(env: Environment, branch: string, sourceSha: string, checkedOutSha: string): Environment {
   assertPublicationBranch(branch);
-  if (!/^[a-f0-9]{40}$/.test(sourceSha) || sourceSha !== checkedOutSha) {
+  if (!isReleaseCommit(sourceSha) || sourceSha !== checkedOutSha) {
     throw new Error('Release source must match the checked-out tested commit');
   }
-  assertNativeBetaIdentity(env);
-  if (env.GITHUB_SHA !== sourceSha || env.GITHUB_WORKFLOW_REF !== 'getmatedev/mate/.github/workflows/release.yml@refs/heads/beta') {
-    throw new Error('Publishing requires the unmodified native beta source and workflow identity');
+  assertNativeReleaseIdentity(env, branch);
+  if (env.GITHUB_SHA !== sourceSha || env.GITHUB_WORKFLOW_SHA !== sourceSha || env.GITHUB_WORKFLOW_REF !== `getmatedev/mate/.github/workflows/release.yml@refs/heads/${branch}`) {
+    throw new Error(`Publishing requires the unmodified native ${branch} source and workflow identity`);
   }
   return { ...env, RELEASE_BRANCH: branch };
 }
@@ -33,8 +33,9 @@ function atLeast(version: string, minimum: [number, number, number]): boolean {
 export function assertOidcPublisherEnvironment(env: Environment, nodeVersion: string, npmVersion: string): void {
   if (env.GITHUB_ACTIONS !== 'true') throw new Error('Trusted Publishing requires the GitHub Actions release workflow');
   if (env.GITHUB_REPOSITORY !== 'getmatedev/mate') throw new Error('Trusted Publishing is configured for getmatedev/mate');
-  assertPublicationBranch(env.RELEASE_BRANCH ?? env.GITHUB_REF_NAME ?? '');
-  assertNativeBetaIdentity(env);
+  const branch = env.RELEASE_BRANCH ?? env.GITHUB_REF_NAME ?? '';
+  assertPublicationBranch(branch);
+  assertNativeReleaseIdentity(env, branch);
   if (!env.ACTIONS_ID_TOKEN_REQUEST_URL?.trim() || !env.ACTIONS_ID_TOKEN_REQUEST_TOKEN?.trim()) {
     throw new Error('Missing OIDC request environment; grant id-token: write to the release job');
   }
