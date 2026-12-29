@@ -59,6 +59,33 @@ bun run --filter @getmate/tree-sitter-mate test
 bun run --filter @getmate/highlighter test
 ```
 
-After merge, verify a real documentation-only PR's skipped platform jobs and the
-native-beta preflight's no-release disposition. Manual Tests dispatches deliberately
-remain full validation and are not a way to force the documentation route.
+## Live rollout verification
+
+Record the source SHA and run URL for each observation, so later workflow changes
+cannot be mistaken for the version under test.
+
+1. Open a PR against beta containing only allowlisted documentation changes. The
+   classifier must select the documentation route rather than a fallback. The core
+   check must pass its classification guard and CI-policy tests, with dependency
+   installation, bootstrap, browser suites, and other full-only steps skipped.
+2. Inspect all three statically named public-install jobs. Each must conclude
+   `skipped`, have no executed steps, and have no assigned runner. A pending or
+   cancelled platform job is not evidence that documentation routing worked.
+3. After merging the PR, verify the beta push uses the same lightweight route.
+   Follow its successful Tests run through the dispatcher to the native-beta
+   Release run; confirm the tested source and release source match that beta head.
+4. For commits with no release candidate, the planning log must report
+   `[release] No candidate; native/WASM builds are unnecessary`. Native builders,
+   the WASM builder, and semantic-release publication must all be skipped. Check
+   that no new release or tag was created. A skipped preflight alone is not proof
+   that commit analysis ran.
+5. Promote beta to main through the existing source guard and required checks.
+   A promotion that also contains the routing/workflow implementation must use
+   full validation, even if its latest commit only changes documentation.
+
+Manual Tests dispatches deliberately remain full validation and are not a way to
+force the documentation route. Local candidate/error fixtures complement these
+observations; do not publish a synthetic release just to test the no-release path.
+
+Evidence is maintained in `vault/docs/release/ci-efficiency.md` and the execution
+checklist at `vault/features/010-ci-efficiency/checklist.md`.

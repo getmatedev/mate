@@ -33,13 +33,23 @@ Tracking: https://github.com/getmatedev/mate/issues/134
   - Verified: 8 CI-policy tests, 28 release tests, artifact packaging smoke, and all three mandatory local gates passed. Gate logs: `mate-gates-VUYHZ8` in the session temporary directory.
   - Gates: CI-policy and release tests; artifact packaging smoke; `CI=1 bun run test:ci`; grammar/runtime and highlighter tests.
   - Live native-beta release planning and a future docs-only PR remain rollout observations after this workflow is merged; do not claim them as executed by unit tests.
+- [~] F4. Verify the live documentation route and native-beta no-release plan.
+  - Created: 2026-12-29T01:33:17Z
+  - Observe the implementation's beta push, then a real documentation-only PR and its beta push. Preserve source SHAs and run/job evidence.
+  - Require passing lightweight core checks, three skipped/unassigned public-install jobs, executed commit analysis, and skipped native/WASM/publication jobs for a no-release result.
+- [ ] F5. Promote the verified workflows to main and close the rollout.
+  - Created: 2026-12-29T01:33:17Z
+  - Require the beta-source guard, full promotion validation, post-main validation, and final evidence in #134 before closure.
 
 ## PR Gate
 
-After the implementation checklist is complete, open the PR against beta and
-follow its remote full-validation checks to completion. A workflow/script change
-must select full validation. Record the actual results in the PR and #134; do not
-merge as part of the request to open a PR.
+The original request was to open the implementation PR without merging it. PR
+[#135](https://github.com/getmatedev/mate/pull/135) passed full validation and was
+subsequently merged into beta at `eb31bde54d794bfa59b9139d704462198eea5878`.
+
+The maintainer then authorized continuing the rollout: verify live behavior with
+a documentation-only PR, promote beta to main after passing checks, and close
+#134 with actual evidence. Required local pre-push gates still apply to each PR.
 
 ## Decisions
 
@@ -54,5 +64,6 @@ merge as part of the request to open a PR.
 - 2026-12-29 — F1 — `03efea4`, `6d653ed` — Added fail-closed change detection, the dependency-free documentation route, static platform check names, and passing CLI/git/workflow regression tests.
 - 2026-12-29 — F2 — `e972a05` — Added native-context dry-run planning before builds, shared version validation, source consistency checks, and real analysis tests proving configured rules and publication side-effect exclusion.
 - 2026-12-29 — F3 — `5254a2f` — Documented the routing/guard contracts and rollout checks; all required local gates passed. Remote full-path PR validation is the next integration gate.
+- 2026-12-29T01:33:17Z — F4 — Resumed rollout after #135 merged into beta; documented the live acceptance procedure and retained separate evidence requirements for planning and skipped jobs.
 
 Related: [[docs/release/ci-efficiency]], [[docs/release/public-alpha]], [[docs/release/runtime-distribution]].
