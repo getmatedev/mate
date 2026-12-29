@@ -40,7 +40,13 @@ before planning exactly as they do before publication.
 - Eight CI-policy tests pass, including the no-dependency checkout and real git/CLI cases.
 - Twenty-eight release tests pass, including configured real dry-run analysis and no publication/tag side effects.
 - Artifact packaging smoke passes.
+- Implementation [PR #135](https://github.com/getmatedev/mate/pull/135) passed
+  [full validation](https://github.com/getmatedev/mate/actions/runs/52419328173)
+  and merged into beta at `eb31bde54d794bfa59b9139d704462198eea5878`.
 - Live docs-only routing and native-beta preflight observations are post-merge checks;
   they are not claimed as executed by the local fixtures.
+- The maintainer authorized the live rollout and subsequent beta-to-main promotion
+  after successful checks. `docs/ci-validation.md` defines the observed job/runner,
+  source-SHA, planning, and no-publication evidence required before closing #134.
 
 Related: [[features/010-ci-efficiency/checklist]], [[docs/release/public-alpha]].
