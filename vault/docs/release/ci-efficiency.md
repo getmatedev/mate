@@ -18,7 +18,7 @@ history, and unknown event data must default to full validation.
 
 ## Early release planning
 
-What: Native-beta preflight computes a release plan through the configured
+What: Native release-branch preflight computes a release plan through the configured
 semantic-release API in dry-run mode before scheduling native/WASM builds.
 
 Why: Head acceptance alone does not establish that commits warrant a release.
@@ -31,7 +31,7 @@ Learned: Dry-run still runs verification and release-note generation and checks
 push permission. The current verification hooks validate context/authentication;
 artifact-dependent work stays in prepare/publish. Planning needs full Git history
 and dependency installation, but no native/WASM artifacts. Candidates are checked
-against the validated source SHA. GitHub identity, beta-only, and OIDC guards apply
+against the validated source SHA. GitHub identity, branch/channel, and OIDC guards apply
 before planning exactly as they do before publication.
 
 ## Evidence and rollout

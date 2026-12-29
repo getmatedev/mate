@@ -8,11 +8,14 @@ contains default starter **0.1.1**, tested with Mate **0.9.0-beta.2**. Its publi
 manifest identifies source revision `95d69afd7232b5a94667f1166ba2d36f9d3edc3c`.
 Repository release tags and individual starter versions are separate identifiers.
 
-Mate CLI [0.9.0-beta.3](https://github.com/getmatedev/mate/releases/tag/v0.9.0-beta.3)
+Mate CLI [0.9.0](https://github.com/getmatedev/mate/releases/tag/v0.9.0)
 publishes this starter snapshot. The downloaded CLI's ten starter file digests
 match the canonical provenance, and its generated dependency targets the same
-Mate beta. Public create/dev/HMR/build/preview checks passed on all three targets
-in [run 52056841072](https://github.com/getmatedev/mate/actions/runs/52056841072).
+Mate version. Public create/dev/HMR/build/preview checks passed on all three targets
+in [run 52449800871](https://github.com/getmatedev/mate/actions/runs/52449800871).
+The canonical template also passed MATE_VERSION=0.9.0 compatibility in
+[run 52449801306](https://github.com/getmatedev/templates/actions/runs/52449801306).
+These additional results preserve the original 0.1.1 archive and its provenance.
 
 ## Update the bundled copy
 

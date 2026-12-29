@@ -11,7 +11,7 @@ on:
         description: Exact public Mate version to validate
         type: string
         required: true
-        default: '0.9.0-beta.3'
+        default: '0.9.0'
 
 jobs:
   changes:
@@ -195,7 +195,7 @@ jobs:
           bun-version: 1.3.13
       - name: Verify isolated public installation
         env:
-          MATE_VERSION: ${{ inputs.public_version || '0.9.0-beta.3' }}
+          MATE_VERSION: ${{ inputs.public_version || '0.9.0' }}
           MATE_INSTALL_TARGET: darwin-arm64
         run: bun run test:public-install
       - name: Upload installation evidence
@@ -227,7 +227,7 @@ jobs:
           bun-version: 1.3.13
       - name: Verify isolated public installation
         env:
-          MATE_VERSION: ${{ inputs.public_version || '0.9.0-beta.3' }}
+          MATE_VERSION: ${{ inputs.public_version || '0.9.0' }}
           MATE_INSTALL_TARGET: linux-x64-gnu
         run: bun run test:public-install
       - name: Upload installation evidence
@@ -259,7 +259,7 @@ jobs:
           bun-version: 1.3.13
       - name: Verify isolated public installation
         env:
-          MATE_VERSION: ${{ inputs.public_version || '0.9.0-beta.3' }}
+          MATE_VERSION: ${{ inputs.public_version || '0.9.0' }}
           MATE_INSTALL_TARGET: win32-x64-msvc
         run: bun run test:public-install
       - name: Upload installation evidence
