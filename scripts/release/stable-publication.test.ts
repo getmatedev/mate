@@ -16,8 +16,9 @@ test('release preparation does not require source commits on protected main', ()
   assert.match(commands.publishCmd, /publish-packages/);
 });
 
-test('dispatch uses the tested source branch and native main is available for rollout', () => {
+test('automatic dispatch supports tested main and beta in their native contexts', () => {
   const workflow: any = Bun.YAML.parse(readFileSync(path.join(root, '.github/workflows/release.yml'), 'utf8'));
+  assert.deepEqual(workflow.on.workflow_run.branches, ['main', 'beta']);
   const dispatcher = workflow.jobs['dispatch-tested-release'];
   assert.equal(dispatcher.permissions['id-token'], undefined);
   assert.equal(dispatcher.permissions.actions, 'write');

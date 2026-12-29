@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { artifactNames, detectTarget } from '../../tests/public-install/helpers.js';
 
-const version = process.env.MATE_VERSION ?? '0.9.0-beta.2';
+const version = process.env.MATE_VERSION ?? '0.9.0';
 const target = process.env.MATE_INSTALL_TARGET ?? detectTarget(process.platform, process.arch);
 artifactNames(version, target);
 if (target !== detectTarget(process.platform, process.arch)) throw new Error('Runner architecture does not match the requested installation target');
