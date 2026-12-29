@@ -15,12 +15,14 @@ Tracking: https://github.com/getmatedev/mate/issues/129
 - [x] F0. Initialize the branch and approved rollout checklist.
   - Created: 2026-12-29T02:29:10Z
   - Commits: `65e9e57`.
-- [~] F1. Support guarded native main/latest publication and beta prereleases.
+- [x] F1. Support guarded native main/latest publication and beta prereleases.
   - Created: 2026-12-29T02:29:10Z
+  - Commits: `cab8913`.
+  - Verified: new policy/identity/planning tests failed against the beta-only implementation first; 38 release tests, 8 CI-policy tests, artifact packaging smoke, and all three mandatory local gates now pass. Logs: `mate-gates-7VPBeB`.
   - Tests first: branch/channel matrix, native identity, stale/invalid tested sources, expected candidate/version mismatch, subprocess rejection before package or registry I/O, and real configured stable/beta analysis.
   - Release configuration prepares package versions only in the build workspace and publishes tags/assets without git/changelog source commits.
   - During the first-release rollout, keep automatic dispatch beta-only while enabling an explicitly dispatched, version-guarded native-main publisher.
-- [ ] F2. Integrate the publisher and verify the first real stable publication.
+- [~] F2. Integrate the publisher and verify the first real stable publication.
   - Created: 2026-12-29T02:29:10Z
   - Pass local gates and full PR checks through beta and main; dispatch main with the successful tested SHA and expected_version=0.9.0.
   - Verify all six registry packages, native/WASM assets, checksums, provenance, versions, and tag/source consistency.
@@ -37,6 +39,7 @@ Tracking: https://github.com/getmatedev/mate/issues/129
 
 ## Progress Log
 
-- 2026-12-29T02:29:10Z — F0 — Started feature/stable-publication from beta and fast-forwarded the existing main promotion history; all runtime files match the verified baseline.
+- 2026-12-29T02:29:10Z — F0 — `65e9e57` — Started feature/stable-publication from beta and fast-forwarded the existing main promotion history; all runtime files match the verified baseline.
+- 2026-12-29 — F1 — `cab8913` — Implemented native-main/channel guards, expected-version validation through planning/preparation/publication, a post-build remote-head recheck, and commit-free release metadata. All local gates passed; phased integration precedes the real native-main publication.
 
 Related: [[docs/release/stable-publication]], [[docs/release/public-alpha]], [[docs/release/ci-efficiency]].

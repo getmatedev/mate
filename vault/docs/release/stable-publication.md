@@ -24,6 +24,12 @@ Why: OIDC provenance must describe the real workflow/ref/source. Rewriting GitHu
 identity variables cannot change the signed source, and branch/channel confusion
 must fail before builds or registry mutations.
 
+Learned: The source is rechecked against the remote branch after artifact builds,
+and the publisher must receive the preflight's version. Real local-remote regression
+tests reject a head that advanced during builds, while preparation/publication
+subprocess tests reject candidate drift before package or registry I/O. Strict
+commit/version validation also rejects zero SHAs and trailing newlines.
+
 ## Protected-main metadata decision
 
 What: Release preparation updates package versions and starter dependencies in the
@@ -49,5 +55,10 @@ commits between channels. Package files are synchronized before npm pack validat
 
 Each stage requires recorded evidence; a dry run alone is not publication proof.
 The initial build authorization is recorded in #129 and the global agent rules.
+
+Implementation `cab8913` passed 38 release tests (including five real configured
+analysis scenarios), 8 CI-policy tests, artifact packaging smoke, and the three
+mandatory local gates. Native-main publication and public artifacts remain pending
+integration and are not claimed from fixture results.
 
 Related: [[features/011-stable-publication/checklist]], [[docs/release/public-alpha]], [[docs/release/ci-efficiency]].
