@@ -31,3 +31,25 @@ test('WASM returns actionable props diagnostics without aborting the compiler', 
   const output = runtime.compile('let { count = 0 } = props()\n<p>{count}</p>', 'valid-props');
   assert.ok(output.includes('${this.count}'));
 });
+
+test('WASM compiles actual shadow directives and preserves authored error locations', async () => {
+  const runtime = await Matec();
+  for (const mode of ['none', 'open', 'closed']) {
+    const source = `<!-- mate:shadow=${mode} -->\nlet { count = 0 } = props()\n<p>{count}</p>`;
+    const output = runtime.compile(source, `wasm-shadow-${mode}`);
+    assert.ok(output.includes('${this.count}'));
+    assert.doesNotMatch(output, /<!-- mate:shadow=/);
+    if (mode === 'none') {
+      assert.ok(output.includes('createRenderRoot()'));
+    } else {
+      assert.ok(output.includes(`static shadowRootOptions = { mode: '${mode}' };`));
+    }
+  }
+  assert.throws(() => runtime.compile(
+    '<!-- mate:shadow=open -->\nlet { count } = props()\n<button onclick={count++}>Bad</button>', 'readonly-shadow'
+  ), { name: 'SyntaxError', message: /^Mate 3:18: prop 'count' is read-only/ });
+  assert.throws(() => runtime.compile('<!-- mate:shadow=invalid -->\n<p>Bad</p>', 'invalid-shadow'), {
+    name: 'SyntaxError', message: /^Mate 1:1: unsupported shadow mode/,
+  });
+  assert.ok(runtime.compile('<p>Hello</p>', 'after-shadow-error').includes('createRenderRoot()'));
+});

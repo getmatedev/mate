@@ -1,5 +1,8 @@
 # Feature: shadow-mode-options
 
+Props-validation compatibility follow-up: [[features/013-shadow-directive-compatibility/checklist]],
+with the current contract in [[docs/language/mate-spec/04-shadow-dom]].
+
 ## Objective
 Support Shadow DOM configuration at project and component level with three modes:
 - `none` (default)

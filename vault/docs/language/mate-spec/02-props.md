@@ -95,4 +95,5 @@ string entity decoding, camelCase callbacks, bare booleans, reference identity,
 default resets, local state, loops, and conditional interpolation.
 
 Related: [[docs/language/mate-spec/01-state]], [[docs/language/mate-spec/03-template]],
-[[docs/language/mate-spec/known-gaps]], [[features/012-props-v1/checklist]].
+[[docs/language/mate-spec/known-gaps]], [[features/012-props-v1/checklist]],
+[[docs/language/mate-spec/04-shadow-dom]].

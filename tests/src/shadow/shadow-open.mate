@@ -1,0 +1,4 @@
+<!-- mate:shadow=open -->
+let count = 0
+
+<button onclick={count++}>Open: {count}</button>

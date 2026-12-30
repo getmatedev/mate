@@ -18,10 +18,11 @@ complete; checklist items are closed as their commit references become available
 
 ## Checklist
 
-- [~] F0. Record the regression, contract, branch and validation plan.
+- [x] F0. Record the regression, contract, branch and validation plan.
   - Created: 2026-12-30T02:03:40Z
+  - Commits: 3367655
   - Baseline evidence: the real plugin marker failed with `Mate 1:1: invalid Mate syntax` in the pre-fix WASM compiler while ordinary props source succeeded.
-- [ ] F1. Recognize and resolve source-level shadow directives without weakening syntax checks.
+- [~] F1. Recognize and resolve source-level shadow directives without weakening syntax checks.
   - Created: 2026-12-30T02:03:40Z
   - Tests: header/footer directives, precedence matrix, all modes, invalid modes, literal/comment lookalikes, syntax and read-only locations, native CLI.
   - Working-tree evidence: grammar/queries and generated parser updated; the five initially failing shadow regression tests now pass.
@@ -65,6 +66,7 @@ Storybook dependency warnings remain non-failing.
 - 2026-12-30T03:35:04Z — F1/F2 — Working tree: added source-level directives and CST-based mode selection, replacing raw-text scanning; kept original diagnostic coordinates and adjusted the plugin's synthetic line. Red native/plugin regressions now pass.
 - 2026-12-30T03:35:04Z — F3/F4 — Working tree: all gates above passed. Real browser tests cover component overrides, property updates, clicks, and a closed-root public callback. Documentation, grammar capture coverage, and CI wiring are synchronized.
 - 2026-12-30T03:41:52Z — F0 — Maintainer requested PR preparation. Rechecked the branch/base and reviewed source, tests, documentation, and generated metadata. Mandatory pre-PR `bun run test:ci`, grammar runtime, and highlighter gates passed again.
+- 2026-12-30T03:41:52Z — F0 — `3367655` records the checklist baseline before committing the verified grammar/compiler/plugin compatibility fix.
 
 Related: [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/02-props]],
 [[features/002-shadow-mode-options/checklist]], [[features/012-props-v1/checklist]].
