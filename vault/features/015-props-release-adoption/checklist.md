@@ -24,8 +24,9 @@ Related delivery: [props #88](https://github.com/getmatedev/mate/issues/88),
   - Commits: `3164d20`.
   - Evidence: Mate starts from beta with the pending evidence edits; the isolated
     website worktree starts from main `19908c7`.
-- [~] F1. Finish hosted public-install verification and record release evidence.
+- [x] F1. Finish hosted public-install verification and record release evidence.
   - Created: 2026-12-30T17:40:44Z
+  - Commits: `cc097f7`.
   - Tests: retry only the canceled Darwin job in `52757451845`; inspect its exact
     version, native downloads/checksums/execution, starter, dev/HMR and preview report.
   - Preserve the verified Linux/Windows and local consumer/provenance evidence.
@@ -42,9 +43,12 @@ Related delivery: [props #88](https://github.com/getmatedev/mate/issues/88),
     production-preview browser suite and the repository's preview/Docker CI.
   - Update exact direct pins, lockfile and runtime documentation; integrate the
     website PR after green checks and verify the deployed site with the same suite.
-- [ ] F3. Finalize the adoption record and pre-integration gates.
+- [~] F3. Finalize the adoption record and pre-integration gates.
   - Created: 2026-12-30T17:40:44Z
   - Tests: run the three mandatory Mate pre-PR gates and verify documentation links.
+  - Verified: `bun run test:ci` passed 29 Jest tests, 12 snapshots and 15 Chromium
+    interactions; grammar runtime tests passed 5 cases and highlighter tests passed
+    2 cases. Release/spec/checklist links were reviewed in both directions.
   - Record implementation/deployment commit references and workflow evidence.
   - Integration follows feature-to-beta and beta-to-main PRs, each gated by CI.
 
@@ -57,9 +61,12 @@ Related delivery: [props #88](https://github.com/getmatedev/mate/issues/88),
   pins, matching six-package lockfile entries and runtime documentation. Local,
   PR, post-main and deployed browser checks passed; v1.2.3 records the website
   release. Hosted Darwin verification was still pending at deployment.
-- 2026-12-30 — F1 — Fresh full matrix `52808649451` passed after the old queued
+- 2026-12-30 — F1 — `cc097f7` — Fresh full matrix `52808649451` passed after the old queued
   fourth retry was canceled. The source SHA and 0.10.0 input were unchanged;
   downloaded Darwin/Linux/Windows reports all passed. Earlier failed/canceled
   attempts remain historical evidence, not successful checks.
+- 2026-12-30 — F3 — Working tree — All mandatory local pre-PR gates passed after
+  recording the verified release, complete public-install matrix and deployed
+  website. The changed Mate files are documentation/checklist evidence only.
 
 Related: [[docs/release/props-beta-validation]], [[docs/release/stable-publication]], [[features/012-props-v1/checklist]].
