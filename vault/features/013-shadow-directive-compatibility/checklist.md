@@ -22,22 +22,26 @@ complete; checklist items are closed as their commit references become available
   - Created: 2026-12-30T02:03:40Z
   - Commits: 3367655
   - Baseline evidence: the real plugin marker failed with `Mate 1:1: invalid Mate syntax` in the pre-fix WASM compiler while ordinary props source succeeded.
-- [~] F1. Recognize and resolve source-level shadow directives without weakening syntax checks.
+- [x] F1. Recognize and resolve source-level shadow directives without weakening syntax checks.
   - Created: 2026-12-30T02:03:40Z
+  - Commits: cfc3591
   - Tests: header/footer directives, precedence matrix, all modes, invalid modes, literal/comment lookalikes, syntax and read-only locations, native CLI.
-  - Working-tree evidence: grammar/queries and generated parser updated; the five initially failing shadow regression tests now pass.
-- [ ] F2. Verify the real plugin/WASM path and original-source diagnostics.
+  - Evidence: grammar/queries and generated parser updated; the five initially failing shadow regression tests now pass.
+- [x] F2. Verify the real plugin/WASM path and original-source diagnostics.
   - Created: 2026-12-30T02:03:40Z
+  - Commits: cfc3591
   - Tests: actual plugin transform/load hooks, source diagnostics with the injected project line, compiler reuse after failure.
-  - Working-tree evidence: all four new real-compiler plugin tests and the added WASM API regression pass.
-- [ ] F3. Exercise browser rendering and interactions for default/open/closed modes.
+  - Evidence: all four new real-compiler plugin tests and the added WASM API regression pass.
+- [x] F3. Exercise browser rendering and interactions for default/open/closed modes.
   - Created: 2026-12-30T02:03:40Z
+  - Commits: cfc3591
   - Tests: actual Vite servers with default and project-open configurations, explicit component overrides, closed-root callback behavior.
-  - Working-tree evidence: both new browser scenarios and four existing development/HMR tests pass.
-- [ ] F4. Run required gates and synchronize documentation and memory.
+  - Evidence: both new browser scenarios and four existing development/HMR tests pass.
+- [x] F4. Run required gates and synchronize documentation and memory.
   - Created: 2026-12-30T02:03:40Z
+  - Commits: cfc3591
   - Gates: grammar corpus/runtime; Cargo; WASM API; Vite plugin; Playwright; Jest/Storybook; highlighter/capture parity.
-  - Working-tree evidence: all gates passed; new grammar runtime coverage is wired into CI, alongside existing Cargo/plugin/Playwright steps.
+  - Evidence: all gates passed; new grammar runtime coverage is wired into CI, alongside existing Cargo/plugin/Playwright steps.
 
 ## Validation evidence
 
@@ -67,6 +71,7 @@ Storybook dependency warnings remain non-failing.
 - 2026-12-30T03:35:04Z — F3/F4 — Working tree: all gates above passed. Real browser tests cover component overrides, property updates, clicks, and a closed-root public callback. Documentation, grammar capture coverage, and CI wiring are synchronized.
 - 2026-12-30T03:41:52Z — F0 — Maintainer requested PR preparation. Rechecked the branch/base and reviewed source, tests, documentation, and generated metadata. Mandatory pre-PR `bun run test:ci`, grammar runtime, and highlighter gates passed again.
 - 2026-12-30T03:41:52Z — F0 — `3367655` records the checklist baseline before committing the verified grammar/compiler/plugin compatibility fix.
+- 2026-12-30T03:43:26Z — F1/F2/F3/F4 — `cfc3591` records the atomic grammar/compiler/plugin repair, generated artifacts, regression tests, CI wiring, and documentation. All checklist items have commit evidence and passing local validation.
 
 Related: [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/02-props]],
 [[features/002-shadow-mode-options/checklist]], [[features/012-props-v1/checklist]].
