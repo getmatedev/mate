@@ -19,31 +19,47 @@ Related delivery: [props #88](https://github.com/getmatedev/mate/issues/88),
 
 ## Checklist
 
-- [~] F0. Initialize the approved cross-repository adoption checklist and branches.
+- [x] F0. Initialize the approved cross-repository adoption checklist and branches.
   - Created: 2026-12-30T17:40:44Z
+  - Commits: `3164d20`.
   - Evidence: Mate starts from beta with the pending evidence edits; the isolated
     website worktree starts from main `19908c7`.
-- [ ] F1. Finish hosted public-install verification and record release evidence.
+- [~] F1. Finish hosted public-install verification and record release evidence.
   - Created: 2026-12-30T17:40:44Z
   - Tests: retry only the canceled Darwin job in `52757451845`; inspect its exact
     version, native downloads/checksums/execution, starter, dev/HMR and preview report.
   - Preserve the verified Linux/Windows and local consumer/provenance evidence.
-- [ ] F2. Adopt and validate the exact website runtime package set.
+  - Verified: after queued retries, fresh full matrix `52808649451` passed all
+    targets and source regressions in attempt 1 at the same ba7992d source. All
+    downloaded reports identify 0.10.0, executed native archives, and starter 0.1.1.
+- [x] F2. Adopt and validate the exact website runtime package set.
   - Created: 2026-12-30T17:40:44Z
+  - Commits: website `1046749`, `e02b7eb`.
+  - Verified: website #23 passed preview/Docker CI and merged; post-main CI and
+    Release passed. Tag v1.2.3 matches main e02b7eb. All six deployed-site browser
+    scenarios passed against https://getmate.dev (4.7s), displaying Mate 0.10.0.
   - Tests: inspect all six resolved Mate package versions; run the existing
     production-preview browser suite and the repository's preview/Docker CI.
   - Update exact direct pins, lockfile and runtime documentation; integrate the
     website PR after green checks and verify the deployed site with the same suite.
-- [ ] F3. Integrate the adoption record and complete release closure.
+- [ ] F3. Finalize the adoption record and pre-integration gates.
   - Created: 2026-12-30T17:40:44Z
-  - Tests: run the three mandatory Mate pre-PR gates, verify documentation links,
-    inspect PR checks and confirm the beta-to-main promotion route.
+  - Tests: run the three mandatory Mate pre-PR gates and verify documentation links.
   - Record implementation/deployment commit references and workflow evidence.
+  - Integration follows feature-to-beta and beta-to-main PRs, each gated by CI.
 
 ## Progress Log
 
 - 2026-12-30T17:40:44Z — F0 — The maintainer approved completing the 0.10.0 release
   and website adoption, including publishing and merging the necessary PRs. GitHub
   Status reports Actions operational; only the canceled Darwin job was retried.
+- 2026-12-30 — F2 — Website `1046749`/`e02b7eb` — Updated only the two direct Mate
+  pins, matching six-package lockfile entries and runtime documentation. Local,
+  PR, post-main and deployed browser checks passed; v1.2.3 records the website
+  release. Hosted Darwin verification was still pending at deployment.
+- 2026-12-30 — F1 — Fresh full matrix `52808649451` passed after the old queued
+  fourth retry was canceled. The source SHA and 0.10.0 input were unchanged;
+  downloaded Darwin/Linux/Windows reports all passed. Earlier failed/canceled
+  attempts remain historical evidence, not successful checks.
 
 Related: [[docs/release/props-beta-validation]], [[docs/release/stable-publication]], [[features/012-props-v1/checklist]].

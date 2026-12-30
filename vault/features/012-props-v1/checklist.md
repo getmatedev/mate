@@ -76,6 +76,6 @@ and Storybook dependency/chunk warnings do not fail the gates.
 - 2026-12-29T19:51:21Z — F0 — `5a37e8b` records the checklist baseline; the tested implementation is being committed as one compiler/runtime/test contract.
 - 2026-12-29T19:53:02Z — F1/F2/F3/F4 — `059ac25` records the implementation, regression coverage, CI wiring and language contract. All checklist items now have commit evidence; the feature is ready for a PR to `beta`.
 
-Related: [[docs/language/mate-spec/02-props]], [[docs/release/stable-publication]].
+Related: [[docs/language/mate-spec/02-props]], [[docs/release/stable-publication]], [[docs/release/props-beta-validation]], [[features/015-props-release-adoption/checklist]].
 
 Post-merge shadow-directive regression: [[features/013-shadow-directive-compatibility/checklist]].
