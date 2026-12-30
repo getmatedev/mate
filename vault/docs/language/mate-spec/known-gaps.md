@@ -71,4 +71,14 @@ This document tracks language behavior that is expected by design but not fully 
 - Root cause: the old marker was not grammar-valid and the old resolver searched
   raw text; helper-only tests did not exercise the plugin/compiler boundary.
 
-Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]]
+## Gap 006 - Starter ASI before an attributed root
+
+- Expected: [[docs/language/mate-spec/03-template#JavaScript/template boundary]].
+- Current: published `0.10.0-beta.1` fails the unchanged starter because the scanner
+  produces a missing import semicolon before `<main class="app">`.
+- Repair: fixed and verified locally on 2026-12-30 with the unchanged starter in
+  native, WASM and browser regressions; the published beta still requires replacement.
+- Evidence/action: [[docs/release/props-beta-validation]] and
+  [[features/014-starter-asi-compatibility/checklist]]. Promotion is gated on repair.
+
+Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/release/props-beta-validation]]

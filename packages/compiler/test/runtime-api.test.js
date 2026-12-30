@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 
 import { Matec, version } from '../dist/artifacts/wasm/index.js';
 
@@ -52,4 +53,15 @@ test('WASM compiles actual shadow directives and preserves authored error locati
     name: 'SyntaxError', message: /^Mate 1:1: unsupported shadow mode/,
   });
   assert.ok(runtime.compile('<p>Hello</p>', 'after-shadow-error').includes('createRenderRoot()'));
+});
+
+test('WASM compiles the unchanged canonical starter including its attributed roots', async () => {
+  const runtime = await Matec();
+  for (const name of ['app', 'counter']) {
+    const source = readFileSync(new URL(`../../mate/templates/default/src/${name}.mate`, import.meta.url), 'utf8');
+    const output = runtime.compile(source, name);
+    assert.ok(output.includes(`customElements.define('m-${name}'`));
+    if (name === 'app') assert.ok(output.includes('<m-counter></m-counter>'));
+    else assert.ok(output.includes('${this.count}'));
+  }
 });

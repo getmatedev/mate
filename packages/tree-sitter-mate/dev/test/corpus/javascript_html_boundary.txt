@@ -1,0 +1,57 @@
+==================
+Import without semicolon before a quoted root and quoted child
+==================
+
+import { Counter } from './counter.mate'
+
+<main class="app"><div class="mesh"></div></main>
+
+---
+
+(program
+  (client_block
+    (javascript_block
+      (import_statement
+        (import_clause (named_imports (import_specifier (identifier))))
+        (string (string_fragment))))
+    (html_block
+      (start_tag (tag_name) (attribute (attribute_name) (quoted_attribute_value (attribute_value))))
+      (element
+        (start_tag (tag_name) (attribute (attribute_name) (quoted_attribute_value (attribute_value))))
+        (end_tag (tag_name)))
+      (end_tag (tag_name)))))
+
+==================
+Declaration without semicolon before mixed quoted attributes
+==================
+
+let count = 0
+<main class = "app" title = 'a > b / c'>{count}</main>
+
+---
+
+(program
+  (client_block
+    (javascript_block (lexical_declaration (variable_declarator (identifier) (number))))
+    (html_block
+      (start_tag (tag_name)
+        (attribute (attribute_name) (quoted_attribute_value (attribute_value)))
+        (attribute (attribute_name) (quoted_attribute_value (attribute_value))))
+      (mustache_statement (mustache_javascript_expression (identifier)))
+      (end_tag (tag_name)))))
+
+==================
+Declaration without semicolon before a self-closing quoted root
+==================
+
+let count = 0
+<input value="a > b / c"/>
+
+---
+
+(program
+  (client_block
+    (javascript_block (lexical_declaration (variable_declarator (identifier) (number))))
+    (html_block
+      (self_closing_tag (tag_name)
+        (attribute (attribute_name) (quoted_attribute_value (attribute_value)))))))
