@@ -66,7 +66,7 @@ What: [0.9.0](https://github.com/getmatedev/mate/releases/tag/v0.9.0) was publis
 to latest by native-main [run 52448638226](https://github.com/getmatedev/mate/actions/runs/52448638226)
 on 2026-12-29. At publication, its tag and main both pointed to the tested source
 `3690c8601b60e679e695907d28418172bfd8642b`; there was no release source commit.
-The beta channel remains at 0.9.0-beta.5 for all six packages.
+At that verification, the beta channel remained at 0.9.0-beta.5 for all six packages.
 
 Why: Real registry and archive verification establishes delivery independently of
 local fixtures or a successful dry run.
@@ -142,6 +142,9 @@ with the final publication, installation, automation, and deployed-site evidence
 
 Related: [[features/011-stable-publication/checklist]], [[docs/release/public-alpha]], [[docs/release/ci-efficiency]], [[docs/language/mate-spec/known-gaps]].
 
-The next approved implementation is tracked in [[features/012-props-v1/checklist]].
-
-The subsequent props-beta verification and promotion status are tracked in [[docs/release/props-beta-validation]].
+The subsequent props implementation is tracked in [[features/012-props-v1/checklist]].
+Its corrected beta, completed main promotion and `0.10.0` publication are recorded
+in [[docs/release/props-beta-validation]], including public consumer/provenance
+evidence, website #23/v1.2.3 with deployed 0.10.0 browser verification, and the
+successful three-platform hosted public-install matrix. Follow-through is tracked in
+[[features/015-props-release-adoption/checklist]].

@@ -52,8 +52,9 @@ This document tracks language behavior that is expected by design but not fully 
 ## Gap 004 - Explicit public props (#88)
 
 - Expected: [[docs/language/mate-spec/02-props]].
-- Current: implemented and locally verified in [[features/012-props-v1/checklist]]
-  on 2026-12-29; awaiting normal integration/publication.
+- Current: implemented in [[features/012-props-v1/checklist]], integrated into main
+  and published in `0.10.0`. Public consumer/provenance evidence and the successful
+  three-platform hosted matrix are tracked in [[docs/release/props-beta-validation]].
 - Evidence: separate props metadata, default resets and read-only diagnostics;
   compiler-owned imported-component bindings; 19 Rust tests, 3 WASM API tests,
   and the parent/child Jest and Chromium interaction in `tests/src/x-props/`.
@@ -63,8 +64,9 @@ This document tracks language behavior that is expected by design but not fully 
 ## Gap 005 - Shadow directives under strict props validation
 
 - Expected: project/component/default precedence from [[docs/language/mate-spec/04-shadow-dom]].
-- Current: resolved locally on 2026-12-30 with actual grammar nodes and
-  compiler-owned mode resolution; awaiting integration/publication.
+- Current: resolved on 2026-12-30 with actual grammar nodes and compiler-owned
+  mode resolution; published in `0.10.0`. The isolated public consumer passed all
+  shadow configurations; see [[docs/release/props-beta-validation]].
 - Evidence: native/WASM compilation, project/component/default precedence,
   source locations, non-configuration lookalikes, and browser interactions pass
   in [[features/013-shadow-directive-compatibility/checklist]].
@@ -74,11 +76,12 @@ This document tracks language behavior that is expected by design but not fully 
 ## Gap 006 - Starter ASI before an attributed root
 
 - Expected: [[docs/language/mate-spec/03-template#JavaScript/template boundary]].
-- Current: published `0.10.0-beta.1` fails the unchanged starter because the scanner
-  produces a missing import semicolon before `<main class="app">`.
-- Repair: fixed and verified locally on 2026-12-30 with the unchanged starter in
-  native, WASM and browser regressions; the published beta still requires replacement.
+- Historical regression: published `0.10.0-beta.1` fails the unchanged starter
+  because the scanner produces a missing import semicolon before `<main class="app">`.
+- Current: repaired in `0.10.0-beta.2` and normal release `0.10.0`. The unchanged
+  starter passes native/WASM and public dev/HMR/build/preview verification.
 - Evidence/action: [[docs/release/props-beta-validation]] and
-  [[features/014-starter-asi-compatibility/checklist]]. Promotion is gated on repair.
+  [[features/014-starter-asi-compatibility/checklist]]. Main promotion and exact
+  normal-version public installation on all three supported targets are verified.
 
 Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/release/props-beta-validation]]

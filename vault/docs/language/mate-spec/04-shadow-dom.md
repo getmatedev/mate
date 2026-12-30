@@ -4,14 +4,15 @@
 
 - Expected: `none` (light DOM) is the internal default. A configured project mode
   supplies a default; an explicit component directive overrides it.
-- Current: repaired and verified locally on 2026-12-30. The grammar recognizes
-  actual directive nodes; strict syntax and props ownership validation remain
-  active. Integration/publication is tracked in the feature checklist.
+- Current: repaired and published in `0.10.0`. The grammar recognizes actual
+  directive nodes; strict syntax and props ownership validation remain active.
+  Public delivery evidence is tracked in [[docs/release/props-beta-validation]].
 - Evidence: `packages/vite-mate-plugin/index.js` (`applyProjectShadowMode`),
   `packages/compiler/dev/src/strategies/lit_strategy/transform.rs`,
   `strategy.rs`, and `packages/tree-sitter-mate/dev/grammar.js`.
-- Gap: the reproduced project-mode compilation regression is resolved locally.
-- Next: integrate [[features/013-shadow-directive-compatibility/checklist]].
+- Gap: the project-mode compilation regression is resolved and verified through
+  native, WASM and public-consumer browser tests.
+- Next: the separate slot-composition contract remains tracked in #89.
 
 ## Directive contract
 
