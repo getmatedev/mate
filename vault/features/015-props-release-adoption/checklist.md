@@ -43,8 +43,9 @@ Related delivery: [props #88](https://github.com/getmatedev/mate/issues/88),
     production-preview browser suite and the repository's preview/Docker CI.
   - Update exact direct pins, lockfile and runtime documentation; integrate the
     website PR after green checks and verify the deployed site with the same suite.
-- [~] F3. Finalize the adoption record and pre-integration gates.
+- [x] F3. Finalize the adoption record and pre-integration gates.
   - Created: 2026-12-30T17:40:44Z
+  - Commits: `d98f10d`.
   - Tests: run the three mandatory Mate pre-PR gates and verify documentation links.
   - Verified: `bun run test:ci` passed 29 Jest tests, 12 snapshots and 15 Chromium
     interactions; grammar runtime tests passed 5 cases and highlighter tests passed
@@ -65,7 +66,7 @@ Related delivery: [props #88](https://github.com/getmatedev/mate/issues/88),
   fourth retry was canceled. The source SHA and 0.10.0 input were unchanged;
   downloaded Darwin/Linux/Windows reports all passed. Earlier failed/canceled
   attempts remain historical evidence, not successful checks.
-- 2026-12-30 — F3 — Working tree — All mandatory local pre-PR gates passed after
+- 2026-12-30 — F3 — `d98f10d` — All mandatory local pre-PR gates passed after
   recording the verified release, complete public-install matrix and deployed
   website. The changed Mate files are documentation/checklist evidence only.
 
