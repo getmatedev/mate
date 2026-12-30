@@ -33,6 +33,11 @@ export async function Matec() {
     module._free(namePtr);
     module._free_string(resultPtr);
 
+    const errorPrefix = '\u001eMATE_ERROR:';
+    if (result.startsWith(errorPrefix)) {
+      throw new SyntaxError(result.slice(errorPrefix.length));
+    }
+
     return result;
   };
 

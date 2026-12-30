@@ -10,7 +10,10 @@ pub extern "C" fn parse_component(source_code: *const c_char, component_name: *c
     let source_code = unsafe { CStr::from_ptr(source_code).to_string_lossy().into_owned() };
     let component_name = unsafe { CStr::from_ptr(component_name).to_string_lossy().into_owned() };
 
-    let result = crate::compile_mate(&source_code, &component_name);
+    let result = match crate::try_compile_mate(&source_code, &component_name) {
+        Ok(code) => code,
+        Err(error) => format!("\u{001e}MATE_ERROR:{error}"),
+    };
 
     let c_result = CString::new(result).unwrap();
     c_result.into_raw()

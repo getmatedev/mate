@@ -22,7 +22,18 @@ export default function matePlugin(pluginOptions = {}) {
     const { compile } = await getCompiler();
     const filename = path.basename(id, '.mate');
     const sourceWithShadowConfig = applyProjectShadowMode(source, projectShadowMode);
-    const output = compile(sourceWithShadowConfig, filename);
+    let output;
+    try {
+      output = compile(sourceWithShadowConfig, filename);
+    } catch (error) {
+      // The compiler sees one synthetic project-default line before authored source.
+      const location = error instanceof SyntaxError && /^Mate (\d+):(\d+): /.exec(error.message);
+      if (projectShadowMode && location && Number(location[1]) > 1) {
+        const message = error.message.replace(location[0], `Mate ${Number(location[1]) - 1}:${location[2]}: `);
+        throw new SyntaxError(message, { cause: error });
+      }
+      throw error;
+    }
     return rewriteCompiledComponent(output);
   };
 

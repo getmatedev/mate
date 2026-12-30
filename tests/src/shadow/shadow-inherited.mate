@@ -1,0 +1,4 @@
+let { label = 'Inherited' } = props()
+let count = 0
+
+<button onclick={count++}>{label}: {count}</button>

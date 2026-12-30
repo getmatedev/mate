@@ -7,15 +7,15 @@ Allow only one root HTML tag
 
 ---
 
-(ERROR
-      (start_tag
-        (tag_name))
-      (text)
-      (ERROR
-        (tag_name))
-      (element
-        (start_tag
-          (tag_name))
+(program
+  (ERROR
+    (client_block
+      (html_block
+        (start_tag (tag_name))
         (text)
-        (end_tag
-          (tag_name))))
+        (end_tag (tag_name)))))
+  (client_block
+    (html_block
+      (start_tag (tag_name))
+      (text)
+      (end_tag (tag_name)))))

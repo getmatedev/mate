@@ -1,14 +1,8 @@
 use tree_sitter::Node;
 use crate::traits::js_visitor::JavaScriptVisitor;
 use std::collections::HashSet;
-
-fn format_with_optional_space(kind: &str) -> String {
-  let mut result = String::from(kind);
-  if kind.chars().count() >= 3 {
-      result.push(' ');
-  }
-  result
-}
+use super::expression::{references, rewrite, text};
+use super::model::{ComponentModel, is_props_call};
 
 pub struct JavaScriptASTVisitor {
   properties: String,
@@ -18,55 +12,26 @@ pub struct JavaScriptASTVisitor {
   updated: String,
   reactive_variables: HashSet<String>,
   imports_code: String,
+  model: ComponentModel,
 }
 
 impl JavaScriptASTVisitor {
-  pub fn new() -> Self {
+  pub fn new(model: ComponentModel) -> Self {
     Self {
       properties: String::new(),
       constructor: String::new(),
       functions: String::new(),
       connected_callback: String::new(),
       updated: String::new(),
-      reactive_variables: HashSet::new(),
+      reactive_variables: model.bindings.clone(),
       imports_code: String::new(),
+      model,
     }
   }
 
   fn collect_dependencies(&self, node: Node, source_code: &str) -> HashSet<String> {
-    let mut deps = HashSet::new();
-    let mut cursor = node.walk();
-
-    fn visit_recursive<'a>(
-        visitor: &JavaScriptASTVisitor,
-        node: Node<'a>,
-        source_code: &str,
-        deps: &mut HashSet<String>,
-        cursor: &mut tree_sitter::TreeCursor<'a>,
-    ) {
-        if node.kind() == "identifier" {
-            if let Ok(name) = node.utf8_text(source_code.as_bytes()) {
-                if visitor.reactive_variables.contains(name) {
-                    deps.insert(name.to_string());
-                }
-            }
-        }
-
-        if cursor.goto_first_child() {
-            loop {
-                let child = cursor.node();
-                visit_recursive(visitor, child, source_code, deps, cursor);
-                if !cursor.goto_next_sibling() {
-                    break;
-                }
-            }
-            cursor.goto_parent();
-        }
-    }
-
-    visit_recursive(self, node, source_code, &mut deps, &mut cursor);
-    deps
-}
+    references(node, source_code, &self.model.bindings)
+  }
 
 }
 
@@ -99,20 +64,35 @@ impl JavaScriptVisitor for JavaScriptASTVisitor {
     &self.imports_code.as_str()
   }
 
-  fn visit_lexical_declaration(&mut self, node: Node, _source_code: &str) {
-    if let Some(parent) = node.parent() {
-      let parent_kind = parent.kind();
-
-      if parent_kind == "javascript_block" {
-        self.constructor.push_str("this.");
-      }
-    }
-  }
-
   fn visit_variable_declarator(&mut self, node: Node, source_code: &str) {
+    if !node.parent().and_then(|parent| parent.parent())
+      .is_some_and(|parent| parent.kind() == "javascript_block") { return; }
+    if node.child_by_field_name("value").is_some_and(|value| is_props_call(value, source_code)) {
+      self.constructor.push_str("this.__mateDefaults = Object.create(null);\n");
+      for prop in &self.model.props {
+        let name = &prop.name;
+        self.properties.push_str(&format!("{name}: {{ attribute: false, noAccessor: true }},\n"));
+        if let Some(range) = &prop.default {
+          let value = node.descendant_for_byte_range(range.start, range.end).unwrap();
+          let default = rewrite(value, source_code, &self.model.bindings);
+          self.constructor.push_str(&format!("this.__mateDefaults.{name} = {default};\nthis.{name} = this.__mateDefaults.{name};\n"));
+        }
+        self.functions.push_str(&format!(
+          "get {name}() {{ return this.__mateProps?.{name}; }}\n\
+           set {name}(value) {{\n\
+             const previous = this.{name};\n\
+             this.__mateProps ??= Object.create(null);\n\
+             this.__mateProps.{name} = value === undefined ? this.__mateDefaults?.{name} : value;\n\
+             this.requestUpdate('{name}', previous);\n\
+           }}\n"
+        ));
+      }
+      return;
+    }
     if let (Some(name_node), Some(value_node)) = (node.child_by_field_name("name"), node.child_by_field_name("value")) {
       let variable_name =  name_node.utf8_text(source_code.as_bytes()).unwrap();
       let variable_value = value_node.utf8_text(source_code.as_bytes()).unwrap();
+      self.constructor.push_str("this.");
 
       if value_node.kind() == "await_expression" {
         let function_name = format!("get{}", variable_name);
@@ -121,7 +101,9 @@ impl JavaScriptVisitor for JavaScriptASTVisitor {
         self.functions.push_str(&format!("this.{} = ", variable_name));
 
         self.visit_await_expression(value_node, source_code);
-        let deps = self.collect_dependencies(value_node, source_code);
+        let mut deps: Vec<_> = self.collect_dependencies(value_node, source_code)
+          .into_iter().filter(|dependency| dependency != variable_name).collect();
+        deps.sort();
 
         for dep in deps {
             self.updated.push_str(&format!("if (changedProperties.has('{}')) {{\n", dep));
@@ -132,7 +114,7 @@ impl JavaScriptVisitor for JavaScriptASTVisitor {
         self.functions.push_str("\n}\n");
         self.connected_callback.push_str(&format!("this.{}()\n", function_name));
       } else {
-        self.constructor.push_str(&format!("{} = {}\n", variable_name, variable_value));
+        self.constructor.push_str(&format!("{} = {}\n", variable_name, rewrite(value_node, source_code, &self.model.bindings)));
       }
 
       if let Some(parent) = node.parent() {
@@ -146,8 +128,7 @@ impl JavaScriptVisitor for JavaScriptASTVisitor {
                 _ if variable_value.parse::<f64>().is_ok() => "Number",
                 _ if variable_value.starts_with('"') && variable_value.ends_with('"') => "String",
                 _ if variable_value.starts_with('[') && variable_value.ends_with(']') => "Array",
-                "null" => "Null",
-                "undefined" => "Undefined",
+                "null" | "undefined" => "Object",
                 _ => "Object",
               };
 
@@ -161,129 +142,21 @@ impl JavaScriptVisitor for JavaScriptASTVisitor {
   }
 
   fn visit_await_expression(&mut self, node: Node, source_code: &str) {
-    for child in node.children(&mut node.walk()) {
-      match child.kind() {
-        "call_expression" => self.visit_call_expression(child, source_code),
-        _ => {
-          self.functions.push_str(&format_with_optional_space(child.kind()));
-        }
-      }
-    }
-  }
-
-  fn visit_call_expression(&mut self, node: Node, source_code: &str) {
-    for child in node.children(&mut node.walk()) {
-      match child.kind() {
-        "identifier" => self.visit_identifier(child, source_code),
-        "arguments" => self.visit_arguments(child, source_code),
-        "member_expression" => self.visit_member_expression(child, source_code),
-        _ => {
-          self.functions.push_str(&format_with_optional_space(child.kind()));
-        }
-      }
-    }
-  }
-
-  fn visit_member_expression(&mut self, node: Node, source_code: &str) {
-    for child in node.children(&mut node.walk()) {
-      match child.kind() {
-        "call_expression" => self.visit_call_expression(child, source_code),
-        "property_identifier" => self.visit_property_identifier(child, source_code),
-        "identifier" => self.visit_identifier(child, source_code),
-        _ => {
-          self.functions.push_str(&format_with_optional_space(child.kind()));
-        }
-      }
-    }
-  }
-
-  fn visit_template_string(&mut self, node: Node, source_code: &str) {
-    for child in node.children(&mut node.walk()) {
-      match child.kind() {
-        "string_fragment" => self.visit_string_fragment(child, source_code),
-        "template_substitution" => self.visit_template_substitution(child, source_code),
-        _ => {
-          self.functions.push_str(&format_with_optional_space(child.kind()));
-        }
-      }
-    }
-  }
-
-  fn visit_string_fragment(&mut self, node: Node, source_code: &str) {
-    let string_fragment = node.utf8_text(source_code.as_bytes()).unwrap();
-    self.functions.push_str(string_fragment);
-  }
-
-  fn visit_string(&mut self, node: Node, source_code: &str) {
-    let string_value = node.utf8_text(source_code.as_bytes()).unwrap();
-    self.functions.push_str(string_value);
-  }
-
-  fn visit_template_substitution(&mut self, node: Node, source_code: &str) {
-    for child in node.children(&mut node.walk()) {
-      match child.kind() {
-        "identifier" => self.visit_identifier(child, source_code),
-        _ => {
-          self.functions.push_str(&format_with_optional_space(child.kind()));
-        }
-      }
-    }
-  }
-
-  fn visit_identifier(&mut self, node: Node, source_code: &str) {
-    let identifier = node.utf8_text(source_code.as_bytes()).unwrap();
-
-    if self.properties.contains(identifier) {
-      self.functions.push_str(&format!("this.{}", identifier));
-    } else {
-      self.functions.push_str(identifier);
-    }
-  }
-
-  fn visit_arguments(&mut self, node: Node, source_code: &str) {
-    for child in node.children(&mut node.walk()) {
-      match child.kind() {
-        "template_string" => self.visit_template_string(child, source_code),
-        "arrow_function" => self.visit_arrow_function(child, source_code),
-        "string" => self.visit_string(child, source_code),
-        _ => {
-          self.functions.push_str(&format_with_optional_space(child.kind()));
-        }
-      }
-    }
-  }
-
-  fn visit_arrow_function(&mut self, node: Node, source_code: &str) {
-    for child in node.children(&mut node.walk()) {
-      match child.kind() {
-        "identifier" => self.visit_identifier(child, source_code),
-        "call_expression" => self.visit_call_expression(child, source_code),
-        _ => {
-          self.functions.push_str(&format_with_optional_space(child.kind()));
-        }
-      }
-    }
-  }
-
-  fn visit_property_identifier(&mut self, node: Node, source_code: &str) {
-    let property_identifier = node.utf8_text(source_code.as_bytes()).unwrap();
-    self.functions.push_str(property_identifier);
+    self.functions.push_str(&rewrite(node, source_code, &self.model.bindings));
   }
 
   fn visit_import_statement(&mut self, node: Node, source_code: &str) {
+    if let Some(source) = node.child_by_field_name("source") {
+      let path = text(source, source_code);
+      if path.trim_matches(['\'', '"']).ends_with(".mate") {
+        self.imports_code.push_str(&format!("import {path};\n"));
+        return;
+      }
+    }
     let import_code = node.utf8_text(source_code.as_bytes()).unwrap();
     self.imports_code.push_str(format!("{};\n", import_code).as_str());
   }
 
-  fn visit_import_clause(&mut self, node: Node, source_code: &str) {
-    for child in node.children(&mut node.walk()) {
-      match child.kind() {
-        _ => {
-          self.imports_code.push_str(&format_with_optional_space(child.kind()));
-        }
-      }
-    }
-  }
 }
 pub struct JavaScriptWalker {
   visitor: Box<dyn JavaScriptVisitor>,
@@ -300,8 +173,10 @@ impl JavaScriptWalker {
 
   pub fn walk(&mut self, node: Node, source_code: &str) {
     match node.kind() {
-      "lexical_declaration" => self.visitor.visit_lexical_declaration(node, source_code),
-      "variable_declarator" => self.visitor.visit_variable_declarator(node, source_code),
+      "variable_declarator" => {
+        self.visitor.visit_variable_declarator(node, source_code);
+        return;
+      },
       "import_statement" => self.visitor.visit_import_statement(node, source_code),
       _ => {}
     }

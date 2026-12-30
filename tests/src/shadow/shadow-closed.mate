@@ -1,0 +1,5 @@
+let { onCount = () => {} } = props()
+let count = 0
+
+<button onclick={() => { count++; onCount(count); }}>Closed: {count}</button>
+<!-- mate:shadow=closed -->

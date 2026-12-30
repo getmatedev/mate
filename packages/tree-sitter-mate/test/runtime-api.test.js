@@ -40,3 +40,13 @@ test('getMateCaptures includes JavaScript injection captures', async () => {
 
   assert.ok(captures.some((capture) => capture.name === 'keyword'));
 });
+
+test('getMateCaptures highlights a shadow directive with its original source range', async () => {
+  const directive = '<!-- mate:shadow=open -->';
+  const captures = await getMateCaptures(`${directive}\n<p>Hello</p>`);
+  const capture = captures.find(item => item.name === 'comment' && item.text === directive);
+  assert.ok(capture);
+  assert.equal(capture.start, 0);
+  assert.equal(capture.end, directive.length);
+  assert.ok(captures.some(item => item.name === 'tag' && item.text === 'p'));
+});

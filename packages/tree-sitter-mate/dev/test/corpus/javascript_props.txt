@@ -1,0 +1,29 @@
+==================
+Props destructuring with defaults
+==================
+
+let { label, count = 0, disabled = false } = props()
+<p>{label}</p>
+
+---
+
+(program
+  (client_block
+    (javascript_block
+      (lexical_declaration
+        (variable_declarator
+          (object_pattern
+            (shorthand_property_identifier_pattern)
+            (object_assignment_pattern
+              (shorthand_property_identifier_pattern)
+              (number))
+            (object_assignment_pattern
+              (shorthand_property_identifier_pattern)
+              (false)))
+          (call_expression
+            (identifier)
+            (arguments)))))
+    (html_block
+      (start_tag (tag_name))
+      (mustache_statement (mustache_javascript_expression (identifier)))
+      (end_tag (tag_name)))))

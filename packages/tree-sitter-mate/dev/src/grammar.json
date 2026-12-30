@@ -7,6 +7,13 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "shadow_directive"
+          }
+        },
+        {
           "type": "CHOICE",
           "members": [
             {
@@ -21,8 +28,22 @@
         {
           "type": "SYMBOL",
           "name": "client_block"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "shadow_directive"
+          }
         }
       ]
+    },
+    "shadow_directive": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "<!--\\s*mate:shadow=\\s*[A-Za-z]+\\s*-->"
+      }
     },
     "client_block": {
       "type": "SEQ",

@@ -8,6 +8,15 @@ const helloWorldMatePath = path.resolve(__dirname, '../src/hello-world/hello-wor
 const counterMatePath = path.resolve(__dirname, '../src/dev-counter/counter.mate');
 const appMatePath = path.resolve(__dirname, '../src/dev-counter/app.mate');
 
+test('unchanged canonical starter renders and its imported counter updates', async ({ page }) => {
+  await page.goto('/starter-preview.html');
+  await page.evaluate(() => customElements.whenDefined('m-app'));
+  await expect(page.locator('m-app')).toContainText('Build fast interfaces with Mate');
+  await expect(page.locator('m-counter')).toContainText('Clicks: 0');
+  await page.locator('m-counter button').click();
+  await expect(page.locator('m-counter')).toContainText('Clicks: 1');
+});
+
 test('dev environment serves Mate component and renders shadow content', async ({ page }) => {
   await page.goto('/dev-preview.html');
 

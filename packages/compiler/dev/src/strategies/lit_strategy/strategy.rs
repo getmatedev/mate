@@ -6,62 +6,43 @@ use super::html_visitor::HtmlASTVisitor;
 use super::html_visitor::HtmlWalker;
 use super::js_visitor::JavaScriptASTVisitor;
 use super::js_visitor::JavaScriptWalker;
+use super::model::{ComponentModel, Diagnostic};
 
-fn resolve_shadow_mode(source_code: &str) -> &'static str {
+pub fn resolve_shadow_mode(root: Node, source_code: &str) -> Result<&'static str, Diagnostic> {
   let mut selected_mode = "none";
 
-  for segment in source_code.split("mate:shadow=").skip(1) {
-    let mode = segment
-      .chars()
-      .skip_while(|ch| ch.is_whitespace())
-      .take_while(|ch| ch.is_ascii_alphabetic())
-      .collect::<String>()
-      .to_ascii_lowercase();
+  for directive in root.named_children(&mut root.walk()) {
+    if directive.kind() != "shadow_directive" {
+      continue;
+    }
+    let text = directive.utf8_text(source_code.as_bytes()).unwrap();
+    let mode = text.trim_start_matches("<!--").trim_end_matches("-->")
+      .trim().trim_start_matches("mate:shadow=").trim().to_ascii_lowercase();
 
     match mode.as_str() {
       "open" => selected_mode = "open",
       "closed" => selected_mode = "closed",
       "none" => selected_mode = "none",
-      _ => {}
+      _ => return Err(Diagnostic::at(directive,
+        format!("unsupported shadow mode '{mode}'; expected none, open or closed"))),
     }
   }
 
-  selected_mode
-}
-
-#[cfg(test)]
-mod tests {
-  use super::resolve_shadow_mode;
-
-  #[test]
-  fn component_override_wins_over_project_mode() {
-    let source = "<!-- mate:shadow=open -->\n<p>Hello</p>\n<!-- mate:shadow=none -->";
-    assert_eq!(resolve_shadow_mode(source), "none");
-  }
-
-  #[test]
-  fn component_closed_overrides_project_none() {
-    let source = "<!-- mate:shadow=none -->\n<section>Hi</section>\n<!-- mate:shadow=closed -->";
-    assert_eq!(resolve_shadow_mode(source), "closed");
-  }
-
-  #[test]
-  fn default_is_none_when_no_mode_is_declared() {
-    let source = "<div>No directives</div>";
-    assert_eq!(resolve_shadow_mode(source), "none");
-  }
+  Ok(selected_mode)
 }
 
 pub struct LitComponentStrategy {
   js_walker: JavaScriptWalker,
   html_walker: HtmlWalker,
+  shadow_mode: &'static str,
 }
 
 impl LitComponentStrategy {
-  pub fn new() -> Self {
+  pub fn new(model: ComponentModel, shadow_mode: &'static str) -> Self {
     Self {
-      js_walker: JavaScriptWalker::new(Box::new(JavaScriptASTVisitor::new())),
-      html_walker: HtmlWalker::new(Box::new(HtmlASTVisitor::new())),
+      html_walker: HtmlWalker::new(Box::new(HtmlASTVisitor::new(model.component_tags.clone()))),
+      js_walker: JavaScriptWalker::new(Box::new(JavaScriptASTVisitor::new(model))),
+      shadow_mode,
     }
   }
 }
@@ -111,7 +92,7 @@ impl CodeGenerationStrategy for LitComponentStrategy {
           connected_callback: self.js_walker.get_visitor().get_connected_callback(),
           updated: self.js_walker.get_visitor().get_updated(),
           imports_code: self.js_walker.get_visitor().get_imports_code(),
-          shadow_mode: resolve_shadow_mode(source_code),
+          shadow_mode: self.shadow_mode,
         };
 
         LitGenerator::generate_code(options)

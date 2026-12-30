@@ -49,4 +49,36 @@ This document tracks language behavior that is expected by design but not fully 
     on 2026-12-29. The deployed website's 0.9.0 runtime also passed its nested
     counter and playground-editing browser scenarios.
 
-Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]]
+## Gap 004 - Explicit public props (#88)
+
+- Expected: [[docs/language/mate-spec/02-props]].
+- Current: implemented and locally verified in [[features/012-props-v1/checklist]]
+  on 2026-12-29; awaiting normal integration/publication.
+- Evidence: separate props metadata, default resets and read-only diagnostics;
+  compiler-owned imported-component bindings; 19 Rust tests, 3 WASM API tests,
+  and the parent/child Jest and Chromium interaction in `tests/src/x-props/`.
+- Deferred boundaries: TypeScript (#84), full manifest (#87), rest/rename/bindable
+  props, and reflection. These are explicit v1 boundaries, not supported syntax.
+
+## Gap 005 - Shadow directives under strict props validation
+
+- Expected: project/component/default precedence from [[docs/language/mate-spec/04-shadow-dom]].
+- Current: resolved locally on 2026-12-30 with actual grammar nodes and
+  compiler-owned mode resolution; awaiting integration/publication.
+- Evidence: native/WASM compilation, project/component/default precedence,
+  source locations, non-configuration lookalikes, and browser interactions pass
+  in [[features/013-shadow-directive-compatibility/checklist]].
+- Root cause: the old marker was not grammar-valid and the old resolver searched
+  raw text; helper-only tests did not exercise the plugin/compiler boundary.
+
+## Gap 006 - Starter ASI before an attributed root
+
+- Expected: [[docs/language/mate-spec/03-template#JavaScript/template boundary]].
+- Current: published `0.10.0-beta.1` fails the unchanged starter because the scanner
+  produces a missing import semicolon before `<main class="app">`.
+- Repair: fixed and verified locally on 2026-12-30 with the unchanged starter in
+  native, WASM and browser regressions; the published beta still requires replacement.
+- Evidence/action: [[docs/release/props-beta-validation]] and
+  [[features/014-starter-asi-compatibility/checklist]]. Promotion is gated on repair.
+
+Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/release/props-beta-validation]]

@@ -225,16 +225,23 @@ static bool javascript_scan_automatic_semicolon(TSLexer *lexer, bool comment_con
                     if (lexer->lookahead == '=') {
                         advance(lexer);
 
-                        if (lexer->lookahead == '"') {
+                        while (iswspace(lexer->lookahead)) {
+                            skip(lexer);
+                        }
+
+                        if (lexer->lookahead == '"' || lexer->lookahead == '\'') {
+                            int32_t quote = lexer->lookahead;
                             advance(lexer);
 
-                            while (lexer->lookahead != '"' && lexer->lookahead != 0) {
+                            while (lexer->lookahead != quote && lexer->lookahead != 0) {
                                 advance(lexer);
                             }
 
-                            if (lexer->lookahead == '"') {
+                            if (lexer->lookahead == quote) {
                                 advance(lexer);
                             }
+                            // Recheck the tag boundary; do not consume its '>' or '/>'.
+                            continue;
                         }
                     }
 

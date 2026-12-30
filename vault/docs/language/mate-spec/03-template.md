@@ -4,6 +4,16 @@
 
 Mate templates are HTML-like with embedded mustache expressions and control blocks.
 
+## JavaScript/template boundary
+
+- Expected: an import or declaration may omit its semicolon before a newline
+  followed by the root HTML element, including a root with quoted attributes.
+- Current: the scanner repair and unchanged canonical starter regression pass
+  locally; see [[features/014-starter-asi-compatibility/checklist]].
+- Evidence: `packages/tree-sitter-mate/dev/src/scanner.c` and the bundled
+  `packages/mate/templates/default/src/app.mate`.
+- Action: integrate the fix and verify the next published beta before promotion.
+
 ## Expressions
 
 - Interpolation: `{expression}`
@@ -45,6 +55,9 @@ Example:
 ```
 
 ## Evidence
+
+Imported Mate component inputs follow [[docs/language/mate-spec/02-props]], including
+property-valued static inputs and callback props.
 
 - Conditionals in fixtures/tests:
   - `tests/src/x-toggle/*.mate`
