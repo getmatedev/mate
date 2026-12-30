@@ -75,3 +75,5 @@ Storybook dependency warnings remain non-failing.
 
 Related: [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/02-props]],
 [[features/002-shadow-mode-options/checklist]], [[features/012-props-v1/checklist]].
+
+Public beta validation exposed a separate ASI/starter blocker: [[features/014-starter-asi-compatibility/checklist]].

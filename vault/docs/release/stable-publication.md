@@ -143,3 +143,5 @@ with the final publication, installation, automation, and deployed-site evidence
 Related: [[features/011-stable-publication/checklist]], [[docs/release/public-alpha]], [[docs/release/ci-efficiency]], [[docs/language/mate-spec/known-gaps]].
 
 The next approved implementation is tracked in [[features/012-props-v1/checklist]].
+
+The subsequent props-beta verification and promotion status are tracked in [[docs/release/props-beta-validation]].
