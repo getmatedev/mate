@@ -5,16 +5,18 @@
 - Expected: one top-level client declaration of the form
   `let { label, count = 0 } = props()` declares public reactive inputs.
   Plain `let` remains internal reactive state; `const` remains non-reactive.
-- Current: implemented and verified locally on 2026-12-29; native and WASM
-  compilation share the same analysis and diagnostics. Working-tree evidence and
-  publication status are tracked in [[features/012-props-v1/checklist]].
+- Current: implemented and published in `0.10.0`; native and WASM compilation
+  share the same analysis and diagnostics. Implementation evidence is tracked in
+  [[features/012-props-v1/checklist]]; public delivery and consumer verification
+  are recorded in [[docs/release/props-beta-validation]].
 - Evidence: `packages/tree-sitter-mate/dev/grammar.javascript.js`
   (`object_pattern`, `object_assignment_pattern`, `call_expression`);
   `packages/compiler/dev/src/strategies/lit_strategy/model.rs`,
   `packages/compiler/dev/src/strategies/lit_strategy/js_visitor.rs`,
   `packages/compiler/dev/tests/props.rs`, and `tests/src/x-props/`.
 - Gap: the v1 behavior below is verified; deferred syntax is listed explicitly.
-- Next: integrate and publish through the normal feature/release workflow.
+- Next: track post-publication verification and consumer adoption through the
+  release record and [[features/015-props-release-adoption/checklist]].
 
 ## Declaration and ownership
 
