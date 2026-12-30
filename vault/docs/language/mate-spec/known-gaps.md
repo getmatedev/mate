@@ -84,4 +84,14 @@ This document tracks language behavior that is expected by design but not fully 
   [[features/014-starter-asi-compatibility/checklist]]. Main promotion and exact
   normal-version public installation on all three supported targets are verified.
 
-Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/release/props-beta-validation]]
+## Gap 007 - Mate-to-Mate snippet composition (#89)
+
+- Expected: [[docs/language/mate-spec/05-snippets]].
+- Current: the approved declaration/render syntax, implicit children and owner-aware
+  update protocol are not implemented in 0.10.0.
+- Evidence: the grammar currently has only ordinary mustache/if/for nodes;
+  `ComponentModel` has props/bindings/state/imported tags but no snippet symbols.
+- Action: [[features/016-snippet-composition/checklist]], including native/WASM,
+  real-browser and editor validation before claiming support.
+
+Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]]

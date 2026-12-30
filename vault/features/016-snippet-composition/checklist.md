@@ -19,11 +19,12 @@ Branch: `feature/snippet-composition`
 
 ## Checklist
 
-- [~] F0. Initialize the branch and approved checklist.
+- [x] F0. Initialize the branch and approved checklist.
   - Created: 2026-12-30T23:35:00Z
+  - Commits: `331dae0`.
   - Evidence: started from beta and fast-forwarded main history to `7f7b7fd` with
     identical file contents, preserving the normal feature-to-beta route.
-- [ ] F1. Define the language contract and update #89.
+- [~] F1. Define the language contract and update #89.
   - Created: 2026-12-30T23:35:00Z
   - Tests planned: review expected/current/gap rules against parser, compiler and
     browser fixtures before implementing new semantics.

@@ -1,0 +1,151 @@
+# Snippet Composition v1
+
+## Rule: compiler-managed Mate composition
+
+- Expected: reusable, parameterized template fragments compose imported Mate
+  components through property values, independently of Shadow DOM mode.
+- Current: the maintainer approved this contract on 2026-12-30; implementation
+  and verification are tracked in [[features/016-snippet-composition/checklist]].
+- Evidence: the existing props model and property lowering in
+  `packages/compiler/dev/src/strategies/lit_strategy/{model,html_visitor,js_visitor}.rs`,
+  the generic template grammar, and the props/shadow regression fixtures.
+- Gap: 0.10.0 has no snippet declarations, invocation nodes or owner-aware content
+  channel. Passing ordinary callback props alone does not establish composition.
+- Next: implement the grammar, semantic model, runtime and editor gates before
+  recording this contract as verified.
+
+## Declarations and values
+
+```mate
+let prefix = 'Hello'
+
+{#snippet greeting(name)}
+  <p>{prefix}, {name}</p>
+{/snippet}
+
+<section>
+  {@render greeting('Ana')}
+  {@render greeting('Luis')}
+</section>
+```
+
+- Declarations appear at component scope after client JavaScript and before the
+  single rendered root. They do not render DOM or create another custom element.
+- A body may contain text, elements, expressions, conditionals, loops and snippet
+  invocations. Nested declarations and exports are outside v1.
+- Parameters are unique simple identifiers. Defaults, destructuring and rest
+  parameters are outside v1. Parameters shadow component bindings lexically.
+- Names must not conflict with imports, props, state or other snippet declarations.
+  The intrinsic `props` and generated `__mate*` namespace remain reserved.
+- Named snippet values are stable per declaring component instance and may be
+  passed, selected, stored and forwarded as opaque renderable values.
+- Declarations are visible throughout their component scope. Their bodies are
+  evaluated only when rendered, so a snippet value can supply a prop default.
+- Snippets are invoked with `@render`, not as ordinary JavaScript callbacks.
+
+## Invocation, absence and fallback
+
+`{@render row(item)}` invokes a snippet using JavaScript argument expressions.
+Known local calls receive static name/arity diagnostics. Dynamic renderable inputs
+are checked when invoked. Simple parameters require the matching argument count.
+
+`{@render heading?.()}` produces no content when the value is `null` or `undefined`.
+Other non-snippet values are errors, not implicit string/HTML renderers.
+
+Fallback uses existing `#if`/`{else}` blocks. It is based on the presence of a
+snippet value, not whether a provided snippet happens to render an empty result.
+Ordinary expression interpolation retains its existing role; `@render` identifies
+renderable invocation explicitly.
+
+## Props and implicit children
+
+```mate
+import { Card } from './card.mate'
+
+{#snippet heading()}
+  <h2>Profile</h2>
+{/snippet}
+
+<Card heading={heading}>
+  <p>Profile details.</p>
+</Card>
+```
+
+```mate
+let { heading, children } = props()
+
+<article>
+  <header>{@render heading?.()}</header>
+  {#if children}
+    {@render children()}
+  {else}
+    <p>No content.</p>
+  {/if}
+</article>
+```
+
+- Explicit renderable inputs use the existing property-binding contract. They
+  retain reference identity and do not become HTML attribute strings.
+- Content between an imported Mate component's tags becomes one implicit
+  zero-parameter `children` snippet. It is not also emitted as DOM children.
+- Whitespace and comments alone do not create implicit content. An authored
+  conditional or expression does create content even if its current result is empty.
+- Supplying both an explicit `children` input and implicit content is a compile error.
+- The source binding `children` uses generated private storage; native
+  `HTMLElement.children` remains the live DOM collection. The compiler must not
+  generate a `children` accessor or property assignment that masks it.
+- Ordinary component inputs still obey host-attribute reservations. Use a renderable
+  prop such as `heading`, not the reserved HTML host attribute `title`.
+- Raw custom-element tags retain their ordinary DOM behavior. This content protocol
+  is for imported Mate components; external HTML/React projection is outside v1.
+
+## Ownership, updates and lifetime
+
+- Captured state and event expressions belong to the component declaring the
+  snippet. Rendering in another component does not change that lexical owner.
+- Invocation arguments belong to the receiving call site. Parameters are readonly
+  inputs: direct and member writes rooted in them are diagnosed, like props. This
+  is not deep runtime freezing; the existing alias/method limitations still apply.
+- Bare event-handler references in a snippet retain the declaring component as
+  their Lit host context; arrow and bound function semantics remain intact.
+- Producer state changes must invalidate consumers even when the snippet reference
+  and every ordinary receiver prop remain unchanged. Helper-mediated captures are
+  included; an unchanged function/object reference is not sufficient invalidation.
+- Forwarding through a wrapper preserves the original owner and update relationship.
+  Replacing, removing or disconnecting consumers must release stale subscriptions.
+- Rendering a snippet twice creates independent DOM instances. Ordinary value
+  updates at an unchanged invocation preserve DOM nodes, focus and component state.
+  The existing positional `#for` behavior does not promise keyed reorder identity.
+- Rendered nodes belong to the receiver's render tree for DOM/style encapsulation;
+  expression and event scope remain with their author. Validate none/open/closed
+  behavior through public interactions.
+
+## Compiler and tooling boundary
+
+What: Extend semantic analysis with snippet symbols, parameters, references and
+render sites before generating Lit output. Use an owner-aware, versioned internal
+content protocol and retain standalone Lit output for compiled components.
+
+Why: Source scopes, readonly diagnostics, native DOM names and reactive captures
+must stay consistent across CLI, WASM and editor consumers. The runtime must
+distinguish producer changes from dependency-driven consumer updates and clean up
+its consumer relationships.
+
+Where: grammar/scanner/queries, the Lit strategy, compiler runtime API and
+`packages/vscode-mate`.
+
+Tooling metadata describes statically known symbols, imports, props, references,
+render sites and diagnostics. Editor ranges use UTF-16 positions and analysis must
+retain useful facts from incomplete input. This is not whole-program type checking
+or the full public manifest proposed in #87.
+
+## Required verification
+
+- Corpus and native/WASM parity, including JavaScript/snippet/root boundaries.
+- Names, parameters, arity, optional invocation and readonly/shadowing diagnostics.
+- Parent-only captured changes with stable snippet identity and receiver-only arguments.
+- Arrow/ordinary handlers, forwarding, cleanup/reconnection and independent instances.
+- Native `children`, fallback transitions, focus, nested component state and shadow modes.
+- Editor completion/definition/hover/diagnostics, imports, Unicode and partial syntax.
+
+Related: [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/03-template]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/known-gaps]], [[features/016-snippet-composition/checklist]].
