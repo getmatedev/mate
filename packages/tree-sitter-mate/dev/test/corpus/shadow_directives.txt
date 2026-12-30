@@ -1,0 +1,79 @@
+==================
+Shadow directive before props
+==================
+
+<!-- mate:shadow=open -->
+let { label } = props()
+<p>{label}</p>
+
+---
+
+(program
+  (shadow_directive)
+  (client_block
+    (javascript_block
+      (lexical_declaration
+        (variable_declarator
+          (object_pattern (shorthand_property_identifier_pattern))
+          (call_expression (identifier) (arguments)))))
+    (html_block
+      (start_tag (tag_name))
+      (mustache_statement (mustache_javascript_expression (identifier)))
+      (end_tag (tag_name)))))
+
+==================
+Project default and authored header/footer overrides
+==================
+
+<!-- mate:shadow=open -->
+<!-- mate:shadow=closed -->
+<p>Hello</p>
+<!-- mate:shadow=none -->
+
+---
+
+(program
+  (shadow_directive)
+  (shadow_directive)
+  (client_block
+    (html_block
+      (start_tag (tag_name))
+      (text)
+      (end_tag (tag_name))))
+  (shadow_directive))
+
+==================
+Multiline and case-insensitive mode syntax
+==================
+
+<!--
+  mate:shadow= OPEN
+-->
+<p>Hello</p>
+
+---
+
+(program
+  (shadow_directive)
+  (client_block
+    (html_block
+      (start_tag (tag_name))
+      (text)
+      (end_tag (tag_name)))))
+
+==================
+Unknown authored mode is preserved for a compiler diagnostic
+==================
+
+<!-- mate:shadow=invalid -->
+<p>Hello</p>
+
+---
+
+(program
+  (shadow_directive)
+  (client_block
+    (html_block
+      (start_tag (tag_name))
+      (text)
+      (end_tag (tag_name)))))

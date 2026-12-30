@@ -60,4 +60,15 @@ This document tracks language behavior that is expected by design but not fully 
 - Deferred boundaries: TypeScript (#84), full manifest (#87), rest/rename/bindable
   props, and reflection. These are explicit v1 boundaries, not supported syntax.
 
-Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]]
+## Gap 005 - Shadow directives under strict props validation
+
+- Expected: project/component/default precedence from [[docs/language/mate-spec/04-shadow-dom]].
+- Current: resolved locally on 2026-12-30 with actual grammar nodes and
+  compiler-owned mode resolution; awaiting integration/publication.
+- Evidence: native/WASM compilation, project/component/default precedence,
+  source locations, non-configuration lookalikes, and browser interactions pass
+  in [[features/013-shadow-directive-compatibility/checklist]].
+- Root cause: the old marker was not grammar-valid and the old resolver searched
+  raw text; helper-only tests did not exercise the plugin/compiler boundary.
+
+Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]]

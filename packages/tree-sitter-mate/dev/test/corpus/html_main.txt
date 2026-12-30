@@ -160,7 +160,7 @@ HTML Comments disallowed
 </div>
 ---
 
-(program
+(ERROR
       (ERROR
         (binary_expression
           (binary_expression
@@ -193,17 +193,16 @@ HTML Comments disallowed
                   (update_expression_operator))))))
         (start_tag
           (tag_name))
+        (update_expression_operator)
+        (client_block
+          (html_block
+            (start_tag
+              (tag_name))
+            (text)
+            (end_tag
+              (tag_name))))
         (update_expression_operator))
-      (client_block
-        (html_block
-          (start_tag
-            (tag_name))
-          (text)
-          (ERROR
-            (tag_name)
-            (update_expression_operator))
-          (end_tag
-            (tag_name)))))
+      (identifier))
 
 ==================================
 All-caps doctype, not allowed

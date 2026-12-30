@@ -34,9 +34,13 @@ module.exports = grammar({
 
   rules: {
     program: $ => seq(
+      repeat($.shadow_directive),
       optional($.server_block),
-      $.client_block
+      $.client_block,
+      repeat($.shadow_directive)
     ),
+
+    shadow_directive: _ => token(/<!--\s*mate:shadow=\s*[A-Za-z]+\s*-->/),
 
     client_block: $ => seq(
       optional($.javascript_block),

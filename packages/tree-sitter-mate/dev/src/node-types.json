@@ -2557,6 +2557,10 @@
         {
           "type": "server_block",
           "named": true
+        },
+        {
+          "type": "shadow_directive",
+          "named": true
         }
       ]
     }
@@ -3632,6 +3636,10 @@
   {
     "type": "set",
     "named": false
+  },
+  {
+    "type": "shadow_directive",
+    "named": true
   },
   {
     "type": "shorthand_property_identifier",
