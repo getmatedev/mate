@@ -1,4 +1,4 @@
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use tree_sitter::Node;
 
 pub fn text<'a>(node: Node, source: &'a str) -> &'a str {
@@ -124,20 +124,21 @@ pub fn scoped_bindings(node: Node, source: &str, bindings: &HashSet<String>) -> 
 }
 
 /// Preserve source punctuation and strings, replacing only resolved identifier nodes.
-pub fn rewrite(node: Node, source: &str, bindings: &HashSet<String>) -> String {
+pub fn rewrite_named(node: Node, source: &str, bindings: &HashSet<String>, names: &HashMap<String, String>) -> String {
     let bindings = scoped_bindings(node, source, bindings);
     let value = text(node, source);
+    let runtime_name = names.get(value).map(String::as_str).unwrap_or(value);
     if node.kind() == "identifier" && is_reference(node) && bindings.contains(value) {
-        return format!("this.{value}");
+        return format!("this.{runtime_name}");
     }
     if node.kind() == "shorthand_property_identifier" && bindings.contains(value) {
-        return format!("{value}: this.{value}");
+        return format!("{value}: this.{runtime_name}");
     }
     let mut output = String::new();
     let mut offset = node.start_byte();
     for child in node.named_children(&mut node.walk()) {
         output.push_str(&source[offset..child.start_byte()]);
-        output.push_str(&rewrite(child, source, &bindings));
+        output.push_str(&rewrite_named(child, source, &bindings, names));
         offset = child.end_byte();
     }
     output.push_str(&source[offset..node.end_byte()]);

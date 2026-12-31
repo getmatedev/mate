@@ -1,0 +1,12 @@
+let { heading, children } = props()
+
+<article>
+  <header>{@render heading?.()}</header>
+  <section>
+    {#if children}
+      {@render children()}
+    {else}
+      <p data-testid="fallback">Fallback</p>
+    {/if}
+  </section>
+</article>

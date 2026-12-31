@@ -1,26 +1,87 @@
 use tree_sitter::Node;
 use crate::traits::html_visitor::HtmlVisitor;
 use std::collections::{HashMap, HashSet};
-use super::expression::rewrite;
-use super::model::is_host_attribute;
+use super::expression::rewrite_named;
+use super::model::{ComponentModel, is_host_attribute};
+use super::snippets::{content_nodes, has_content};
 
 pub struct HtmlASTVisitor {
   html: String,
   reactive_variables: HashSet<String>,
   component_tags: HashMap<String, String>,
+  runtime_bindings: HashMap<String, String>,
+  snippet_context: bool,
+  template_tag: &'static str,
 }
 
 impl HtmlASTVisitor {
-  pub fn new(component_tags: HashMap<String, String>) -> Self {
+  pub fn new(model: &ComponentModel) -> Self {
     Self {
       html: String::new(),
-      reactive_variables: HashSet::new(),
-      component_tags,
+      reactive_variables: model.bindings.clone(),
+      component_tags: model.component_tags.clone(),
+      runtime_bindings: model.runtime_bindings.clone(),
+      snippet_context: false,
+      template_tag: if model.uses_snippets { "__mateHtml" } else { "html" },
     }
   }
 
   fn get_node_text<'a>(&self, node: Node, source_code: &'a str) -> &'a str {
     node.utf8_text(source_code.as_bytes()).unwrap_or("")
+  }
+
+  pub fn snippet_body(model: &ComponentModel, node: Node, source: &str, parameters: &[String]) -> String {
+    let mut visitor = Self::new(model);
+    visitor.snippet_context = true;
+    for parameter in parameters { visitor.reactive_variables.remove(parameter); }
+    for child in content_nodes(node) { visitor.visit_content(child, source); }
+    visitor.html
+  }
+
+  fn expression(&self, node: Node, source: &str) -> String {
+    rewrite_named(node, source, &self.reactive_variables, &self.runtime_bindings)
+  }
+
+  fn visit_content(&mut self, node: Node, source: &str) {
+    match node.kind() {
+      "html_block" | "element" => self.visit_element(node, source),
+      "start_tag" => self.visit_start_tag(node, source),
+      "end_tag" => self.visit_end_tag(node, source),
+      "self_closing_tag" => self.visit_self_closing_tag(node, source),
+      "text" => self.visit_text(node, source),
+      "mustache_statement" => self.visit_mustache_statement(node, source),
+      "mustache_block_if" => self.visit_mustache_block_if(node, source),
+      "mustache_block_for_of" => self.visit_mustache_block_for_of(node, source),
+      "snippet_render" => self.visit_snippet_render(node, source),
+      "comment" | "mustache_comment" => {},
+      _ => self.html.push_str(self.get_node_text(node, source)),
+    }
+  }
+
+  fn visit_snippet_render(&mut self, node: Node, source: &str) {
+    let call = node.child_by_field_name("call").unwrap();
+    let function = call.child_by_field_name("function").unwrap();
+    let arguments = call.child_by_field_name("arguments").unwrap();
+    let args = arguments.named_children(&mut arguments.walk()).filter(|arg| arg.kind() != "comment")
+      .map(|arg| self.expression(arg, source)).collect::<Vec<_>>().join(", ");
+    let receiver = if self.snippet_context { "__mateConsumer" } else { "this" };
+    let position = node.start_position();
+    let location = serde_json::to_string(&format!("Mate {}:{}: @render {}", position.row + 1, position.column + 1, self.get_node_text(function, source))).unwrap();
+    self.html.push_str(&format!("${{__mateSnippetRuntime.invoke({receiver}, {}, [{args}], {}, {location})}}",
+      self.expression(function, source), call.child_by_field_name("optional_chain").is_some()));
+  }
+
+  fn start_tag_with_content(&mut self, node: Node, source: &str, content: Option<&str>) {
+    for child in node.children(&mut node.walk()) {
+      match child.kind() {
+        "tag_name" => self.visit_tag_name(child, source),
+        "attribute" => self.visit_attribute(child, source),
+        ">" if content.is_some() => self.html.push_str(&format!(
+          " .__mateChildren=${{__mateSnippetRuntime.create(this, 0, (__mateConsumer) => {}`{}`)}}>",
+          self.template_tag, content.unwrap())),
+        _ => self.html.push_str(self.get_node_text(child, source)),
+      }
+    }
   }
 
   fn is_component_tag(&self, node: Node, source: &str) -> bool {
@@ -46,36 +107,22 @@ impl HtmlVisitor for HtmlASTVisitor {
     }
 
     fn visit_element(&mut self, node: Node, source_code: &str) {
+      let start = node.named_children(&mut node.walk()).find(|child| child.kind() == "start_tag");
+      if let Some(start) = start.filter(|start| self.is_component_tag(*start, source_code) && has_content(node, source_code)) {
+        let mut child = Self {
+          html: String::new(), reactive_variables: self.reactive_variables.clone(),
+          component_tags: self.component_tags.clone(), runtime_bindings: self.runtime_bindings.clone(),
+          snippet_context: true, template_tag: self.template_tag,
+        };
+        for content in content_nodes(node) { child.visit_content(content, source_code); }
+        self.start_tag_with_content(start, source_code, Some(&child.html));
+        if let Some(end) = node.named_children(&mut node.walk()).find(|child| child.kind() == "end_tag") {
+          self.visit_end_tag(end, source_code);
+        }
+        return;
+      }
       for child in node.children(&mut node.walk()) {
-          match child.kind() {
-            "element" => {
-              self.visit_element(child, source_code);
-            },
-            "start_tag" => {
-              self.visit_start_tag(child, source_code);
-            },
-            "end_tag" => {
-              self.visit_end_tag(child, source_code);
-            },
-            "self_closing_tag" => {
-              self.visit_self_closing_tag(child, source_code);
-            },
-            "text" => {
-              self.visit_text(child, source_code);
-            },
-            "mustache_statement" => {
-              self.visit_mustache_statement(child, source_code);
-            },
-            "mustache_block_for_of" => {
-              self.visit_mustache_block_for_of(child, source_code);
-            },
-            "mustache_block_if" => {
-              self.visit_mustache_block_if(child, source_code);
-            },
-            _ => {
-              self.html.push_str(self.get_node_text(child, source_code));
-            }
-          }
+          self.visit_content(child, source_code);
       }
     }
 
@@ -83,6 +130,7 @@ impl HtmlVisitor for HtmlASTVisitor {
       let component = node.parent().is_some_and(|tag| self.is_component_tag(tag, source_code));
       let name = node.child_by_field_name("attribute_name").map(|name| self.get_node_text(name, source_code)).unwrap_or("");
       if component && !is_host_attribute(name) {
+        let name = if name == "children" { "__mateChildren" } else { name };
         self.html.push_str(&format!(" .{name}="));
         if let Some(value) = node.child_by_field_name("mustache_statement") {
           self.visit_mustache_statement(value, source_code);
@@ -129,19 +177,7 @@ impl HtmlVisitor for HtmlASTVisitor {
     }
 
     fn visit_start_tag(&mut self, node: Node, source_code: &str) {
-      for child in node.children(&mut node.walk()) {
-        match child.kind() {
-          "tag_name" => {
-            self.visit_tag_name(child, source_code);
-          },
-          "attribute" => {
-            self.visit_attribute(child, source_code);
-          },
-          _ => {
-            self.html.push_str(self.get_node_text(child, source_code));
-          }
-        }
-      }
+      self.start_tag_with_content(node, source_code, None);
     }
 
     fn visit_tag_name(&mut self, node: Node, source_code: &str) {
@@ -171,7 +207,7 @@ impl HtmlVisitor for HtmlASTVisitor {
     }
 
     fn visit_text(&mut self, node: Node, source_code: &str) {
-      self.html.push_str(self.get_node_text(node, source_code));
+      self.html.push_str(&self.get_node_text(node, source_code).replace('\\', "\\\\").replace('`', "\\`"));
     }
 
     fn visit_end_tag(&mut self, node: Node, source_code: &str) {
@@ -203,7 +239,7 @@ impl HtmlVisitor for HtmlASTVisitor {
     }
 
     fn visit_quoted_attribute_value(&mut self, node: Node, source_code: &str) {
-      self.html.push_str(self.get_node_text(node, source_code));
+      self.html.push_str(&self.get_node_text(node, source_code).replace('\\', "\\\\").replace('`', "\\`").replace("${", "\\${"));
     }
 
     fn visit_mustache_block_if(&mut self, node: Node, source_code: &str) {
@@ -222,7 +258,7 @@ impl HtmlVisitor for HtmlASTVisitor {
           "mustache_block_else" => {
             self.html.push_str("`");
             self.visit_mustache_block_else(child, source_code);
-            self.html.push_str("html`");
+            self.html.push_str(&format!("{}`", self.template_tag));
             exist_block_else = true;
           },
           "mustache_block_if_end" => {
@@ -237,7 +273,7 @@ impl HtmlVisitor for HtmlASTVisitor {
           "mustache_block_else_if" => {
             self.html.push_str("`");
             self.visit_mustache_block_else_if(child, source_code);
-            self.html.push_str("html`");
+            self.html.push_str(&format!("{}`", self.template_tag));
           },
           "mustache_block_if" => {
             self.visit_mustache_block_if(child, source_code);
@@ -246,7 +282,7 @@ impl HtmlVisitor for HtmlASTVisitor {
             self.visit_mustache_block_for_of(child, source_code);
           },
           _ => {
-            self.html.push_str(self.get_node_text(child, source_code));
+            self.visit_content(child, source_code);
           }
         }
       }
@@ -264,7 +300,7 @@ impl HtmlVisitor for HtmlASTVisitor {
           "mustache_close_block" => {
             self.html.push_str(" ?");
             self.visit_mustache_close_block(child, source_code);
-            self.html.push_str("html`");
+            self.html.push_str(&format!("{}`", self.template_tag));
           },
           _ => {
             self.html.push_str(self.get_node_text(child, source_code));
@@ -291,20 +327,23 @@ impl HtmlVisitor for HtmlASTVisitor {
     
     fn visit_mustache_javascript_expression(&mut self, node: Node, source_code: &str) {
       let Some(expression) = node.named_children(&mut node.walk()).find(|child| child.kind() != "comment") else { return; };
-      if self.is_event_expression(node, source_code) {
+      let event = self.is_event_expression(node, source_code);
+      if event && self.snippet_context { self.html.push_str("__mateSnippetRuntime.bind(this, "); }
+      if event {
         match expression.kind() {
           "update_expression" | "assignment_expression" | "augmented_assignment_expression" | "call_expression" => self.html.push_str("() => "),
           "unary_expression" => {
             if let Some(argument) = expression.child_by_field_name("argument") {
               if argument.kind() == "identifier" {
-                self.html.push_str(&format!("() => {} = ", rewrite(argument, source_code, &self.reactive_variables)));
+                self.html.push_str(&format!("() => {} = ", self.expression(argument, source_code)));
               }
             }
           }
           _ => {}
         }
       }
-      self.html.push_str(&rewrite(expression, source_code, &self.reactive_variables));
+      self.html.push_str(&self.expression(expression, source_code));
+      if event && self.snippet_context { self.html.push(')'); }
     }
 
     fn visit_mustache_block_else_if(&mut self, node: Node, source_code: &str) {
@@ -321,7 +360,7 @@ impl HtmlVisitor for HtmlASTVisitor {
             self.visit_mustache_close_block(child, source_code);
           },
           _ => {
-            self.html.push_str(self.get_node_text(child, source_code));
+            self.visit_content(child, source_code);
           }
         }
       }
@@ -359,7 +398,7 @@ impl HtmlVisitor for HtmlASTVisitor {
             self.visit_mustache_block_for_of_end(child, source_code);
           },
           _ => {
-            self.html.push_str(self.get_node_text(child, source_code));
+            self.visit_content(child, source_code);
           }
         }
       }
@@ -387,12 +426,12 @@ impl HtmlVisitor for HtmlASTVisitor {
       }
 
       let iterable = if self.reactive_variables.contains(&iterable_raw) {
-        format!("this.{}", iterable_raw)
+        format!("this.{}", self.runtime_bindings.get(&iterable_raw).unwrap_or(&iterable_raw))
       } else {
         iterable_raw
       };
 
-      self.html.push_str(&format!("${{{}.map(({}) => html`", iterable, variable));
+      self.html.push_str(&format!("${{{}.map(({}) => {}`", iterable, variable, self.template_tag));
     }
 
     fn visit_mustache_block_for_of_end(&mut self, node: Node, source_code: &str) {
@@ -421,7 +460,7 @@ impl HtmlWalker {
     match node.kind() {
       "start_tag" => self.visitor.visit_start_tag(node, source_code),
       "self_closing_tag" => self.visitor.visit_self_closing_tag(node, source_code),
-      "element" => self.visitor.visit_element(node, source_code),
+      "html_block" | "element" => self.visitor.visit_element(node, source_code),
       "text" => self.visitor.visit_text(node, source_code),
       "end_tag" => self.visitor.visit_end_tag(node, source_code),
       "mustache_block_if" => self.visitor.visit_mustache_block_if(node, source_code),

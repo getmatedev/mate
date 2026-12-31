@@ -136,6 +136,15 @@ its consumer relationships.
 Where: grammar/scanner/queries, the Lit strategy, compiler runtime API and
 `packages/vscode-mate`.
 
+The feature implementation uses lazy per-instance named snippet values and
+versioned producer/consumer contexts. Consumers collect their source owners while
+rendering and release old dependencies after replacement or disconnection.
+Producer reactive-property updates invalidate consumers independently of snippet
+identity; dependency-only updates do not republish through the graph. Generated
+Lit identifiers use the reserved namespace inside snippet-enabled components, and
+event listeners retain their producer host context. Behavior evidence is tracked
+in the feature checklist before the contract is marked fully verified.
+
 Tooling metadata describes statically known symbols, imports, props, references,
 render sites and diagnostics. Editor ranges use UTF-16 positions and analysis must
 retain useful facts from incomplete input. This is not whole-program type checking

@@ -37,15 +37,18 @@ Branch: `feature/snippet-composition`
     the scanner does not require another change for the covered snippet forms.
   - Tests first: declaration/call ASTs, parameters, optional calls, nested expressions,
     malformed snippets and JavaScript/snippet/HTML boundaries; retain existing corpus.
-- [~] F3. Implement semantic analysis and compiler tooling metadata.
+- [x] F3. Implement semantic analysis and compiler tooling metadata.
   - Created: 2026-12-30T23:35:00Z
+  - Commits: `2ff8778`.
   - Verified: 5 semantic tables and 5 source-analysis tests pass natively; the
     regenerated WASM API passes 6 tests and runtime packaging passes 4 tests.
     Analysis retains symbols from incomplete input and converts ranges to UTF-16.
   - Tests first: duplicate/unknown names, arity, readonly parameters, lexical shadowing,
     children ambiguity, source locations, partial editor input and Unicode ranges.
-- [ ] F4. Lower snippets and implement owner-aware reactive composition.
+- [~] F4. Lower snippets and implement owner-aware reactive composition.
   - Created: 2026-12-30T23:35:00Z
+  - Verified so far: 7 snippet behavior tests, 7 WASM API/parity tests and the full
+    36-test Jest / 12-snapshot / 16-story Chromium gate pass after setup.
   - Tests first: native/WASM parity; stable renderable identity with changing captures;
     receiver arguments, ordinary/arrow event handlers, nested calls and forwarding.
 - [ ] F5. Verify browser lifecycle, DOM identity and regressions.
@@ -76,5 +79,13 @@ Branch: `feature/snippet-composition`
   and compiler-owned source facts for editor consumers. The additive analyze API
   is exported through the same native core and WASM allocation/free boundary;
   metadata inspection does not execute component JavaScript.
+- 2026-12-31 — F4 — Working tree — The initial behavior fixtures failed before
+  lowering. Owner-aware snippets now pass stable-reference capture updates,
+  forwarding, event context, implicit content, replacement and reconnect tests.
+- 2026-12-31 — F4 cache regression — Cached Jest transforms reused pre-lowering
+  receiver code even after regenerating WASM; a no-cache run exposed the mismatch.
+  Cache keys now include the actual compiler WASM, loader and transformer sources.
+  Two focused regression tests and the normal full test:ci command pass; the new
+  cache tests are wired into CI.
 
 Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[features/012-props-v1/checklist]].

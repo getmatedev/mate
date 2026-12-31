@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 import { Matec, version } from '../dist/artifacts/wasm/index.js';
 
@@ -78,4 +82,27 @@ test('WASM exposes source analysis including incomplete input without executing 
     assert.ok(runtime.analyze(incomplete).diagnostics.length > 0);
   }
   assert.ok(runtime.compile('<p>After analysis</p>', 'after-analysis').includes('after-analysis'));
+});
+
+test('native and WASM snippet output agree and diagnostics preserve the last valid file', async () => {
+  const runtime = await Matec();
+  const directory = mkdtempSync(path.join(tmpdir(), 'mate-snippet-parity-'));
+  const input = path.join(directory, 'snippet-parity.mate');
+  const output = path.join(directory, 'snippet-parity.js');
+  const cli = fileURLToPath(new URL('../dist/bin/matec.js', import.meta.url));
+  const source = "let prefix = 'Owner'\n{#snippet row(html)}<p>{prefix}:{html}</p>{/snippet}<main>{@render row('Value')}</main>";
+  try {
+    writeFileSync(input, source);
+    const compiled = spawnSync('node', [cli, input, '--output', output], { encoding: 'utf8' });
+    assert.equal(compiled.status, 0, compiled.stderr);
+    assert.equal(readFileSync(output, 'utf8'), runtime.compile(source, 'snippet-parity'));
+    writeFileSync(input, '{#snippet row(value)}<button onclick={value++}>Bad</button>{/snippet}<p />');
+    const invalid = spawnSync('node', [cli, input, '--output', output], { encoding: 'utf8' });
+    assert.notEqual(invalid.status, 0);
+    assert.match(invalid.stderr, /snippet parameter.*read-only/);
+    assert.throws(() => runtime.compile(readFileSync(input, 'utf8'), 'snippet-parity'), /snippet parameter.*read-only/);
+    assert.equal(readFileSync(output, 'utf8'), runtime.compile(source, 'snippet-parity'));
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });

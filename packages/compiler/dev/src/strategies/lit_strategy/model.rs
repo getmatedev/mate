@@ -110,10 +110,12 @@ impl ComponentModel {
                         if entry.kind() == "import_specifier" {
                             if let Some(name) = entry.child_by_field_name("alias").or_else(|| entry.child_by_field_name("name")) {
                                 declarations.insert(text(name, source).to_string(), node.start_byte());
+                                if text(name, source).starts_with("__mate") { return Err(Diagnostic::at(name, "the __mate namespace is reserved")); }
                                 model.import_bindings.insert(text(name, source).to_string());
                             }
                         } else if entry.kind() == "identifier" && entry.parent().is_some_and(|parent| matches!(parent.kind(), "import_clause" | "namespace_import")) {
                             declarations.insert(text(entry, source).to_string(), node.start_byte());
+                            if text(entry, source).starts_with("__mate") { return Err(Diagnostic::at(entry, "the __mate namespace is reserved")); }
                             model.import_bindings.insert(text(entry, source).to_string());
                         }
                         Ok(())
