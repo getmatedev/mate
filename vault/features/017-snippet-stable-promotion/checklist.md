@@ -32,8 +32,9 @@ integration; this checklist does not record them as already delivered.
   - Commits: `d30bed5`.
   - Replace obsolete source-only guidance with the published beta entry point;
     retain the verified normal-release baseline and explicit language boundaries.
-- [~] F3. Validate the documentation and prepare promotion governance.
+- [x] F3. Validate the documentation and prepare promotion governance.
   - Created: 2026-12-31T23:06:57Z
+  - Commits: `0964a6b`.
   - Gates: whitespace/link review, CI policy, release policy and all mandatory
     pre-push checks. Verify the only-beta-to-main source guard and PR labels/body.
   - Follow-through: integrate the documentation through beta, verify its CI/release
@@ -58,7 +59,7 @@ integration; this checklist does not record them as already delivered.
 - 2026-12-31 — F2 — `d30bed5` — Updated root/compiler installation guidance and the
   language expected/current/gap record to the verified public beta. The normal
   channel remains documented as 0.10.0 pending an actual normal publication.
-- 2026-12-31 — F3 — Working tree — All mandatory local gates pass. One release-policy
+- 2026-12-31 — F3 — `0964a6b` — All mandatory local gates pass. One release-policy
   fixture hit its five-second timeout while browser validation ran concurrently;
   rerunning the unchanged release suite alone passed all 38 tests. Main guard and
   branch protection were verified, with no policy changes.
