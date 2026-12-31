@@ -70,8 +70,9 @@ Branch: `feature/snippet-composition`
   - Local evidence: 9 editor tests, 5 native analysis tests and the VSCode 1.132.0
     Extension Host pass, including unsaved imported-contract updates. VSIX assembly
     succeeds with the WASM, loader and license included and development dependencies excluded.
-- [~] F7. Regenerate dependent assets, complete documentation and run integration gates.
+- [x] F7. Regenerate dependent assets, complete documentation and run integration gates.
   - Created: 2026-12-30T23:35:00Z
+  - Commits: `762cdb2`.
   - Gates: setup, Cargo, grammar, compiler WASM API, Vite, editor, Playwright,
     `bun run test:ci`, grammar runtime, highlighter and Node/browser capture parity.
   - Confirm CI coverage, commit-linked checklist completion and PR governance.
@@ -118,9 +119,11 @@ Branch: `feature/snippet-composition`
   now suppresses template completions using compiler-owned exclusion ranges. Real
   TextMate and Extension Host tests cover highlighting and imported-buffer refresh;
   packaging was inspected and both editor layers are wired into CI.
-- 2026-12-31 — F7 — Working tree — Review found that eager argument arrays evaluated
+- 2026-12-31 — F7 — `762cdb2` — Review found that eager argument arrays evaluated
   optional-call arguments even when the snippet was absent. A failing behavior
   regression now passes for null, undefined and spread arguments after deferring
   argument evaluation until after the absence check; native/WASM output still agrees.
+  Full setup and all local integration/pre-PR gates pass. Source docs distinguish
+  verified feature behavior from the still-unreleased public package capability.
 
 Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[features/012-props-v1/checklist]].
