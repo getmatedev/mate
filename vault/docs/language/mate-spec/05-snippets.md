@@ -4,19 +4,22 @@
 
 - Expected: reusable, parameterized template fragments compose imported Mate
   components through property values, independently of Shadow DOM mode.
-- Current: implemented and locally verified on 2026-12-31 in
-  [[features/016-snippet-composition/checklist]], including native/WASM parity,
-  browser lifecycle/HMR and compiler-backed editor assistance.
+- Current: implemented in [[features/016-snippet-composition/checklist]] and
+  published in `0.11.0-beta.1` on 2026-12-31. Public native/WASM, snippet/HMR consumer,
+  provenance and exact-version platform evidence is in [[docs/release/snippets-beta-validation]].
 - Evidence:
   - `packages/tree-sitter-mate/dev/grammar.mustache.js` and `dev/test/corpus/snippets.txt`.
   - `packages/compiler/dev/src/strategies/lit_strategy/{snippets,analysis,html_visitor}.rs`
     and `snippet_runtime.js`; native and WASM API regressions.
   - `tests/src/x-snippets/`, `tests/e2e/snippets.spec.js`, highlighter capture parity
     and `packages/vscode-mate/test/` with real TextMate/Extension Host coverage.
+  - Public registry packages from `2529904`, with signed beta provenance and the
+    successful three-platform matrix linked in [[docs/release/snippets-beta-validation]].
 - Gap: published 0.10.0 does not include this feature. External content projection,
   nested/exported declarations and full cross-component types remain outside v1.
-- Next: integrate through the feature-to-beta PR and verify the first public
-  snippet-capable release separately from source validation.
+- Next: prepare the normal-release promotion through
+  [[features/017-snippet-stable-promotion/checklist]], then verify the published
+  normal version and its adoption separately from this beta checkpoint.
 
 ## Declarations and values
 
@@ -187,4 +190,4 @@ feature checklist and the [VSCode 1.82 runtime update](https://code.visualstudio
 - Native `children`, fallback transitions, focus, nested component state and shadow modes.
 - Editor completion/definition/hover/diagnostics, imports, Unicode and partial syntax.
 
-Related: [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/03-template]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/known-gaps]], [[features/016-snippet-composition/checklist]].
+Related: [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/03-template]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/known-gaps]], [[docs/release/snippets-beta-validation]], [[features/016-snippet-composition/checklist]], [[features/017-snippet-stable-promotion/checklist]].

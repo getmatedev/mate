@@ -22,11 +22,12 @@ integration; this checklist does not record them as already delivered.
   - Commits: `da71cbd`.
   - Baseline: `25299042834720fb863b331f4b53bb732cde04ac`; clean working tree,
     no existing open promotion PR, beta tag `v0.11.0-beta.1`, latest `0.10.0`.
-- [~] F1. Persist beta publication and public-consumer evidence in the vault.
+- [x] F1. Persist beta publication and public-consumer evidence in the vault.
   - Created: 2026-12-31T23:06:57Z
+  - Commits: `b8e2dfa`.
   - Validate source/tag/run identity, six package versions/channels and provenance,
     exact-version platform reports, snippet behavior and canonical starter evidence.
-- [ ] F2. Synchronize public documentation and language implementation status.
+- [~] F2. Synchronize public documentation and language implementation status.
   - Created: 2026-12-31T23:06:57Z
   - Replace obsolete source-only guidance with the published beta entry point;
     retain the verified normal-release baseline and explicit language boundaries.
@@ -42,5 +43,8 @@ integration; this checklist does not record them as already delivered.
 - 2026-12-31T23:06:57Z — F0 — `da71cbd` — The maintainer requested continuation with release
   evidence/documentation and promotion-PR preparation after verified beta delivery.
   The feature branch starts at the beta merge source; main remains at `7f7b7fd`.
+- 2026-12-31 — F1 — `b8e2dfa` — Promoted verified publication, package/provenance,
+  public snippet-consumer and three-platform installation evidence into the release
+  vault. Added links to the implementation and promotion-preparation checklists.
 
 Related: [[features/016-snippet-composition/checklist]], [[docs/language/mate-spec/05-snippets]], [[docs/release/snippets-beta-validation]], [[docs/release/stable-publication]].

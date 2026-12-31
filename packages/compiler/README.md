@@ -14,6 +14,15 @@ Published runtime artifacts are distributed from `dist/`.
 bun add @getmate/compiler
 ```
 
+Snippet composition and the `analyze` API are first available in `0.11.0-beta.1`.
+To use that verified beta, install its exact version:
+
+```bash
+bun add --exact @getmate/compiler@0.11.0-beta.1
+```
+
+Keep directly installed Mate tooling on the same release version.
+
 ## Usage
 
 ```js
@@ -24,9 +33,6 @@ const js = compile('<h1>Hello</h1>', 'hello-world');
 ```
 
 ## API
-
-Snippet composition and `analyze` are additions after `0.10.0`; use a source build
-until a release containing them is available.
 
 - `Matec(): Promise<{ compile(source: string, name: string): string, analyze(source: string): Analysis }>`
 - `compile` throws `SyntaxError` with a source line and column for invalid syntax
