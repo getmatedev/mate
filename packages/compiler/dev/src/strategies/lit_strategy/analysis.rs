@@ -146,8 +146,15 @@ impl<'a> Collector<'a> {
     fn collect(&mut self, node: Node) {
         let source = self.map.source;
         let global = 0..source.len();
-        if matches!(node.kind(), "string" | "template_string" | "comment" | "mustache_comment" | "quoted_attribute_value") {
+        if matches!(node.kind(), "string" | "template_string" | "regex" | "comment" | "mustache_comment" | "quoted_attribute_value") {
             self.output.excluded_ranges.push(self.map.range(node.byte_range()));
+        }
+        if node.kind() == "javascript_block" && !node.has_error() {
+            let end = node.parent().map(|parent| {
+                parent.named_children(&mut parent.walk()).find(|sibling| sibling.start_byte() >= node.end_byte() && sibling.id() != node.id())
+                    .map(|sibling| sibling.start_byte()).unwrap_or(parent.end_byte())
+            }).unwrap_or(node.end_byte());
+            self.output.excluded_ranges.push(self.map.range(node.start_byte()..end));
         }
         if node.kind() == "snippet_declaration" {
             if let (Some(name), Some(params)) = (node.child_by_field_name("name"), node.child_by_field_name("parameters")) {

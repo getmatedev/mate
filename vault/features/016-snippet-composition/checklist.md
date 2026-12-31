@@ -52,17 +52,23 @@ Branch: `feature/snippet-composition`
     36-test Jest / 12-snapshot / 16-story Chromium gate pass after setup.
   - Tests first: native/WASM parity; stable renderable identity with changing captures;
     receiver arguments, ordinary/arrow event handlers, nested calls and forwarding.
-- [~] F5. Verify browser lifecycle, DOM identity and regressions.
+- [x] F5. Verify browser lifecycle, DOM identity and regressions.
   - Created: 2026-12-30T23:35:00Z
+  - Commits: `c7ab7f8`.
   - Verified: all 14 Playwright scenarios pass, including 7 snippet scenarios for
     none/open roots, closed-root callbacks, focus/selection, lifetime and HMR.
     The 7 snippet Jest tests, 7 WASM/parity tests and 19 Vite tests also pass.
   - Tests: implicit/explicit children, optional/fallback transitions, repeated
     invocations, focus/local state, disconnect/reconnect and none/open/closed modes.
-- [ ] F6. Implement and validate VSCode snippet assistance.
+- [~] F6. Implement and validate VSCode snippet assistance.
   - Created: 2026-12-30T23:35:00Z
   - Tests first: completions, definitions, imports, renderable props and diagnostics
     from shared metadata, including partial syntax and string/comment lookalikes.
+  - Verification: TextMate tokenization, lexical completion boundaries, real Extension
+    Host behavior and self-contained VSIX packaging; CI also checks VSCode 1.74.0.
+  - Local evidence: 9 editor tests, 5 native analysis tests and the VSCode 1.132.0
+    Extension Host pass, including unsaved imported-contract updates. VSIX assembly
+    succeeds with the WASM, loader and license included and development dependencies excluded.
 - [ ] F7. Regenerate dependent assets, complete documentation and run integration gates.
   - Created: 2026-12-30T23:35:00Z
   - Gates: setup, Cargo, grammar, compiler WASM API, Vite, editor, Playwright,
@@ -95,5 +101,10 @@ Branch: `feature/snippet-composition`
   behind stable snippet handles. Handles now dispatch through patchable owner
   methods and Vite invalidates consumers explicitly. The failing HMR case passes;
   strict-mode parameter names are rejected before generating invalid JavaScript.
+- 2026-12-31 — F6 — Working tree — Bundled compiler analysis into VSCode and added
+  completion, navigation, hover and live diagnostics. A regex lookalike regression
+  now suppresses template completions using compiler-owned exclusion ranges. Real
+  TextMate and Extension Host tests cover highlighting and imported-buffer refresh;
+  packaging was inspected and both editor layers are wired into CI.
 
 Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[features/012-props-v1/checklist]].

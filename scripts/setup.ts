@@ -1,6 +1,6 @@
 import { confirm, intro, isCancel, log, multiselect, outro, spinner } from '@clack/prompts';
 
-type TaskId = 'grammar' | 'parser' | 'playground';
+type TaskId = 'grammar' | 'parser' | 'playground' | 'editor';
 
 const args = new Set(process.argv.slice(2));
 const yes = args.has('--yes');
@@ -9,10 +9,11 @@ const debug = args.has('--debug');
 const grammarOnly = args.has('--grammar');
 const parserOnly = args.has('--parser');
 const playgroundOnly = args.has('--playground');
+const editorOnly = args.has('--editor');
 
 const root = process.cwd();
 
-const taskOrder: TaskId[] = ['grammar', 'parser', 'playground'];
+const taskOrder: TaskId[] = ['grammar', 'parser', 'playground', 'editor'];
 
 const taskMeta: Record<TaskId, { label: string; hint: string; command: string[] }> = {
   grammar: {
@@ -29,6 +30,11 @@ const taskMeta: Record<TaskId, { label: string; hint: string; command: string[] 
     label: 'Playground Build',
     hint: 'Build playground-related packages',
     command: ['bun', 'run', '--filter', '@getmate/playground', 'build'],
+  },
+  editor: {
+    label: 'VSCode analysis runtime',
+    hint: 'Bundle the built compiler analysis assets for the extension',
+    command: ['bun', 'run', '--filter', 'vscode-mate', 'build'],
   },
 };
 
@@ -47,6 +53,7 @@ if (help) {
   console.log('  bun run setup -- --grammar');
   console.log('  bun run setup -- --parser');
   console.log('  bun run setup -- --playground');
+  console.log('  bun run setup -- --editor');
   process.exit(0);
 }
 
@@ -91,9 +98,10 @@ const chooseTasks = async (): Promise<TaskId[]> => {
   if (grammarOnly) explicit.push('grammar');
   if (parserOnly) explicit.push('parser');
   if (playgroundOnly) explicit.push('playground');
+  if (editorOnly) explicit.push('editor');
   if (explicit.length > 0) return explicit;
 
-  if (yes) return ['grammar', 'parser', 'playground'];
+  if (yes) return taskOrder;
 
   const selection = await multiselect({
     message: 'Select setup tasks',
@@ -102,7 +110,7 @@ const chooseTasks = async (): Promise<TaskId[]> => {
       label: taskMeta[id].label,
       hint: taskMeta[id].hint,
     })),
-    initialValues: ['grammar', 'parser', 'playground'],
+    initialValues: taskOrder,
     required: true,
   });
 

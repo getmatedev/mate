@@ -20,6 +20,9 @@ tesis-typst/main.pdf
 .release-assets/
 .release-validation/
 tests/test-results/
+packages/vscode-mate/runtime/
+packages/vscode-mate/.vscode-test/
+packages/vscode-mate/*.vsix
 
 # Obsidian shared vault
 vault/.obsidian/workspace.json

@@ -1,44 +1,55 @@
-# VSCode Mate Extension
+<p align="center">
+  <img src="https://raw.githubusercontent.com/getmatedev/mate/main/mate-logo.png" alt="Mate logo" width="150" />
+</p>
 
-Language support for `.mate` files in VSCode.
+# Mate Language for VSCode
 
-## Included
+Language support for `.mate` files, including compiler-backed snippet assistance.
 
-- Language registration for `mate`
-- Editor language configuration (comments, pairs, brackets)
-- TextMate grammar baseline at `grammars/mate.tmLanguage.json`
-- File icon theme contribution for `.mate` files
-- Visual sample file at `samples/showcase.mate`
+## Installation
 
-## Local Development
+Install a repository-built VSIX through **Extensions: Install from VSIX**. Build
+and packaging instructions are in [CONTRIBUTING.md](https://github.com/getmatedev/mate/blob/main/packages/vscode-mate/CONTRIBUTING.md).
 
-1. Open this repository in VSCode.
-2. Open `packages/vscode-mate` as the active extension project.
-3. Press `F5` to launch an Extension Development Host.
-4. In the new window, open `packages/vscode-mate/samples/showcase.mate`.
+## Snippet support
 
-## Enable Mate File Icons
+```mate
+let prefix = 'Hello'
 
-1. Open Command Palette and run `Preferences: File Icon Theme`.
-2. Select `Mate Icons`.
+{#snippet greeting(name)}
+  <p>{prefix}, {name}</p>
+{/snippet}
 
-## Packaging Notes
+<main>{@render greeting('Mate')}</main>
+```
 
-If publishing is needed later, install `vsce` and run packaging commands from
-`packages/vscode-mate`.
+- Highlight snippet declarations, parameters and render invocations.
+- Complete visible snippet names at `{@render ...}` and values passed to imported
+  Mate component inputs. Known local signatures include argument placeholders.
+- Complete declared props on local imported Mate components.
+- Navigate from render references and parameters to their declarations, and from
+  component inputs to their declarations in imported `.mate` files.
+- Hover for snippet signatures and input information.
+- Display compiler diagnostics while editing, including useful facts from partial
+  input and correct UTF-16 ranges. Known valid local component contracts also enable
+  warnings for unknown renderable inputs or unused implicit children.
 
-- Example: `npx @vscode/vsce package`
+The extension bundles the compiler's WASM analysis runtime. Analysis runs locally
+and does not execute component JavaScript. Unavailable imports and dynamically
+typed values are not treated as proven contracts; this is not TypeScript or
+whole-program type checking.
 
-Publisher and marketplace metadata can be updated in
-`packages/vscode-mate/package.json`.
+See the [snippet language contract](https://github.com/getmatedev/mate/blob/main/vault/docs/language/mate-spec/05-snippets.md)
+for implicit `children`, lexical ownership, optional rendering and v1 boundaries.
 
-## CI Publishing Gate
+## File icons
 
-Marketplace publishing workflow is prepared but disabled by default.
+Choose **Preferences: File Icon Theme → Mate Icons** to enable the included icons.
 
-- Workflow: `.github/workflows/publish-vscode-extension.yml`
-- Required repository variable to enable publish: `ENABLE_VSCODE_MARKETPLACE_PUBLISH=true`
-- Required repository secret: `VSCE_PAT`
+## Requirements
 
-Keep the gate disabled until the organization publisher is created in the
-Visual Studio Marketplace.
+VSCode 1.74 or newer. Compiler assets are included in the VSIX; a separate native
+compiler installation is not required for language assistance.
+
+Marketplace publication remains controlled by the repository's existing opt-in
+workflow. See [contributing and publication](https://github.com/getmatedev/mate/blob/main/packages/vscode-mate/CONTRIBUTING.md).

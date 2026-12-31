@@ -158,6 +158,14 @@ render sites and diagnostics. Editor ranges use UTF-16 positions and analysis mu
 retain useful facts from incomplete input. This is not whole-program type checking
 or the full public manifest proposed in #87.
 
+The VSCode extension bundles that WASM analyzer with its VSIX rather than requiring
+a native compiler installation. Its adapter reads local imported component
+contracts, including unsaved editor buffers, and invalidates diagnostics when those
+contracts change. Completion and navigation consume compiler-owned scopes and
+UTF-16 ranges; string, comment, regex and JavaScript ranges suppress template-only
+suggestions. TextMate tokenization and a real Extension Host are tested separately
+from the language-service decisions.
+
 ## Required verification
 
 - Corpus and native/WASM parity, including JavaScript/snippet/root boundaries.

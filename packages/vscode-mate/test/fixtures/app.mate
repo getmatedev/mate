@@ -1,0 +1,7 @@
+import { Card } from './card.mate'
+
+{#snippet heading(name)}
+  <h2>{name}</h2>
+{/snippet}
+
+<Card heading={heading} />
