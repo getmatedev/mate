@@ -88,8 +88,9 @@ PR: [#153](https://github.com/getmatedev/mate/pull/153) to `beta`
     corpus/runtime, transformer, Jest/Storybook, Vite, Playwright, editor unit/host,
     VSIX packaging and highlighter capture verification. Editor hosts include pinned
     VSCode 1.132.0 and minimum 1.82.0; hosted results are recorded on the PR.
-- [~] F8. Align the editor minimum with CI's compiler runtime and verify hosted checks.
+- [x] F8. Align the editor minimum with CI's compiler runtime and verify hosted checks.
   - Created: 2026-12-31T18:32:07Z
+  - Commits: `3183589`.
   - Failure evidence: run `53016648444`, job `164159449027`, passed the current
     Extension Host but failed VSCode 1.74 with Node.js 16.14.2 against a loader
     requiring Node.js 18.3. Local Emscripten defaults had allowed Node.js 16.
@@ -98,6 +99,11 @@ PR: [#153](https://github.com/getmatedev/mate/pull/153) to `beta`
     weakening the generated runtime check or pinning an obsolete compiler toolchain.
   - Local verification: full setup, 9 editor tests, the real 1.132.0 host with a fresh
     profile, 7 compiler API/parity tests and VSIX packaging pass with the explicit target.
+  - Hosted verification: [run 53017993374](https://github.com/getmatedev/mate/actions/runs/53017993374),
+    attempt 2, passed every check at `3183589`. The source job passed all steps,
+    including VSCode 1.82.0/1.132.0 and VSIX packaging, on attempt 1. Only macOS
+    required a retry after GitHub reported hosted-runner capacity constraints;
+    its second attempt passed in 30 seconds. Linux and Windows also passed.
 
 ## Progress Log
 
@@ -136,9 +142,12 @@ PR: [#153](https://github.com/getmatedev/mate/pull/153) to `beta`
   argument evaluation until after the absence check; native/WASM output still agrees.
   Full setup and all local integration/pre-PR gates pass. Source docs distinguish
   verified feature behavior from the still-unreleased public package capability.
-- 2026-12-31 — F8 — Working tree — PR #153's initial source job exposed a runtime
+- 2026-12-31 — F8 — `3183589` — PR #153's initial source job exposed a runtime
   compatibility mismatch: newer Emscripten requires Node.js 18.3, while the declared
   VSCode 1.74 floor embeds Node.js 16. The extension minimum and generated runtime
   target now agree on VSCode 1.82+/Node.js 18.3+; CI tests the real minimum host.
+  Run `53017993374` verifies the fix and the full source suite; a capacity-only macOS
+  retry completed the three-platform public-install checks. All checklist items
+  are implemented, commit-linked and verified; PR #153 remains open for review.
 
 Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[features/012-props-v1/checklist]].
