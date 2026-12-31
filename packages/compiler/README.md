@@ -69,7 +69,7 @@ implicit `children`; render it with `{@render children?.()}`. Snippets preserve
 their declaring owner's reactive captures and events, support forwarding and
 parameterized calls, and work independently of Shadow DOM mode.
 
-See the [snippet contract](https://github.com/getmatedev/mate/blob/main/vault/docs/language/mate-spec/05-snippets.md) for
+See the [snippet contract](https://github.com/getmatedev/mate/blob/v0.11.0-beta.1/vault/docs/language/mate-spec/05-snippets.md) for
 readonly parameters, fallback, native `children` preservation and v1 boundaries.
 
 ## Public component inputs
@@ -88,7 +88,7 @@ and react to parent updates. An omitted or `undefined` value uses the component'
 cached per-instance default. Child code cannot assign to a prop; pass a callback
 prop to request changes from the parent.
 
-See the [props v1 contract](../../vault/docs/language/mate-spec/02-props.md) for
+See the [props v1 contract](https://github.com/getmatedev/mate/blob/v0.11.0-beta.1/vault/docs/language/mate-spec/02-props.md) for
 supported forms, reserved host attributes, and explicitly deferred syntax.
 
 ## CLI
@@ -126,4 +126,4 @@ matec src/app.mate --output src/app.js
 - Loader: `dist/artifacts/wasm/matec-runtime.js`
 - Module: `dist/artifacts/wasm/matec.wasm`
 
-Development and verification commands are in [CONTRIBUTING.md](https://github.com/getmatedev/mate/blob/main/packages/compiler/CONTRIBUTING.md).
+Development and verification commands are in [CONTRIBUTING.md](https://github.com/getmatedev/mate/blob/v0.11.0-beta.1/packages/compiler/CONTRIBUTING.md).

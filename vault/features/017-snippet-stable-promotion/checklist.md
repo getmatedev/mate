@@ -27,16 +27,25 @@ integration; this checklist does not record them as already delivered.
   - Commits: `b8e2dfa`.
   - Validate source/tag/run identity, six package versions/channels and provenance,
     exact-version platform reports, snippet behavior and canonical starter evidence.
-- [~] F2. Synchronize public documentation and language implementation status.
+- [x] F2. Synchronize public documentation and language implementation status.
   - Created: 2026-12-31T23:06:57Z
+  - Commits: `d30bed5`.
   - Replace obsolete source-only guidance with the published beta entry point;
     retain the verified normal-release baseline and explicit language boundaries.
-- [ ] F3. Validate the documentation and prepare promotion governance.
+- [~] F3. Validate the documentation and prepare promotion governance.
   - Created: 2026-12-31T23:06:57Z
   - Gates: whitespace/link review, CI policy, release policy and all mandatory
     pre-push checks. Verify the only-beta-to-main source guard and PR labels/body.
   - Follow-through: integrate the documentation through beta, verify its CI/release
     planning outcome, then open the beta-to-main promotion and verify its checks.
+  - CI route: the package README intentionally requires the full route; the later
+    main promotion also contains compiler/runtime changes and must run full validation.
+  - Verified locally: 37 Jest tests, 12 snapshots, 16 Chromium Storybook interactions,
+    9 grammar runtime tests, 2 highlighter tests, 8 CI-policy tests and 38 release
+    tests. The main source guard accepts beta; protection still enforces its five
+    app-bound checks, freshness and administrator enforcement.
+  - Documentation links were checked against the published beta source. Package
+    links use that immutable tag so they resolve before main promotion.
 
 ## Progress Log
 
@@ -46,5 +55,12 @@ integration; this checklist does not record them as already delivered.
 - 2026-12-31 — F1 — `b8e2dfa` — Promoted verified publication, package/provenance,
   public snippet-consumer and three-platform installation evidence into the release
   vault. Added links to the implementation and promotion-preparation checklists.
+- 2026-12-31 — F2 — `d30bed5` — Updated root/compiler installation guidance and the
+  language expected/current/gap record to the verified public beta. The normal
+  channel remains documented as 0.10.0 pending an actual normal publication.
+- 2026-12-31 — F3 — Working tree — All mandatory local gates pass. One release-policy
+  fixture hit its five-second timeout while browser validation ran concurrently;
+  rerunning the unchanged release suite alone passed all 38 tests. Main guard and
+  branch protection were verified, with no policy changes.
 
 Related: [[features/016-snippet-composition/checklist]], [[docs/language/mate-spec/05-snippets]], [[docs/release/snippets-beta-validation]], [[docs/release/stable-publication]].

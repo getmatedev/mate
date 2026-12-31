@@ -101,4 +101,18 @@ candidate is `0.11.0`, subject to release preflight. Normal publication, exact-v
 consumer/provenance checks and website adoption require their own evidence after
 the main integration.
 
+The promotion PR should carry the implementation and this delivery record together.
+Its source guard and all protected checks must pass. After main integration:
+
+1. Follow the successful main push through its dispatcher and native-main publisher.
+   Record the planned version, tested/source SHA and publisher run; verify the tag
+   against that source rather than against the older beta merge.
+2. Verify the exact normal version across all six npm packages and `latest`, while
+   confirming the existing beta tag separately. Inspect inventory, native archives,
+   dependency pins and main/workflow/source/package provenance.
+3. Run exact-version public installation on all three targets and rerun the isolated
+   consumer with snippets enabled and `MATE_RELEASE_BRANCH=main`.
+4. Adopt the verified normal package set on the website and check production preview
+   and deployed behavior. Record that evidence before closing the delivery rollout.
+
 Related: [[features/016-snippet-composition/checklist]], [[features/017-snippet-stable-promotion/checklist]], [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/known-gaps]], [[docs/release/stable-publication]].
