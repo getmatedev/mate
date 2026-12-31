@@ -67,7 +67,7 @@ impl HtmlASTVisitor {
     let receiver = if self.snippet_context { "__mateConsumer" } else { "this" };
     let position = node.start_position();
     let location = serde_json::to_string(&format!("Mate {}:{}: @render {}", position.row + 1, position.column + 1, self.get_node_text(function, source))).unwrap();
-    self.html.push_str(&format!("${{__mateSnippetRuntime.invoke({receiver}, {}, [{args}], {}, {location})}}",
+    self.html.push_str(&format!("${{__mateSnippetRuntime.invoke({receiver}, {}, () => [{args}], {}, {location})}}",
       self.expression(function, source), call.child_by_field_name("optional_chain").is_some()));
   }
 

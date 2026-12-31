@@ -1,0 +1,12 @@
+let { measure } = props()
+let current = null
+
+{#snippet label(value)}
+  <span>{value}</span>
+{/snippet}
+
+<main>
+  <button onclick={current = label}>Select</button>
+  {@render current?.(measure())}
+  {@render current?.(...[measure()])}
+</main>

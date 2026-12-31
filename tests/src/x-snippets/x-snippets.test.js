@@ -1,4 +1,5 @@
 import { Default } from './x-snippets.stories.js';
+import './x-snippet-optional.mate';
 
 async function mounted() {
   const parent = await render(Default());
@@ -11,6 +12,26 @@ async function mounted() {
 }
 
 describe('snippet composition', () => {
+  test('optional render calls skip argument side effects until the snippet is present', async () => {
+    const component = document.createElement('x-snippet-optional');
+    let measurements = 0;
+    component.measure = () => { measurements++; return 'Measured'; };
+    document.body.append(component);
+    try {
+      await component.updateComplete;
+      expect(measurements).toBe(0);
+      component.current = undefined;
+      await component.updateComplete;
+      expect(measurements).toBe(0);
+      component.querySelector('button').click();
+      await component.updateComplete;
+      expect(measurements).toBe(2);
+      expect([...component.querySelectorAll('span')].map(node => node.textContent)).toEqual(['Measured', 'Measured']);
+    } finally {
+      component.remove();
+    }
+  });
+
   test('updates captured state through a forwarding wrapper with stable input identity', async () => {
     const { parent, wrapper, leaf } = await mounted();
     const snippet = leaf.row;

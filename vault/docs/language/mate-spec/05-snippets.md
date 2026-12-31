@@ -4,15 +4,19 @@
 
 - Expected: reusable, parameterized template fragments compose imported Mate
   components through property values, independently of Shadow DOM mode.
-- Current: the maintainer approved this contract on 2026-12-30; implementation
-  and verification are tracked in [[features/016-snippet-composition/checklist]].
-- Evidence: the existing props model and property lowering in
-  `packages/compiler/dev/src/strategies/lit_strategy/{model,html_visitor,js_visitor}.rs`,
-  the generic template grammar, and the props/shadow regression fixtures.
-- Gap: 0.10.0 has no snippet declarations, invocation nodes or owner-aware content
-  channel. Passing ordinary callback props alone does not establish composition.
-- Next: implement the grammar, semantic model, runtime and editor gates before
-  recording this contract as verified.
+- Current: implemented and locally verified on 2026-12-31 in
+  [[features/016-snippet-composition/checklist]], including native/WASM parity,
+  browser lifecycle/HMR and compiler-backed editor assistance.
+- Evidence:
+  - `packages/tree-sitter-mate/dev/grammar.mustache.js` and `dev/test/corpus/snippets.txt`.
+  - `packages/compiler/dev/src/strategies/lit_strategy/{snippets,analysis,html_visitor}.rs`
+    and `snippet_runtime.js`; native and WASM API regressions.
+  - `tests/src/x-snippets/`, `tests/e2e/snippets.spec.js`, highlighter capture parity
+    and `packages/vscode-mate/test/` with real TextMate/Extension Host coverage.
+- Gap: published 0.10.0 does not include this feature. External content projection,
+  nested/exported declarations and full cross-component types remain outside v1.
+- Next: integrate through the feature-to-beta PR and verify the first public
+  snippet-capable release separately from source validation.
 
 ## Declarations and values
 
@@ -54,6 +58,8 @@ The v1 render target is a binding name; select or retrieve more complex renderab
 values in JavaScript bindings before rendering them.
 
 `{@render heading?.()}` produces no content when the value is `null` or `undefined`.
+As with a JavaScript optional call, absence also skips argument evaluation, including
+spread expressions and side effects.
 Other non-snippet values are errors, not implicit string/HTML renderers.
 
 Fallback uses existing `#if`/`{else}` blocks. It is based on the presence of a
@@ -144,8 +150,8 @@ rendering and release old dependencies after replacement or disconnection.
 Producer reactive-property updates invalidate consumers independently of snippet
 identity; dependency-only updates do not republish through the graph. Generated
 Lit identifiers use the reserved namespace inside snippet-enabled components, and
-event listeners retain their producer host context. Behavior evidence is tracked
-in the feature checklist before the contract is marked fully verified.
+event listeners retain their producer host context. Verified source behavior and
+the executed gates are recorded in the feature checklist.
 
 Named handles dispatch through generated owner methods so HMR can refresh their
 implementation while references remain stable. Vite's refresh path explicitly

@@ -27,4 +27,5 @@ This folder is the source of truth for Mate language behavior.
 ## Baseline
 
 - Version: `v0.1-draft`
-- Coverage: state, public props, template semantics, auditor severity contract, and known gaps.
+- Coverage: state, public props, template semantics, snippet composition, Shadow DOM,
+  auditor severity contract, and known gaps.

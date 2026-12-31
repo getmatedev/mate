@@ -134,6 +134,10 @@ jobs:
         if: ${{ needs.changes.outputs.full_validation == 'true' }}
         run: bun run --filter vscode-mate test
 
+      - name: Package self-contained VSCode extension
+        if: ${{ needs.changes.outputs.full_validation == 'true' }}
+        run: bun run --filter vscode-mate package
+
       - name: Run VSCode Extension Host tests
         if: ${{ needs.changes.outputs.full_validation == 'true' }}
         run: xvfb-run -a bun run --filter vscode-mate test:host

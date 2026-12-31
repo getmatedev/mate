@@ -90,7 +90,7 @@ test('native and WASM snippet output agree and diagnostics preserve the last val
   const input = path.join(directory, 'snippet-parity.mate');
   const output = path.join(directory, 'snippet-parity.js');
   const cli = fileURLToPath(new URL('../dist/bin/matec.js', import.meta.url));
-  const source = "let prefix = 'Owner'\n{#snippet row(html)}<p>{prefix}:{html}</p>{/snippet}<main>{@render row('Value')}</main>";
+  const source = "let prefix = 'Owner'\n{#snippet row(html)}<p>{prefix}:{html}</p>{/snippet}<main>{@render row('Value')}{@render row?.(...['Optional'])}</main>";
   try {
     writeFileSync(input, source);
     const compiled = spawnSync('node', [cli, input, '--output', output], { encoding: 'utf8' });

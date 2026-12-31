@@ -87,11 +87,14 @@ This document tracks language behavior that is expected by design but not fully 
 ## Gap 007 - Mate-to-Mate snippet composition (#89)
 
 - Expected: [[docs/language/mate-spec/05-snippets]].
-- Current: the approved declaration/render syntax, implicit children and owner-aware
-  update protocol are not implemented in 0.10.0.
-- Evidence: the grammar currently has only ordinary mustache/if/for nodes;
-  `ComponentModel` has props/bindings/state/imported tags but no snippet symbols.
-- Action: [[features/016-snippet-composition/checklist]], including native/WASM,
-  real-browser and editor validation before claiming support.
+- Current: implemented and locally verified in
+  [[features/016-snippet-composition/checklist]] on 2026-12-31. Published 0.10.0
+  does not include snippets or the additive source-analysis API.
+- Evidence: dedicated grammar nodes/captures, compiler symbols and readonly/arity
+  diagnostics, owner-aware runtime, native/WASM parity, Jest/Storybook/Playwright
+  lifecycle/HMR tests, and real TextMate/VSCode Extension Host coverage.
+- Deferred boundaries: external HTML/React projection, nested/exported snippets,
+  TypeScript and full component manifests/types. These remain explicit v1 exclusions.
+- Next: feature-to-beta integration and separate public-release consumer validation.
 
 Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]]

@@ -65,8 +65,9 @@ const __mateSnippetRuntime = (() => {
       state.sources = next;
       state.next = null;
     },
-    invoke(consumer, value, args, optional, location) {
+    invoke(consumer, value, getArguments, optional, location) {
       if (optional && value == null) return null;
+      const args = getArguments();
       if (!value || value[protocol] !== true || typeof value.render !== 'function') {
         throw new globalThis.TypeError(`${location}: expected a Mate snippet value`);
       }
