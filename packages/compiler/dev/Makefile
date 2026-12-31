@@ -21,6 +21,7 @@ wasm:
 		-s EXPORTED_RUNTIME_METHODS="['stringToUTF8','lengthBytesUTF8','UTF8ToString']" \
 		-s MODULARIZE=1 \
 		-s EXPORT_NAME=MateModule \
+		-s MIN_NODE_VERSION=180300 \
 		-s EXPORT_ES6=1
 
 build: cli wasm

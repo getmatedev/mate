@@ -48,8 +48,9 @@ Choose **Preferences: File Icon Theme → Mate Icons** to enable the included ic
 
 ## Requirements
 
-VSCode 1.74 or newer. Compiler assets are included in the VSIX; a separate native
-compiler installation is not required for language assistance.
+VSCode 1.82 or newer, whose Extension Host includes Node.js 18.15. The generated
+WASM loader targets Node.js 18.3 or newer. Compiler assets are included in the VSIX;
+a separate native compiler installation is not required for language assistance.
 
 Marketplace publication remains controlled by the repository's existing opt-in
 workflow. See [contributing and publication](https://github.com/getmatedev/mate/blob/main/packages/vscode-mate/CONTRIBUTING.md).

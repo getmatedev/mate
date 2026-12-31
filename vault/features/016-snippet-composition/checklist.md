@@ -2,6 +2,7 @@
 
 Issue: [#89](https://github.com/getmatedev/mate/issues/89)
 Branch: `feature/snippet-composition`
+PR: [#153](https://github.com/getmatedev/mate/pull/153) to `beta`
 
 ## Approved scope
 
@@ -66,7 +67,7 @@ Branch: `feature/snippet-composition`
   - Tests first: completions, definitions, imports, renderable props and diagnostics
     from shared metadata, including partial syntax and string/comment lookalikes.
   - Verification: TextMate tokenization, lexical completion boundaries, real Extension
-    Host behavior and self-contained VSIX packaging; CI also checks VSCode 1.74.0.
+    Host behavior and self-contained VSIX packaging; CI also checks VSCode 1.82.0.
   - Local evidence: 9 editor tests, 5 native analysis tests and the VSCode 1.132.0
     Extension Host pass, including unsaved imported-contract updates. VSIX assembly
     succeeds with the WASM, loader and license included and development dependencies excluded.
@@ -86,7 +87,17 @@ Branch: `feature/snippet-composition`
   - CI coverage: `.github/workflows/tests.yml` executes Cargo, compiler API, grammar
     corpus/runtime, transformer, Jest/Storybook, Vite, Playwright, editor unit/host,
     VSIX packaging and highlighter capture verification. Editor hosts include pinned
-    VSCode 1.132.0 and minimum 1.74.0; hosted results are recorded on the PR.
+    VSCode 1.132.0 and minimum 1.82.0; hosted results are recorded on the PR.
+- [~] F8. Align the editor minimum with CI's compiler runtime and verify hosted checks.
+  - Created: 2026-12-31T18:32:07Z
+  - Failure evidence: run `53016648444`, job `164159449027`, passed the current
+    Extension Host but failed VSCode 1.74 with Node.js 16.14.2 against a loader
+    requiring Node.js 18.3. Local Emscripten defaults had allowed Node.js 16.
+  - Fix: declare VSCode 1.82+, set `MIN_NODE_VERSION=180300` explicitly, and isolate
+    each host's profile/cache. Verify the actual minimum host in CI rather than
+    weakening the generated runtime check or pinning an obsolete compiler toolchain.
+  - Local verification: full setup, 9 editor tests, the real 1.132.0 host with a fresh
+    profile, 7 compiler API/parity tests and VSIX packaging pass with the explicit target.
 
 ## Progress Log
 
@@ -125,5 +136,9 @@ Branch: `feature/snippet-composition`
   argument evaluation until after the absence check; native/WASM output still agrees.
   Full setup and all local integration/pre-PR gates pass. Source docs distinguish
   verified feature behavior from the still-unreleased public package capability.
+- 2026-12-31 — F8 — Working tree — PR #153's initial source job exposed a runtime
+  compatibility mismatch: newer Emscripten requires Node.js 18.3, while the declared
+  VSCode 1.74 floor embeds Node.js 16. The extension minimum and generated runtime
+  target now agree on VSCode 1.82+/Node.js 18.3+; CI tests the real minimum host.
 
 Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[features/012-props-v1/checklist]].

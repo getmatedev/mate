@@ -145,7 +145,7 @@ jobs:
       - name: Verify minimum VSCode version
         if: ${{ needs.changes.outputs.full_validation == 'true' }}
         env:
-          VSCODE_VERSION: '1.74.0'
+          VSCODE_VERSION: '1.82.0'
         run: xvfb-run -a bun run --filter vscode-mate test:host
 
       - name: Run Tests

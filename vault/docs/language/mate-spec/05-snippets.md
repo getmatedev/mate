@@ -172,6 +172,12 @@ UTF-16 ranges; string, comment, regex and JavaScript ranges suppress template-on
 suggestions. TextMate tokenization and a real Extension Host are tested separately
 from the language-service decisions.
 
+The extension requires VSCode 1.82+ (Node.js 18.15), aligned with the compiler's
+explicit Emscripten Node.js 18.3 runtime target. Testing only a local compiler build
+is insufficient to establish the editor minimum: CI's newer toolchain rejected
+the former VSCode 1.74/Node.js 16 baseline. See the compatibility follow-up in the
+feature checklist and the [VSCode 1.82 runtime update](https://code.visualstudio.com/updates/v1_82#_electron-25-update).
+
 ## Required verification
 
 - Corpus and native/WASM parity, including JavaScript/snippet/root boundaries.

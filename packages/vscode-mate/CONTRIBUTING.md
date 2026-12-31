@@ -26,9 +26,10 @@ to edit the `.mate` samples. Reload that host after rebuilding compiler assets.
   otherwise the test runner downloads the pinned version. `VSCODE_VERSION` can
   select another test version.
 - Linux CI uses `xvfb-run -a bun run --filter vscode-mate test:host` for the pinned
-  version and the minimum supported version, `1.74.0`.
+  version and the minimum supported version, `1.82.0`.
 
-The test host uses an isolated profile/extensions directory. Test fixtures live in
+Each test host uses a fresh temporary profile/extensions directory, so different
+VSCode versions do not share Chromium caches or editor state. Test fixtures live in
 `test/fixtures`; the suite does not require or publish Marketplace credentials.
 
 ## Structure
@@ -38,6 +39,10 @@ The test host uses an isolated profile/extensions directory. Test fixtures live 
 - `load-analyzer.cjs`: loader for the bundled analysis runtime.
 - `grammars/`: TextMate highlighting.
 - `scripts/build-runtime.cjs`: deterministic compiler asset and license assembly.
+
+The compiler's Emscripten link explicitly targets Node.js 18.3+, matching the
+minimum supported runtime of current toolchains. VSCode 1.82 includes Node.js 18.15;
+older 1.74 hosts embed Node.js 16 and cannot load the CI-built WASM runtime.
 
 ## Packaging and publication
 
