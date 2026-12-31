@@ -87,13 +87,20 @@ impl CodeGenerationStrategy for LitComponentStrategy {
         self.visit_tree_html(node, source_code);
 
         let mut snippet_getters = String::new();
+        if self.model.uses_snippets {
+            snippet_getters.push_str("__mateRefreshSnippets() { __mateSnippetRuntime.invalidate(this); }\n");
+        }
         for snippet in &self.model.snippets {
             let declaration = node.descendant_for_byte_range(snippet.source.start, snippet.source.end).unwrap();
             let body = HtmlASTVisitor::snippet_body(&self.model, declaration, source_code, &snippet.parameters);
             let parameters = if snippet.parameters.is_empty() { String::new() } else { format!(", {}", snippet.parameters.join(", ")) };
             let key = serde_json::to_string(&snippet.name).unwrap();
+            let arity_method = format!("__mateSnippetArity_{}", snippet.name);
+            let body_method = format!("__mateSnippetBody_{}", snippet.name);
             snippet_getters.push_str(&format!(
-                "get {}() {{ return __mateSnippetRuntime.named(this, {key}, {}, (__mateConsumer{parameters}) => __mateHtml`{body}`); }}\n",
+                "get {}() {{ return __mateSnippetRuntime.named(this, {key}, () => this.{arity_method}(), (...__mateArgs) => this.{body_method}(...__mateArgs)); }}\n\
+                 {arity_method}() {{ return {}; }}\n\
+                 {body_method}(__mateConsumer{parameters}) {{ return __mateHtml`{body}`; }}\n",
                 self.model.runtime_name(&snippet.name), snippet.parameters.len()));
         }
 

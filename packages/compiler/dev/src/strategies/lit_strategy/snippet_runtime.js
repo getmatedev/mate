@@ -30,11 +30,23 @@ const __mateSnippetRuntime = (() => {
 
   function create(owner, arity, render) {
     context(owner);
-    return globalThis.Object.freeze({ [protocol]: true, owner, arity, render });
+    return globalThis.Object.freeze({
+      [protocol]: true, owner, render,
+      get arity() { return typeof arity === 'function' ? arity() : arity; },
+    });
+  }
+
+  function invalidate(host) {
+    const state = context(host);
+    for (const consumer of [...state.consumers]) {
+      if (consumer.isConnected) consumer.requestUpdate();
+      else state.consumers.delete(consumer);
+    }
   }
 
   return {
     create,
+    invalidate,
     named(owner, name, arity, render) {
       const cache = context(owner).named;
       if (!cache.has(name)) cache.set(name, create(owner, arity, render));
@@ -58,8 +70,9 @@ const __mateSnippetRuntime = (() => {
       if (!value || value[protocol] !== true || typeof value.render !== 'function') {
         throw new globalThis.TypeError(`${location}: expected a Mate snippet value`);
       }
-      if (value.arity !== args.length) {
-        throw new globalThis.TypeError(`${location}: expected ${value.arity} argument(s), received ${args.length}`);
+      const arity = value.arity;
+      if (arity !== args.length) {
+        throw new globalThis.TypeError(`${location}: expected ${arity} argument(s), received ${args.length}`);
       }
       if (consumer !== value.owner && consumer.isConnected) context(consumer).next?.add(value.owner);
       return value.render(consumer, ...args);
@@ -67,11 +80,7 @@ const __mateSnippetRuntime = (() => {
     changed(host, changes) {
       // Consumer invalidation alone must not feed back into the producer graph.
       if (changes.size === 0) return;
-      const state = context(host);
-      for (const consumer of [...state.consumers]) {
-        if (consumer.isConnected) consumer.requestUpdate();
-        else state.consumers.delete(consumer);
-      }
+      invalidate(host);
     },
     bind(owner, handler) {
       if (typeof handler !== 'function') return handler;

@@ -11,6 +11,12 @@ pub struct Snippet {
     pub source: Range<usize>,
 }
 
+fn reserved_parameter(name: &str) -> bool {
+    name == "props" || name.starts_with("__mate") || name.contains('\\')
+        || matches!(name, "eval" | "arguments" | "await" | "yield" | "let" | "static"
+            | "implements" | "interface" | "package" | "private" | "protected" | "public")
+}
+
 pub fn content_nodes(node: Node) -> Vec<Node> {
     let name = node.child_by_field_name("name").map(|node| node.id());
     let parameters = node.child_by_field_name("parameters").map(|node| node.id());
@@ -46,7 +52,7 @@ pub fn declaration(node: Node, source: &str) -> Result<Snippet, Diagnostic> {
     let mut parameters = Vec::new();
     for parameter in params.named_children(&mut params.walk()).filter(|parameter| parameter.kind() == "identifier") {
         let value = text(parameter, source);
-        if value == "props" || value.starts_with("__mate") || value.contains('\\') {
+        if reserved_parameter(value) {
             return Err(Diagnostic::at(parameter, "reserved or unsupported snippet parameter"));
         }
         if !names.insert(value.to_string()) {
@@ -90,8 +96,8 @@ fn validate_tree(node: Node, source: &str, locals: &HashSet<String>, model: &mut
     let mut locals = locals.clone();
     locals.extend(scope_names(node, source));
     if let Some(binding) = loop_binding(node, source) {
-        if binding.starts_with("__mate") {
-            return Err(Diagnostic::at(node, "the __mate namespace is reserved"));
+        if reserved_parameter(&binding) {
+            return Err(Diagnostic::at(node, "reserved or unsupported template loop binding"));
         }
         locals.insert(binding);
     }

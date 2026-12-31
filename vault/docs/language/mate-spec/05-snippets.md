@@ -35,6 +35,8 @@ let prefix = 'Hello'
   invocations. Nested declarations and exports are outside v1.
 - Parameters are unique simple identifiers. Defaults, destructuring and rest
   parameters are outside v1. Parameters shadow component bindings lexically.
+  They must be valid strict-mode JavaScript bindings, including exclusion of
+  `eval`, `arguments` and reserved words.
 - Names must not conflict with imports, props, state or other snippet declarations.
   The intrinsic `props` and generated `__mate*` namespace remain reserved.
 - Named snippet values are stable per declaring component instance and may be
@@ -144,6 +146,12 @@ identity; dependency-only updates do not republish through the graph. Generated
 Lit identifiers use the reserved namespace inside snippet-enabled components, and
 event listeners retain their producer host context. Behavior evidence is tracked
 in the feature checklist before the contract is marked fully verified.
+
+Named handles dispatch through generated owner methods so HMR can refresh their
+implementation while references remain stable. Vite's refresh path explicitly
+invalidates snippet consumers; an owner-only forced update would otherwise leave
+forwarded content unchanged. The browser regression covers a snippet retained in
+state across a body edit without document reload.
 
 Tooling metadata describes statically known symbols, imports, props, references,
 render sites and diagnostics. Editor ranges use UTF-16 positions and analysis must

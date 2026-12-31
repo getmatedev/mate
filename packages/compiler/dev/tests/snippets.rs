@@ -18,6 +18,14 @@ fn snippet_declarations_reject_ambiguous_or_reserved_bindings() {
 }
 
 #[test]
+fn snippet_parameters_must_be_valid_strict_mode_bindings() {
+    for name in ["eval", "arguments", "await", "yield", "static", "implements"] {
+        let source = format!("{{#snippet row({name})}}<p />{{/snippet}}<main />");
+        assert!(try_compile_mate(&source, "strict-parameters").is_err(), "{source}");
+    }
+}
+
+#[test]
 fn render_invocations_validate_names_call_shapes_and_known_arity() {
     for (source, message) in [
         ("<p>{@render missing()}</p>", "unknown"),

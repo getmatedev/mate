@@ -56,6 +56,9 @@ export function refreshInstances(tagName, doc = globalThis.document) {
   for (const instance of instances) {
     if (typeof instance.requestUpdate === 'function') {
       instance.requestUpdate();
+      if (typeof instance.__mateRefreshSnippets === 'function') {
+        instance.__mateRefreshSnippets();
+      }
       continue;
     }
 

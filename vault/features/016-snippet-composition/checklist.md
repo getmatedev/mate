@@ -45,14 +45,18 @@ Branch: `feature/snippet-composition`
     Analysis retains symbols from incomplete input and converts ranges to UTF-16.
   - Tests first: duplicate/unknown names, arity, readonly parameters, lexical shadowing,
     children ambiguity, source locations, partial editor input and Unicode ranges.
-- [~] F4. Lower snippets and implement owner-aware reactive composition.
+- [x] F4. Lower snippets and implement owner-aware reactive composition.
   - Created: 2026-12-30T23:35:00Z
+  - Commits: `9691bb2`, `23a076e`.
   - Verified so far: 7 snippet behavior tests, 7 WASM API/parity tests and the full
     36-test Jest / 12-snapshot / 16-story Chromium gate pass after setup.
   - Tests first: native/WASM parity; stable renderable identity with changing captures;
     receiver arguments, ordinary/arrow event handlers, nested calls and forwarding.
-- [ ] F5. Verify browser lifecycle, DOM identity and regressions.
+- [~] F5. Verify browser lifecycle, DOM identity and regressions.
   - Created: 2026-12-30T23:35:00Z
+  - Verified: all 14 Playwright scenarios pass, including 7 snippet scenarios for
+    none/open roots, closed-root callbacks, focus/selection, lifetime and HMR.
+    The 7 snippet Jest tests, 7 WASM/parity tests and 19 Vite tests also pass.
   - Tests: implicit/explicit children, optional/fallback transitions, repeated
     invocations, focus/local state, disconnect/reconnect and none/open/closed modes.
 - [ ] F6. Implement and validate VSCode snippet assistance.
@@ -87,5 +91,9 @@ Branch: `feature/snippet-composition`
   Cache keys now include the actual compiler WASM, loader and transformer sources.
   Two focused regression tests and the normal full test:ci command pass; the new
   cache tests are wired into CI.
+- 2026-12-31 — F5 — Working tree — Real-browser coverage found stale HMR bodies
+  behind stable snippet handles. Handles now dispatch through patchable owner
+  methods and Vite invalidates consumers explicitly. The failing HMR case passes;
+  strict-mode parameter names are rejected before generating invalid JavaScript.
 
 Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[features/012-props-v1/checklist]].
