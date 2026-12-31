@@ -2,7 +2,7 @@
 
 Issue: [#89](https://github.com/getmatedev/mate/issues/89)
 Branch: `feature/snippet-composition`
-PR: [#153](https://github.com/getmatedev/mate/pull/153) to `beta`
+PR: [#153](https://github.com/getmatedev/mate/pull/153), merged to `beta` at `2529904`
 
 ## Approved scope
 
@@ -149,5 +149,10 @@ PR: [#153](https://github.com/getmatedev/mate/pull/153) to `beta`
   Run `53017993374` verifies the fix and the full source suite; a capacity-only macOS
   retry completed the three-platform public-install checks. All checklist items
   are implemented, commit-linked and verified; PR #153 remains open for review.
+- 2026-12-31 — Beta delivery — `2529904` — The maintainer authorized merging #153.
+  Automatic publication delivered `0.11.0-beta.1`; the isolated snippet consumer,
+  signed provenance and exact-version three-platform matrix passed. Durable delivery
+  evidence is in [[docs/release/snippets-beta-validation]], with normal-promotion
+  preparation in [[features/017-snippet-stable-promotion/checklist]].
 
-Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[features/012-props-v1/checklist]].
+Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/012-props-v1/checklist]].

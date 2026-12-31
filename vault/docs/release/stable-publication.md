@@ -148,3 +148,10 @@ in [[docs/release/props-beta-validation]], including public consumer/provenance
 evidence, website #23/v1.2.3 with deployed 0.10.0 browser verification, and the
 successful three-platform hosted public-install matrix. Follow-through is tracked in
 [[features/015-props-release-adoption/checklist]].
+
+Snippet composition is subsequently available in `0.11.0-beta.1`, published from
+the verified beta merge `2529904`. Its six-package provenance, isolated snippet/HMR
+consumer and exact-version three-platform matrix are recorded in
+[[docs/release/snippets-beta-validation]]. Normal-release preparation is tracked
+in [[features/017-snippet-stable-promotion/checklist]]; this beta checkpoint does
+not establish a normal `0.11.0` publication or website adoption.
