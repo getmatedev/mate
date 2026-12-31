@@ -11,3 +11,6 @@
 
 ((mustache_javascript_variable) @injection.content
   (#set! injection.language "javascript"))
+
+((snippet_render call: (call_expression) @injection.content)
+  (#set! injection.language "javascript"))

@@ -1,0 +1,4 @@
+import { Leaf } from './x-snippet-leaf.mate'
+let { row } = props()
+
+<Leaf row={row} />

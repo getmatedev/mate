@@ -84,4 +84,17 @@ This document tracks language behavior that is expected by design but not fully 
   [[features/014-starter-asi-compatibility/checklist]]. Main promotion and exact
   normal-version public installation on all three supported targets are verified.
 
-Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/release/props-beta-validation]]
+## Gap 007 - Mate-to-Mate snippet composition (#89)
+
+- Expected: [[docs/language/mate-spec/05-snippets]].
+- Current: implemented and locally verified in
+  [[features/016-snippet-composition/checklist]] on 2026-12-31. Published 0.10.0
+  does not include snippets or the additive source-analysis API.
+- Evidence: dedicated grammar nodes/captures, compiler symbols and readonly/arity
+  diagnostics, owner-aware runtime, native/WASM parity, Jest/Storybook/Playwright
+  lifecycle/HMR tests, and real TextMate/VSCode Extension Host coverage.
+- Deferred boundaries: external HTML/React projection, nested/exported snippets,
+  TypeScript and full component manifests/types. These remain explicit v1 exclusions.
+- Next: feature-to-beta integration and separate public-release consumer validation.
+
+Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]]

@@ -11,13 +11,13 @@ This monorepo contains:
 ## Try Mate
 
 Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
-The verified package set is `0.9.0` on the latest channel. The public API continues
+The verified package set is `0.10.0` on the latest channel. The public API continues
 to evolve during 0.x development.
 
 ```bash
-bunx --package @getmate/mate@0.9.0 mate create my-app
+bunx --package @getmate/mate@0.10.0 mate create my-app
 cd my-app
-bun add -d --exact @getmate/mate@0.9.0
+bun add -d --exact @getmate/mate@0.10.0
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev
 ```
@@ -38,6 +38,15 @@ Release compatibility and verification evidence are tracked in
 See [known language gaps](vault/docs/language/mate-spec/known-gaps.md) and
 [release validation guidance](docs/public-alpha-testing.md) when reporting results.
 
+### Snippet composition source preview
+
+The source implementation adds parameterized `{#snippet name(parameters)}` fragments,
+`{@render name(arguments)}`, renderable props and implicit `children` for Mate-to-Mate
+composition, plus compiler-backed VSCode assistance. These additions are not in
+`0.10.0`; use the contributor setup below to try them before their first release.
+See the [snippet contract](vault/docs/language/mate-spec/05-snippets.md) and
+[extension documentation](packages/vscode-mate/README.md).
+
 ## Requirements for Compiler Development
 
 - Bun
@@ -55,7 +64,7 @@ bun run dev
 
 What these commands do:
 - `doctor`: validates local prerequisites
-- `setup`: builds grammar/parser/playground artifacts
+- `setup`: builds grammar/compiler/playground artifacts and bundles the VSCode analysis runtime
 - `dev`: starts dev watchers + Storybook
 
 ## Main Commands
@@ -85,6 +94,7 @@ bun run storybook
 - `packages/storybook-playground-addon` -> Storybook addon integration
 - `packages/tree-sitter-mate` -> grammar and queries
 - `packages/compiler` -> Rust compiler sources and WASM runtime package (`@getmate/compiler`)
+- `packages/vscode-mate` -> VSCode highlighting and compiler-backed language assistance
 - `tests` -> unit and e2e suites
 
 ## Package Docs
@@ -96,6 +106,8 @@ Each package has its own README with usage examples:
 - `packages/jest-transformer/README.md`
 - `packages/playground/README.md`
 - `packages/storybook-playground-addon/README.md`
+- `packages/compiler/README.md`
+- `packages/vscode-mate/README.md`
 
 ## Contributing
 

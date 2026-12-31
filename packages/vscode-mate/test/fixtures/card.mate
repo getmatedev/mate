@@ -1,0 +1,3 @@
+let { heading, children } = props()
+
+<article>{@render heading?.('Profile')}{@render children?.()}</article>

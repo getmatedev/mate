@@ -1,7 +1,7 @@
 use tree_sitter::Node;
 use crate::traits::js_visitor::JavaScriptVisitor;
 use std::collections::HashSet;
-use super::expression::{references, rewrite, text};
+use super::expression::{references, rewrite_named, text};
 use super::model::{ComponentModel, is_props_call};
 
 pub struct JavaScriptASTVisitor {
@@ -71,41 +71,44 @@ impl JavaScriptVisitor for JavaScriptASTVisitor {
       self.constructor.push_str("this.__mateDefaults = Object.create(null);\n");
       for prop in &self.model.props {
         let name = &prop.name;
-        self.properties.push_str(&format!("{name}: {{ attribute: false, noAccessor: true }},\n"));
+        let runtime_name = self.model.runtime_name(name);
+        self.properties.push_str(&format!("{runtime_name}: {{ attribute: false, noAccessor: true }},\n"));
         if let Some(range) = &prop.default {
           let value = node.descendant_for_byte_range(range.start, range.end).unwrap();
-          let default = rewrite(value, source_code, &self.model.bindings);
-          self.constructor.push_str(&format!("this.__mateDefaults.{name} = {default};\nthis.{name} = this.__mateDefaults.{name};\n"));
+          let default = rewrite_named(value, source_code, &self.model.bindings, &self.model.runtime_bindings);
+          self.constructor.push_str(&format!("this.__mateDefaults.{name} = {default};\nthis.{runtime_name} = this.__mateDefaults.{name};\n"));
         }
         self.functions.push_str(&format!(
-          "get {name}() {{ return this.__mateProps?.{name}; }}\n\
-           set {name}(value) {{\n\
-             const previous = this.{name};\n\
+          "get {runtime_name}() {{ return this.__mateProps?.{name}; }}\n\
+           set {runtime_name}(value) {{\n\
+             const previous = this.{runtime_name};\n\
              this.__mateProps ??= Object.create(null);\n\
              this.__mateProps.{name} = value === undefined ? this.__mateDefaults?.{name} : value;\n\
-             this.requestUpdate('{name}', previous);\n\
+             this.requestUpdate('{runtime_name}', previous);\n\
            }}\n"
         ));
       }
       return;
     }
     if let (Some(name_node), Some(value_node)) = (node.child_by_field_name("name"), node.child_by_field_name("value")) {
-      let variable_name =  name_node.utf8_text(source_code.as_bytes()).unwrap();
+      let source_name = name_node.utf8_text(source_code.as_bytes()).unwrap();
+      let variable_name = self.model.runtime_name(source_name).to_string();
       let variable_value = value_node.utf8_text(source_code.as_bytes()).unwrap();
       self.constructor.push_str("this.");
 
       if value_node.kind() == "await_expression" {
-        let function_name = format!("get{}", variable_name);
+        let function_name = if variable_name.starts_with("__mate") { format!("__mateGet_{source_name}") } else { format!("get{variable_name}") };
         self.constructor.push_str(&format!("{} = {}\n", variable_name, "null"));
         self.functions.push_str(&format!("async {}() {{\n", function_name));
         self.functions.push_str(&format!("this.{} = ", variable_name));
 
         self.visit_await_expression(value_node, source_code);
         let mut deps: Vec<_> = self.collect_dependencies(value_node, source_code)
-          .into_iter().filter(|dependency| dependency != variable_name).collect();
+          .into_iter().filter(|dependency| dependency != source_name).collect();
         deps.sort();
 
         for dep in deps {
+            let dep = self.model.runtime_name(&dep);
             self.updated.push_str(&format!("if (changedProperties.has('{}')) {{\n", dep));
             self.updated.push_str(&format!("this.{}();\n", function_name));
             self.updated.push_str("}\n");
@@ -114,7 +117,7 @@ impl JavaScriptVisitor for JavaScriptASTVisitor {
         self.functions.push_str("\n}\n");
         self.connected_callback.push_str(&format!("this.{}()\n", function_name));
       } else {
-        self.constructor.push_str(&format!("{} = {}\n", variable_name, rewrite(value_node, source_code, &self.model.bindings)));
+        self.constructor.push_str(&format!("{} = {}\n", variable_name, rewrite_named(value_node, source_code, &self.model.bindings, &self.model.runtime_bindings)));
       }
 
       if let Some(parent) = node.parent() {
@@ -132,7 +135,7 @@ impl JavaScriptVisitor for JavaScriptASTVisitor {
                 _ => "Object",
               };
 
-              self.reactive_variables.insert(variable_name.to_string());
+              self.reactive_variables.insert(source_name.to_string());
               self.properties.push_str(&format!("{}: {{ type: {}, attribute: false }},\n", variable_name, value_type));
             }
           }
@@ -142,7 +145,7 @@ impl JavaScriptVisitor for JavaScriptASTVisitor {
   }
 
   fn visit_await_expression(&mut self, node: Node, source_code: &str) {
-    self.functions.push_str(&rewrite(node, source_code, &self.model.bindings));
+    self.functions.push_str(&rewrite_named(node, source_code, &self.model.bindings, &self.model.runtime_bindings));
   }
 
   fn visit_import_statement(&mut self, node: Node, source_code: &str) {

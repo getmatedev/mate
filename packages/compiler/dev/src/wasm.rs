@@ -20,6 +20,15 @@ pub extern "C" fn parse_component(source_code: *const c_char, component_name: *c
 }
 
 #[no_mangle]
+pub extern "C" fn analyze_component(source_code: *const c_char) -> *mut c_char {
+    if source_code.is_null() { return std::ptr::null_mut(); }
+    let source = unsafe { CStr::from_ptr(source_code).to_string_lossy().into_owned() };
+    let result = serde_json::to_string(&crate::analyze_mate(&source))
+        .expect("source metadata contains serializable values");
+    CString::new(result).expect("JSON escapes NUL characters").into_raw()
+}
+
+#[no_mangle]
 pub extern "C" fn free_string(s: *mut c_char) {
     if s.is_null() {
         return;

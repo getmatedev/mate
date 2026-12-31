@@ -41,7 +41,20 @@ export async function Matec() {
     return result;
   };
 
+  const analyze = (source) => {
+    const sourcePtr = parseVariable(source);
+    let resultPtr = 0;
+    try {
+      resultPtr = module._analyze_component(sourcePtr);
+      return JSON.parse(module.UTF8ToString(resultPtr));
+    } finally {
+      module._free(sourcePtr);
+      if (resultPtr) module._free_string(resultPtr);
+    }
+  };
+
   return {
     compile,
+    analyze,
   };
 }

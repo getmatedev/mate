@@ -37,6 +37,7 @@ test('fresh compiler packages contain an importable API, executable launcher, an
         _malloc: () => ++pointer,
         stringToUTF8: (value, address) => strings.set(address, value),
         _parse_component: (source, name) => { strings.set(++pointer, strings.get(name) + ':' + strings.get(source)); return pointer; },
+        _analyze_component: (source) => { strings.set(++pointer, JSON.stringify({ schemaVersion: 1, source: strings.get(source) })); return pointer; },
         UTF8ToString: (address) => strings.get(address),
         _free: (address) => strings.delete(address),
         _free_string: (address) => strings.delete(address)
@@ -54,6 +55,9 @@ test('fresh compiler packages contain an importable API, executable launcher, an
     writeFileSync(path.join(packageRoot, 'verify.mjs'), `import { Matec, version } from '@getmate/compiler';
       console.log(version + ':' + (await Matec()).compile('source', 'component'));`);
     assert.equal(run('node', ['verify.mjs']), '0.8.1:component:source');
+    writeFileSync(path.join(packageRoot, 'verify-analysis.mjs'), `import { Matec } from '@getmate/compiler';
+      console.log(JSON.stringify((await Matec()).analyze('source')));`);
+    assert.deepEqual(JSON.parse(run('node', ['verify-analysis.mjs'])), { schemaVersion: 1, source: 'source' });
     for (const target of targets) {
       const executable = target.startsWith('win32') ? 'matec.exe' : 'matec';
       accessSync(path.join(packageRoot, 'dist/artifacts/vendor', target, executable), constants.X_OK);

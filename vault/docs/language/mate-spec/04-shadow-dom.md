@@ -12,7 +12,8 @@
   `strategy.rs`, and `packages/tree-sitter-mate/dev/grammar.js`.
 - Gap: the project-mode compilation regression is resolved and verified through
   native, WASM and public-consumer browser tests.
-- Next: the separate slot-composition contract remains tracked in #89.
+- Next: the independent snippet-composition contract is tracked in #89 and
+  [[docs/language/mate-spec/05-snippets]].
 
 ## Directive contract
 
@@ -39,8 +40,8 @@ relative to their original `.mate` file.
 - `closed`: render into a closed shadow root; validate behavior through public
   interactions/callbacks rather than querying private DOM.
 
-This fixes the existing configuration contract. The broader slot-composition
-contract is tracked separately in #89.
+This fixes the existing configuration contract. Compiler-managed Mate composition
+is specified separately in [[docs/language/mate-spec/05-snippets]].
 
 ## Implementation record
 

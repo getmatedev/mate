@@ -1,0 +1,80 @@
+import { Wrapper } from './x-snippet-wrapper.mate'
+import { Card } from './x-snippet-card.mate'
+import { Closed } from './x-snippet-closed.mate'
+let prefix = 'Owner'
+let value = 99
+let clicks = 0
+let lastThis = null
+let lastTarget = null
+let selected = row
+let visible = true
+let items = [{ name: 'A' }, { name: 'B' }]
+let children = ['Local']
+let lastItem = null
+let tree = [{ name: 'Outer', children: [{ name: 'Inner' }] }]
+const readLabel = () => prefix
+const onBare = function(event) { clicks++; lastThis = this; lastTarget = event.currentTarget; }
+
+{#snippet label(value)}
+  <span data-testid="capture">{readLabel()}:{value}</span>
+{/snippet}
+
+{#snippet row(value)}
+  <div>
+    {@render label(value)}
+    <input data-testid="row-input" />
+    <button data-testid="bare" onclick={onBare}>Bare handler</button>
+    <button data-testid="arrow" onclick={() => clicks++}>Arrow handler</button>
+    <button data-testid="mutation" onclick={clicks++}>Mutation handler</button>
+  </div>
+{/snippet}
+
+{#snippet alternative(value)}
+  <p data-testid="alternative">{prefix}:alternative:{value}</p>
+{/snippet}
+
+{#snippet heading()}
+  <h2>{prefix}</h2>
+{/snippet}
+
+{#snippet closedButton(value)}
+  <button onclick={onBare}>{prefix}:{value}</button>
+{/snippet}
+
+{#snippet renderHtml(html)}
+  <span data-testid="html-parameter">{html}</span>
+{/snippet}
+
+{#snippet branch(items)}
+  <ul>{#for item of items}<li><span data-testid="tree-label">{item.name}</span>{#if item.children}{@render branch(item.children)}{/if}</li>{/for}</ul>
+{/snippet}
+
+<main>
+  <button data-testid="change-owner" onclick={() => prefix = 'Changed'}>Change owner</button>
+  <button data-testid="replace" onclick={() => selected = alternative}>Replace snippet</button>
+  <button data-testid="toggle" onclick={() => visible = !visible}>Toggle receiver</button>
+  <output data-testid="clicks">{clicks}</output>
+  <div data-testid="mount">
+    {#if visible}<Wrapper row={selected} />{/if}
+  </div>
+  <section data-testid="twice">
+    {@render row(2)}
+    {@render row(3)}
+  </section>
+  <Card data-testid="card" heading={heading}>
+    <strong data-testid="implicit">{prefix}</strong>
+    <button data-testid="implicit-event" onclick={onBare}>Implicit handler</button>
+  </Card>
+  <Card data-testid="empty-card" />
+  <Closed data-testid="closed" style="display:inline-block" row={closedButton} />
+  <section data-testid="loop">
+    {#for item of items}
+      <Card data-testid="loop-card">
+        <span>{prefix}:{item.name}</span>
+        <button onclick={() => lastItem = item.name}>Select item</button>
+      </Card>
+    {/for}
+  </section>
+  <aside>{@render renderHtml('Value')}{#for html of children}{@render renderHtml(html)}{/for}</aside>
+  <aside data-testid="tree">{@render branch(tree)}</aside>
+</main>

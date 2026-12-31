@@ -1,0 +1,8 @@
+.vscode/**
+.vscode-test/**
+node_modules/**
+test/**
+scripts/**
+**/.DS_Store
+**/*.vsix
+CONTRIBUTING.md

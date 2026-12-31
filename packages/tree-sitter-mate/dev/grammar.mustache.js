@@ -20,6 +20,7 @@ module.exports = {
       $.mustache_statement,
       $.mustache_block_if,
       $.mustache_block_for_of,
+      $.snippet_render,
       $.mustache_comment,
     ),
 
@@ -86,6 +87,27 @@ module.exports = {
       ),
 
     mustache_comment: _ => seq('{!', /[^}]+/, '}'),
+
+    snippet_declaration: $ => seq(
+      '{#snippet',
+      field('name', $.identifier),
+      field('parameters', $.snippet_parameters),
+      '}',
+      repeat(field('body', $._node)),
+      '{/snippet}',
+    ),
+
+    snippet_parameters: $ => seq(
+      '(',
+      optional(seq($.identifier, repeat(seq(',', $.identifier)), optional(','))),
+      ')',
+    ),
+
+    snippet_render: $ => seq(
+      '{@render',
+      field('call', $.call_expression),
+      '}',
+    ),
 
     mustache_if_open_block: _ => "{#if",
     mustache_for_open_block: _ => "{#for",

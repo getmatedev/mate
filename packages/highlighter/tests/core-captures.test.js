@@ -27,4 +27,9 @@ test('core.node and core.browser getCaptures should match', async () => {
   const browserCaptures = normalize(await getBrowserCaptures(file));
 
   expect(browserCaptures).toEqual(nodeCaptures);
+  for (const marker of ['{#snippet', '{/snippet}', '{@render']) {
+    expect(nodeCaptures.some(capture => capture.name === 'keyword' && capture.text === marker)).toBe(true);
+  }
+  expect(nodeCaptures.some(capture => capture.name === 'function' && capture.text === 'row')).toBe(true);
+  expect(nodeCaptures.some(capture => capture.name === 'variable.parameter' && capture.text === 'value')).toBe(true);
 });

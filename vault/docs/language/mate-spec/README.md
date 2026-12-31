@@ -15,6 +15,7 @@ This folder is the source of truth for Mate language behavior.
 - `auditor-severity-contract.md` - strict `fail/toolchain`, `fail/component`, and `warning` criteria.
 - `03-template.md` - template syntax and rendering semantics.
 - `04-shadow-dom.md` - shadow directives, precedence, and diagnostic coordinates.
+- `05-snippets.md` - approved Mate-to-Mate snippet composition contract and implementation status.
 - `known-gaps.md` - expected vs current behavior mismatches.
 
 ## Principles
@@ -26,4 +27,5 @@ This folder is the source of truth for Mate language behavior.
 ## Baseline
 
 - Version: `v0.1-draft`
-- Coverage: state, public props, template semantics, auditor severity contract, and known gaps.
+- Coverage: state, public props, template semantics, snippet composition, Shadow DOM,
+  auditor severity contract, and known gaps.
