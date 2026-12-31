@@ -65,3 +65,17 @@ test('WASM compiles the unchanged canonical starter including its attributed roo
     else assert.ok(output.includes('${this.count}'));
   }
 });
+
+test('WASM exposes source analysis including incomplete input without executing JavaScript', async () => {
+  const runtime = await Matec();
+  const source = "const untouched = (() => { throw new Error('must not execute'); })()\n{#snippet heading(name)}<h2>{name}</h2>{/snippet}<main>{@render heading('Ana')}</main>";
+  const analysis = runtime.analyze(source);
+  assert.equal(analysis.schemaVersion, 1);
+  assert.deepEqual(analysis.diagnostics, []);
+  assert.deepEqual(analysis.symbols.find(symbol => symbol.name === 'heading').parameters, ['name']);
+  assert.equal(analysis.renders[0].argumentCount, 1);
+  for (const incomplete of ['<main>{@render', '{#snippet heading(name)}<h2>{name}</h2>{/snippet}<main>{@render hea']) {
+    assert.ok(runtime.analyze(incomplete).diagnostics.length > 0);
+  }
+  assert.ok(runtime.compile('<p>After analysis</p>', 'after-analysis').includes('after-analysis'));
+});

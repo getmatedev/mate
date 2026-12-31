@@ -48,6 +48,8 @@ let prefix = 'Hello'
 `{@render row(item)}` invokes a snippet using JavaScript argument expressions.
 Known local calls receive static name/arity diagnostics. Dynamic renderable inputs
 are checked when invoked. Simple parameters require the matching argument count.
+The v1 render target is a binding name; select or retrieve more complex renderable
+values in JavaScript bindings before rendering them.
 
 `{@render heading?.()}` produces no content when the value is `null` or `undefined`.
 Other non-snippet values are errors, not implicit string/HTML renderers.

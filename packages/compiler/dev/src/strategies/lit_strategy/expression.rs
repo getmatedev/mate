@@ -20,7 +20,7 @@ pub fn binding_names(node: Node, source: &str, names: &mut HashSet<String>) {
                 binding_names(left, source, names);
             }
         }
-        "rest_pattern" | "object_pattern" | "array_pattern" | "formal_parameters" => {
+        "rest_pattern" | "object_pattern" | "array_pattern" | "formal_parameters" | "snippet_parameters" => {
             for child in node.named_children(&mut node.walk()) {
                 binding_names(child, source, names);
             }
@@ -68,6 +68,11 @@ fn function_vars(node: Node, source: &str, names: &mut HashSet<String>) {
 /// Names introduced by this lexical scope, not references to component bindings.
 pub fn scope_names(node: Node, source: &str) -> HashSet<String> {
     let mut names = HashSet::new();
+    if node.kind() == "snippet_declaration" {
+        if let Some(parameters) = node.child_by_field_name("parameters") {
+            binding_names(parameters, source, &mut names);
+        }
+    }
     if is_function(node) {
         for field in ["name", "parameter", "parameters"] {
             if let Some(binding) = node.child_by_field_name(field) {
@@ -101,15 +106,15 @@ pub fn scope_names(node: Node, source: &str) -> HashSet<String> {
     names
 }
 
-fn is_reference(node: Node) -> bool {
+pub(crate) fn is_reference(node: Node) -> bool {
     let Some(parent) = node.parent() else { return true; };
     if parent.child_by_field_name("name") == Some(node)
         && matches!(parent.kind(), "variable_declarator" | "function_expression"
-            | "function_declaration" | "class" | "class_declaration") {
+            | "function_declaration" | "class" | "class_declaration" | "snippet_declaration") {
         return false;
     }
     if parent.child_by_field_name("parameter") == Some(node) { return false; }
-    !matches!(parent.kind(), "formal_parameters" | "import_clause" | "import_specifier"
+    !matches!(parent.kind(), "formal_parameters" | "snippet_parameters" | "import_clause" | "import_specifier"
         | "namespace_import" | "array_pattern" | "object_pattern" | "rest_pattern")
 }
 
