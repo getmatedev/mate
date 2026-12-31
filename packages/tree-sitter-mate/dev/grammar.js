@@ -44,6 +44,7 @@ module.exports = grammar({
 
     client_block: $ => seq(
       optional($.javascript_block),
+      repeat($.snippet_declaration),
       $.html_block
     ),
 

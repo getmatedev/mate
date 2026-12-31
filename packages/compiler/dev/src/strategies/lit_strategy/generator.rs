@@ -22,6 +22,8 @@ pub struct LitGeneratorOptions<'a> {
   pub updated: &'a str,
   pub imports_code: &'a str,
   pub shadow_mode: &'a str,
+  pub snippet_getters: &'a str,
+  pub uses_snippets: bool,
 }
 
 impl LitGenerator {
@@ -30,12 +32,21 @@ impl LitGenerator {
     let component_name = options.component_name;
     let constructor_code = options.constructor;
     let properties_code = options.properties;
-    let functions_code = options.functions;
+    let functions_code = format!("{}{}", options.snippet_getters, options.functions);
     let html_code = options.html_code;
     let connected_callback = options.connected_callback;
-    let updated = options.updated;
+    let updated = if options.uses_snippets {
+      format!("{}\n       __mateSnippetRuntime.changed(this, changedProperties);", options.updated)
+    } else { options.updated.to_string() };
     let imports_code = options.imports_code;
     let shadow_mode = options.shadow_mode;
+    let (lit_imports, base_class, runtime, render_code) = if options.uses_snippets {
+      ("html as __mateHtml, LitElement as __mateLitElement", "__mateLitElement",
+       include_str!("snippet_runtime.js").replace("\r\n", "\n"),
+       format!("__mateSnippetRuntime.begin(this);\n        try {{\n            return __mateHtml`\n                {html_code}\n            `;\n        }} finally {{\n            __mateSnippetRuntime.end(this);\n        }}"))
+    } else {
+      ("html, LitElement", "LitElement", String::new(), format!("return html`\n            {html_code}\n        `;"))
+    };
     let shadow_root_code = match shadow_mode {
       "open" => "    static shadowRootOptions = { mode: 'open' };",
       "closed" => "    static shadowRootOptions = { mode: 'closed' };",
@@ -43,9 +54,9 @@ impl LitGenerator {
     };
 
     format!(
-"import {{ html, LitElement }} from 'lit';
+"import {{ {lit_imports} }} from 'lit';
 {imports_code}
-class {class_name} extends LitElement {{
+{runtime}class {class_name} extends {base_class} {{
 {shadow_root_code}
 
     static get properties() {{
@@ -71,9 +82,7 @@ class {class_name} extends LitElement {{
     {functions_code}
 
     render() {{
-        return html`
-            {html_code}
-        `;
+        {render_code}
     }}
 }}
 
@@ -84,7 +93,6 @@ customElements.define('{component_name}', {class_name});
           properties_code = properties_code,
           constructor_code = constructor_code,
           functions_code = functions_code,
-          html_code = html_code,
           connected_callback = connected_callback,
           updated = updated,
           imports_code = imports_code,

@@ -21,14 +21,28 @@ jobs:
         with:
           node-version-file: '.nvmrc'
 
-      - name: Install VSCE
-        run: npm install -g @vscode/vsce
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+
+      - name: Install workspace dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Prepare compiler toolchains
+        run: bun run doctor -- --yes
+
+      - name: Build compiler analysis runtime
+        run: bun run setup -- --parser --yes
+
+      - name: Validate extension runtime
+        run: bun run --filter vscode-mate test
 
       - name: Publish extension
         working-directory: packages/vscode-mate
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: vsce publish --pat "$VSCE_PAT"
+        run: bunx @vscode/vsce publish --no-dependencies --pat "$VSCE_PAT"
 
   publish-disabled:
     name: Publish disabled notice

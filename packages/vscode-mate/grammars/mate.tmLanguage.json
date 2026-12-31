@@ -10,6 +10,9 @@
       "include": "#strings"
     },
     {
+      "include": "#snippets"
+    },
+    {
       "include": "#keywords"
     },
     {
@@ -37,6 +40,16 @@
   "repository": {
     "comments": {
       "patterns": [
+        {
+          "name": "comment.block.mate",
+          "begin": "\\{!",
+          "end": "\\}"
+        },
+        {
+          "name": "comment.block.mate",
+          "begin": "<!--\\s*mate:shadow=",
+          "end": "-->"
+        },
         {
           "name": "comment.line.double-slash.mate",
           "match": "//.*$"
@@ -83,6 +96,34 @@
             }
           ]
         }
+      ]
+    },
+    "snippets": {
+      "patterns": [
+        {
+          "begin": "(\\{#snippet)\\s+([\\p{L}_$][\\p{L}\\p{N}\\p{M}_$]*)\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.snippet.mate" },
+            "2": { "name": "entity.name.function.mate" },
+            "3": { "name": "punctuation.bracket.mate" }
+          },
+          "end": "\\)",
+          "endCaptures": { "0": { "name": "punctuation.bracket.mate" } },
+          "patterns": [
+            { "include": "#comments" },
+            { "name": "variable.parameter.mate", "match": "[\\p{L}_$][\\p{L}\\p{N}\\p{M}_$]*" },
+            { "name": "punctuation.separator.mate", "match": "," }
+          ]
+        },
+        {
+          "match": "(\\{@render)\\s+([\\p{L}_$][\\p{L}\\p{N}\\p{M}_$]*)(\\?\\.)?(?=\\()",
+          "captures": {
+            "1": { "name": "keyword.control.snippet.mate" },
+            "2": { "name": "entity.name.function.mate" },
+            "3": { "name": "keyword.operator.mate" }
+          }
+        },
+        { "name": "keyword.control.snippet.mate", "match": "\\{/snippet\\}|\\{@render\\b" }
       ]
     },
     "keywords": {

@@ -3,6 +3,7 @@ use std::fmt;
 use std::ops::Range;
 use tree_sitter::Node;
 use super::expression::{binding_names, references, scoped_bindings, text};
+use super::snippets::{self, Snippet};
 
 #[derive(Debug, Clone)]
 pub struct Diagnostic {
@@ -39,6 +40,11 @@ pub struct ComponentModel {
     pub bindings: HashSet<String>,
     pub state: HashSet<String>,
     pub component_tags: HashMap<String, String>,
+    pub snippets: Vec<Snippet>,
+    pub runtime_bindings: HashMap<String, String>,
+    pub import_bindings: HashSet<String>,
+    pub non_renderable: HashSet<String>,
+    pub uses_snippets: bool,
 }
 
 pub fn component_tag(name: &str) -> String {
@@ -71,13 +77,17 @@ fn walk(node: Node, visit: &mut impl FnMut(Node) -> Result<(), Diagnostic>) -> R
     Ok(())
 }
 
-fn is_client_declarator(node: Node) -> bool {
+pub(crate) fn is_client_declarator(node: Node) -> bool {
     node.parent().and_then(|declaration| declaration.parent())
         .is_some_and(|block| block.kind() == "javascript_block"
             && block.parent().is_some_and(|parent| parent.kind() == "client_block"))
 }
 
 impl ComponentModel {
+    pub fn runtime_name<'a>(&'a self, name: &'a str) -> &'a str {
+        self.runtime_bindings.get(name).map(String::as_str).unwrap_or(name)
+    }
+
     pub fn analyze(root: Node, source: &str) -> Result<Self, Diagnostic> {
         if root.has_error() {
             fn first_error(node: Node) -> Node {
@@ -100,9 +110,13 @@ impl ComponentModel {
                         if entry.kind() == "import_specifier" {
                             if let Some(name) = entry.child_by_field_name("alias").or_else(|| entry.child_by_field_name("name")) {
                                 declarations.insert(text(name, source).to_string(), node.start_byte());
+                                if text(name, source).starts_with("__mate") { return Err(Diagnostic::at(name, "the __mate namespace is reserved")); }
+                                model.import_bindings.insert(text(name, source).to_string());
                             }
                         } else if entry.kind() == "identifier" && entry.parent().is_some_and(|parent| matches!(parent.kind(), "import_clause" | "namespace_import")) {
                             declarations.insert(text(entry, source).to_string(), node.start_byte());
+                            if text(entry, source).starts_with("__mate") { return Err(Diagnostic::at(entry, "the __mate namespace is reserved")); }
+                            model.import_bindings.insert(text(entry, source).to_string());
                         }
                         Ok(())
                     })?;
@@ -118,6 +132,11 @@ impl ComponentModel {
                 props_declaration = Some(node.id());
                 model.collect_props(node, source)?;
             } else {
+                if name.kind() == "identifier"
+                    && node.parent().and_then(|parent| parent.child_by_field_name("kind")).is_some_and(|kind| text(kind, source) == "const")
+                    && value.is_some_and(|value| matches!(value.kind(), "number" | "string" | "template_string" | "true" | "false" | "object" | "array" | "arrow_function" | "function_expression")) {
+                    model.non_renderable.insert(text(name, source).to_string());
+                }
                 let mut names = HashSet::new();
                 binding_names(name, source, &mut names);
                 for name in names {
@@ -142,6 +161,7 @@ impl ComponentModel {
             }
             model.bindings.insert(prop.name.clone());
         }
+        snippets::collect(&mut model, root, source, &declarations)?;
         walk(root, &mut |node| {
             if is_props_call(node, source) {
                 if node.parent().map(|parent| parent.id()) != props_declaration {
@@ -157,7 +177,8 @@ impl ComponentModel {
                     if model.props.iter().any(|prop| prop.default.as_ref() == Some(&default.byte_range())) {
                         let dependencies = references(default, source, &model.bindings);
                         if dependencies.iter().any(|name| prop_names.contains(name)
-                            || declarations.get(name).is_some_and(|position| *position >= node.start_byte())) {
+                            || (!model.snippets.iter().any(|snippet| &snippet.name == name)
+                                && declarations.get(name).is_some_and(|position| *position >= node.start_byte()))) {
                             return Err(Diagnostic::at(default, "prop defaults may only reference earlier non-prop bindings or imports"));
                         }
                     }
@@ -165,7 +186,8 @@ impl ComponentModel {
             }
             Ok(())
         })?;
-        validate_writes(root, source, &prop_names, &prop_names, &model.component_tags)?;
+        let native_props = prop_names.iter().filter(|name| name.as_str() != "children").cloned().collect();
+        validate_readonly(root, source, &prop_names, &native_props, &model.component_tags, "prop")?;
         Ok(model)
     }
 
@@ -266,7 +288,7 @@ fn written_prop(node: Node, source: &str, active: &HashSet<String>, all: &HashSe
     }
 }
 
-fn validate_writes(node: Node, source: &str, active: &HashSet<String>, all: &HashSet<String>, tags: &HashMap<String, String>) -> Result<(), Diagnostic> {
+pub(crate) fn validate_readonly(node: Node, source: &str, active: &HashSet<String>, all: &HashSet<String>, tags: &HashMap<String, String>, kind: &str) -> Result<(), Diagnostic> {
     let active = scoped_bindings(node, source, active);
     let target = match node.kind() {
         "assignment_expression" | "augmented_assignment_expression" => node.child_by_field_name("left"),
@@ -284,7 +306,7 @@ fn validate_writes(node: Node, source: &str, active: &HashSet<String>, all: &Has
     };
     if let Some(target) = target {
         if let Some(name) = written_prop(target, source, &active, all) {
-            return Err(Diagnostic::at(target, format!("prop '{name}' is read-only; pass a callback to request a parent update")));
+            return Err(Diagnostic::at(target, format!("{kind} '{name}' is read-only; pass a callback to request a parent update")));
         }
     }
     let mut body_bindings = active.clone();
@@ -299,7 +321,7 @@ fn validate_writes(node: Node, source: &str, active: &HashSet<String>, all: &Has
     }
     for child in node.named_children(&mut node.walk()) {
         let bindings = if child.kind() == "mustache_block_for_of_start" { &active } else { &body_bindings };
-        validate_writes(child, source, bindings, all, tags)?;
+        validate_readonly(child, source, bindings, all, tags, kind)?;
     }
     Ok(())
 }

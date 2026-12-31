@@ -5,3 +5,5 @@ pub mod js_visitor;
 pub mod transform;
 pub mod expression;
 pub mod model;
+pub mod snippets;
+pub mod analysis;

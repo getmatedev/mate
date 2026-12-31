@@ -919,6 +919,10 @@
         {
           "type": "javascript_block",
           "named": true
+        },
+        {
+          "type": "snippet_declaration",
+          "named": true
         }
       ]
     }
@@ -1046,6 +1050,10 @@
         },
         {
           "type": "self_closing_tag",
+          "named": true
+        },
+        {
+          "type": "snippet_render",
           "named": true
         },
         {
@@ -1679,6 +1687,10 @@
           "named": true
         },
         {
+          "type": "snippet_render",
+          "named": true
+        },
+        {
           "type": "start_tag",
           "named": true
         },
@@ -2079,6 +2091,10 @@
           "named": true
         },
         {
+          "type": "snippet_render",
+          "named": true
+        },
+        {
           "type": "text",
           "named": true
         }
@@ -2158,6 +2174,10 @@
         },
         {
           "type": "mustache_statement",
+          "named": true
+        },
+        {
+          "type": "snippet_render",
           "named": true
         },
         {
@@ -2723,6 +2743,101 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "snippet_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "element",
+            "named": true
+          },
+          {
+            "type": "entity",
+            "named": true
+          },
+          {
+            "type": "mustache_block_for_of",
+            "named": true
+          },
+          {
+            "type": "mustache_block_if",
+            "named": true
+          },
+          {
+            "type": "mustache_comment",
+            "named": true
+          },
+          {
+            "type": "mustache_statement",
+            "named": true
+          },
+          {
+            "type": "snippet_render",
+            "named": true
+          },
+          {
+            "type": "text",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "parameters": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "snippet_parameters",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "snippet_parameters",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "snippet_render",
+    "named": true,
+    "fields": {
+      "call": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "call_expression",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -3738,11 +3853,23 @@
     "named": false
   },
   {
+    "type": "{#snippet",
+    "named": false
+  },
+  {
+    "type": "{/snippet}",
+    "named": false
+  },
+  {
     "type": "{:else if",
     "named": false
   },
   {
     "type": "{:else}",
+    "named": false
+  },
+  {
+    "type": "{@render",
     "named": false
   },
   {

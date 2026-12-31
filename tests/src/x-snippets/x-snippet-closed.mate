@@ -1,0 +1,4 @@
+<!-- mate:shadow=closed -->
+let { row } = props()
+
+<section>{@render row(7)}</section>

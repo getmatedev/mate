@@ -3,6 +3,7 @@ mod strategies;
 mod traits;
 use strategies::lit_strategy::transform::transform;
 pub use strategies::lit_strategy::model::Diagnostic;
+pub use strategies::lit_strategy::analysis::{analyze_mate, Analysis};
 
 #[cfg(target_arch = "wasm32")]
 mod wasm;

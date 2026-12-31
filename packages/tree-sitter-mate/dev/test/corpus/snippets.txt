@@ -1,0 +1,57 @@
+==================
+Snippet declaration and parameterized render
+==================
+
+{#snippet greeting(name)}
+  <p>{name}</p>
+{/snippet}
+<section>{@render greeting('Ana')}</section>
+
+---
+
+(program
+  (client_block
+    (snippet_declaration
+      (identifier)
+      (snippet_parameters (identifier))
+      (element
+        (start_tag (tag_name))
+        (mustache_statement (mustache_javascript_expression (identifier)))
+        (end_tag (tag_name))))
+    (html_block
+      (start_tag (tag_name))
+      (snippet_render
+        (call_expression (identifier) (arguments (string (string_fragment)))))
+      (end_tag (tag_name)))))
+
+==================
+Props ASI before a snippet and optional render
+==================
+
+let { children } = props()
+{#snippet empty()}<p>Empty</p>{/snippet}
+<section>{@render children?.()}{@render empty()}</section>
+
+---
+
+(program
+  (client_block
+    (javascript_block
+      (lexical_declaration
+        (variable_declarator
+          (object_pattern (shorthand_property_identifier_pattern))
+          (call_expression (identifier) (arguments)))))
+    (snippet_declaration
+      (identifier)
+      (snippet_parameters)
+      (element
+        (start_tag (tag_name))
+        (text)
+        (end_tag (tag_name))))
+    (html_block
+      (start_tag (tag_name))
+      (snippet_render
+        (call_expression (identifier) (optional_chain) (arguments)))
+      (snippet_render
+        (call_expression (identifier) (arguments)))
+      (end_tag (tag_name)))))

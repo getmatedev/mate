@@ -59,6 +59,9 @@ Example:
 Imported Mate component inputs follow [[docs/language/mate-spec/02-props]], including
 property-valued static inputs and callback props.
 
+The approved snippet extension and its implementation status are tracked in
+[[docs/language/mate-spec/05-snippets]].
+
 - Conditionals in fixtures/tests:
   - `tests/src/x-toggle/*.mate`
   - `tests/src/if-multiple/if-multiple.mate`

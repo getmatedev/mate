@@ -1,0 +1,9 @@
+import { Wrapper } from './x-snippet-wrapper.mate'
+let prefix = 'Owner'
+let selected = row
+
+{#snippet row(value)}
+  <p data-testid="hmr-value">Original:{prefix}:{value}</p>
+{/snippet}
+
+<Wrapper row={selected} />

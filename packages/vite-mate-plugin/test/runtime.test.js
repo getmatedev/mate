@@ -1,12 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { registerOrPatch } from '../runtime.js';
+import { registerOrPatch, refreshInstances } from '../runtime.js';
 
 class BaseComponent {
   render() {
     return 'base';
   }
 }
+
+test('refreshInstances invalidates snippet consumers after scheduling the owner', () => {
+  const calls = [];
+  const owner = {
+    requestUpdate() { calls.push('owner'); },
+    __mateRefreshSnippets() { calls.push('consumers'); },
+  };
+  refreshInstances('x-owner', {
+    querySelectorAll(selector) { return selector === 'x-owner' ? [owner] : []; },
+  });
+  assert.deepEqual(calls, ['owner', 'consumers']);
+});
 
 test('registerOrPatch defines component when tag is unknown', () => {
   const calls = [];

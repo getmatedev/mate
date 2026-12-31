@@ -31,3 +31,10 @@
 
 (mustache_block_for_of_start
   "of" @keyword)
+
+;; ===== Snippet composition =====
+
+["{#snippet" "{/snippet}" "{@render"] @keyword
+
+(snippet_declaration name: (identifier) @function)
+(snippet_parameters (identifier) @variable.parameter)

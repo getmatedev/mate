@@ -1,0 +1,13 @@
+let prefix = 'Receiver'
+let clicks = 100
+let { row = defaultRow } = props()
+let argument = 1
+
+{#snippet defaultRow(value)}
+  <p data-testid="default-row">{prefix}:{value}</p>
+{/snippet}
+
+<section>
+  <button data-testid="argument" onclick={argument++}>Change argument</button>
+  <div data-testid="rendered">{@render row?.(argument)}</div>
+</section>

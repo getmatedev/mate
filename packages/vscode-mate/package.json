@@ -15,7 +15,7 @@
   },
   "homepage": "https://github.com/getmatedev/mate#readme",
   "engines": {
-    "vscode": "^1.74.0"
+    "vscode": "^1.82.0"
   },
   "categories": [
     "Programming Languages"
@@ -29,6 +29,13 @@
   "activationEvents": [
     "onLanguage:mate"
   ],
+  "scripts": {
+    "build": "node scripts/build-runtime.cjs",
+    "test": "bun run build && node --test test/unit/*.test.cjs",
+    "test:host": "bun run build && node scripts/test-host.cjs",
+    "vscode:prepublish": "bun run build",
+    "package": "bunx @vscode/vsce package --no-dependencies"
+  },
   "contributes": {
     "languages": [
       {
@@ -57,5 +64,10 @@
         "path": "./icons/mate-icon-theme.json"
       }
     ]
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^4.0.0",
+    "vscode-oniguruma": "^2.0.1",
+    "vscode-textmate": "^9.4.1"
   }
 }
