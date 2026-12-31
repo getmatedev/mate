@@ -38,13 +38,22 @@ Release compatibility and verification evidence are tracked in
 See [known language gaps](vault/docs/language/mate-spec/known-gaps.md) and
 [release validation guidance](docs/public-alpha-testing.md) when reporting results.
 
-### Snippet composition source preview
+### Snippet composition beta
 
-The source implementation adds parameterized `{#snippet name(parameters)}` fragments,
+The verified `0.11.0-beta.1` release adds parameterized `{#snippet name(parameters)}` fragments,
 `{@render name(arguments)}`, renderable props and implicit `children` for Mate-to-Mate
-composition, plus compiler-backed VSCode assistance. These additions are not in
-`0.10.0`; use the contributor setup below to try them before their first release.
-See the [snippet contract](vault/docs/language/mate-spec/05-snippets.md) and
+composition, along with the compiler source-analysis API. To try this beta:
+
+```bash
+bunx --package @getmate/mate@0.11.0-beta.1 mate create snippets-app
+cd snippets-app
+bun add -d --exact @getmate/mate@0.11.0-beta.1
+bun pm trust @getmate/mate @getmate/compiler
+bun run dev
+```
+
+See the [snippet contract](vault/docs/language/mate-spec/05-snippets.md),
+[public beta verification](vault/docs/release/snippets-beta-validation.md) and
 [extension documentation](packages/vscode-mate/README.md).
 
 ## Requirements for Compiler Development
