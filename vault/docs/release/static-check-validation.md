@@ -87,4 +87,4 @@ The inherited `props-shadow-proof.json` contains a dedicated `check` section.
 - 53 Cargo tests, 10 compiler API tests, 23 browser scenarios, editor units/host,
   package cleanup tests and all required local/CI gates passed.
 
-Related: [[features/022-static-check/checklist]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]], [[docs/language/component-manifest]], [[docs/release/stable-publication]].
+Related: [[features/022-static-check/checklist]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]], [[docs/language/component-manifest]], [[docs/release/stable-publication]], [[docs/release/editor-diagnostics-validation]].

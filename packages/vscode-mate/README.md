@@ -30,17 +30,32 @@ let prefix = 'Hello'
 - Navigate from render references and parameters to their declarations, and from
   component inputs to their declarations in imported `.mate` files.
 - Hover for snippet signatures and input information.
-- Display compiler diagnostics while editing, including useful facts from partial
-  input and correct UTF-16 ranges. Known valid local component contracts also enable
+- Display coded compiler diagnostics while editing. Tolerant analysis keeps useful
+  facts from partial input. Known valid local component contracts also enable
   warnings for unknown renderable inputs or unused implicit children.
 
-The extension bundles the compiler's WASM analysis runtime. Analysis runs locally
+The extension bundles the compiler's WASM analysis/check runtime. Analysis runs locally
 and does not execute component JavaScript. Unavailable imports and dynamically
 typed values are not treated as proven contracts; this is not TypeScript or
 whole-program type checking.
 
 See the [snippet language contract](https://github.com/getmatedev/mate/blob/main/vault/docs/language/mate-spec/05-snippets.md)
 for implicit `children`, lexical ownership, optional rendering and v1 boundaries.
+
+## Problems and source ranges
+
+The Problems panel shows the compiler's stable codes, such as `MATE_PROP_READONLY`,
+and highlights the full offending span with UTF-16 coordinates, including Unicode
+source. Checking reports the first existing compiler validation failure; it is not
+an exhaustive lint or type-check result. Imported-component warnings remain separate.
+
+Diagnostics clear immediately on edits and are replaced only by current results.
+Missing syntax can have an empty range. A diagnostic without source coordinates is
+anchored at the document start and explicitly labeled **no source location**.
+
+The same compiler report is available from `mate file.mate --check --json` and
+`Matec().check(source, file?)`. See the [check contract](https://github.com/getmatedev/mate/blob/main/vault/docs/tooling/static-check.md)
+for report fields, stable codes and single-file limits.
 
 ## File icons
 

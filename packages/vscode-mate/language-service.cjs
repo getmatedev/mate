@@ -115,11 +115,11 @@ function hover(position, analysis, imported) {
   if (external) return { text: signature(external.symbol) };
 }
 
-function diagnostics(analysis, imported) {
-  const result = analysis.diagnostics.map(item => ({ ...item, severity: 'error' }));
+function diagnostics(analysis, imported, report) {
+  const result = [...report.diagnostics];
   for (const component of analysis.components) {
     const target = imported[component.name];
-    if (!target || target.analysis.diagnostics.length) continue;
+    if (!target || target.analysis.diagnostics.length || target.check?.ok === false) continue;
     const props = new Set(target.analysis.symbols.filter(symbol => symbol.kind === 'prop').map(symbol => symbol.name));
     for (const attribute of component.attributes) {
       const value = visibleSymbols(analysis, attribute.range.start).find(symbol => symbol.name === attribute.valueName);
@@ -137,4 +137,11 @@ function diagnostics(analysis, imported) {
   return result;
 }
 
-module.exports = { completions, definition, hover, diagnostics };
+// VSCode requires a range even for document-level operational diagnostics.
+function diagnosticPresentation(diagnostic) {
+  return diagnostic.range ? diagnostic : {
+    ...diagnostic, range: zero, message: `${diagnostic.message} (no source location)`,
+  };
+}
+
+module.exports = { completions, definition, hover, diagnostics, diagnosticPresentation };

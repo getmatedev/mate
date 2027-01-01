@@ -123,10 +123,40 @@ html, body {
 }
 
 .view-button:focus-visible, .manifest-copy:focus-visible,
-.manifest-json:focus-visible {
+.manifest-json:focus-visible, .source-diagnostic:focus-visible {
   outline: 2px solid #075985;
   outline-offset: 2px;
 }
+
+#diagnostics {
+  flex-shrink: 0;
+  max-height: 25vh;
+  overflow: auto;
+  background: #fff1f2;
+  border-bottom: 1px solid #fda4af;
+  padding: 4px 8px;
+}
+#diagnostics ul { list-style: none; padding: 0; margin: 0; }
+.source-diagnostic {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #881337;
+  font: 12px/1.5 "Inter", "Segoe UI", sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+button.source-diagnostic { cursor: pointer; }
+button.source-diagnostic:hover { background: #ffe4e6; }
+.source-diagnostic strong { font-family: monospace; }
+.source-diagnostic small { font: inherit; color: #475569; }
 
 #manifest {
   width: 100%;

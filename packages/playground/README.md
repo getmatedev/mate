@@ -50,6 +50,23 @@ Manifest view does not mount or execute generated component code. Focus, Debug a
 Codegen run live previews; switching away from a preview does not undo earlier side
 effects. Start with `{ view: 'manifest' }` to inspect without running a preview first.
 
+## Source diagnostics
+
+Every view checks the current source before generating metadata or preview code.
+Compiler errors show stable codes (for example `MATE_PROP_READONLY`), full editor
+markers and one-based line/column locations. Click a diagnostic, or focus it and
+press Enter, to select and reveal the offending span in the source editor.
+
+Positions use UTF-16, matching Monaco and the compiler's `check()` report. Missing
+syntax can have an empty range. Diagnostics without a source location remain
+readable without a marker or navigation action. Edits immediately clear previous
+diagnostics; only results for the current source can appear. Initially invalid
+source remains editable and fixing it restores metadata and previews.
+
+Checking reports the first existing compiler validation error. It does not resolve
+imports, execute defaults, check JavaScript types or establish unknown component
+contracts. Runtime/preview failures are displayed separately from compiler errors.
+
 ## API
 
 `createPlayground(containerId, source?, options?)`

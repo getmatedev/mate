@@ -1,9 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createCompilerState } from './compiler-state.js';
+import { Matec } from '@getmate/mate';
 
 const metadata = source => ({ schemaVersion: 1, source: { name: 'custom-component', file: null }, marker: source });
+const invalidReport = { schemaVersion: 1, ok: false, diagnostics: [{
+  code: 'MATE_SYNTAX_INVALID', severity: 'error', message: 'invalid source',
+  range: { start: { line: 0, character: 0 }, end: { line: 0, character: 0 } },
+}] };
 const runtime = {
+  check: source => source === 'invalid' ? invalidReport : { schemaVersion: 1, ok: true, diagnostics: [] },
   manifest(source, name) {
     assert.equal(name, 'custom-component');
     if (source === 'invalid') throw new SyntaxError('Mate 1:1: invalid source');
@@ -16,7 +22,7 @@ test('edits clear metadata immediately, then publish exact JSON for the current 
   const states = [];
   const controller = createCompilerState({ loadCompiler: async () => runtime, onChange: state => states.push(state) });
   const first = controller.update('first', { preview: false });
-  assert.deepEqual(states[0], { status: 'pending', manifest: null, json: '', error: null, codes: null, previewError: null });
+  assert.deepEqual(states[0], { status: 'pending', manifest: null, json: '', error: null, codes: null, previewError: null, diagnostics: [] });
   await first;
   assert.equal(states.at(-1).status, 'ready');
   assert.deepEqual(JSON.parse(states.at(-1).json), metadata('first'));
@@ -33,9 +39,12 @@ test('initial invalid source and later recovery reuse one compiler', async () =>
   const controller = createCompilerState({ loadCompiler: async () => { loads++; return runtime; }, onChange: state => states.push(state) });
   await controller.update('invalid');
   assert.equal(states.at(-1).status, 'invalid');
-  assert.match(states.at(-1).error, /Mate 1:1/);
+  assert.equal(states.at(-1).error, 'invalid source');
+  assert.deepEqual(states.at(-1).diagnostics, invalidReport.diagnostics);
   assert.equal(states.at(-1).manifest, null);
-  await controller.update('valid');
+  const recovery = controller.update('valid');
+  assert.deepEqual(states.at(-1).diagnostics, [], 'clear errors before async work');
+  await recovery;
   assert.equal(states.at(-1).status, 'ready');
   await controller.update('invalid');
   assert.equal(states.at(-1).json, '');
@@ -109,7 +118,7 @@ test('initialization can retry after failure without leaking a stale result', as
 
 test('unsupported schema and disposed instances never publish misleading facts', async () => {
   const states = [];
-  const controller = createCompilerState({ loadCompiler: async () => ({ manifest: () => ({ schemaVersion: 2 }) }), onChange: state => states.push(state) });
+  const controller = createCompilerState({ loadCompiler: async () => ({ ...runtime, manifest: () => ({ schemaVersion: 2 }) }), onChange: state => states.push(state) });
   await controller.update('valid');
   assert.equal(states.at(-1).status, 'invalid');
   assert.match(states.at(-1).error, /schema/);
@@ -119,4 +128,48 @@ test('unsupported schema and disposed instances never publish misleading facts',
   await pending;
   await controller.update('later');
   assert.equal(states.length, length);
+});
+
+test('checker failures keep exact codes/ranges and never attempt metadata or preview generation', async () => {
+  let state;
+  const controller = createCompilerState({
+    loadCompiler: async () => ({
+      ...runtime,
+      manifest() { assert.fail('invalid source must not reach manifest'); },
+      compile() { assert.fail('invalid source must not reach preview'); },
+    }),
+    onChange: value => { state = value; },
+  });
+  await controller.update('invalid');
+  assert.equal(state.status, 'invalid');
+  assert.deepEqual(state.diagnostics, invalidReport.diagnostics);
+  assert.equal(state.json, '');
+  assert.equal(state.codes, null);
+});
+
+test('unsupported checking schemas and operational failures do not fabricate compiler errors', async () => {
+  for (const check of [() => ({ schemaVersion: 2 }), () => { throw new Error('Checker unavailable'); }]) {
+    let state;
+    const controller = createCompilerState({ loadCompiler: async () => ({ ...runtime, check }), onChange: value => { state = value; } });
+    await controller.update('valid');
+    assert.equal(state.status, 'invalid');
+    assert.match(state.error, /schema|Checker unavailable/);
+    assert.deepEqual(state.diagnostics, []);
+    assert.equal(state.manifest, null);
+  }
+});
+
+test('real source diagnostics match check() through Unicode, missing input and recovery', async () => {
+  const compiler = await Matec();
+  let state;
+  const controller = createCompilerState({ loadCompiler: async () => compiler, onChange: value => { state = value; } });
+  for (const source of [
+    'let { value } = props()\r\n<button data-label="👋" onclick={value++}>{value}</button>',
+    '', '<p>\0</p>', '<p>Recovered</p>',
+  ]) {
+    await controller.update(source, { preview: false });
+    const report = compiler.check(source);
+    assert.deepEqual(state.diagnostics, report.diagnostics);
+    assert.equal(state.status, report.ok ? 'ready' : 'invalid');
+  }
 });

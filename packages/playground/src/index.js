@@ -4,6 +4,7 @@ import themeDark from  '@getmate/highlighter/theme?inline';
 import css from './style.css?inline';
 import { createCompilerState } from './compiler-state.js';
 import { createManifestView } from './manifest-view.js';
+import { createDiagnosticsView } from './diagnostics-view.js';
 import { theme } from './theme.js';
 import { TreeSitter } from './treeSitter.js';
 import { TreeSitterCaptures } from './treeSitterCaptures.js';
@@ -98,6 +99,7 @@ export const createPlayground = async(playgroundId, snippet, options = {}) => {
           <button type="button" data-view-target="manifest" class="view-button">Manifest</button>
         </div>
         <p id="source-status" role="status" hidden></p>
+        <section id="diagnostics" aria-label="Source diagnostics" hidden></section>
         <div id="workspace">
           <section id="editor-container">
             <div id="mate-editor"></div>
@@ -179,6 +181,7 @@ export const createPlayground = async(playgroundId, snippet, options = {}) => {
           const mateEditor = createMonacoEditor(monaco, mateEditorContainer, 'mate', code)();
           const webComponentEditor = createMonacoEditor(monaco, webComponentEditorContainer, 'javascript', '')({ readOnly: true, ariaLabel: 'Generated JavaScript' });
           editors.push(mateEditor, webComponentEditor);
+          const renderDiagnostics = createDiagnosticsView(iframeDoc.getElementById('diagnostics'), monaco, mateEditor);
           let treeSitter;
           const treeSitterCaptures = TreeSitterCaptures(capturesContainer);
           let editRevision = 0;
@@ -190,8 +193,11 @@ export const createPlayground = async(playgroundId, snippet, options = {}) => {
             onChange: state => {
               if (disposed || !iframe.isConnected) return;
               renderManifest(state);
+              renderDiagnostics(state.diagnostics);
               sourceStatus.hidden = state.status === 'ready' && !state.previewError;
-              sourceStatus.textContent = state.status === 'pending' ? 'Updating current source…' : (state.error || state.previewError || '');
+              sourceStatus.textContent = state.status === 'pending' ? 'Updating current source…'
+                : state.diagnostics.length ? 'Source check failed. Select a located diagnostic to jump to its source.'
+                : (state.error || state.previewError || '');
               if (state.status !== 'ready' || !state.codes) {
                 sandboxContainer.replaceChildren();
                 previewScript?.remove();
