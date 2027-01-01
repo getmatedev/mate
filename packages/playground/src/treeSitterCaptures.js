@@ -113,7 +113,7 @@ export const TreeSitterCaptures = (capturesContainer) => {
   return {
     loadCode,
     onSelectNode: (callback) => {
-      capturesContainer.addEventListener('click', () => handleClick(event, callback));
+      capturesContainer.addEventListener('click', (event) => handleClick(event, callback));
     },
     highlightNodeAtPosition(line, column) {
       if (isUpdatingFromTree || !currentCode) return;
