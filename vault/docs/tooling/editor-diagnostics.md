@@ -3,7 +3,7 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), strategy #86.
 Implementation: [#174](https://github.com/getmatedev/mate/issues/174).
 Execution: [[features/023-editor-diagnostics/checklist]].
-Status: approved contract; implementation and public delivery pending.
+Status: implemented and locally validated; protected integration/public delivery pending.
 
 ## Decision
 
@@ -78,4 +78,18 @@ then adopt the verified normal version on the website. The public check/JSON gui
 uses compiler-validated shared examples and is tested after production deployment.
 VSIX validation is included; Marketplace publication is not part of this delivery.
 
-Related: [[docs/tooling/static-check]], [[docs/tooling/playground-manifest]], [[features/023-editor-diagnostics/checklist]].
+## Implementation evidence
+
+The VSCode adapter uses one bundled analysis/check instance, caches by URI/source
+and clears its own collection before debounce. Thirteen units and both 1.82.0 and
+1.132.0 host tests verify codes, full Unicode/CRLF spans, recovery, unsaved imported
+contracts and isolation from other providers. Package verification extracts the
+actual VSIX and loads its runtime outside the workspace.
+
+Playground uses pure range conversion and a DOM/Monaco boundary. Fifteen units and
+29 browser scenarios verify checker-owned state, keyboard navigation, immediate
+marker/list invalidation, empty ranges, remounts and readable 320/390/768px layouts.
+Installed Monaco 0.52.2 types confirm marker code/version and range-selection APIs.
+Existing CI runs the unit, packaging, both editor-host and complete browser suites.
+
+Related: [[docs/tooling/static-check]], [[docs/tooling/playground-manifest]], [[features/023-editor-diagnostics/checklist]], [[docs/release/editor-diagnostics-validation]].

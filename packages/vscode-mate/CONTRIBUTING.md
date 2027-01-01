@@ -54,6 +54,10 @@ bun run --filter vscode-mate package
 
 The prepublish step builds the self-contained runtime. Development dependencies
 and test data are excluded using `.vscodeignore`; generated WASM assets are included.
+Packaging then runs `test:package`, extracting the VSIX to a temporary directory and
+loading its actual analysis/check runtime without workspace dependencies. It checks
+Unicode spans, recovery, excluded development files and prints the archive SHA-256.
+This verification requires `unzip` (available on macOS and the Linux CI runner).
 
 `.github/workflows/publish-vscode-extension.yml` builds the compiler and validates
 the extension before its existing publish step. Publication is enabled only by
