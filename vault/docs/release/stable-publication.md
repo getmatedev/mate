@@ -176,3 +176,10 @@ following `0.14.0-beta.1` from `6f0f52f`. Isolated checker/native/WASM/browser p
 package provenance and the exact-version platform matrix are verified in
 [[docs/release/static-check-validation]], with execution in
 [[features/022-static-check/checklist]].
+
+Structured editor diagnostics subsequently shipped in normal `0.15.0` from `45a62d5`,
+after `0.15.0-beta.1` from `053f688`. VSIX/host validation, published Playground
+markers/navigation, six-package provenance and the exact-version platform matrix
+are verified in [[docs/release/editor-diagnostics-validation]]. Website #27/v1.6.0
+adopts 0.15.0 and its check/JSON guide; all 20 production browser scenarios pass.
+Execution is tracked in [[features/023-editor-diagnostics/checklist]].

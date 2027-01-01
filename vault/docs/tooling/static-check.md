@@ -6,6 +6,10 @@ Implementation: [#169](https://github.com/getmatedev/mate/issues/169).
 Availability: published in normal 0.14.0 after 0.14.0-beta.1. Public consumer,
 provenance and exact-version platform evidence: [[docs/release/static-check-validation]].
 
+Consumer integration is published in 0.15.0: [[docs/tooling/editor-diagnostics]]
+records VSCode/Playground codes, full-range markers and source navigation. The public
+[check/JSON guide](https://getmate.dev/docs/check) uses compiler-validated examples.
+
 ## Decision
 
 What: Add a read-only single-file check using the compiler's existing parser,

@@ -3,6 +3,9 @@
 Branch: `feature/editor-diagnostics`.
 Research: [#90](https://github.com/getmatedev/mate/issues/90), strategy #86.
 Implementation: [#174](https://github.com/getmatedev/mate/issues/174).
+Core PR: [#175](https://github.com/getmatedev/mate/pull/175); normal promotion:
+[#176](https://github.com/getmatedev/mate/pull/176); website:
+[#27](https://github.com/getmatedev/website/pull/27).
 
 ## Authorized scope
 
@@ -47,16 +50,13 @@ preserving tolerant analysis, existing warnings and all Playground views.
 
 ## Delivery follow-through
 
-Publish the Mate candidate to beta and validate isolated public consumers before
-normal promotion. Verify normal package/provenance/platform evidence and the deployed
-website; record immutable source/version/run identity. Close only the implementation
-follow-up, retaining research #90/#86. Delivery evidence must not claim local tests
-prove published behavior.
-
-Website follow-through includes the check/JSON guide with shared executable examples,
-CLI exits and single-file limits, browser/mobile validation, public normal dependency
-pins, protected PR integration and production deployment verification. Track its
-commits and evidence here after the core candidate passes F3.
+Completed: beta 0.15.0-beta.1 from `053f688` passed the isolated consumer before
+normal promotion published 0.15.0 from `45a62d5`. Package provenance, the public
+Playground, and exact-version matrix `53207582074` are verified. Website commits
+`0409fe6`/`de309a7` and main/tag v1.6.0 `affad2d` adopt normal packages and the public
+check/JSON guide; all 20 deployed browser scenarios pass. Evidence and the resolved
+runner-capacity/ENOSPC interruptions are in [[docs/release/editor-diagnostics-validation]].
+Close only implementation #174; research #90/#86 remains open.
 
 ## Progress Log
 
@@ -72,5 +72,9 @@ commits and evidence here after the core candidate passes F3.
 - 2027-01-01 — F3 — `6952c7e` — Mandatory gates, both supported VSCode hosts and
   actual VSIX extraction/runtime verification pass. CI coverage is confirmed; core
   implementation is ready for protected integration and public consumer validation.
+- 2027-01-01 — Delivery — `053f688`, `45a62d5`, website `0409fe6`/`de309a7`/`affad2d` —
+  Beta/normal publication and isolated consumers passed; six-package provenance and
+  three-platform 0.15.0 installation are verified. Website v1.6.0 deploys the guide
+  and editor-enabled 0.15.0 runtime; all 20 production browser scenarios pass.
 
 Related: [[docs/tooling/editor-diagnostics]], [[docs/tooling/static-check]], [[docs/tooling/playground-manifest]], [[docs/release/editor-diagnostics-validation]].

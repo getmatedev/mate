@@ -11,13 +11,13 @@ This monorepo contains:
 ## Try Mate
 
 Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
-The verified package set is `0.14.0` on the latest channel. The public API continues
+The verified package set is `0.15.0` on the latest channel. The public API continues
 to evolve during 0.x development.
 
 ```bash
-bunx --package @getmate/mate@0.14.0 mate create my-app
+bunx --package @getmate/mate@0.15.0 mate create my-app
 cd my-app
-bun add -d --exact @getmate/mate@0.14.0
+bun add -d --exact @getmate/mate@0.15.0
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev
 ```
@@ -86,6 +86,12 @@ Exit codes are 0 for checks passed, 1 for invalid source and 2 for usage/read fa
 See the [check contract and code catalog](vault/docs/tooling/static-check.md) and
 [public verification](vault/docs/release/static-check-validation.md).
 
+Mate `0.15.0` brings these codes and full ranges into VSCode Problems and Playground
+markers, with keyboard source navigation, immediate stale-result clearing and
+recovery. Follow the [check/JSON guide and live example](https://getmate.dev/docs/check),
+the [VSCode extension guide](packages/vscode-mate/README.md), and
+[editor delivery verification](vault/docs/release/editor-diagnostics-validation.md).
+
 ## Requirements for Compiler Development
 
 - Bun
@@ -103,7 +109,7 @@ bun run dev
 
 What these commands do:
 - `doctor`: validates local prerequisites
-- `setup`: builds grammar/compiler/playground artifacts and bundles the VSCode analysis runtime
+- `setup`: builds grammar/compiler/playground artifacts and bundles the VSCode analysis/check runtime
 - `dev`: starts dev watchers + Storybook
 
 ## Main Commands
