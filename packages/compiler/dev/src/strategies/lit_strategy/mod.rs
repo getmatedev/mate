@@ -8,3 +8,5 @@ pub mod model;
 pub mod snippets;
 pub mod analysis;
 pub mod manifest;
+pub mod diagnostics;
+pub mod check;

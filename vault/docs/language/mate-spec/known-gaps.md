@@ -100,4 +100,18 @@ This document tracks language behavior that is expected by design but not fully 
   execution records are in [[features/017-snippet-stable-promotion/checklist]] and
   [[features/018-snippet-release-adoption/checklist]].
 
-Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]]
+## Gap 008 - Single-file checking and stable validation diagnostics (#90)
+
+- Expected: [[docs/tooling/static-check]].
+- Baseline: 0.13.0 exposes legacy message/location errors and tolerant source analysis,
+  but no read-only CLI checker or stable codes for validation failures.
+- Current implementation: [[features/022-static-check/checklist]] adds typed internal
+  errors, full UTF-16 check ranges and native/JS/WASM check reports. Existing language
+  rules and the legacy public Diagnostic shape/display remain intact.
+- Evidence: 53 Cargo tests, 10 compiler API tests, package-assembly transport/cleanup
+  checks, native/WASM/facade parity, browser checks and editor regression gates.
+- Boundaries: first failure only, one file, existing validators; no JavaScript type
+  checking, import resolution, project checking, warning policy or automatic repair.
+- Publication status: pending the protected delivery workflow.
+
+Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]], [[docs/tooling/static-check]], [[features/022-static-check/checklist]]

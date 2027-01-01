@@ -18,14 +18,21 @@ bun run test:ci
 Use `bun run --filter @getmate/compiler make:wasm` and
 `bun run --filter @getmate/compiler build:dist` for targeted regeneration. The
 runtime API tests cover compilation, diagnostics, analysis, strict manifests and
-native/WASM JSON parity. They also assemble an isolated Mate facade with the fresh
-native binary to test `mate manifest`; workspace `vendor` files may be stale.
+native/WASM JSON parity, including read-only check reports and CLI exit codes. They
+also assemble an isolated Mate facade with the fresh native binary to test file
+checks and `mate manifest`; workspace `vendor` files may be stale.
 
 `manifest_mate` shares parsing, component validation and UTF-16 source facts with
 analysis. Keep its schema contract in `vault/docs/language/component-manifest.md`
 in sync. Additive wrapper methods need a corresponding C ABI export in `wasm.rs`
 and `dev/Makefile`, plus runtime-package assembly coverage. Never infer evaluated
 defaults, requiredness or emitted-event declarations from incomplete information.
+
+`diagnostics.rs` attaches typed codes and byte spans at validator failure sites;
+`check.rs` projects full UTF-16 ranges without code generation. Keep legacy public
+`Diagnostic` construction/display and editor analysis stable. Codes must never be
+inferred from message text. The WASM check request is JSON-encoded to preserve NUL
+for native validation; test both the real runtime and package-assembly cleanup paths.
 
 The source-analysis API shares the parser and semantic diagnostics with compilation;
 editor ranges are UTF-16, while compile diagnostics retain the existing source
