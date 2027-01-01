@@ -1,5 +1,9 @@
 # Playground Manifest Inspector
 
+Delivered in Mate 0.13.0 and the public [manifest guide](https://getmate.dev/docs/manifest).
+Publication, package provenance and deployed browser evidence are in
+[[docs/release/playground-manifest-validation]].
+
 ## Contract
 
 What: Add a Manifest view to the existing Focus/Debug/Codegen playground and a public
@@ -35,4 +39,4 @@ The website guide adopts the published inspector package set and links into its
 Manifest view. It explains conservative hints, unknown contracts, CLI/API usage and
 an editable example. Tests share the displayed source with actual compiler checks.
 
-Related: [[features/021-playground-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/component-manifest-validation]].
+Related: [[features/021-playground-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/component-manifest-validation]], [[docs/release/playground-manifest-validation]].

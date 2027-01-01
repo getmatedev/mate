@@ -8,8 +8,9 @@ published in normal `0.12.0`, following `0.12.0-beta.1`. Native/WASM/facade pari
 browser use and signed public package evidence are recorded in
 [[docs/release/component-manifest-validation]].
 
-The first interactive consumer is planned in [[docs/tooling/playground-manifest]]
-and tracked in [[features/021-playground-manifest/checklist]].
+The first interactive consumer shipped in 0.13.0: [[docs/tooling/playground-manifest]].
+Its public guide and deployed-site verification are recorded in
+[[docs/release/playground-manifest-validation]] and [[features/021-playground-manifest/checklist]].
 
 ## Decision and current baseline
 
