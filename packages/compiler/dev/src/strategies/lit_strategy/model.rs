@@ -1,31 +1,10 @@
 use std::collections::{HashMap, HashSet};
-use std::fmt;
 use std::ops::Range;
 use tree_sitter::Node;
 use super::expression::{binding_names, references, scoped_bindings, text};
 use super::snippets::{self, Snippet};
-
-#[derive(Debug, Clone)]
-pub struct Diagnostic {
-    pub message: String,
-    pub line: usize,
-    pub column: usize,
-}
-
-impl Diagnostic {
-    pub fn at(node: Node, message: impl Into<String>) -> Self {
-        let position = node.start_position();
-        Self { message: message.into(), line: position.row + 1, column: position.column + 1 }
-    }
-}
-
-impl fmt::Display for Diagnostic {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Mate {}:{}: {}", self.line, self.column, self.message)
-    }
-}
-
-impl std::error::Error for Diagnostic {}
+pub use super::diagnostics::Diagnostic;
+use super::diagnostics::{DiagnosticCode as Code, ValidationDiagnostic};
 
 #[derive(Debug, Clone)]
 pub struct Prop {
@@ -71,7 +50,7 @@ fn runtime_name(name: &str) -> bool {
         | "isUpdatePending" | "hasUpdated" | "addController" | "removeController")
 }
 
-fn walk(node: Node, visit: &mut impl FnMut(Node) -> Result<(), Diagnostic>) -> Result<(), Diagnostic> {
+fn walk(node: Node, visit: &mut impl FnMut(Node) -> Result<(), ValidationDiagnostic>) -> Result<(), ValidationDiagnostic> {
     visit(node)?;
     for child in node.named_children(&mut node.walk()) { walk(child, visit)?; }
     Ok(())
@@ -88,7 +67,7 @@ impl ComponentModel {
         self.runtime_bindings.get(name).map(String::as_str).unwrap_or(name)
     }
 
-    pub fn analyze(root: Node, source: &str) -> Result<Self, Diagnostic> {
+    pub fn analyze(root: Node, source: &str) -> Result<Self, ValidationDiagnostic> {
         if root.has_error() {
             fn first_error(node: Node) -> Node {
                 for child in node.children(&mut node.walk()) {
@@ -97,7 +76,7 @@ impl ComponentModel {
                 }
                 node
             }
-            return Err(Diagnostic::at(first_error(root), "invalid Mate syntax"));
+            return Err(ValidationDiagnostic::at(first_error(root), Code::SyntaxInvalid, "invalid Mate syntax"));
         }
         let mut model = Self::default();
         let mut declarations = HashMap::new();
@@ -110,12 +89,12 @@ impl ComponentModel {
                         if entry.kind() == "import_specifier" {
                             if let Some(name) = entry.child_by_field_name("alias").or_else(|| entry.child_by_field_name("name")) {
                                 declarations.insert(text(name, source).to_string(), node.start_byte());
-                                if text(name, source).starts_with("__mate") { return Err(Diagnostic::at(name, "the __mate namespace is reserved")); }
+                                if text(name, source).starts_with("__mate") { return Err(ValidationDiagnostic::at(name, Code::BindingReserved, "the __mate namespace is reserved")); }
                                 model.import_bindings.insert(text(name, source).to_string());
                             }
                         } else if entry.kind() == "identifier" && entry.parent().is_some_and(|parent| matches!(parent.kind(), "import_clause" | "namespace_import")) {
                             declarations.insert(text(entry, source).to_string(), node.start_byte());
-                            if text(entry, source).starts_with("__mate") { return Err(Diagnostic::at(entry, "the __mate namespace is reserved")); }
+                            if text(entry, source).starts_with("__mate") { return Err(ValidationDiagnostic::at(entry, Code::BindingReserved, "the __mate namespace is reserved")); }
                             model.import_bindings.insert(text(entry, source).to_string());
                         }
                         Ok(())
@@ -127,7 +106,7 @@ impl ComponentModel {
             let value = node.child_by_field_name("value");
             if value.is_some_and(|value| is_props_call(value, source)) {
                 if props_declaration.is_some() {
-                    return Err(Diagnostic::at(node, "only one props() declaration is allowed"));
+                    return Err(ValidationDiagnostic::at(node, Code::PropsRepeated, "only one props() declaration is allowed"));
                 }
                 props_declaration = Some(node.id());
                 model.collect_props(node, source)?;
@@ -139,9 +118,11 @@ impl ComponentModel {
                 }
                 let mut names = HashSet::new();
                 binding_names(name, source, &mut names);
+                let mut names: Vec<_> = names.into_iter().collect();
+                names.sort();
                 for name in names {
                     if name == "props" || name.starts_with("__mate") {
-                        return Err(Diagnostic::at(node, format!("'{name}' is reserved by Mate")));
+                        return Err(ValidationDiagnostic::at(node, Code::BindingReserved, format!("'{name}' is reserved by Mate")));
                     }
                     declarations.insert(name.clone(), node.start_byte());
                     model.bindings.insert(name.clone());
@@ -156,7 +137,7 @@ impl ComponentModel {
         let prop_names: HashSet<_> = model.props.iter().map(|prop| prop.name.clone()).collect();
         for prop in &model.props {
             if declarations.contains_key(&prop.name) {
-                return Err(Diagnostic::at(root.descendant_for_byte_range(prop.source.start, prop.source.end).unwrap_or(root),
+                return Err(ValidationDiagnostic::at(root.descendant_for_byte_range(prop.source.start, prop.source.end).unwrap_or(root), Code::PropConflict,
                     format!("prop '{}' conflicts with another component binding", prop.name)));
             }
             model.bindings.insert(prop.name.clone());
@@ -165,11 +146,11 @@ impl ComponentModel {
         walk(root, &mut |node| {
             if is_props_call(node, source) {
                 if node.parent().map(|parent| parent.id()) != props_declaration {
-                    return Err(Diagnostic::at(node, "props() must initialize a top-level client let object declaration"));
+                    return Err(ValidationDiagnostic::at(node, Code::PropsPlacement, "props() must initialize a top-level client let object declaration"));
                 }
             } else if node.kind() == "identifier" && text(node, source) == "props" {
                 if !node.parent().is_some_and(|parent| is_props_call(parent, source)) {
-                    return Err(Diagnostic::at(node, "props is a reserved compiler intrinsic; use let { name } = props()"));
+                    return Err(ValidationDiagnostic::at(node, Code::PropsIntrinsic, "props is a reserved compiler intrinsic; use let { name } = props()"));
                 }
             }
             if node.kind() == "object_assignment_pattern" {
@@ -179,7 +160,7 @@ impl ComponentModel {
                         if dependencies.iter().any(|name| prop_names.contains(name)
                             || (!model.snippets.iter().any(|snippet| &snippet.name == name)
                                 && declarations.get(name).is_some_and(|position| *position >= node.start_byte()))) {
-                            return Err(Diagnostic::at(default, "prop defaults may only reference earlier non-prop bindings or imports"));
+                            return Err(ValidationDiagnostic::at(default, Code::PropDefaultDependency, "prop defaults may only reference earlier non-prop bindings or imports"));
                         }
                     }
                 }
@@ -187,11 +168,11 @@ impl ComponentModel {
             Ok(())
         })?;
         let native_props = prop_names.iter().filter(|name| name.as_str() != "children").cloned().collect();
-        validate_readonly(root, source, &prop_names, &native_props, &model.component_tags, "prop")?;
+        validate_readonly(root, source, &prop_names, &native_props, &model.component_tags, "prop", Code::PropReadonly)?;
         Ok(model)
     }
 
-    fn collect_props(&mut self, node: Node, source: &str) -> Result<(), Diagnostic> {
+    fn collect_props(&mut self, node: Node, source: &str) -> Result<(), ValidationDiagnostic> {
         let declaration = node.parent().unwrap();
         let value = node.child_by_field_name("value").unwrap();
         let pattern = node.child_by_field_name("name").unwrap();
@@ -202,7 +183,7 @@ impl ComponentModel {
             || arguments.named_children(&mut arguments.walk()).any(|child| child.kind() != "comment")
             || value.child_by_field_name("optional_chain").is_some()
             || pattern.kind() != "object_pattern" {
-            return Err(Diagnostic::at(node, "expected let { name, count = 0 } = props() with no arguments"));
+            return Err(ValidationDiagnostic::at(node, Code::PropsShape, "expected let { name, count = 0 } = props() with no arguments"));
         }
         let mut names = HashSet::new();
         for entry in pattern.named_children(&mut pattern.walk()) {
@@ -212,28 +193,28 @@ impl ComponentModel {
                 "object_assignment_pattern" => {
                     let name = entry.child_by_field_name("left").unwrap();
                     if name.kind() != "shorthand_property_identifier_pattern" {
-                        return Err(Diagnostic::at(entry, "nested prop patterns are not supported in v1"));
+                        return Err(ValidationDiagnostic::at(entry, Code::PropsPattern, "nested prop patterns are not supported in v1"));
                     }
                     (name, entry.child_by_field_name("right").map(|value| value.byte_range()))
                 }
-                _ => return Err(Diagnostic::at(entry, "props v1 supports shorthand names and defaults; rest, renaming and nested patterns are not supported")),
+                _ => return Err(ValidationDiagnostic::at(entry, Code::PropsPattern, "props v1 supports shorthand names and defaults; rest, renaming and nested patterns are not supported")),
             };
             let name_text = text(name, source);
             if runtime_name(name_text) || name_text.contains('\\') {
-                return Err(Diagnostic::at(name, format!("'{name_text}' is reserved or unsupported as a prop name")));
+                return Err(ValidationDiagnostic::at(name, Code::PropName, format!("'{name_text}' is reserved or unsupported as a prop name")));
             }
             if !names.insert(name_text.to_string()) {
-                return Err(Diagnostic::at(name, format!("duplicate prop '{name_text}'")));
+                return Err(ValidationDiagnostic::at(name, Code::PropDuplicate, format!("duplicate prop '{name_text}'")));
             }
             self.props.push(Prop { name: name_text.to_string(), default, source: entry.byte_range() });
         }
         if self.props.is_empty() {
-            return Err(Diagnostic::at(pattern, "props() requires at least one public input"));
+            return Err(ValidationDiagnostic::at(pattern, Code::PropsEmpty, "props() requires at least one public input"));
         }
         Ok(())
     }
 
-    fn collect_import(&mut self, node: Node, source: &str) -> Result<(), Diagnostic> {
+    fn collect_import(&mut self, node: Node, source: &str) -> Result<(), ValidationDiagnostic> {
         let Some(path_node) = node.child_by_field_name("source") else { return Ok(()); };
         let path = text(path_node, source).trim_matches(['\'', '"']);
         if !path.ends_with(".mate") { return Ok(()); }
@@ -247,15 +228,15 @@ impl ComponentModel {
                         .filter(|entry| entry.kind() == "import_specifier")
                         .filter_map(|entry| entry.child_by_field_name("alias").or_else(|| entry.child_by_field_name("name")))
                         .collect(),
-                    _ => return Err(Diagnostic::at(child, "Mate components require named or default imports")),
+                    _ => return Err(ValidationDiagnostic::at(child, Code::ImportShape, "Mate components require named or default imports")),
                 };
                 for name in names {
                     let alias = text(name, source);
                     if !alias.starts_with(|ch: char| ch.is_ascii_uppercase()) {
-                        return Err(Diagnostic::at(name, "imported Mate component names must start with an uppercase letter"));
+                        return Err(ValidationDiagnostic::at(name, Code::ImportName, "imported Mate component names must start with an uppercase letter"));
                     }
                     if self.component_tags.insert(alias.to_string(), tag.clone()).is_some() {
-                        return Err(Diagnostic::at(name, format!("duplicate component import '{alias}'")));
+                        return Err(ValidationDiagnostic::at(name, Code::ImportDuplicate, format!("duplicate component import '{alias}'")));
                     }
                 }
             }
@@ -288,7 +269,7 @@ fn written_prop(node: Node, source: &str, active: &HashSet<String>, all: &HashSe
     }
 }
 
-pub(crate) fn validate_readonly(node: Node, source: &str, active: &HashSet<String>, all: &HashSet<String>, tags: &HashMap<String, String>, kind: &str) -> Result<(), Diagnostic> {
+pub(crate) fn validate_readonly(node: Node, source: &str, active: &HashSet<String>, all: &HashSet<String>, tags: &HashMap<String, String>, kind: &str, code: Code) -> Result<(), ValidationDiagnostic> {
     let active = scoped_bindings(node, source, active);
     let target = match node.kind() {
         "assignment_expression" | "augmented_assignment_expression" => node.child_by_field_name("left"),
@@ -306,7 +287,7 @@ pub(crate) fn validate_readonly(node: Node, source: &str, active: &HashSet<Strin
     };
     if let Some(target) = target {
         if let Some(name) = written_prop(target, source, &active, all) {
-            return Err(Diagnostic::at(target, format!("{kind} '{name}' is read-only; pass a callback to request a parent update")));
+            return Err(ValidationDiagnostic::at(target, code, format!("{kind} '{name}' is read-only; pass a callback to request a parent update")));
         }
     }
     let mut body_bindings = active.clone();
@@ -321,7 +302,7 @@ pub(crate) fn validate_readonly(node: Node, source: &str, active: &HashSet<Strin
     }
     for child in node.named_children(&mut node.walk()) {
         let bindings = if child.kind() == "mustache_block_for_of_start" { &active } else { &body_bindings };
-        validate_readonly(child, source, bindings, all, tags, kind)?;
+        validate_readonly(child, source, bindings, all, tags, kind, code)?;
     }
     Ok(())
 }

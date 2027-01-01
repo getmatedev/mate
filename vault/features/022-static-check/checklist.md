@@ -2,6 +2,7 @@
 
 Branch: `feature/static-check`.
 Research: [#90](https://github.com/getmatedev/mate/issues/90), strategy #86.
+Implementation: [#169](https://github.com/getmatedev/mate/issues/169).
 
 ## Authorized scope
 
@@ -16,12 +17,15 @@ tolerant editor analysis; no new lint/type rules or automatic repairs are introd
 
 ## Implementation checklist
 
-- [~] F0. Define the schema, compatibility boundaries and execution traceability.
+- [x] F0. Define the schema, compatibility boundaries and execution traceability.
   - Created: 2027-01-01T18:37:40Z
-- [ ] F1. Add typed internal diagnostics and native checking.
+  - Commits: `db41a60`.
+- [~] F1. Add typed internal diagnostics and native checking.
   - Created: 2027-01-01T18:37:40Z
   - Tests first: real syntax/props/snippets/shadow failures, deterministic results,
     full UTF-16 spans, missing/EOF spans, non-execution and legacy behavior.
+  - Native validation: 50 Cargo tests pass. A table covers 31 existing rule failures;
+    the exported legacy Diagnostic remains constructible with its original fields.
 - [ ] F2. Expose CLI and JS/WASM check APIs.
   - Created: 2027-01-01T18:37:40Z
   - Test stdout/stderr, exit codes, file/argument errors, option conflicts, untouched
@@ -40,7 +44,7 @@ evidence and current usage guidance. Publication planning remains authoritative.
 
 ## Progress Log
 
-- 2027-01-01T18:37:40Z — F0 — Full delivery authorized. Existing validation errors
+- 2027-01-01T18:37:40Z — F0 — `db41a60` — Full delivery authorized. Existing validation errors
   carry only message/legacy coordinates; the checker will attach codes at their
   origin, not infer them from text. Preserve the exported legacy Diagnostic shape.
 

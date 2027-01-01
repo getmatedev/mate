@@ -1,5 +1,8 @@
 # Static Check and Structured Diagnostics
 
+Research: [#90](https://github.com/getmatedev/mate/issues/90).
+Implementation: [#169](https://github.com/getmatedev/mate/issues/169).
+
 ## Decision
 
 What: Add a read-only single-file check using the compiler's existing parser,

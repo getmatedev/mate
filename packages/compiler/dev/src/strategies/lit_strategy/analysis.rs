@@ -305,7 +305,7 @@ pub fn analyze_mate(source: &str) -> Analysis {
     let root = tree.root_node();
     let mut output = source_facts(root, source);
     if let Err(error) = ComponentModel::analyze(root, source).and_then(|_| resolve_shadow_mode(root, source)) {
-        output.diagnostics.push(SourceMap::new(source).diagnostic(error));
+        output.diagnostics.push(SourceMap::new(source).diagnostic(error.into()));
     }
     output
 }

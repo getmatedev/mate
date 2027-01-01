@@ -6,9 +6,10 @@ use super::html_visitor::HtmlASTVisitor;
 use super::html_visitor::HtmlWalker;
 use super::js_visitor::JavaScriptASTVisitor;
 use super::js_visitor::JavaScriptWalker;
-use super::model::{ComponentModel, Diagnostic};
+use super::model::ComponentModel;
+use super::diagnostics::{DiagnosticCode as Code, ValidationDiagnostic};
 
-pub fn resolve_shadow_mode(root: Node, source_code: &str) -> Result<&'static str, Diagnostic> {
+pub fn resolve_shadow_mode(root: Node, source_code: &str) -> Result<&'static str, ValidationDiagnostic> {
   let mut selected_mode = "none";
 
   for directive in root.named_children(&mut root.walk()) {
@@ -23,7 +24,7 @@ pub fn resolve_shadow_mode(root: Node, source_code: &str) -> Result<&'static str
       "open" => selected_mode = "open",
       "closed" => selected_mode = "closed",
       "none" => selected_mode = "none",
-      _ => return Err(Diagnostic::at(directive,
+      _ => return Err(ValidationDiagnostic::at(directive, Code::ShadowMode,
         format!("unsupported shadow mode '{mode}'; expected none, open or closed"))),
     }
   }
