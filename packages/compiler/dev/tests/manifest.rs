@@ -105,3 +105,46 @@ fn literal_hints_and_dynamic_dependencies_are_explicit() {
     assert_eq!(value["dependencies"]["modules"][0]["bindings"], json!(["primary", "helpers"]));
     assert!(value["diagnostics"].as_array().unwrap().iter().any(|entry| entry["code"] == "manifest.dynamic-import-unavailable"));
 }
+
+#[test]
+fn native_manifest_stdout_and_output_match_the_library_without_implicit_javascript() {
+    use std::{env, fs, process::Command, time::{SystemTime, UNIX_EPOCH}};
+    let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let directory = env::temp_dir().join(format!("mate-manifest-{}-{nonce}", std::process::id()));
+    fs::create_dir(&directory).unwrap();
+    let input = directory.join("manifest-card.mate");
+    let output = directory.join("metadata.json");
+    let source = "<!-- mate:shadow=open -->\nlet { count = 3 } = props()\n<p>{count}</p>";
+    fs::write(&input, source).unwrap();
+    let expected = serde_json::to_value(manifest_mate(source, "manifest-card", input.to_str()).unwrap()).unwrap();
+    let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).arg("--manifest").output().unwrap();
+    assert!(result.status.success(), "{}", String::from_utf8_lossy(&result.stderr));
+    assert_eq!(serde_json::from_slice::<Value>(&result.stdout).unwrap(), expected);
+    assert!(!input.with_extension("js").exists());
+    let saved = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(["--manifest", "--output"]).arg(&output).output().unwrap();
+    assert!(saved.status.success(), "{}", String::from_utf8_lossy(&saved.stderr));
+    assert!(saved.stdout.is_empty());
+    assert_eq!(serde_json::from_str::<Value>(&fs::read_to_string(&output).unwrap()).unwrap(), expected);
+    fs::remove_dir_all(directory).unwrap();
+}
+
+#[test]
+fn native_manifest_errors_preserve_existing_output() {
+    use std::{env, fs, process::Command, time::{SystemTime, UNIX_EPOCH}};
+    let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+    let directory = env::temp_dir().join(format!("mate-manifest-errors-{}-{nonce}", std::process::id()));
+    fs::create_dir(&directory).unwrap();
+    let input = directory.join("invalid.mate");
+    let output = directory.join("metadata.json");
+    fs::write(&output, "last valid metadata").unwrap();
+    for source in ["let { count } = props()\n<button onclick={count++}>Bad</button>", "{#snippet row()}", "<p>\0</p>"] {
+        fs::write(&input, source).unwrap();
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(["--manifest", "--output"]).arg(&output).output().unwrap();
+        assert!(!result.status.success());
+        assert!(result.stdout.is_empty());
+        assert!(String::from_utf8_lossy(&result.stderr).contains("Mate "));
+        assert_eq!(fs::read_to_string(&output).unwrap(), "last valid metadata");
+        assert!(!input.with_extension("js").exists());
+    }
+    fs::remove_dir_all(directory).unwrap();
+}

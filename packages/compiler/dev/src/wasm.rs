@@ -29,6 +29,21 @@ pub extern "C" fn analyze_component(source_code: *const c_char) -> *mut c_char {
 }
 
 #[no_mangle]
+pub extern "C" fn manifest_component(source_code: *const c_char, component_name: *const c_char, file: *const c_char) -> *mut c_char {
+    if source_code.is_null() || component_name.is_null() {
+        return std::ptr::null_mut();
+    }
+    let source = unsafe { CStr::from_ptr(source_code).to_string_lossy() };
+    let name = unsafe { CStr::from_ptr(component_name).to_string_lossy() };
+    let file = if file.is_null() { None } else { Some(unsafe { CStr::from_ptr(file).to_string_lossy() }) };
+    let result = match crate::manifest_mate(&source, &name, file.as_deref()) {
+        Ok(manifest) => serde_json::to_string(&manifest).expect("component metadata contains serializable values"),
+        Err(error) => format!("\u{001e}MATE_ERROR:{error}"),
+    };
+    CString::new(result).expect("manifest JSON and diagnostics contain no NUL characters").into_raw()
+}
+
+#[no_mangle]
 pub extern "C" fn free_string(s: *mut c_char) {
     if s.is_null() {
         return;

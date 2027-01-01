@@ -49,3 +49,14 @@ test('delegates empty argv', () => {
     args: [],
   });
 });
+
+test('manifest delegates native flags while preserving filenames and options', () => {
+  assert.deepEqual(parseCliArgs(['manifest', 'src/my card.mate', '--output', 'metadata.json']), {
+    type: 'delegate', args: ['--manifest', 'src/my card.mate', '--output', 'metadata.json'],
+  });
+  assert.deepEqual(parseCliArgs(['manifest', '--', '-card.mate']), {
+    type: 'delegate', args: ['--manifest', '--', '-card.mate'],
+  });
+  assert.deepEqual(parseCliArgs(['manifest']), { type: 'delegate', args: ['--manifest'] });
+  assert.deepEqual(parseCliArgs(['manifest.mate']), { type: 'delegate', args: ['manifest.mate'] });
+});

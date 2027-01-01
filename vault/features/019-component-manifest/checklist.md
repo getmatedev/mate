@@ -25,12 +25,13 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
   - Commits: `a846c98`.
   - Record current data availability, uncertainty boundaries and prototype scope;
     create the implementation follow-up after documenting the design decisions.
-- [~] F2. Implement manifest collection in the native compiler.
+- [x] F2. Implement manifest collection in the native compiler.
   - Created: 2027-01-01T08:04:10Z
+  - Commits: `2ccce60`.
   - Tests first: identity/shadow, public versus private bindings, default hints,
     local snippets/renderable usage, dependencies, template facts and UTF-16 ranges.
   - Reject invalid source and preserve existing compilation/analysis behavior.
-- [ ] F3. Expose the library/WASM and CLI interfaces.
+- [~] F3. Expose the library/WASM and CLI interfaces.
   - Created: 2027-01-01T08:04:10Z
   - Tests first: native/WASM JSON parity, errors/recovery, stdout/output handling,
     unchanged compile entry points, CLI routing and preservation of existing output.
@@ -48,5 +49,8 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
   contents. Existing component model and source-analysis facts are the foundation.
 - 2027-01-01 — F1 — `a846c98` — Updated #87's obsolete baseline, defined schema 1
   and strict manifest versus tolerant analysis behavior, and opened implementation #158.
+- 2027-01-01 — F2 — `2ccce60` — Added conservative native collection using shared
+  parser/source facts; all 42 Cargo tests pass (seven manifest cases). Tree-sitter
+  gives `undefined` its own node kind; both kinds retain the shadowing guard.
 
 Related: [[docs/language/component-manifest]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[features/016-snippet-composition/checklist]].
