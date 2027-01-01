@@ -20,16 +20,17 @@ syntax or manifest schema is needed. Publication must precede website adoption.
 - [x] F0. Initialize scope, branch, contract and tracking.
   - Created: 2027-01-01T13:38:20Z
   - Commits: `61dd8c2`.
-- [~] F1. Implement revision-safe compiler state and the Manifest inspector.
+- [x] F1. Implement revision-safe compiler state and the Manifest inspector.
   - Created: 2027-01-01T13:38:20Z
+  - Commits: `72f3a14`.
   - Test pending/ready/invalid states, compiler reuse, stale completions and recovery.
   - Show public/private/local facts, diagnostics and copyable JSON without inventing
     unknown contracts. Initial invalid source must remain editable.
   - Verified: 10 Playground units passed; the targeted package build and seven
-    browser scenarios passed before the final text-wrapping adjustment. Browser
+    browser scenarios passed, including the final text-wrapping adjustment. Browser
     coverage found legacy debug-highlighting null dereferences during invalid edits;
     node guards and revision-matched cursor highlighting address the cause.
-- [ ] F2. Verify browser behavior, accessibility and responsive layout.
+- [~] F2. Verify browser behavior, accessibility and responsive layout.
   - Created: 2027-01-01T13:38:20Z
   - Cover initial invalid source, edits/recovery, rapid edits, copy, source text
     escaping, metadata-only startup, view switching and mobile sizes.
@@ -51,5 +52,9 @@ Record durable release/website evidence before completion.
 - 2027-01-01T13:38:20Z — F0 — `61dd8c2` — Full delivery authorized. The existing Playground
   compiles before constructing its editor, so initial invalid input prevents recovery;
   its compiler is also recreated per edit. The new lifecycle must address both.
+- 2027-01-01 — F1 — `72f3a14` — Added revision-safe metadata/copy states, cached
+  compiler initialization, metadata-only startup, responsive structured facts and
+  literal JSON rendering. Invalid initial source remains editable; debug highlighting
+  no longer dereferences missing nodes during edits. Ten unit tests pass.
 
 Related: [[docs/tooling/playground-manifest]], [[docs/language/component-manifest]], [[features/019-component-manifest/checklist]], [[docs/release/component-manifest-validation]].
