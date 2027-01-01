@@ -2,6 +2,8 @@
 
 Branch: `feature/playground-manifest`.
 Implementation: [#164](https://github.com/getmatedev/mate/issues/164).
+Core PR: [#165](https://github.com/getmatedev/mate/pull/165); normal promotion: [#166](https://github.com/getmatedev/mate/pull/166).
+Website delivery: [#26](https://github.com/getmatedev/website/pull/26).
 Related: native manifest #158/#159 and differentiation strategy #86.
 
 ## Authorization
@@ -50,12 +52,12 @@ syntax or manifest schema is needed. Publication must precede website adoption.
 
 ## Delivery follow-through
 
-Open the governed PR to beta after implementation checklist completion. Follow
-beta/main publication through successful checks and verify the actual
-published version. Adopt that exact package set in the isolated website worktree,
-add `/docs/manifest` with shared tested examples and an inspector link, verify
-desktop/mobile and production preview, then merge and verify public deployment.
-Record durable release/website evidence before completion.
+Completed: #165 published beta 0.13.0-beta.1 from `f839790`; public beta website
+checks passed before #166 promoted normal 0.13.0 from `5ff98b1`. The exact normal
+consumer, provenance and three-platform matrix passed. Website #26 adopted the
+published package set and deployed the guide/inspector at `57748f2` / v1.5.0.
+All 16 public website scenarios passed (12.0s). Durable evidence is recorded in
+[[docs/release/playground-manifest-validation]].
 
 ## Progress Log
 
@@ -75,5 +77,11 @@ Record durable release/website evidence before completion.
   preview boundary, added contributor/license files, and verified all mandatory
   local gates plus the 22-case browser suite. Core implementation is ready for PR;
   publication and website delivery remain in the authorized follow-through.
+- 2027-01-01 — Publication — `5ff98b1` — Normal 0.13.0 published via native-main
+  `53152542092/attempts/1`; public consumer/provenance and exact-version matrix
+  `53153782862` passed. Beta 0.13.0-beta.1 remains on its channel.
+- 2027-01-01 — Website — `cabf8e7`, `7a0c363`, `57748f2` (website repository) — Guide
+  and exact 0.13.0 adoption shipped in website v1.5.0. Six example tests and 16
+  preview/Docker/public browser scenarios passed; production verification took 12.0s.
 
-Related: [[docs/tooling/playground-manifest]], [[docs/language/component-manifest]], [[features/019-component-manifest/checklist]], [[docs/release/component-manifest-validation]].
+Related: [[docs/tooling/playground-manifest]], [[docs/language/component-manifest]], [[features/019-component-manifest/checklist]], [[docs/release/component-manifest-validation]], [[docs/release/playground-manifest-validation]].
