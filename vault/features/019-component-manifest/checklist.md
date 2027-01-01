@@ -36,8 +36,9 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
   - Commits: `d0d86c3`.
   - Tests first: native/WASM JSON parity, errors/recovery, stdout/output handling,
     unchanged compile entry points, CLI routing and preservation of existing output.
-- [~] F4. Complete docs, regenerate assets and validate integration.
+- [x] F4. Complete docs, regenerate assets and validate integration.
   - Created: 2027-01-01T08:04:10Z
+  - Commits: `f7b46a3`.
   - Gates: setup, Cargo, compiler API, CLI/routing/packaging tests, editor regression,
     `test:ci`, grammar runtime and highlighter; confirm all new tests run in CI.
 
@@ -85,5 +86,9 @@ refactor. No new tests depend on unpublished registry packages.
   failing boundary tests. Setup regenerated native/WASM/playground/editor artifacts;
   nine compiler API tests and 41 Mate CLI tests pass. The facade integration fixture
   uses the freshly built binary, avoiding stale workspace `vendor` artifacts.
+- 2027-01-01 — F4 — `f7b46a3` — Documented the unreleased API/CLI and uncertainty
+  boundaries, verified package assembly and WASM allocation cleanup after errors,
+  completed the local gates above and confirmed existing CI covers every new test.
+  The implementation checklist is complete; PR delivery and CI verification follow.
 
 Related: [[docs/language/component-manifest]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[features/016-snippet-composition/checklist]].
