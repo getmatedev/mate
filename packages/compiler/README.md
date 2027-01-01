@@ -209,6 +209,40 @@ JSON mode puts one report on stdout, including file-read failures, with empty st
 Invalid command-line usage is reported by the argument parser on stderr before
 checking starts. Human check coordinates are one-based UTF-16; JSON ranges are zero-based.
 
+### Directory checks
+
+The native CLI can check every selected `.mate` file under a directory:
+
+```bash
+matec . --check
+matec src --check --json
+matec . --check --json --exclude tests/fixtures --exclude src/generated
+```
+
+Discovery is recursive and deterministic. Descendant directories named `.git`,
+`node_modules`, `dist`, `build` and `.mate` are excluded at any depth. Discovered
+symlinks and special files are skipped. Other hidden source files are included.
+Repeat `--exclude` for exact root-relative files/directories, using `/` separators
+on every platform. Directory exclusions include descendants; `test` does not match
+`testing`. Absolute paths, parent traversal, root-wide exclusions and glob patterns
+are rejected. The explicitly selected root is traversed even if named `dist`.
+
+Directory JSON has `schemaVersion: 1`, `kind: 'project'`, `source: { directory }`,
+`ok`, `files` and `diagnostics`. Every `files` entry is an unchanged single-file
+CheckResult with a root-relative filename and its original UTF-16 ranges. Entries
+are sorted by `/`-separated path. Top-level diagnostics identify discovery/selection
+problems through `path`, `code`, `severity`, `message` and `range: null`.
+
+Checking continues after file failures. Exit 2 takes precedence for read/discovery
+errors; an empty selection is `MATE_PROJECT_EMPTY`, also exit 2. Exit 1 means source
+errors only; exit 0 means at least one file passed and no errors occurred. JSON
+reports stay on stdout and human failures on stderr, including the count summary.
+
+Selection is independent of `.gitignore` and executable project configuration.
+Files are checked independently, without resolving imports or establishing cross-file
+contracts. Directory discovery is native-only: JS/WASM `check()` still accepts a
+source string. See the [project schema and codes](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/project-check.md).
+
 ## WASM Runtime
 
 - Entry: `dist/artifacts/wasm/index.js`

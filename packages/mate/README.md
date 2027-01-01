@@ -40,6 +40,10 @@ mate ./component.mate --output ./component.js
 # Read-only validation
 mate ./component.mate --check
 mate ./component.mate --check --json
+
+# Directory-wide validation
+mate . --check --json
+mate src --check --exclude fixtures --exclude generated
 ```
 
 ## Static checks
@@ -57,6 +61,35 @@ be combined with `--manifest` or `--output`. Checking leaves input and output fi
 The programmatic equivalent is `(await Matec()).check(source, file?)`, using the
 `Matec` re-export below. Source failures return reports; wrong argument types throw
 `TypeError`. The compiler instance can be reused after failures.
+
+### Check a directory
+
+Pass an existing directory to validate its regular `.mate` files recursively. Files
+are checked independently in deterministic path order, continuing after individual
+errors. Descendant `.git`, `node_modules`, `dist`, `build` and `.mate` directories,
+discovered symlinks and special files are skipped. Other hidden sources are included.
+
+`--exclude` is repeatable and accepts exact paths relative to the selected root,
+using `/` separators on all platforms. A directory path excludes its descendants.
+Use `mate . --check --exclude src/fixtures`, or `mate src --check --exclude fixtures`.
+Glob patterns, absolute paths, parent traversal and excluding the entire root are
+errors. For a directory named after a workflow command, qualify it: `mate ./build --check`.
+
+Directory JSON is a separate schema-1 aggregate with `kind: 'project'`,
+`source: { directory }`, `ok`, sorted `files` (single-file reports with root-relative
+paths) and top-level discovery `diagnostics`. File codes/ranges remain unchanged.
+Top-level diagnostics include a root-relative `path` and null source range.
+
+Exit 0 requires at least one checked file and no errors; exit 1 means source errors;
+exit 2 takes precedence for read/discovery/exclusion errors. Empty selection reports
+`MATE_PROJECT_EMPTY` and exits 2. JSON mode emits one report on stdout, while human
+failures and their count summary go to stderr. Usage errors still emit stderr only.
+
+The selection policy is the documented defaults plus explicit exclusions. It does
+not evaluate `mate.config.mjs` or `.gitignore`, resolve imports, generate files or
+perform cross-component type checking. Directory checking is owned by the native
+compiler; the JS/WASM `check()` API continues to validate supplied source strings.
+See the [project contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/project-check.md).
 
 ## Component manifests
 

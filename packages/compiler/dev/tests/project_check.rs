@@ -195,3 +195,79 @@ fn unreadable_directories_report_discovery_failure_and_keep_other_file_results()
     assert_eq!(report["diagnostics"][0]["code"], "MATE_PROJECT_READ");
     assert_eq!(report["diagnostics"][0]["path"], "locked");
 }
+
+#[test]
+fn directory_cli_matches_the_library_and_preserves_json_human_and_output_contracts() {
+    use std::process::Command;
+    let directory = TestDirectory::new();
+    directory.write("project with spaces/bad.mate", "let { value } = props()\n<button data-label=\"👋\" onclick={value++}>{value}</button>");
+    directory.write("project with spaces/src/good.mate", "<p />");
+    directory.write("project with spaces/bad.js", "keep output");
+    let root = directory.0.join("project with spaces");
+    let root = root.to_str().unwrap();
+    let json_output = Command::new(env!("CARGO_BIN_EXE_matec")).args([root, "--check", "--json"]).output().unwrap();
+    assert_eq!(json_output.status.code(), Some(1));
+    assert!(json_output.stderr.is_empty());
+    assert_eq!(serde_json::from_slice::<Value>(&json_output.stdout).unwrap(), serde_json::to_value(check_project(root, &[])).unwrap());
+    let human = Command::new(env!("CARGO_BIN_EXE_matec")).args([root, "--check"]).output().unwrap();
+    assert_eq!(human.status.code(), Some(1));
+    assert!(human.stdout.is_empty());
+    let error = String::from_utf8(human.stderr).unwrap();
+    assert!(error.contains("bad.mate:2:34: error [MATE_PROP_READONLY]"), "{error}");
+    assert!(error.contains("2 files"));
+    let valid = Command::new(env!("CARGO_BIN_EXE_matec")).args([root, "--check", "--exclude", "bad.mate"]).output().unwrap();
+    assert_eq!(valid.status.code(), Some(0), "{}", String::from_utf8_lossy(&valid.stderr));
+    assert!(valid.stderr.is_empty());
+    assert_eq!(String::from_utf8(valid.stdout).unwrap(), format!("{root}: OK (1 file checked)\n"));
+    assert_eq!(fs::read_to_string(directory.0.join("project with spaces/bad.js")).unwrap(), "keep output");
+    assert!(!directory.0.join("project with spaces/src/good.js").exists());
+}
+
+#[test]
+fn directory_cli_continues_after_read_errors_and_reports_empty_or_invalid_selection() {
+    use std::process::Command;
+    let directory = TestDirectory::new();
+    directory.write("a.mate", [0xff]);
+    directory.write("b.mate", "<main>{@render missing()}</main>");
+    directory.write("c.mate", "<p />");
+    for exclusions in [vec![], vec!["--exclude", "a.mate", "--exclude", "b.mate", "--exclude", "c.mate"], vec!["--exclude", "../outside"]] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).args([directory.root(), "--check", "--json"]).args(&exclusions).output().unwrap();
+        assert_eq!(result.status.code(), Some(2));
+        assert!(result.stderr.is_empty());
+        let report: Value = serde_json::from_slice(&result.stdout).unwrap();
+        assert_eq!(report["kind"], "project");
+        if exclusions.is_empty() {
+            assert_eq!(report["files"].as_array().unwrap().len(), 3);
+            assert_eq!(report["files"][2]["ok"], true);
+        } else {
+            assert!(report["files"].as_array().unwrap().is_empty());
+            assert_eq!(report["diagnostics"][0]["code"], if exclusions.len() == 2 { "MATE_PROJECT_EXCLUDE" } else { "MATE_PROJECT_EMPTY" });
+        }
+    }
+}
+
+#[test]
+fn project_options_reject_usage_errors_and_leave_single_file_reports_unchanged() {
+    use std::process::Command;
+    let directory = TestDirectory::new();
+    directory.write("app.mate", "<p />");
+    directory.write("kept.js", "keep output");
+    let file = directory.0.join("app.mate");
+    let file = file.to_str().unwrap();
+    let output = directory.0.join("kept.js");
+    for flags in [
+        vec![directory.root(), "--exclude", "app.mate"],
+        vec![directory.root(), "--check", "--output", output.to_str().unwrap()],
+        vec![directory.root(), "--check", "--manifest"],
+        vec![file, "--check", "--json", "--exclude", "app.mate"],
+    ] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).args(flags).output().unwrap();
+        assert_eq!(result.status.code(), Some(2));
+        assert!(result.stdout.is_empty());
+        assert!(!result.stderr.is_empty());
+    }
+    let result = Command::new(env!("CARGO_BIN_EXE_matec")).args([file, "--check", "--json"]).output().unwrap();
+    assert_eq!(result.status.code(), Some(0));
+    assert_eq!(serde_json::from_slice::<Value>(&result.stdout).unwrap(), serde_json::to_value(check_mate("<p />", Some(file))).unwrap());
+    assert_eq!(fs::read_to_string(output).unwrap(), "keep output");
+}

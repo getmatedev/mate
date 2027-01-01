@@ -20,8 +20,9 @@ reuse existing source diagnostics, and keep a separate aggregate report shape.
 - [x] F0. Define discovery/report/exit contracts and execution traceability.
   - Created: 2027-01-01T22:53:58Z
   - Commits: `0b2a137`.
-- [~] F1. Add deterministic native project discovery and aggregate checking.
+- [x] F1. Add deterministic native project discovery and aggregate checking.
   - Created: 2027-01-01T22:53:58Z
+  - Commits: `c3e9b42`.
   - Tests first: pure exclusions and path boundaries; real mixed/empty/nested trees,
     Unicode, errors with continued checking, symlinks, UTF-8 failures and no writes.
   - Fixture boundary: APFS rejects non-UTF-8 filenames before discovery. A pure Unix
@@ -30,10 +31,14 @@ reuse existing source diagnostics, and keep a separate aggregate report shape.
   - Validation: all 64 native tests pass locally. Dev/test debug info and incremental
     compilation were disabled through environment variables to fit available disk;
     the same tests run with ordinary profiles in CI.
-- [ ] F2. Integrate native/Node CLI routing and public contract documentation.
+- [~] F2. Integrate native/Node CLI routing and public contract documentation.
   - Created: 2027-01-01T22:53:58Z
   - Tests first: JSON/human streams, exits 0/1/2, option conflicts, file-mode compatibility,
     exact native/facade aggregate equality and WASM parity for each checked source.
+  - Validation: two native directory CLI cases and the new packaged-runtime case
+    failed before integration/regeneration. All 67 native tests pass; full setup then
+    passed all 11 compiler API and 42 Mate CLI tests. The former directory-as-file-error fixture
+    now belongs to the aggregate contract; missing/invalid-UTF-8 file checks remain.
 - [ ] F3. Regenerate affected artifacts and validate the delivery candidate.
   - Created: 2027-01-01T22:53:58Z
   - Run native/API/editor/browser/packaging and mandatory PR gates. Ensure directory
@@ -52,5 +57,8 @@ and close only the implementation follow-up; research #90/#72/#86 remains open.
 - 2027-01-01T22:53:58Z — F0 — `0b2a137` — Full delivery approved. Existing CLI delegates paths
   unchanged but native checking reads one file. Project discovery will be native-only,
   with an explicit aggregate schema and existing CheckResult records per file.
+- 2027-01-01 — F1 — `c3e9b42` — Added native discovery, pure path selection and the
+  aggregate result. All 64 local native tests pass; the real non-UTF-8 filename
+  fixture is Linux-only because APFS rejects its creation.
 
 Related: [[docs/tooling/project-check]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].

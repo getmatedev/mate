@@ -233,3 +233,61 @@ test('check has identical native/WASM reports and preserves source/output files'
     rmSync(directory, { recursive: true, force: true });
   }
 });
+
+test('directory checks agree across the native launcher and isolated facade with WASM per-file parity', async () => {
+  const runtime = await Matec();
+  const directory = mkdtempSync(path.join(tmpdir(), 'mate-project-parity-'));
+  const project = path.join(directory, 'project with spaces');
+  const cli = fileURLToPath(new URL('../dist/bin/matec.js', import.meta.url));
+  const facadeRoot = path.join(directory, 'mate');
+  const facade = path.join(facadeRoot, 'bin/mate.js');
+  const sources = [
+    ['src/valid.mate', "import Card from './not-resolved.mate'\nconst never = (() => { throw new Error('must not execute') })()\n<Card />"],
+    ['unicode/readonly.mate', 'let { value } = props()\r\n<button data-label="👋" onclick={value++}>{value}</button>'],
+    ['other/empty.mate', ''],
+  ];
+  const invoke = (entry, extra = []) => spawnSync(process.execPath,
+    [entry, project, '--check', '--json', '--exclude', 'skip', ...extra], { encoding: 'utf8' });
+  try {
+    for (const [file, source] of [...sources, ['dist/ignored.mate', 'invalid'], ['skip/ignored.mate', 'invalid']]) {
+      mkdirSync(path.dirname(path.join(project, file)), { recursive: true });
+      writeFileSync(path.join(project, file), source);
+    }
+    writeFileSync(path.join(project, 'src/valid.js'), 'last valid output');
+    cpSync(new URL('../../mate/bin', import.meta.url), path.join(facadeRoot, 'bin'), { recursive: true });
+    cpSync(new URL('../../mate/package.json', import.meta.url), path.join(facadeRoot, 'package.json'));
+    const nativeName = process.platform === 'win32' ? 'matec.exe' : 'matec';
+    const vendor = path.join('vendor', detectTarget(), nativeName);
+    mkdirSync(path.dirname(path.join(facadeRoot, vendor)), { recursive: true });
+    cpSync(fileURLToPath(new URL(`../dist/artifacts/${vendor.replaceAll('\\', '/')}`, import.meta.url)), path.join(facadeRoot, vendor));
+    const expected = { schemaVersion: 1, kind: 'project', source: { directory: project }, ok: false,
+      files: sources.toSorted(([a], [b]) => a < b ? -1 : a > b ? 1 : 0).map(([file, source]) => runtime.check(source, file)), diagnostics: [] };
+    for (const entry of [cli, facade]) {
+      const result = invoke(entry);
+      assert.equal(result.status, 1, result.stderr);
+      assert.equal(result.stderr, '');
+      assert.deepEqual(JSON.parse(result.stdout), expected);
+    }
+    writeFileSync(path.join(project, '.bad.mate'), Buffer.from([0xff]));
+    const nativeRead = invoke(cli);
+    const facadeRead = invoke(facade);
+    assert.equal(nativeRead.status, 2);
+    assert.equal(facadeRead.status, 2);
+    assert.equal(nativeRead.stderr, '');
+    assert.equal(facadeRead.stderr, '');
+    assert.deepEqual(JSON.parse(nativeRead.stdout), JSON.parse(facadeRead.stdout));
+    assert.equal(JSON.parse(nativeRead.stdout).files[0].diagnostics[0].code, 'MATE_IO_READ');
+    for (const entry of [cli, facade]) {
+      const result = invoke(entry, ['--exclude', 'other', '--exclude', 'unicode', '--exclude', '.bad.mate']);
+      assert.equal(result.status, 0, result.stderr);
+      const report = JSON.parse(result.stdout);
+      assert.equal(report.ok, true);
+      assert.deepEqual(report.files, [runtime.check(sources[0][1], sources[0][0])]);
+    }
+    for (const [file, source] of sources) assert.equal(readFileSync(path.join(project, file), 'utf8'), source);
+    assert.equal(readFileSync(path.join(project, 'src/valid.js'), 'utf8'), 'last valid output');
+    assert.equal(existsSync(path.join(project, 'unicode/readonly.js')), false);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
