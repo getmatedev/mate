@@ -17,12 +17,15 @@ preserving tolerant analysis, existing warnings and all Playground views.
 
 ## Implementation checklist
 
-- [~] F0. Record the consumer contract, approved scope and execution traceability.
+- [x] F0. Record the consumer contract, approved scope and execution traceability.
   - Created: 2027-01-01T20:52:48Z
-- [ ] F1. Integrate structured checking into VSCode and its bundled runtime.
+  - Commits: `649efde`.
+- [~] F1. Integrate structured checking into VSCode and its bundled runtime.
   - Created: 2027-01-01T20:52:48Z
   - Tests first: real code/full Unicode range, empty/null ranges, preserved tolerant
     symbols/warnings, imported unsaved contracts, immediate clearing and host recovery.
+  - Validation: four new assertions failed against legacy analyzer diagnostics;
+    all 13 unit tests and installed VSCode 1.132 host passed after integration.
 - [ ] F2. Add Playground markers, diagnostic navigation and revision-owned state.
   - Created: 2027-01-01T20:52:48Z
   - Tests first: state invalidation, checker/schema failures, exact UTF-16 marker
@@ -47,7 +50,7 @@ commits and evidence here after the core candidate passes F3.
 
 ## Progress Log
 
-- 2027-01-01T20:52:48Z — F0 — Approved full delivery. Confirmed VSCode currently uses
+- 2027-01-01T20:52:48Z — F0 — `649efde` — Approved full delivery. Confirmed VSCode currently uses
   analyzer errors and Playground only catches thrown messages. Compiler rules and
   report schemas remain unchanged; consumers own display, invalidation and navigation.
 

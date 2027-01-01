@@ -1,11 +1,11 @@
 'use strict';
 
-const { loadAnalyzer } = require('./load-analyzer.cjs');
+const { loadCompiler } = require('./load-compiler.cjs');
 const service = require('./language-service.cjs');
 
 async function activate(context) {
   const vscode = require('vscode');
-  const analyze = await loadAnalyzer();
+  const { analyze, check } = await loadCompiler();
   const collection = vscode.languages.createDiagnosticCollection('mate');
   const output = vscode.window.createOutputChannel('Mate Language');
   const cache = new Map();
@@ -16,17 +16,18 @@ async function activate(context) {
   function inspect(uri, source) {
     const key = uri.toString();
     const previous = cache.get(key);
-    if (previous?.source === source) return previous.analysis;
-    const analysis = analyze(source);
+    if (previous?.source === source) return previous.result;
+    const result = { check: check(source, key), analysis: analyze(source) };
     cache.delete(key);
-    cache.set(key, { source, analysis });
+    cache.set(key, { source, result });
     if (cache.size > 64) cache.delete(cache.keys().next().value);
-    return analysis;
+    return result;
   }
 
   async function contextFor(document) {
     const source = document.getText();
-    const analysis = inspect(document.uri, source);
+    const result = inspect(document.uri, source);
+    const { analysis } = result;
     const imported = Object.create(null);
     if (document.uri.scheme !== 'untitled') {
       await Promise.all(analysis.imports.map(async item => {
@@ -40,10 +41,10 @@ async function activate(context) {
           // An unavailable import does not establish a component contract.
           return;
         }
-        imported[item.name] = { uri, analysis: inspect(uri, text) };
+        imported[item.name] = { uri, ...inspect(uri, text) };
       }));
     }
-    return { source, analysis, imported };
+    return { source, ...result, imported };
   }
 
   const range = value => new vscode.Range(value.start.line, value.start.character, value.end.line, value.end.character);
@@ -87,6 +88,9 @@ async function activate(context) {
 
   function schedule() {
     const generation = ++revision;
+    // Every open file may depend on an edited import. Clear only our owned results
+    // immediately, before debounced analysis can publish the new revision.
+    collection.clear();
     for (const document of vscode.workspace.textDocuments) {
       if (document.languageId !== 'mate') continue;
       const key = document.uri.toString();
@@ -97,14 +101,18 @@ async function activate(context) {
         try {
           const data = await contextFor(document);
           if (disposed || generation !== revision || version !== document.version || document.isClosed) return;
-          collection.set(document.uri, service.diagnostics(data.analysis, data.imported).map(value => {
+          collection.set(document.uri, service.diagnostics(data.analysis, data.imported, data.check).map(item => {
+            const value = service.diagnosticPresentation(item);
             const diagnostic = new vscode.Diagnostic(range(value.range), value.message,
               value.severity === 'warning' ? vscode.DiagnosticSeverity.Warning : vscode.DiagnosticSeverity.Error);
             diagnostic.source = 'Mate';
+            diagnostic.code = value.code;
             return diagnostic;
           }));
         } catch (error) {
-          if (!disposed) output.appendLine(`Analysis failed for ${document.uri}: ${error.message}`);
+          if (!disposed && generation === revision && !document.isClosed) {
+            output.appendLine(`Analysis failed for ${document.uri}: ${error.message}`);
+          }
         }
       }, 150));
     }
@@ -113,10 +121,11 @@ async function activate(context) {
   const watcher = vscode.workspace.createFileSystemWatcher('**/*.mate');
   context.subscriptions.push(collection, output, completion, definitions, hovers, watcher,
     watcher.onDidChange(schedule), watcher.onDidCreate(schedule), watcher.onDidDelete(schedule),
-    vscode.workspace.onDidOpenTextDocument(schedule),
-    vscode.workspace.onDidSaveTextDocument(schedule),
+    vscode.workspace.onDidOpenTextDocument(document => { if (document.languageId === 'mate') schedule(); }),
+    vscode.workspace.onDidSaveTextDocument(document => { if (document.languageId === 'mate') schedule(); }),
     vscode.workspace.onDidChangeTextDocument(event => { if (event.document.languageId === 'mate') schedule(); }),
     vscode.workspace.onDidCloseTextDocument(document => {
+      if (document.languageId !== 'mate') return;
       const key = document.uri.toString();
       clearTimeout(timers.get(key));
       timers.delete(key);
@@ -131,7 +140,7 @@ async function activate(context) {
       cache.clear();
     } });
   schedule();
-  return { analyze };
+  return { analyze, check };
 }
 
 function deactivate() {}

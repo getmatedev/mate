@@ -8,7 +8,7 @@ bun run setup -- --yes
 bun run --filter vscode-mate test
 ```
 
-Setup regenerates the compiler and bundles its analysis runtime into the ignored
+Setup regenerates the compiler and bundles its analysis/check runtime into the ignored
 `runtime/` directory. After a compiler-only rebuild, refresh the extension assets
 with `bun run setup -- --editor --yes` or `bun run --filter vscode-mate build`.
 
@@ -18,10 +18,12 @@ to edit the `.mate` samples. Reload that host after rebuilding compiler assets.
 ## Tests
 
 - `bun run --filter vscode-mate test` runs language-service tests against the real
-  bundled WASM analyzer, including partial input, Unicode, imports and diagnostics,
+  bundled WASM analyzer/checker, including partial input, Unicode/CRLF, imports and
+  coded full/empty/null diagnostic ranges,
   plus TextMate tokenization with the same grammar engine used by VSCode.
 - `bun run --filter vscode-mate test:host` runs completion, definition, hover and
-  diagnostic checks in an isolated VSCode Extension Host.
+  diagnostic checks in an isolated VSCode Extension Host, including immediate
+  invalidation, recovery and isolation from other providers' diagnostics.
 - Set `VSCODE_EXECUTABLE_PATH` to an installed VSCode executable to reuse it;
   otherwise the test runner downloads the pinned version. `VSCODE_VERSION` can
   select another test version.
@@ -36,7 +38,7 @@ VSCode versions do not share Chromium caches or editor state. Test fixtures live
 
 - `extension.js`: VSCode adapter, document/import loading, cache and subscriptions.
 - `language-service.cjs`: completion/navigation/diagnostic decisions using compiler facts.
-- `load-analyzer.cjs`: loader for the bundled analysis runtime.
+- `load-compiler.cjs`: singleton loader for bundled analysis/checking with schema checks.
 - `grammars/`: TextMate highlighting.
 - `scripts/build-runtime.cjs`: deterministic compiler asset and license assembly.
 
