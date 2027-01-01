@@ -113,10 +113,11 @@ export const TreeSitter = async (container) => {
   function highlightNodeById(nodeId) {
     const container = outputContainer;
     const newTarget = container.querySelector(`[data-id="${nodeId}"]`);
+    if (!newTarget) return;
 
     if (newTarget.querySelector('.tree-error')) {
-      currentlyHighlightedNode.classList.remove('highlighted');
-      currentlyHighlightedNode.classList.remove('plain');
+      currentlyHighlightedNode?.classList.remove('highlighted');
+      currentlyHighlightedNode?.classList.remove('plain');
       return 
     }
   
@@ -159,12 +160,12 @@ export const TreeSitter = async (container) => {
 
   return {
     onSelectNode: (callback) => {
-      outputContainer.addEventListener('click', () => handleTreeClick(event, callback));
+      outputContainer.addEventListener('click', (event) => handleTreeClick(event, callback));
     },
     highlightNodeAtPosition(startRow, startColumn) {
       if (isUpdatingFromTree || !tree) return;
       const node = tree.rootNode.namedDescendantForPosition({ row: startRow, column: startColumn });
-      highlightNodeById(node.id);
+      if (node) highlightNodeById(node.id);
     },
     async loadCode(code) {
       const newTree = await parseMate(code, { oldTree: tree });

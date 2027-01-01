@@ -1,6 +1,7 @@
 import * as monaco from 'monaco-editor';
 import { Matec } from '@getmate/mate';
 import { createPreviewNameFactory } from './preview-name.js';
+import { compileForPreview } from './compiler-state.js';
 
 const nextPreviewName = createPreviewNameFactory();
 
@@ -14,28 +15,7 @@ export const updateLayout = (monacoEditor, editor) => {
 };
 
 export const compileCode = async (mateCode) => {
-  const { compile } = await Matec();
-  const componentName = 'custom-component'
-  const componentNameTimestamp = nextPreviewName();
-  const parsedCodeTimestamp = compile(mateCode, componentNameTimestamp);
-  const parsedCode = compile(mateCode, componentName);
-
-  return {
-    current: {
-      componentName,
-      webComponentCode: parsedCode.replace(
-        `from 'lit'`,
-        `from 'https://esm.sh/lit'`
-      ),
-    },
-    timestamped: {
-      componentName: componentNameTimestamp,
-      webComponentCode: parsedCodeTimestamp.replace(
-        `from 'lit'`,
-        `from 'https://esm.sh/lit'`
-      ),
-    }
-  }
+  return compileForPreview(await Matec(), mateCode, nextPreviewName);
 }
 
 export const showPreview = async (monacoEditor, doc, sandbox) => {
