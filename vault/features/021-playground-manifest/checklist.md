@@ -1,0 +1,49 @@
+# Playground Manifest Inspector and Public Guide
+
+Branch: `feature/playground-manifest`.
+Related: native manifest #158/#159 and differentiation strategy #86.
+
+## Authorization
+
+On 2027-01-01 the maintainer selected full delivery: builds, unit/browser/mobile
+tests, commits/PRs, protected merges, package publication, website adoption and
+deployment verification in `getmatedev/mate` and `getmatedev/website`. Scoped build
+exception 7 is recorded in the global OpenCode AGENTS file. Existing website user
+changes stay in their original checkout; website work uses the isolated worktree.
+
+Baseline: normal 0.12.0 and main `d22af88`; the website uses 0.11.0. No new compiler
+syntax or manifest schema is needed. Publication must precede website adoption.
+
+## Implementation checklist
+
+- [~] F0. Initialize scope, branch, contract and tracking.
+  - Created: 2027-01-01T13:38:20Z
+- [ ] F1. Implement revision-safe compiler state and the Manifest inspector.
+  - Created: 2027-01-01T13:38:20Z
+  - Test pending/ready/invalid states, compiler reuse, stale completions and recovery.
+  - Show public/private/local facts, diagnostics and copyable JSON without inventing
+    unknown contracts. Initial invalid source must remain editable.
+- [ ] F2. Verify browser behavior, accessibility and responsive layout.
+  - Created: 2027-01-01T13:38:20Z
+  - Cover initial invalid source, edits/recovery, rapid edits, copy, source text
+    escaping, metadata-only startup, view switching and mobile sizes.
+  - Verify existing Focus/Debug/Codegen behavior and wire all tests into CI.
+- [ ] F3. Document the public Playground API and validate publication readiness.
+  - Created: 2027-01-01T13:38:20Z
+  - Run required local gates and package/browser checks; open a governed PR to beta.
+
+## Delivery follow-through
+
+Follow beta/main publication through successful checks and verify the actual
+published version. Adopt that exact package set in the isolated website worktree,
+add `/docs/manifest` with shared tested examples and an inspector link, verify
+desktop/mobile and production preview, then merge and verify public deployment.
+Record durable release/website evidence before completion.
+
+## Progress Log
+
+- 2027-01-01T13:38:20Z — F0 — Full delivery authorized. The existing Playground
+  compiles before constructing its editor, so initial invalid input prevents recovery;
+  its compiler is also recreated per edit. The new lifecycle must address both.
+
+Related: [[docs/tooling/playground-manifest]], [[docs/language/component-manifest]], [[features/019-component-manifest/checklist]], [[docs/release/component-manifest-validation]].
