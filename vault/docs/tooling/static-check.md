@@ -10,6 +10,9 @@ Consumer integration is published in 0.15.0: [[docs/tooling/editor-diagnostics]]
 records VSCode/Playground codes, full-range markers and source navigation. The public
 [check/JSON guide](https://getmate.dev/docs/check) uses compiler-validated examples.
 
+Directory aggregation is a separately scoped follow-up in [[docs/tooling/project-check]];
+its report nests these single-file results without changing this schema.
+
 ## Decision
 
 What: Add a read-only single-file check using the compiler's existing parser,

@@ -1,0 +1,49 @@
+# Project Checking v1
+
+Branch: `feature/project-check`.
+Research: [#90](https://github.com/getmatedev/mate/issues/90), related #72/#86.
+Implementation: [#179](https://github.com/getmatedev/mate/issues/179).
+
+## Authorized scope
+
+The maintainer explicitly approved full delivery on 2027-01-01: native/WASM and
+dependent builds, tests, commits/PRs, protected merges, npm publication and website
+guide/adoption/deployment verification. Global build exception 10 records this scope.
+Baseline: Mate main `425b70e`, public 0.15.0; website main `affad2d`, v1.6.0.
+Use the isolated website checkout and preserve unrelated local website changes.
+
+Contract: [[docs/tooling/project-check]]. Validate discovered files independently,
+reuse existing source diagnostics, and keep a separate aggregate report shape.
+
+## Implementation checklist
+
+- [~] F0. Define discovery/report/exit contracts and execution traceability.
+  - Created: 2027-01-01T22:53:58Z
+- [ ] F1. Add deterministic native project discovery and aggregate checking.
+  - Created: 2027-01-01T22:53:58Z
+  - Tests first: pure exclusions and path boundaries; real mixed/empty/nested trees,
+    Unicode, errors with continued checking, symlinks, UTF-8 failures and no writes.
+- [ ] F2. Integrate native/Node CLI routing and public contract documentation.
+  - Created: 2027-01-01T22:53:58Z
+  - Tests first: JSON/human streams, exits 0/1/2, option conflicts, file-mode compatibility,
+    exact native/facade aggregate equality and WASM parity for each checked source.
+- [ ] F3. Regenerate affected artifacts and validate the delivery candidate.
+  - Created: 2027-01-01T22:53:58Z
+  - Run native/API/editor/browser/packaging and mandatory PR gates. Ensure directory
+    checks run in CI and in the exact-version public native platform matrix.
+
+## Delivery follow-through
+
+Validate a published beta consumer before normal promotion. Verify normal public
+packages, provenance and all three native targets, then adopt the published normal
+version on the website. Extend the existing check guide with compiler-verified
+project reports, CLI selection/exit examples and tests. Record production evidence
+and close only the implementation follow-up; research #90/#72/#86 remains open.
+
+## Progress Log
+
+- 2027-01-01T22:53:58Z — F0 — Full delivery approved. Existing CLI delegates paths
+  unchanged but native checking reads one file. Project discovery will be native-only,
+  with an explicit aggregate schema and existing CheckResult records per file.
+
+Related: [[docs/tooling/project-check]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].
