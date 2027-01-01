@@ -18,7 +18,7 @@ modules, the native CLI and JS/WASM wrapper. Execution: [[features/022-static-ch
 
 - Expected: one validation core feeds compilation, manifests, editor analysis and
   a dedicated checker. Diagnostic codes describe existing rules and remain stable.
-- Current: `Diagnostic` exposes message, one-based line and byte column; `analyze`
+- Baseline (0.13.0): `Diagnostic` exposes message, one-based line and byte column; `analyze`
   projects a one-character UTF-16 range. The CLI exposes compilation and manifests.
   Validation stops at the first error.
 - Gap: no dedicated checker, coded validation errors or full diagnostic spans.
@@ -91,5 +91,54 @@ files must remain untouched on both success and failure.
 
 Legacy compile/manifest option behavior, error text and analysis schema stay intact.
 Existing analysis keeps its point-like diagnostics; the new check API owns full spans.
+
+Human check locations use one-based UTF-16 line/character display. Legacy compilation
+diagnostics retain their existing one-based line/byte-column representation.
+
+## Stable code catalog
+
+Match codes, not human message wording. Existing codes retain their meaning; new
+rules require explicit contract/spec decisions. Defensive declaration/argument codes
+may be preceded by `MATE_SYNTAX_INVALID` when parsing fails first.
+
+| Code | Existing rule or boundary |
+| --- | --- |
+| `MATE_SYNTAX_INVALID` | Parser error or missing syntax |
+| `MATE_BINDING_RESERVED` | Reserved compiler binding namespace |
+| `MATE_PROPS_REPEATED` | More than one props declaration |
+| `MATE_PROPS_PLACEMENT` | Intrinsic call outside its supported initialization position |
+| `MATE_PROPS_INTRINSIC` | Unsupported use of the reserved props intrinsic |
+| `MATE_PROPS_SHAPE` | Unsupported declaration/call shape |
+| `MATE_PROPS_PATTERN` | Unsupported destructuring pattern |
+| `MATE_PROPS_EMPTY` | Empty props declaration |
+| `MATE_PROP_NAME` | Reserved/unsupported public input name |
+| `MATE_PROP_DUPLICATE` | Duplicate input declaration |
+| `MATE_PROP_CONFLICT` | Input conflicts with another component binding |
+| `MATE_PROP_DEFAULT_DEPENDENCY` | Default references an unsupported dependency |
+| `MATE_PROP_READONLY` | Write to a readonly prop |
+| `MATE_IMPORT_SHAPE` | Unsupported Mate component import shape |
+| `MATE_IMPORT_NAME` | Invalid component import alias |
+| `MATE_IMPORT_DUPLICATE` | Duplicate component import alias |
+| `MATE_SNIPPET_DECLARATION` | Missing declaration name/parameter list |
+| `MATE_SNIPPET_NAME` | Reserved/unsupported snippet name |
+| `MATE_SNIPPET_PARAMETER` | Reserved/unsupported parameter |
+| `MATE_SNIPPET_PARAMETER_DUPLICATE` | Repeated parameter name |
+| `MATE_SNIPPET_CONFLICT` | Snippet conflicts with another binding |
+| `MATE_SNIPPET_READONLY` | Write to a snippet binding |
+| `MATE_SNIPPET_PARAMETER_READONLY` | Write to a snippet parameter |
+| `MATE_LOOP_BINDING` | Reserved/unsupported template loop binding |
+| `MATE_RENDER_ARGUMENTS` | Missing render argument list |
+| `MATE_RENDER_TARGET` | Unsupported render target expression |
+| `MATE_RENDER_UNKNOWN` | Unknown render binding |
+| `MATE_RENDER_NOT_SNIPPET` | Known non-renderable target |
+| `MATE_RENDER_ARITY` | Wrong argument count for a known local snippet |
+| `MATE_SNIPPET_CALL` | Snippet invoked as an ordinary function |
+| `MATE_INPUT_RESERVED` | Reserved internal component input |
+| `MATE_CHILDREN_CONFLICT` | Explicit and implicit children supplied together |
+| `MATE_SHADOW_MODE` | Unsupported shadow mode |
+| `MATE_SOURCE_NUL` | Unsupported NUL in source |
+| `MATE_INPUT_FILE` | NUL in filename metadata |
+| `MATE_INPUT_REQUEST` | Malformed JSON transport request |
+| `MATE_IO_READ` | CLI file-read or UTF-8 decoding failure |
 
 Related: [[features/022-static-check/checklist]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]].

@@ -27,14 +27,21 @@ tolerant editor analysis; no new lint/type rules or automatic repairs are introd
     full UTF-16 spans, missing/EOF spans, non-execution and legacy behavior.
   - Native validation: 50 Cargo tests pass. A table covers 31 existing rule failures;
     the exported legacy Diagnostic remains constructible with its original fields.
-- [~] F2. Expose CLI and JS/WASM check APIs.
+- [x] F2. Expose CLI and JS/WASM check APIs.
   - Created: 2027-01-01T18:37:40Z
+  - Commits: `f87fb66`.
   - Test stdout/stderr, exit codes, file/argument errors, option conflicts, untouched
     outputs, NUL-safe transport, native/WASM parity and instance recovery.
-- [ ] F3. Document and validate the delivery candidate.
+- [~] F3. Document and validate the delivery candidate.
   - Created: 2027-01-01T18:37:40Z
   - Regenerate affected assets, run native/API/editor/browser and mandatory PR gates,
     verify packaging and that CI runs the new tests, then complete commit references.
+  - Verified locally: full setup; 53 Cargo tests, 10 compiler API tests, 23 Playwright
+    scenarios, 37 Jest tests/12 snapshots/16 Storybook cases, nine grammar-runtime
+    tests, two highlighter tests, 41 Mate CLI tests, 10 Playground units, nine editor
+    tests plus the installed VSCode host, and 38 release/packaging tests.
+  - CI already discovers the new native, runtime, packaging and browser tests in
+    `.github/workflows/tests.yml`. No new workflow step is required.
 
 ## Delivery follow-through
 
@@ -52,5 +59,9 @@ evidence and current usage guidance. Publication planning remains authoritative.
   the read-only native checker. All 50 Cargo tests pass, including 31 rule failures,
   Unicode/full ranges, legacy projection and NUL-safe JSON request handling. Sorting
   reserved binding candidates removes hash-set-dependent first-error selection.
+- 2027-01-01 — F2 — `f87fb66` — CLI human/JSON modes, exits 0/1/2 and the JSON-request
+  WASM API pass 53 Cargo tests and 10 real compiler API cases after full setup.
+  Facade checks use a fresh isolated native binary; package assembly tests cover
+  request preservation and allocation cleanup, including malformed response handling.
 
 Related: [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]].

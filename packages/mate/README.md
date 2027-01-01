@@ -36,7 +36,27 @@ mate preview --port 4173
 mate view ./component.mate --open --port 4173
 mate ./component.mate
 mate ./component.mate --output ./component.js
+
+# Read-only validation
+mate ./component.mate --check
+mate ./component.mate --check --json
 ```
+
+## Static checks
+
+The native checker validates one source file using existing syntax, props, snippet,
+import-shape and shadow rules. It returns the first failure with a stable code and
+UTF-16 range. It does not resolve imports, type-check JavaScript or execute source.
+
+Exit codes are 0 for checks passed, 1 for invalid source and 2 for usage/file-read
+failure. Human errors go to stderr. `--check --json` returns one schema-1 report on
+stdout (including read failures), with `ok` and `diagnostics`; invalid CLI usage is
+reported on stderr before checking starts. `--json` requires `--check`, which cannot
+be combined with `--manifest` or `--output`. Checking leaves input and output files untouched.
+
+The programmatic equivalent is `(await Matec()).check(source, file?)`, using the
+`Matec` re-export below. Source failures return reports; wrong argument types throw
+`TypeError`. The compiler instance can be reused after failures.
 
 ## Component manifests
 
