@@ -3,6 +3,8 @@
 Implementation: [#158](https://github.com/getmatedev/mate/issues/158),
 [#159](https://github.com/getmatedev/mate/pull/159).
 Branch: `feature/manifest-stable-promotion`.
+Preparation PR: [#160](https://github.com/getmatedev/mate/pull/160), merged to beta at `5260f7f`.
+Normal promotion: [#161](https://github.com/getmatedev/mate/pull/161), merged at `f6fa88f`.
 
 ## Authorized scope
 
@@ -41,11 +43,12 @@ the release preflight remains authoritative. Source package versions are not edi
 
 ## Delivery follow-through
 
-After preparation: merge its docs PR into beta with green checks, verify that
-release planning finds no new candidate, promote beta to main, and follow the
-normal publisher. Validate exact-version registry installs, manifest native/WASM/
-browser parity, errors/output preservation, signatures and platform reports.
-Persist the observed normal release after publication and synchronize latest guidance.
+Completed: #160's beta checks passed and planning found no new candidate. #161
+passed the protected promotion checks and merged to main. Native-main publication
+`53121584094/attempts/1` delivered `0.12.0` from `f6fa88f` at 2027-01-01T09:53:39Z.
+The exact-version consumer, provenance and three-platform matrix `53122249423`
+passed. [[docs/release/component-manifest-validation]] records the evidence and
+registry-propagation retry; latest guidance now points to the verified 0.12.0 set.
 
 ## Progress Log
 
@@ -58,5 +61,9 @@ Persist the observed normal release after publication and synchronize latest gui
 - 2027-01-01 — F2 — `e28fb70` — Mandatory local gates and release/CI policy tests
   passed. Preparation is complete; integration and normal-publication verification
   follow through the protected beta-to-main route.
+- 2027-01-01 — Normal delivery — `f6fa88f` — #161 published 0.12.0 through the
+  successful native-main pipeline. The fresh public manifest consumer passed in
+  37.3s after tarball propagation, all six provenance statements matched main/source/
+  publisher, and the exact-version Darwin/Linux/Windows matrix passed in attempt 1.
 
 Related: [[features/019-component-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/component-manifest-validation]], [[docs/release/stable-publication]].

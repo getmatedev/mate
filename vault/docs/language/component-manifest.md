@@ -4,8 +4,9 @@ Research: [#87](https://github.com/getmatedev/mate/issues/87), strategy [#86](ht
 Implementation: [#158](https://github.com/getmatedev/mate/issues/158).
 
 Availability: implemented in [[features/019-component-manifest/checklist]] and
-published in `0.12.0-beta.1`. Native/WASM/facade parity, browser use and signed public
-package evidence are recorded in [[docs/release/component-manifest-validation]].
+published in normal `0.12.0`, following `0.12.0-beta.1`. Native/WASM/facade parity,
+browser use and signed public package evidence are recorded in
+[[docs/release/component-manifest-validation]].
 
 ## Decision and current baseline
 
