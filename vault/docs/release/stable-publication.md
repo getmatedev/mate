@@ -160,4 +160,7 @@ and [[features/018-snippet-release-adoption/checklist]].
 The component manifest MVP subsequently shipped in `0.12.0-beta.1` from `ae5338f`.
 Its public CLI/Node/browser consumer, package provenance and exact-version platform
 matrix are verified in [[docs/release/component-manifest-validation]]. Authorized
-normal promotion is tracked in [[features/020-manifest-stable-promotion/checklist]].
+normal promotion completed through #161 at `f6fa88f`, publishing `0.12.0` on latest.
+The isolated manifest consumer, six-package main provenance and exact-version
+three-platform matrix passed; [[features/020-manifest-stable-promotion/checklist]]
+records the completed promotion.

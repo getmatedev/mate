@@ -46,8 +46,10 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
 
 [#159](https://github.com/getmatedev/mate/pull/159) merged into beta at `ae5338f`.
 The exact `0.12.0-beta.1` public consumer, signed provenance and platform matrix
-passed; see [[docs/release/component-manifest-validation]]. Normal promotion is
-tracked in [[features/020-manifest-stable-promotion/checklist]].
+passed; see [[docs/release/component-manifest-validation]]. Normal `0.12.0` was then
+published from main `f6fa88f` through #161 and verified with an exact-version public
+consumer/platform matrix. Completed promotion is tracked in
+[[features/020-manifest-stable-promotion/checklist]].
 
 ## Validation evidence
 
