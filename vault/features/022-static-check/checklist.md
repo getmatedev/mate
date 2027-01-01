@@ -3,6 +3,7 @@
 Branch: `feature/static-check`.
 Research: [#90](https://github.com/getmatedev/mate/issues/90), strategy #86.
 Implementation: [#169](https://github.com/getmatedev/mate/issues/169).
+Core PR: [#170](https://github.com/getmatedev/mate/pull/170); normal promotion: [#171](https://github.com/getmatedev/mate/pull/171).
 
 ## Authorized scope
 
@@ -46,10 +47,11 @@ tolerant editor analysis; no new lint/type rules or automatic repairs are introd
 
 ## Delivery follow-through
 
-After implementation completion, integrate through beta and main with green checks.
-Verify actual published versions, checker behavior in isolated public consumers,
-native/WASM parity, provenance and the exact-version platform matrix. Persist release
-evidence and current usage guidance. Publication planning remains authoritative.
+Completed: #170 published beta 0.14.0-beta.1 from `6f0f52f`; its isolated checker
+consumer passed before #171 promoted normal 0.14.0 from `1246c79`. Normal consumer,
+signature/provenance and exact-version Darwin/Linux/Windows matrix verification
+passed. [[docs/release/static-check-validation]] records immutable source/run/tag
+identity, the runner-acquisition retry and public evidence. Latest guidance is updated.
 
 ## Progress Log
 
@@ -68,5 +70,9 @@ evidence and current usage guidance. Publication planning remains authoritative.
   and scoped limitations. Setup and all listed native/API/browser/editor/PR gates
   passed; existing CI covers every new test. Implementation is ready for protected
   integration, publication and public-package verification.
+- 2027-01-01 — Delivery — `6f0f52f`, `1246c79` — Beta/normal publication passed;
+  normal 0.14.0 published via `53192304402/attempts/1`. Consumers passed in 34.0s
+  (beta) and 33.2s (normal), with matching checker reports, recovery, preserved files
+  and verified signatures. Exact-version matrix `53193744586` passed in attempt 1.
 
-Related: [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]].
+Related: [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]], [[docs/release/static-check-validation]].
