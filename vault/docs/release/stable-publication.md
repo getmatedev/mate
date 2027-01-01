@@ -170,3 +170,9 @@ and website #26/v1.5.0 manifest guide. Package/source provenance, the exact-vers
 platform matrix and all 16 deployed website scenarios are verified in
 [[docs/release/playground-manifest-validation]], with execution in
 [[features/021-playground-manifest/checklist]].
+
+Single-file static checks subsequently shipped in normal `0.14.0` from `1246c79`,
+following `0.14.0-beta.1` from `6f0f52f`. Isolated checker/native/WASM/browser parity,
+package provenance and the exact-version platform matrix are verified in
+[[docs/release/static-check-validation]], with execution in
+[[features/022-static-check/checklist]].
