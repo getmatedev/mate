@@ -53,8 +53,38 @@ export async function Matec() {
     }
   };
 
+  const manifest = (source, name, file = null) => {
+    if (typeof source !== 'string' || typeof name !== 'string' || (file !== null && typeof file !== 'string')) {
+      throw new TypeError('manifest expects source/name strings and an optional file string');
+    }
+    // Reject embedded NUL before the C string boundary can silently truncate it.
+    if ([source, name, file].some(value => value?.includes('\0'))) {
+      throw new SyntaxError('Mate 1:1: manifest source and metadata must not contain NUL characters');
+    }
+    let sourcePtr = 0;
+    let namePtr = 0;
+    let filePtr = 0;
+    let resultPtr = 0;
+    try {
+      sourcePtr = parseVariable(source);
+      namePtr = parseVariable(name);
+      if (file !== null) filePtr = parseVariable(file);
+      resultPtr = module._manifest_component(sourcePtr, namePtr, filePtr);
+      const result = module.UTF8ToString(resultPtr);
+      const errorPrefix = '\u001eMATE_ERROR:';
+      if (result.startsWith(errorPrefix)) throw new SyntaxError(result.slice(errorPrefix.length));
+      return JSON.parse(result);
+    } finally {
+      if (sourcePtr) module._free(sourcePtr);
+      if (namePtr) module._free(namePtr);
+      if (filePtr) module._free(filePtr);
+      if (resultPtr) module._free_string(resultPtr);
+    }
+  };
+
   return {
     compile,
     analyze,
+    manifest,
   };
 }

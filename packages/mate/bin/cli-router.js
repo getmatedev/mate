@@ -8,6 +8,10 @@ export function parseCliArgs(argv) {
     return { type: 'version' };
   }
 
+  if (first === 'manifest') {
+    return { type: 'delegate', args: ['--manifest', ...argv.slice(1)] };
+  }
+
   if (JS_COMMANDS.has(first)) {
     return {
       type: 'js-command',
