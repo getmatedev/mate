@@ -34,11 +34,16 @@ Related: [snippet #89](https://github.com/getmatedev/mate/issues/89),
   - Verified: four public-compiler example checks and eight production-preview
     Chromium scenarios pass (13.3s), including snippet editing and mobile navigation.
     The six-package lockfile update leaves unrelated versions unchanged.
-- [~] F2. Integrate the website update and verify deployment.
+- [x] F2. Integrate the website update and verify deployment.
   - Created: 2027-01-01T04:14:00Z
+  - Commits: website `a178cc5`, `d8a4e8f`.
   - Gates: frozen install, example compilation, production-preview browser tests,
     PR preview/Docker CI, post-main CI and release, deployed-site browser suite.
-- [ ] F3. Synchronize Mate normal-release and adoption records.
+  - Verified: website #24 merged after CI `53092289590` passed. Post-main CI
+    `53092607151` and Release `53092607197` pass; tag v1.3.0 matches d8a4e8f.
+    All eight scenarios pass on https://getmate.dev (7.5s), including the snippet
+    guide's reactive example/editor and the mobile onboarding route.
+- [~] F3. Synchronize Mate normal-release and adoption records.
   - Created: 2027-01-01T04:14:00Z
   - Persist the exact normal-version publisher, public consumer/provenance and
     platform matrix, then website release/deployment evidence with bidirectional links.
@@ -59,5 +64,8 @@ Related: [snippet #89](https://github.com/getmatedev/mate/issues/89),
   Updating to 0.11.0 and adding the guide made compilation and live shared-counter
   editing pass. Mobile inspection exposed onboarding grid cards expanding to their
   code's minimum content width; explicit min-width zero fixes the reproduced overflow.
+- 2027-01-01 — F2 — Website `d8a4e8f` — Integrated #24, verified the website's
+  v1.3.0 release identity and post-main CI, and passed all eight deployed-site
+  browser scenarios against the public Mate 0.11.0 runtime.
 
 Related: [[features/016-snippet-composition/checklist]], [[features/017-snippet-stable-promotion/checklist]], [[docs/release/snippets-beta-validation]], [[docs/language/mate-spec/05-snippets]], [[docs/release/stable-publication]].

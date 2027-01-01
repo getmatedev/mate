@@ -11,13 +11,13 @@ This monorepo contains:
 ## Try Mate
 
 Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
-The verified package set is `0.10.0` on the latest channel. The public API continues
+The verified package set is `0.11.0` on the latest channel. The public API continues
 to evolve during 0.x development.
 
 ```bash
-bunx --package @getmate/mate@0.10.0 mate create my-app
+bunx --package @getmate/mate@0.11.0 mate create my-app
 cd my-app
-bun add -d --exact @getmate/mate@0.10.0
+bun add -d --exact @getmate/mate@0.11.0
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev
 ```
@@ -38,22 +38,16 @@ Release compatibility and verification evidence are tracked in
 See [known language gaps](vault/docs/language/mate-spec/known-gaps.md) and
 [release validation guidance](docs/public-alpha-testing.md) when reporting results.
 
-### Snippet composition beta
+### Snippet composition
 
-The verified `0.11.0-beta.1` release adds parameterized `{#snippet name(parameters)}` fragments,
+The verified `0.11.0` release includes parameterized `{#snippet name(parameters)}` fragments,
 `{@render name(arguments)}`, renderable props and implicit `children` for Mate-to-Mate
-composition, along with the compiler source-analysis API. To try this beta:
-
-```bash
-bunx --package @getmate/mate@0.11.0-beta.1 mate create snippets-app
-cd snippets-app
-bun add -d --exact @getmate/mate@0.11.0-beta.1
-bun pm trust @getmate/mate @getmate/compiler
-bun run dev
-```
+composition, along with the compiler source-analysis API. Use the quick start above
+and follow the [snippet composition guide](https://getmate.dev/docs/snippets),
+including its editable playground example.
 
 See the [snippet contract](vault/docs/language/mate-spec/05-snippets.md),
-[public beta verification](vault/docs/release/snippets-beta-validation.md) and
+[public release verification](vault/docs/release/snippets-beta-validation.md) and
 [extension documentation](packages/vscode-mate/README.md).
 
 ## Requirements for Compiler Development

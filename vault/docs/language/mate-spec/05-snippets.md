@@ -4,22 +4,23 @@
 
 - Expected: reusable, parameterized template fragments compose imported Mate
   components through property values, independently of Shadow DOM mode.
-- Current: implemented in [[features/016-snippet-composition/checklist]] and
-  published in `0.11.0-beta.1` on 2026-12-31. Public native/WASM, snippet/HMR consumer,
-  provenance and exact-version platform evidence is in [[docs/release/snippets-beta-validation]].
+- Current: implemented in [[features/016-snippet-composition/checklist]], published
+  in normal release `0.11.0` on 2026-12-31 and adopted by the website on 2027-01-01.
+  Public native/WASM, snippet/HMR consumer, signed provenance, exact-version platform
+  and deployed-site evidence is in [[docs/release/snippets-beta-validation]].
 - Evidence:
   - `packages/tree-sitter-mate/dev/grammar.mustache.js` and `dev/test/corpus/snippets.txt`.
   - `packages/compiler/dev/src/strategies/lit_strategy/{snippets,analysis,html_visitor}.rs`
     and `snippet_runtime.js`; native and WASM API regressions.
   - `tests/src/x-snippets/`, `tests/e2e/snippets.spec.js`, highlighter capture parity
     and `packages/vscode-mate/test/` with real TextMate/Extension Host coverage.
-  - Public registry packages from `2529904`, with signed beta provenance and the
-    successful three-platform matrix linked in [[docs/release/snippets-beta-validation]].
-- Gap: published 0.10.0 does not include this feature. External content projection,
+  - Public normal packages from `4c4b36a`, exact-version matrix `53057489606` and
+    website #24/v1.3.0, linked in [[docs/release/snippets-beta-validation]].
+- Gap: normal releases before 0.11.0 do not include snippets. External content projection,
   nested/exported declarations and full cross-component types remain outside v1.
-- Next: prepare the normal-release promotion through
-  [[features/017-snippet-stable-promotion/checklist]], then verify the published
-  normal version and its adoption separately from this beta checkpoint.
+- Next: retain these regression gates for subsequent releases. Promotion and
+  adoption are recorded in [[features/017-snippet-stable-promotion/checklist]] and
+  [[features/018-snippet-release-adoption/checklist]].
 
 ## Declarations and values
 
@@ -190,4 +191,4 @@ feature checklist and the [VSCode 1.82 runtime update](https://code.visualstudio
 - Native `children`, fallback transitions, focus, nested component state and shadow modes.
 - Editor completion/definition/hover/diagnostics, imports, Unicode and partial syntax.
 
-Related: [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/03-template]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/known-gaps]], [[docs/release/snippets-beta-validation]], [[features/016-snippet-composition/checklist]], [[features/017-snippet-stable-promotion/checklist]].
+Related: [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/03-template]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/known-gaps]], [[docs/release/snippets-beta-validation]], [[features/016-snippet-composition/checklist]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]].
