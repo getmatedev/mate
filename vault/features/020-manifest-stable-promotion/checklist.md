@@ -1,0 +1,49 @@
+# Component Manifest Stable Promotion
+
+Implementation: [#158](https://github.com/getmatedev/mate/issues/158),
+[#159](https://github.com/getmatedev/mate/pull/159).
+Branch: `feature/manifest-stable-promotion`.
+
+## Authorized scope
+
+On 2027-01-01 the maintainer requested promotion from the verified beta to main
+and validation of the normal publication. Prepare factual release documentation,
+integrate it through beta, then promote only beta to main under the existing
+protection rules. Verify the actual publisher version, public packages/provenance,
+manifest consumer and exact-version platform matrix. No website rollout is included.
+
+The baseline is beta/tag `ae5338f3b554f3187adbc660129b9a3a3c3da623`, version
+`0.12.0-beta.1`, with latest `0.11.0`. The expected normal candidate is `0.12.0`;
+the release preflight remains authoritative. Source package versions are not edited.
+
+## Preparation checklist
+
+- [~] F0. Initialize the promotion branch and traceability.
+  - Created: 2027-01-01T09:24:00Z
+  - Verify clean source, public beta evidence and absence of an existing promotion PR.
+- [ ] F1. Record verified beta evidence and update availability documentation.
+  - Created: 2027-01-01T09:24:00Z
+  - Remove obsolete unreleased wording using the verified beta, retain conservative
+    schema boundaries, and link implementation, release evidence and preparation.
+- [ ] F2. Validate preparation and complete promotion governance.
+  - Created: 2027-01-01T09:24:00Z
+  - Run the three mandatory pre-push gates; check documentation links, release
+    policy, beta-only main guard and existing protection. Commit-linked completion
+    precedes PR creation. Existing CI covers the runtime; package README changes
+    intentionally use full validation.
+
+## Delivery follow-through
+
+After preparation: merge its docs PR into beta with green checks, verify that
+release planning finds no new candidate, promote beta to main, and follow the
+normal publisher. Validate exact-version registry installs, manifest native/WASM/
+browser parity, errors/output preservation, signatures and platform reports.
+Persist the observed normal release after publication and synchronize latest guidance.
+
+## Progress Log
+
+- 2027-01-01T09:24:00Z — F0 — Started from verified beta `ae5338f`; main remains
+  `fc22790`. #159, post-merge validation, publication and the exact beta matrix all
+  passed. Main requires five app-bound checks, fresh results and beta-only promotion.
+
+Related: [[features/019-component-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/stable-publication]].
