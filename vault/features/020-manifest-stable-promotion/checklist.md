@@ -22,16 +22,21 @@ the release preflight remains authoritative. Source package versions are not edi
   - Created: 2027-01-01T09:24:00Z
   - Commits: `6974edd`.
   - Verify clean source, public beta evidence and absence of an existing promotion PR.
-- [~] F1. Record verified beta evidence and update availability documentation.
+- [x] F1. Record verified beta evidence and update availability documentation.
   - Created: 2027-01-01T09:24:00Z
+  - Commits: `957307b`.
   - Remove obsolete unreleased wording using the verified beta, retain conservative
     schema boundaries, and link implementation, release evidence and preparation.
-- [ ] F2. Validate preparation and complete promotion governance.
+- [~] F2. Validate preparation and complete promotion governance.
   - Created: 2027-01-01T09:24:00Z
   - Run the three mandatory pre-push gates; check documentation links, release
     policy, beta-only main guard and existing protection. Commit-linked completion
     precedes PR creation. Existing CI covers the runtime; package README changes
     intentionally use full validation.
+  - Local results: `bun run test:ci` passed 37 unit tests, 12 snapshots and 16
+    Storybook browser tests; grammar runtime passed 9 tests; highlighter passed 2;
+    CI policy passed 8; release policy passed 38. The beta-to-main guard accepted
+    the intended source, and the schema URL exists in the immutable beta tag.
 
 ## Delivery follow-through
 
@@ -46,5 +51,8 @@ Persist the observed normal release after publication and synchronize latest gui
 - 2027-01-01T09:24:00Z — F0 — `6974edd` — Started from verified beta `ae5338f`; main remains
   `fc22790`. #159, post-merge validation, publication and the exact beta matrix all
   passed. Main requires five app-bound checks, fresh results and beta-only promotion.
+- 2027-01-01 — F1 — `957307b` — Persisted the verified beta source, publisher,
+  consumer/provenance and exact-version matrix. Package documentation now states
+  the first published manifest version and uses an immutable schema link.
 
 Related: [[features/019-component-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/component-manifest-validation]], [[docs/release/stable-publication]].
