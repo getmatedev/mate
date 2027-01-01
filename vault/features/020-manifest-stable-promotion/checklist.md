@@ -27,8 +27,9 @@ the release preflight remains authoritative. Source package versions are not edi
   - Commits: `957307b`.
   - Remove obsolete unreleased wording using the verified beta, retain conservative
     schema boundaries, and link implementation, release evidence and preparation.
-- [~] F2. Validate preparation and complete promotion governance.
+- [x] F2. Validate preparation and complete promotion governance.
   - Created: 2027-01-01T09:24:00Z
+  - Commits: `e28fb70`.
   - Run the three mandatory pre-push gates; check documentation links, release
     policy, beta-only main guard and existing protection. Commit-linked completion
     precedes PR creation. Existing CI covers the runtime; package README changes
@@ -54,5 +55,8 @@ Persist the observed normal release after publication and synchronize latest gui
 - 2027-01-01 — F1 — `957307b` — Persisted the verified beta source, publisher,
   consumer/provenance and exact-version matrix. Package documentation now states
   the first published manifest version and uses an immutable schema link.
+- 2027-01-01 — F2 — `e28fb70` — Mandatory local gates and release/CI policy tests
+  passed. Preparation is complete; integration and normal-publication verification
+  follow through the protected beta-to-main route.
 
 Related: [[features/019-component-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/component-manifest-validation]], [[docs/release/stable-publication]].
