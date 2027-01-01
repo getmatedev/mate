@@ -20,16 +20,21 @@ Related: [snippet #89](https://github.com/getmatedev/mate/issues/89),
 
 ## Checklist
 
-- [~] F0. Initialize the adoption checklist and isolated branches.
+- [x] F0. Initialize the adoption checklist and isolated branches.
   - Created: 2027-01-01T04:14:00Z
-- [ ] F1. Update the website runtime and add verified snippet documentation.
+  - Commits: `812ba0f`.
+- [x] F1. Update the website runtime and add verified snippet documentation.
   - Created: 2027-01-01T04:14:00Z
+  - Commits: website `a178cc5`.
   - Tests first: compile the displayed examples with the selected public runtime;
     exercise guide navigation, shared reactive captures and playground editing.
   - Keep the six resolved Mate packages aligned at 0.11.0 and preserve unrelated
     dependency versions. Cover explicit renderable props, implicit children,
     optional rendering/fallback, ownership and v1 limits.
-- [ ] F2. Integrate the website update and verify deployment.
+  - Verified: four public-compiler example checks and eight production-preview
+    Chromium scenarios pass (13.3s), including snippet editing and mobile navigation.
+    The six-package lockfile update leaves unrelated versions unchanged.
+- [~] F2. Integrate the website update and verify deployment.
   - Created: 2027-01-01T04:14:00Z
   - Gates: frozen install, example compilation, production-preview browser tests,
     PR preview/Docker CI, post-main CI and release, deployed-site browser suite.
@@ -46,8 +51,13 @@ Related: [snippet #89](https://github.com/getmatedev/mate/issues/89),
 
 ## Progress Log
 
-- 2027-01-01T04:14:00Z — F0 — Continuing the requested website adoption after
+- 2027-01-01T04:14:00Z — F0 — `812ba0f` — Continuing the requested website adoption after
   verified normal 0.11.0 publication. The website worktree is clean at e02b7eb;
   the existing checkout's local changes remain separate from this delivery.
+- 2027-01-01 — F1 — Website `a178cc5` — The same displayed sources drive compiler
+  tests; the old 0.10.0 runtime and missing guide produced the expected red tests.
+  Updating to 0.11.0 and adding the guide made compilation and live shared-counter
+  editing pass. Mobile inspection exposed onboarding grid cards expanding to their
+  code's minimum content width; explicit min-width zero fixes the reproduced overflow.
 
 Related: [[features/016-snippet-composition/checklist]], [[features/017-snippet-stable-promotion/checklist]], [[docs/release/snippets-beta-validation]], [[docs/language/mate-spec/05-snippets]], [[docs/release/stable-publication]].
