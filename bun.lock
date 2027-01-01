@@ -30,7 +30,7 @@
       "name": "@getmate/highlighter",
       "version": "0.9.0-beta.5",
       "dependencies": {
-        "@getmate/tree-sitter-mate": "*",
+        "@getmate/tree-sitter-mate": "0.9.0-beta.5",
         "kleur": "^4.1.5",
         "tree-sitter": "^0.22.4",
         "tree-sitter-highlight": "^1.0.1",
@@ -49,7 +49,7 @@
       "name": "@getmate/jest-transformer",
       "version": "0.9.0-beta.5",
       "dependencies": {
-        "@getmate/mate": "*",
+        "@getmate/mate": "0.9.0-beta.5",
       },
     },
     "packages/mate": {
@@ -70,9 +70,9 @@
       "name": "@getmate/playground",
       "version": "0.9.0-beta.5",
       "dependencies": {
-        "@getmate/highlighter": "*",
-        "@getmate/mate": "*",
-        "@getmate/tree-sitter-mate": "*",
+        "@getmate/highlighter": "0.9.0-beta.5",
+        "@getmate/mate": "0.9.0-beta.5",
+        "@getmate/tree-sitter-mate": "0.9.0-beta.5",
         "clusterize.js": "^1.0.0",
         "lit": "^3.3.0",
         "monaco-editor": "^0.52.2",
@@ -139,9 +139,10 @@
       },
       "devDependencies": {
         "@chromatic-com/storybook": "^3.2.6",
-        "@getmate/jest-transformer": "*",
-        "@getmate/mate": "*",
-        "@getmate/vite-plugin": "*",
+        "@getmate/jest-transformer": "0.9.0-beta.5",
+        "@getmate/mate": "0.9.0-beta.5",
+        "@getmate/playground": "0.9.0-beta.5",
+        "@getmate/vite-plugin": "0.9.0-beta.5",
         "@playwright/test": "^1.52.0",
         "@storybook/addon-docs": "^8.6.18",
         "@storybook/addon-essentials": "^8.6.18",

@@ -9,6 +9,9 @@ html, body {
   color: #1E293B;
 }
 
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
 #app {
   display: flex;
   flex-direction: column;
@@ -23,6 +26,7 @@ html, body {
   padding: 6px;
   border-bottom: 1px solid #d3deeb;
   background: #edf3fb;
+  flex-wrap: wrap;
 }
 
 .view-button {
@@ -37,6 +41,7 @@ html, body {
   padding: 4px 9px;
   cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  min-height: 32px;
 }
 
 .view-button:hover {
@@ -52,7 +57,8 @@ html, body {
 
 #workspace {
   display: flex;
-  height: calc(100% - 39px);
+  flex: 1;
+  min-height: 0;
   width: 100%;
 }
 
@@ -63,6 +69,7 @@ html, body {
   background-color: #2f3f57;
   width: 50%;
   height: 100%;
+  min-width: 0;
 }
 
 #right-container {
@@ -71,6 +78,7 @@ html, body {
   width: 50%;
   height: 100%;
   background: #d4dbe8;
+  min-width: 0;
 }
 
 #web-component-editor,
@@ -103,6 +111,50 @@ html, body {
   border-left: 1px solid #d4dceb;
   font-family: "IBM Plex Mono", monospace;
 }
+
+#source-status {
+  margin: 0;
+  padding: 8px 12px;
+  color: #78350f;
+  background: #fffbeb;
+  border-bottom: 1px solid #fcd34d;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.view-button:focus-visible, .manifest-copy:focus-visible,
+.manifest-json:focus-visible {
+  outline: 2px solid #075985;
+  outline-offset: 2px;
+}
+
+#manifest {
+  width: 100%;
+  min-width: 0;
+  overflow: auto;
+  padding: 16px;
+  background: #f8fbff;
+  color: #1e293b;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.manifest-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.manifest-header h2 { margin: 0; font-size: 18px; }
+.manifest-copy { background: #075985; color: white; border: 0; border-radius: 5px; padding: 8px 12px; cursor: pointer; font: inherit; }
+.manifest-copy:disabled { background: #cbd5e1; color: #475569; cursor: not-allowed; }
+.manifest-status, .manifest-muted { color: #475569; }
+#manifest[data-state="invalid"] .manifest-status { color: #9f1239; }
+.manifest-copy-feedback:empty { display: none; }
+.manifest-section { border-top: 1px solid #d3deeb; margin-top: 16px; padding-top: 12px; overflow-wrap: anywhere; }
+.manifest-section h3 { margin: 0 0 8px; font-size: 14px; }
+.manifest-section dl { margin: 0; }
+.manifest-section dt { margin-top: 8px; font-family: monospace; font-weight: 700; }
+.manifest-section dd { margin: 2px 0 8px; color: #475569; white-space: pre-wrap; }
+.manifest-json-label { display: block; margin-top: 20px; font-weight: 700; }
+.manifest-json { width: 100%; min-height: 240px; margin-top: 8px; padding: 10px; border: 1px solid #b7c7dc; border-radius: 5px; background: #fff; color: #1e293b; font: 12px/1.5 monospace; white-space: pre; overflow: auto; resize: vertical; }
+#app[data-view="manifest"] #editor-container,
+#app[data-view="manifest"] #right-container { width: 50%; }
+
 
 a.highlighted {
   background-color: #ffd84b;
@@ -259,4 +311,14 @@ a.plain {
 #app[data-view="codegen"] #mate-editor,
 #app[data-view="codegen"] #web-component-editor {
   height: 50%;
+}
+
+@media (max-width: 700px) {
+  .view-button { min-height: 44px; }
+  #workspace { flex-direction: column; }
+  #app[data-view] #editor-container,
+  #app[data-view] #right-container { width: 100%; height: 50%; min-height: 0; }
+  #app[data-view="debug"] #right-container { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #manifest { padding: 12px; }
+  .manifest-copy { min-height: 44px; }
 }

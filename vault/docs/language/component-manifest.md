@@ -8,6 +8,9 @@ published in normal `0.12.0`, following `0.12.0-beta.1`. Native/WASM/facade pari
 browser use and signed public package evidence are recorded in
 [[docs/release/component-manifest-validation]].
 
+The first interactive consumer is planned in [[docs/tooling/playground-manifest]]
+and tracked in [[features/021-playground-manifest/checklist]].
+
 ## Decision and current baseline
 
 What: Add an opt-in, compiler-owned single-file manifest using the existing parser,

@@ -1,12 +1,15 @@
 import { highlightInMonaco } from '@getmate/highlighter/monaco-browser';
-import { getCaptures } from '@getmate/highlighter/browser';
+import { Matec } from '@getmate/mate';
 import themeDark from  '@getmate/highlighter/theme?inline';
 import css from './style.css?inline';
-import { updateLayout, showPreview, compileCode } from './editor.js';
-import * as language from './language';
+import { createCompilerState } from './compiler-state.js';
+import { createManifestView } from './manifest-view.js';
 import { theme } from './theme.js';
 import { TreeSitter } from './treeSitter.js';
 import { TreeSitterCaptures } from './treeSitterCaptures.js';
+
+const cleanups = new WeakMap();
+const views = new Set(['focus', 'debug', 'codegen', 'manifest']);
 
 const DEFAULT_SNIPPET = `let count = 0
 
@@ -17,7 +20,7 @@ const DEFAULT_SNIPPET = `let count = 0
 </div>
 `;
 
-export const createPlayground = async(playgroundId, snippet) => {
+export const createPlayground = async(playgroundId, snippet, options = {}) => {
   const files = import.meta.glob('./*.mate', {
     query: '?raw',
     import: 'default',
@@ -35,32 +38,52 @@ export const createPlayground = async(playgroundId, snippet) => {
     return;
   }
 
+  cleanups.get(playground)?.();
+  let disposed = false;
+  let controller;
+  const editors = [];
+  const subscriptions = [];
+  let view = views.has(options?.view) ? options.view : 'focus';
+
   playground.innerHTML = '';
   playground.style.height = '100vh';
 
   const iframe = document.createElement('iframe');
+  iframe.title = 'Mate Playground';
   iframe.style.width = '100%';
   iframe.style.height = '100%';
   iframe.style.border = 'none';
   playground.appendChild(iframe);
+  cleanups.set(playground, () => {
+    disposed = true;
+    controller?.dispose();
+    subscriptions.forEach(subscription => subscription.dispose());
+    editors.forEach(editor => {
+      const model = editor.getModel();
+      editor.dispose();
+      model?.dispose();
+    });
+    iframe.remove();
+  });
 
   const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
 
   const html = `
     <!DOCTYPE html>
-    <html style="height:100%">
+    <html lang="en" style="height:100%">
     <head>
       <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Playground</title>
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@latest/min/vs/editor/editor.main.css" />
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.css" />
       <script>
         window.require = {
           paths: {
-            vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@latest/min/vs'
+            vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'
           }
         };
       </script>
-      <script src="https://cdn.jsdelivr.net/npm/monaco-editor@latest/min/vs/loader.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
       <style>
         ${css}
         ${themeDark}
@@ -68,11 +91,13 @@ export const createPlayground = async(playgroundId, snippet) => {
     </head>
     <body>
       <div id="app" data-view="focus">
-        <div id="toolbar">
+        <div id="toolbar" role="group" aria-label="Playground view">
           <button type="button" data-view-target="focus" class="view-button active">Focus</button>
           <button type="button" data-view-target="debug" class="view-button">Debug</button>
           <button type="button" data-view-target="codegen" class="view-button">Codegen</button>
+          <button type="button" data-view-target="manifest" class="view-button">Manifest</button>
         </div>
+        <p id="source-status" role="status" hidden></p>
         <div id="workspace">
           <section id="editor-container">
             <div id="mate-editor"></div>
@@ -82,6 +107,7 @@ export const createPlayground = async(playgroundId, snippet) => {
             <div id="captures"></div>
             <div id="grammar"></div>
             <div id="sandbox"></div>
+            <section id="manifest" aria-label="Component manifest" hidden></section>
           </section>
         </div>
       </div>
@@ -96,6 +122,7 @@ export const createPlayground = async(playgroundId, snippet) => {
       theme: 'theme',
       automaticLayout: true,
       scrollBeyondLastLine: false,
+      wordWrap: 'on',
       tabSize: 2,
       guides: {
         indentation: false
@@ -112,23 +139,32 @@ export const createPlayground = async(playgroundId, snippet) => {
     monaco.languages.register({ id: 'mate' });
   }
 
+  let previewScript;
   const refreshSandbox = (doc, sandboxContainer, componentName, webComponentCode) => {
+    previewScript?.remove();
     const script = doc.createElement('script');
     script.type = 'module';
     script.textContent = webComponentCode;
+    previewScript = script;
     doc.body.appendChild(script);
     sandboxContainer.innerHTML = '';
     sandboxContainer.appendChild(doc.createElement(componentName));
   }
 
+  let initializationStarted = false;
   const onload = () => {
+    if (initializationStarted || disposed) return;
+    initializationStarted = true;
     const iframeWin = iframe.contentWindow;
 
     const checkRequireReady = () => {
+      if (disposed || !iframe.isConnected) return;
       if (iframeWin.require) {
         iframeWin.require(['vs/editor/editor.main'], async () => {
+          if (disposed || !iframe.isConnected) return;
           const monaco = iframeWin.monaco;
           await registerMateLanguage(monaco, iframeWin);
+          if (disposed || !iframe.isConnected) return;
           
           const mateEditorContainer = iframeDoc.getElementById('mate-editor');
           const webComponentEditorContainer = iframeDoc.getElementById('web-component-editor');
@@ -137,15 +173,69 @@ export const createPlayground = async(playgroundId, snippet) => {
           const capturesContainer = iframeDoc.getElementById('captures');
           const appContainer = iframeDoc.getElementById('app');
           const viewButtons = iframeDoc.querySelectorAll('[data-view-target]');
+          const manifestContainer = iframeDoc.getElementById('manifest');
+          const sourceStatus = iframeDoc.getElementById('source-status');
+          const renderManifest = createManifestView(manifestContainer);
+          const mateEditor = createMonacoEditor(monaco, mateEditorContainer, 'mate', code)();
+          const webComponentEditor = createMonacoEditor(monaco, webComponentEditorContainer, 'javascript', '')({ readOnly: true, ariaLabel: 'Generated JavaScript' });
+          editors.push(mateEditor, webComponentEditor);
+          let treeSitter;
+          const treeSitterCaptures = TreeSitterCaptures(capturesContainer);
+          let editRevision = 0;
+          let analysisRevision = -1;
+          let analysisQueue = Promise.resolve();
 
-          const applyView = (view) => {
-            appContainer.dataset.view = view;
+          controller = createCompilerState({
+            loadCompiler: Matec,
+            onChange: state => {
+              if (disposed || !iframe.isConnected) return;
+              renderManifest(state);
+              sourceStatus.hidden = state.status === 'ready' && !state.previewError;
+              sourceStatus.textContent = state.status === 'pending' ? 'Updating current source…' : (state.error || state.previewError || '');
+              if (state.status !== 'ready' || !state.codes) {
+                sandboxContainer.replaceChildren();
+                previewScript?.remove();
+                webComponentEditor.setValue('');
+              } else {
+                webComponentEditor.setValue(state.codes.current.webComponentCode);
+                refreshSandbox(iframeDoc, sandboxContainer, state.codes.timestamped.componentName, state.codes.timestamped.webComponentCode);
+              }
+            },
+          });
+
+          const updateAnalysis = (source, revision) => {
+            analysisQueue = analysisQueue.then(async () => {
+              if (disposed || revision !== editRevision || !treeSitter) return;
+              await treeSitter.loadCode(source);
+              if (disposed || revision !== editRevision) return;
+              await treeSitterCaptures.loadCode(source);
+              if (!disposed && revision === editRevision) analysisRevision = revision;
+            }).catch(error => {
+              if (!disposed && revision === editRevision) grammarContainer.textContent = `Analysis unavailable: ${error.message}`;
+            });
+          };
+          const updateSource = () => {
+            const source = mateEditor.getValue();
+            const revision = ++editRevision;
+            controller.update(source, { preview: view !== 'manifest' });
+            updateAnalysis(source, revision);
+          };
+
+          const applyView = (nextView) => {
+            const previewChanged = (view === 'manifest') !== (nextView === 'manifest');
+            view = nextView;
+            appContainer.dataset.view = nextView;
+            manifestContainer.hidden = nextView !== 'manifest';
+            sandboxContainer.hidden = nextView === 'manifest';
             viewButtons.forEach((button) => {
-              const isActive = button.dataset.viewTarget === view;
+              const isActive = button.dataset.viewTarget === nextView;
               button.classList.toggle('active', isActive);
+              button.setAttribute('aria-pressed', String(isActive));
             });
             mateEditor.layout();
             webComponentEditor.layout();
+            if (previewChanged) updateSource();
+            else if (nextView === 'debug') updateAnalysis(mateEditor.getValue(), editRevision);
           };
 
           viewButtons.forEach((button) => {
@@ -154,17 +244,13 @@ export const createPlayground = async(playgroundId, snippet) => {
             });
           });
           
-          const webComponentCodes = await compileCode(code)
-          
-          const mateEditor = createMonacoEditor(monaco, mateEditorContainer, 'mate', code)();
-          const webComponentEditor = createMonacoEditor(monaco, webComponentEditorContainer, 'javascript', webComponentCodes.current.webComponentCode)({ readOnly: true });
-          const treeSitter = await TreeSitter(grammarContainer);
-          const treeSitterCaptures = TreeSitterCaptures(capturesContainer);
-
+          subscriptions.push(mateEditor.onDidChangeModelContent(updateSource));
+          applyView(view);
+          updateSource();
           highlightInMonaco(monaco, mateEditor);
-          await treeSitter.loadCode(code);
-          await treeSitterCaptures.loadCode(code);
-          refreshSandbox(iframeDoc, sandboxContainer, webComponentCodes.timestamped.componentName, webComponentCodes.timestamped.webComponentCode);
+          treeSitter = await TreeSitter(grammarContainer);
+          if (disposed || !iframe.isConnected) return;
+          updateAnalysis(mateEditor.getValue(), editRevision);
 
           treeSitter.onSelectNode(({ startRow, startColumn, endRow, endColumn }) => {
             mateEditor.setSelection(new monaco.Selection(
@@ -194,29 +280,12 @@ export const createPlayground = async(playgroundId, snippet) => {
             });
           });
 
-          mateEditor.onDidChangeCursorPosition(() => {
+          subscriptions.push(mateEditor.onDidChangeCursorPosition(() => {
+            if (view !== 'debug' || analysisRevision !== editRevision) return;
             const pos = mateEditor.getPosition();
             treeSitter.highlightNodeAtPosition(pos.lineNumber - 1, pos.column - 1);
             treeSitterCaptures.highlightNodeAtPosition(pos.lineNumber - 1, pos.column - 1);
-          });
-          
-
-          let editRevision = 0;
-          mateEditor.onDidChangeModelContent(async () => {
-            const revision = ++editRevision;
-            const code = mateEditor.getValue();
-            await treeSitter.loadCode(code);
-            if (revision !== editRevision) return;
-            await treeSitterCaptures.loadCode(code);
-            if (revision !== editRevision) return;
-            const webComponentCodes = await compileCode(code)
-            if (revision !== editRevision) return;
-
-            webComponentEditor.setValue(webComponentCodes.current.webComponentCode);
-            refreshSandbox(iframeDoc, sandboxContainer, webComponentCodes.timestamped.componentName, webComponentCodes.timestamped.webComponentCode);
-          });
-
-          applyView('focus');
+          }));
         });
       } else {
         setTimeout(checkRequireReady, 100);
@@ -226,8 +295,8 @@ export const createPlayground = async(playgroundId, snippet) => {
     checkRequireReady();  
   }
 
+  iframe.onload = onload;
   iframeDoc.open();
   iframeDoc.write(html);
   iframeDoc.close();
-  iframe.onload = onload
 };
