@@ -35,8 +35,9 @@ preserving tolerant analysis, existing warnings and all Playground views.
   - Validation: new state/marker tests failed before implementation; 15 Playground
     units and the complete 29-scenario browser suite pass. Screenshots verify readable
     source navigation at 320px, 390px and 768px. Production package build passes.
-- [~] F3. Document, package and validate the integration candidate.
+- [x] F3. Document, package and validate the integration candidate.
   - Created: 2027-01-01T20:52:48Z
+  - Commits: `6952c7e`.
   - Regenerate affected assets; run required gates and both supported host versions;
     inspect VSIX contents and verify CI coverage before protected integration.
   - Validation: current/minimum hosts pass; packaged VSIX loads its own runtime from
@@ -68,5 +69,8 @@ commits and evidence here after the core candidate passes F3.
 - 2027-01-01 — F2 — `60ed859` — Checker-owned state feeds full Monaco markers and
   accessible exact-range navigation. Pure conversion preserves UTF-16/empty/null
   ranges; 15 units and 29 browser scenarios pass, including 320–768px layouts.
+- 2027-01-01 — F3 — `6952c7e` — Mandatory gates, both supported VSCode hosts and
+  actual VSIX extraction/runtime verification pass. CI coverage is confirmed; core
+  implementation is ready for protected integration and public consumer validation.
 
 Related: [[docs/tooling/editor-diagnostics]], [[docs/tooling/static-check]], [[docs/tooling/playground-manifest]], [[docs/release/editor-diagnostics-validation]].
