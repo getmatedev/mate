@@ -75,6 +75,13 @@ it does not emit a plausible public contract from partial editor facts. The JS A
 throws a `SyntaxError`, and the CLI exits non-zero before writing output. Embedded
 NUL input/metadata is rejected to preserve native/WASM string-boundary parity.
 
+The JS wrapper accepts an omitted/null `file` and preserves an explicitly empty
+string. Non-string source/name or non-null non-string file values throw `TypeError`.
+CLI `source.name` is the same normalized file stem used by compilation;
+`source.file` retains the exact input argument. Both CLI forms reach the same native
+collector, and facade tests use a fresh isolated native artifact rather than a
+potentially stale workspace `vendor` copy.
+
 Source analysis remains tolerant of incomplete editor input. Manifest generation
 is strict, but can return informational uncertainty diagnostics for valid sources.
 Neither interface executes component JavaScript, imports, default functions or getters.

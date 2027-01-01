@@ -31,16 +31,45 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
   - Tests first: identity/shadow, public versus private bindings, default hints,
     local snippets/renderable usage, dependencies, template facts and UTF-16 ranges.
   - Reject invalid source and preserve existing compilation/analysis behavior.
-- [~] F3. Expose the library/WASM and CLI interfaces.
+- [x] F3. Expose the library/WASM and CLI interfaces.
   - Created: 2027-01-01T08:04:10Z
+  - Commits: `d0d86c3`.
   - Tests first: native/WASM JSON parity, errors/recovery, stdout/output handling,
     unchanged compile entry points, CLI routing and preservation of existing output.
-- [ ] F4. Complete docs, regenerate assets and validate integration.
+- [~] F4. Complete docs, regenerate assets and validate integration.
   - Created: 2027-01-01T08:04:10Z
   - Gates: setup, Cargo, compiler API, CLI/routing/packaging tests, editor regression,
     `test:ci`, grammar runtime and highlighter; confirm all new tests run in CI.
-  - Open a conventional, labeled PR to beta after commit-linked completion and
-    follow its checks until green or an evidenced blocker.
+
+## Delivery
+
+After commit-linked checklist completion, open a conventional, labeled PR to beta
+and follow its checks until green or an evidenced blocker.
+
+## Validation evidence
+
+Local checks on 2027-01-01:
+
+| Command | Result |
+| --- | --- |
+| `bun run setup -- --yes` | Native/WASM, grammar, playground and editor artifacts regenerated |
+| `cargo test --manifest-path packages/compiler/dev/Cargo.toml` | 44 passed, including nine manifest cases |
+| `node --test packages/compiler/test/runtime-api.test.js` | 9 passed, including native/WASM/facade parity and recovery |
+| `bun run --filter @getmate/mate test` | 41 passed |
+| `bun run test:release` | 38 passed; package assembly verifies the new API and allocation cleanup |
+| `bun run test:ci` | 37 unit tests, 12 snapshots and 16 Storybook browser tests passed |
+| `bun run --filter @getmate/tree-sitter-mate test` | 9 runtime tests passed |
+| `bun run --cwd packages/tree-sitter-mate/dev test:grammar` | 173 corpus cases passed |
+| `bun run --filter @getmate/highlighter test` | 2 passed |
+| `bun run --filter tests test:playwright` | 14 browser/HMR regressions passed |
+| `bun run --filter vscode-mate test` | 9 passed |
+| `VSCODE_EXECUTABLE_PATH="/Applications/Visual Studio Code.app/Contents/MacOS/Code" bun run --filter vscode-mate test:host` | Installed 1.132.0 host passed |
+
+CI coverage is already present in `.github/workflows/tests.yml`: all new native
+cases run in the Cargo command, cross-interface/facade cases in the compiler runtime
+API command, routing in the Mate CLI command, and packaging in `bun run test:release`.
+The existing browser/editor gates exercise the shared parser/source-analysis
+refactor. No new tests depend on unpublished registry packages.
 
 ## Progress Log
 
@@ -52,5 +81,9 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
 - 2027-01-01 — F2 — `2ccce60` — Added conservative native collection using shared
   parser/source facts; all 42 Cargo tests pass (seven manifest cases). Tree-sitter
   gives `undefined` its own node kind; both kinds retain the shadowing guard.
+- 2027-01-01 — F3 — `d0d86c3` — Added the WASM API and both CLI forms after
+  failing boundary tests. Setup regenerated native/WASM/playground/editor artifacts;
+  nine compiler API tests and 41 Mate CLI tests pass. The facade integration fixture
+  uses the freshly built binary, avoiding stale workspace `vendor` artifacts.
 
 Related: [[docs/language/component-manifest]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[features/016-snippet-composition/checklist]].

@@ -38,6 +38,14 @@ test('fresh compiler packages contain an importable API, executable launcher, an
         stringToUTF8: (value, address) => strings.set(address, value),
         _parse_component: (source, name) => { strings.set(++pointer, strings.get(name) + ':' + strings.get(source)); return pointer; },
         _analyze_component: (source) => { strings.set(++pointer, JSON.stringify({ schemaVersion: 1, source: strings.get(source) })); return pointer; },
+        _manifest_component: (source, name, file) => {
+          if (strings.size !== (file ? 3 : 2)) throw new Error('Manifest leaked an allocation');
+          const result = strings.get(source) === 'invalid'
+            ? '\\u001eMATE_ERROR:Mate 1:1: invalid source'
+            : JSON.stringify({ schemaVersion: 1, source: { name: strings.get(name), file: file ? strings.get(file) : null } });
+          strings.set(++pointer, result);
+          return pointer;
+        },
         UTF8ToString: (address) => strings.get(address),
         _free: (address) => strings.delete(address),
         _free_string: (address) => strings.delete(address)
@@ -58,6 +66,16 @@ test('fresh compiler packages contain an importable API, executable launcher, an
     writeFileSync(path.join(packageRoot, 'verify-analysis.mjs'), `import { Matec } from '@getmate/compiler';
       console.log(JSON.stringify((await Matec()).analyze('source')));`);
     assert.deepEqual(JSON.parse(run('node', ['verify-analysis.mjs'])), { schemaVersion: 1, source: 'source' });
+    writeFileSync(path.join(packageRoot, 'verify-manifest.mjs'), `import assert from 'node:assert/strict';
+      import { Matec } from '@getmate/compiler';
+      const runtime = await Matec();
+      assert.equal(runtime.manifest('source', 'component').source.file, null);
+      assert.equal(runtime.manifest('source', 'component', '').source.file, '');
+      assert.throws(() => runtime.manifest('invalid', 'component', 'bad.mate'), SyntaxError);
+      console.log(JSON.stringify(runtime.manifest('source', 'component', 'src/card.mate')));`);
+    assert.deepEqual(JSON.parse(run('node', ['verify-manifest.mjs'])), {
+      schemaVersion: 1, source: { name: 'component', file: 'src/card.mate' },
+    });
     for (const target of targets) {
       const executable = target.startsWith('win32') ? 'matec.exe' : 'matec';
       accessSync(path.join(packageRoot, 'dist/artifacts/vendor', target, executable), constants.X_OK);
