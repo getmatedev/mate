@@ -1,5 +1,6 @@
 use std::fs;
 use std::path::Path;
+use std::process::ExitCode;
 use clap::Parser;
 #[derive(Parser)]
 #[command(name = "mate", about = "Compiler for .mate files to Web Components")]
@@ -14,10 +15,37 @@ struct Args {
     /// Emit component metadata as JSON instead of compiling JavaScript
     #[arg(long)]
     manifest: bool,
+
+    /// Check one source file without generating or writing JavaScript
+    #[arg(long, conflicts_with_all = ["manifest", "output"])]
+    check: bool,
+
+    /// Print a structured check report on stdout
+    #[arg(long, requires = "check")]
+    json: bool,
 }
 
-fn main() -> anyhow::Result<()> {
+fn main() -> anyhow::Result<ExitCode> {
     let args = Args::parse();
+
+    if args.check {
+        let result = match fs::read_to_string(&args.input) {
+            Ok(source) => mate::check_mate(&source, Some(&args.input)),
+            Err(error) => mate::CheckResult::read_error(&args.input, format!("could not read source: {error}")),
+        };
+        if args.json {
+            println!("{}", serde_json::to_string_pretty(&result)?);
+        } else if result.ok {
+            println!("{}: OK", args.input);
+        } else {
+            for diagnostic in &result.diagnostics {
+                let location = diagnostic.range.as_ref().map(|range|
+                    format!(":{}:{}", range.start.line + 1, range.start.character + 1)).unwrap_or_default();
+                eprintln!("{}{location}: {} [{}]: {}", args.input, diagnostic.severity, diagnostic.code, diagnostic.message);
+            }
+        }
+        return Ok(ExitCode::from(result.exit_code()));
+    }
 
     let input_path = Path::new(&args.input);
     
@@ -45,7 +73,7 @@ fn main() -> anyhow::Result<()> {
             Some(output) => fs::write(output, format!("{json}\n"))?,
             None => println!("{json}"),
         }
-        return Ok(());
+        return Ok(ExitCode::SUCCESS);
     }
 
     println!("📄 Input file: {}", args.input);
@@ -71,5 +99,5 @@ fn main() -> anyhow::Result<()> {
     println!("✅ Web Component generated: {}", output_file);
     println!("📛 Web Component name: <{}></{}>", component_name, component_name);
 
-    Ok(())
+    Ok(ExitCode::SUCCESS)
 }

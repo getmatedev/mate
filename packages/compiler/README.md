@@ -29,8 +29,8 @@ const js = compile('<h1>Hello</h1>', 'hello-world');
 
 ## API
 
-- `Matec()` asynchronously creates a compiler with `compile`, `analyze` and
-  `manifest` methods (`manifest` requires `0.12.0-beta.1` or later).
+- `Matec()` asynchronously creates a compiler with `compile`, `analyze`, `manifest`
+  and `check` methods (`manifest` requires `0.12.0-beta.1` or later).
 - `compile(source: string, name: string): string`
 - `compile` throws `SyntaxError` with a source line and column for invalid syntax
   or unsupported props declarations/writes. The same compiler instance remains
@@ -88,6 +88,33 @@ Invalid syntax/semantics or embedded NUL characters throw `SyntaxError`. Incorre
 argument types throw `TypeError`. The instance remains usable after errors.
 Unlike tolerant editor `analyze()`, `manifest()` requires valid source.
 See the [schema contract](https://github.com/getmatedev/mate/blob/v0.12.0-beta.1/vault/docs/language/component-manifest.md).
+
+## Static checks
+
+`check(source: string, file?: string | null): CheckResult` runs the current single-file
+syntax, component-model and shadow checks without generating JavaScript or executing
+source. It returns source failures as structured reports rather than throwing them:
+
+```js
+const compiler = await Matec();
+const source = 'let { count } = props()\n<button onclick={count++}>Bad</button>';
+const result = compiler.check(source, 'src/counter.mate');
+console.log(result.ok); // false
+console.log(result.diagnostics[0].code); // MATE_PROP_READONLY
+```
+
+Schema 1 contains `schemaVersion`, `source: { file }`, `ok` and `diagnostics`.
+Each diagnostic contains `code`, `severity`, `message` and `range`. Source ranges
+are zero-based UTF-16 positions with exclusive ends; operational/request errors
+have a null range. Missing tokens can have empty ranges. Match stable codes rather
+than message text. Omitted/null file metadata becomes null; an empty string is preserved.
+
+The first failure is reported in compiler validation order. `ok: true` means these
+checks passed; it does not establish JavaScript types, runtime correctness or
+cross-file contracts. Imports are not resolved. Unknown manifest facts do not become
+check errors. Invalid argument types throw `TypeError`; the instance remains usable
+after check failures. Embedded NUL reaches Rust through JSON transport and is reported
+without truncating the source. See the [check contract and code catalog](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/static-check.md).
 
 ## Snippet composition
 
@@ -167,6 +194,20 @@ same normalized file stem as compilation; `source.file` retains the input argume
 - Bundled native binary: `dist/artifacts/vendor/<target>/matec(.exe)`
 - Invalid source exits non-zero with a diagnostic and preserves an existing
   output file.
+
+Check one file, with human output or a machine-readable report:
+
+```bash
+matec src/app.mate --check
+matec src/app.mate --check --json
+```
+
+Checking writes no files and conflicts with `--manifest` / `--output`. `--json`
+requires `--check`. Exit 0 means checks passed, 1 means invalid source, and 2 means
+usage or file-read failure. Human success goes to stdout and diagnostics to stderr.
+JSON mode puts one report on stdout, including file-read failures, with empty stderr.
+Invalid command-line usage is reported by the argument parser on stderr before
+checking starts. Human check coordinates are one-based UTF-16; JSON ranges are zero-based.
 
 ## WASM Runtime
 
