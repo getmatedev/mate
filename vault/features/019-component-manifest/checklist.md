@@ -1,6 +1,7 @@
 # Native Component Manifest MVP
 
 Research: [#87](https://github.com/getmatedev/mate/issues/87).
+Implementation: [#158](https://github.com/getmatedev/mate/issues/158).
 Branch: `feature/component-manifest`.
 
 ## Approved scope
@@ -16,9 +17,10 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
 
 ## Checklist
 
-- [~] F0. Initialize scope, branch and traceability.
+- [x] F0. Initialize scope, branch and traceability.
   - Created: 2027-01-01T08:04:10Z
-- [ ] F1. Define the schema/compatibility contract and update the research baseline.
+  - Commits: `d5cc811`.
+- [~] F1. Define the schema/compatibility contract and update the research baseline.
   - Created: 2027-01-01T08:04:10Z
   - Record current data availability, uncertainty boundaries and prototype scope;
     create the implementation follow-up after documenting the design decisions.
@@ -44,4 +46,4 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
   Started from beta and fast-forwarded main history to `fc22790` with identical
   contents. Existing component model and source-analysis facts are the foundation.
 
-Related: [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[features/016-snippet-composition/checklist]].
+Related: [[docs/language/component-manifest]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[features/016-snippet-composition/checklist]].
