@@ -11,13 +11,13 @@ This monorepo contains:
 ## Try Mate
 
 Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
-The verified package set is `0.11.0` on the latest channel. The public API continues
+The verified package set is `0.12.0` on the latest channel. The public API continues
 to evolve during 0.x development.
 
 ```bash
-bunx --package @getmate/mate@0.11.0 mate create my-app
+bunx --package @getmate/mate@0.12.0 mate create my-app
 cd my-app
-bun add -d --exact @getmate/mate@0.11.0
+bun add -d --exact @getmate/mate@0.12.0
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev
 ```
@@ -49,6 +49,21 @@ including its editable playground example.
 See the [snippet contract](vault/docs/language/mate-spec/05-snippets.md),
 [public release verification](vault/docs/release/snippets-beta-validation.md) and
 [extension documentation](packages/vscode-mate/README.md).
+
+### Component manifests
+
+The verified `0.12.0` release adds compiler-owned component metadata through the
+CLI and `Matec().manifest(source, name, file?)`:
+
+```bash
+bunx mate manifest src/app.mate
+bunx mate manifest src/app.mate --output app.manifest.json
+```
+
+Schema 1 separates public props from private state and local snippets, with source
+defaults, conservative hints and explicit unknowns. It does not execute component
+JavaScript or follow imports. See the [manifest contract](vault/docs/language/component-manifest.md)
+and [public release verification](vault/docs/release/component-manifest-validation.md).
 
 ## Requirements for Compiler Development
 

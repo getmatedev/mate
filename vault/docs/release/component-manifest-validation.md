@@ -64,10 +64,51 @@ Learned: npm propagation was incremental; all six exact versions must resolve
 before starting a fresh consumer. The temporary Playwright harness needed its
 frozen-lockfile dependencies restored; no product fix or publisher retry was needed.
 
-## Normal promotion
+## Verified normal publication
 
-Preparation and authorized follow-through are tracked in
-[[features/020-manifest-stable-promotion/checklist]]. The expected normal candidate
-is 0.12.0; only the release preflight and actual publication establish its version.
+Preparation [#160](https://github.com/getmatedev/mate/pull/160) merged to beta at
+`5260f7fb054ebf6aec38438d096e4eebb9023d84`. Its beta-push Tests
+[53120015580](https://github.com/getmatedev/mate/actions/runs/53120015580) passed;
+the native-beta plan [53120509392](https://github.com/getmatedev/mate/actions/runs/53120509392)
+found no candidate and skipped builds/publication.
+
+Promotion [#161](https://github.com/getmatedev/mate/pull/161) merged beta into main
+at `f6fa88ff23ea4cdf090dfb664095f8a266e8caff` after its full source checks and
+beta-only guard passed. Native-main published
+[0.12.0](https://github.com/getmatedev/mate/releases/tag/v0.12.0) on 2027-01-01 at
+09:53:39Z. The normal tag points to that exact tested source; #158 is closed.
+
+| Stage | Evidence | Result |
+| --- | --- | --- |
+| Main-push Tests | [53120980142](https://github.com/getmatedev/mate/actions/runs/53120980142) | Passed |
+| Automatic dispatcher | [53121573667](https://github.com/getmatedev/mate/actions/runs/53121573667) | Passed |
+| Native-main publication | [53121584094](https://github.com/getmatedev/mate/actions/runs/53121584094), attempt 1 | Passed |
+| Exact-version public-install matrix | [53122249423](https://github.com/getmatedev/mate/actions/runs/53122249423), attempt 1 | Passed |
+
+All six package versions and internal dependencies were verified at `latest=0.12.0`,
+with `beta=0.12.0-beta.1` retained. The isolated normal consumer passed in 37.3 seconds
+and repeated manifest CLI/native/WASM/facade parity, browser development/production
+use, non-execution, Unicode, error recovery and output preservation. Props, shadow
+modes, snippets, starter and HMR regressions also passed with zero browser errors.
+
+Signature auditing verified 21 entries with zero invalid/missing entries. All six
+Mate attestations match `refs/heads/main`, `workflow_dispatch`, `release.yml`,
+source `f6fa88f`, registry digests and `53121584094/attempts/1`.
+
+The exact normal-version matrix passed on Darwin ARM64, Linux x64 GNU and Windows
+x64 MSVC. Downloaded reports verify archive checksums/execution and public
+create/dev/HMR/build/preview. The starter remains version 0.1.1 at the revision above.
+
+Learned: registry metadata and tarball availability are distinct readiness checks.
+The first normal consumer failed because the playground 0.12.0 tarball returned
+404 even after metadata resolved. The harness now downloads all six tarballs before
+starting a fresh consumer; the subsequent run passed without product or publisher
+changes. The initial failure is retained alongside the successful evidence.
+
+Raw records: `.release-validation/manifest-0.12.0/verified/` (successful consumer,
+signatures and browser report), its parent (initial attempt, inventory, checksums
+and summary), and `.release-validation/ci-53122249423/` (platform reports).
+Preparation and completed delivery are tracked in
+[[features/020-manifest-stable-promotion/checklist]].
 
 Related: [[features/019-component-manifest/checklist]], [[features/020-manifest-stable-promotion/checklist]], [[docs/language/component-manifest]], [[docs/release/stable-publication]].
