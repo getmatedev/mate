@@ -17,12 +17,19 @@ reuse existing source diagnostics, and keep a separate aggregate report shape.
 
 ## Implementation checklist
 
-- [~] F0. Define discovery/report/exit contracts and execution traceability.
+- [x] F0. Define discovery/report/exit contracts and execution traceability.
   - Created: 2027-01-01T22:53:58Z
-- [ ] F1. Add deterministic native project discovery and aggregate checking.
+  - Commits: `0b2a137`.
+- [~] F1. Add deterministic native project discovery and aggregate checking.
   - Created: 2027-01-01T22:53:58Z
   - Tests first: pure exclusions and path boundaries; real mixed/empty/nested trees,
     Unicode, errors with continued checking, symlinks, UTF-8 failures and no writes.
+  - Fixture boundary: APFS rejects non-UTF-8 filenames before discovery. A pure Unix
+    path-conversion test covers rejection locally; the real filename fixture runs
+    on Linux CI, which supports those names.
+  - Validation: all 64 native tests pass locally. Dev/test debug info and incremental
+    compilation were disabled through environment variables to fit available disk;
+    the same tests run with ordinary profiles in CI.
 - [ ] F2. Integrate native/Node CLI routing and public contract documentation.
   - Created: 2027-01-01T22:53:58Z
   - Tests first: JSON/human streams, exits 0/1/2, option conflicts, file-mode compatibility,
@@ -42,7 +49,7 @@ and close only the implementation follow-up; research #90/#72/#86 remains open.
 
 ## Progress Log
 
-- 2027-01-01T22:53:58Z — F0 — Full delivery approved. Existing CLI delegates paths
+- 2027-01-01T22:53:58Z — F0 — `0b2a137` — Full delivery approved. Existing CLI delegates paths
   unchanged but native checking reads one file. Project discovery will be native-only,
   with an explicit aggregate schema and existing CheckResult records per file.
 

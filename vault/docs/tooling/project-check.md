@@ -34,6 +34,8 @@ single-source API; native Rust exposes `check_project(directory, exclusions)`.
 
 - An existing directory switches `--check` to project mode. An ordinary file keeps
   the existing report/exit/output contract. Missing input retains the file-read error.
+  Qualify directories named after workflow commands (for example `./build`) so the
+  Node CLI delegates the path instead of invoking the `build` workflow.
 - Recursively discover regular files with the exact `.mate` extension. Include
   hidden source files/directories except the exclusions below. Check each discovered
   file independently; record successes as well as failures and continue after errors.
@@ -88,7 +90,7 @@ for the root), `code`, `severity: error`, `message`, and `range: null`:
 
 | Code | Boundary |
 | --- | --- |
-| `MATE_PROJECT_ROOT` | Native project API root is not a readable directory |
+| `MATE_PROJECT_ROOT` | Native project API root cannot be accessed or is not a directory |
 | `MATE_PROJECT_READ` | Directory enumeration or entry metadata failed |
 | `MATE_PROJECT_PATH` | An entry path cannot be represented as UTF-8 |
 | `MATE_PROJECT_EXCLUDE` | Invalid exclusion path |
