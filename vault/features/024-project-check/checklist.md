@@ -31,18 +31,24 @@ reuse existing source diagnostics, and keep a separate aggregate report shape.
   - Validation: all 64 native tests pass locally. Dev/test debug info and incremental
     compilation were disabled through environment variables to fit available disk;
     the same tests run with ordinary profiles in CI.
-- [~] F2. Integrate native/Node CLI routing and public contract documentation.
+- [x] F2. Integrate native/Node CLI routing and public contract documentation.
   - Created: 2027-01-01T22:53:58Z
+  - Commits: `efd0e72`.
   - Tests first: JSON/human streams, exits 0/1/2, option conflicts, file-mode compatibility,
     exact native/facade aggregate equality and WASM parity for each checked source.
   - Validation: two native directory CLI cases and the new packaged-runtime case
     failed before integration/regeneration. All 67 native tests pass; full setup then
     passed all 11 compiler API and 42 Mate CLI tests. The former directory-as-file-error fixture
     now belongs to the aggregate contract; missing/invalid-UTF-8 file checks remain.
-- [ ] F3. Regenerate affected artifacts and validate the delivery candidate.
+- [~] F3. Regenerate affected artifacts and validate the delivery candidate.
   - Created: 2027-01-01T22:53:58Z
   - Run native/API/editor/browser/packaging and mandatory PR gates. Ensure directory
     checks run in CI and in the exact-version public native platform matrix.
+  - Validation: full setup, 67 native tests, 11 compiler API, 42 CLI, 29 browser,
+    13 editor units/both hosts/VSIX, 15 Playground units and all mandatory gates pass.
+    CI policy/release checks pass, including a serial retry after parallel timeouts.
+  - CI: the shared project probe runs in compiler API tests and is required by the
+    opt-in `project_check` public matrix input. Evidence: [[docs/release/project-check-validation]].
 
 ## Delivery follow-through
 
@@ -60,5 +66,8 @@ and close only the implementation follow-up; research #90/#72/#86 remains open.
 - 2027-01-01 — F1 — `c3e9b42` — Added native discovery, pure path selection and the
   aggregate result. All 64 local native tests pass; the real non-UTF-8 filename
   fixture is Linux-only because APFS rejects its creation.
+- 2027-01-01 — F2 — `efd0e72` — CLI directory/JSON/human modes and repeatable path
+  exclusions pass 67 native tests. Full setup regenerated native/WASM/Playground/editor
+  assets; 11 real compiler API and 42 Mate CLI tests pass, preserving file behavior.
 
-Related: [[docs/tooling/project-check]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].
+Related: [[docs/tooling/project-check]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]], [[docs/release/project-check-validation]].

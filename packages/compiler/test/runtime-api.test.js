@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 import { Matec, version } from '../dist/artifacts/wasm/index.js';
 import { detectTarget } from '../../mate/bin/runtime-delegate.js';
+import { verifyProjectChecks } from '../../../tests/public-install/project-checks.js';
 
 test('Mate runtime exposes package version', () => {
   assert.equal(typeof version, 'string');
@@ -287,6 +288,10 @@ test('directory checks agree across the native launcher and isolated facade with
     for (const [file, source] of sources) assert.equal(readFileSync(path.join(project, file), 'utf8'), source);
     assert.equal(readFileSync(path.join(project, 'src/valid.js'), 'utf8'), 'last valid output');
     assert.equal(existsSync(path.join(project, 'unicode/readonly.js')), false);
+    // Run the same black-box probe required of released native targets in CI.
+    for (const entry of [cli, facade]) {
+      assert.equal(verifyProjectChecks({ command: process.execPath, args: [entry], root: directory, checkSource: runtime.check }).status, 'passed');
+    }
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

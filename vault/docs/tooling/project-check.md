@@ -3,7 +3,7 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), related project work #72.
 Implementation: [#179](https://github.com/getmatedev/mate/issues/179).
 Execution: [[features/024-project-check/checklist]].
-Status: approved contract; implementation pending.
+Status: implemented and locally validated; publication and website delivery pending.
 
 ## Decision
 
@@ -126,4 +126,9 @@ Full delivery is approved: native/WASM/dependent assets, mandatory gates, protec
 beta/main PRs, npm/public-package/platform verification and website guide/adoption
 with production checks. Research #90/#72/#86 stays open for broader work.
 
-Related: [[docs/tooling/static-check]], [[docs/tooling/editor-diagnostics]], [[docs/language/mate-spec/known-gaps]], [[features/024-project-check/checklist]].
+The shared public project probe runs unconditionally in compiler runtime API tests.
+Published platform verification enables the Tests workflow's `project_check` input
+alongside its exact `public_version`; historical 0.9.0 baseline runs leave it off.
+Evidence: [[docs/release/project-check-validation]].
+
+Related: [[docs/tooling/static-check]], [[docs/tooling/editor-diagnostics]], [[docs/language/mate-spec/known-gaps]], [[features/024-project-check/checklist]], [[docs/release/project-check-validation]].
