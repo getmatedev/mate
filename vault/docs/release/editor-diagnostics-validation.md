@@ -130,4 +130,4 @@ Public guide: https://getmate.dev/docs/check.
 The inherited `props-shadow-proof.json` filename includes dedicated `check` and
 `editorDiagnostics` sections. VSIX evidence is separate from npm and Marketplace.
 
-Related: [[docs/tooling/editor-diagnostics]], [[features/023-editor-diagnostics/checklist]], [[docs/release/static-check-validation]], [[docs/release/stable-publication]], [[docs/language/mate-spec/known-gaps]].
+Related: [[docs/tooling/editor-diagnostics]], [[features/023-editor-diagnostics/checklist]], [[docs/release/static-check-validation]], [[docs/release/stable-publication]], [[docs/language/mate-spec/known-gaps]], [[docs/release/project-check-validation]].

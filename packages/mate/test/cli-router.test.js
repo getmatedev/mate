@@ -60,3 +60,13 @@ test('manifest delegates native flags while preserving filenames and options', (
   assert.deepEqual(parseCliArgs(['manifest']), { type: 'delegate', args: ['--manifest'] });
   assert.deepEqual(parseCliArgs(['manifest.mate']), { type: 'delegate', args: ['manifest.mate'] });
 });
+
+test('project checks preserve directory paths and repeated exclusions for native delegation', () => {
+  for (const input of ['.', 'src/', './build', 'project with spaces']) {
+    const args = [input, '--check', '--json', '--exclude', 'fixtures', '--exclude', 'src/generated'];
+    assert.deepEqual(parseCliArgs(args), { type: 'delegate', args });
+  }
+  assert.deepEqual(parseCliArgs(['build', '--mode', 'production']), {
+    type: 'js-command', command: 'build', args: ['--mode', 'production'],
+  });
+});

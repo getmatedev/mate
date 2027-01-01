@@ -120,4 +120,18 @@ This document tracks language behavior that is expected by design but not fully 
   it with a public check/JSON guide; 20 deployed browser scenarios pass. See
   [[docs/tooling/editor-diagnostics]] and [[docs/release/editor-diagnostics-validation]].
 
+## Gap 009 - Directory-wide independent checking (#90/#72)
+
+- Expected: [[docs/tooling/project-check]] defines deterministic file discovery,
+  exclusions, aggregate reports and meaningful empty/error exit statuses.
+- Baseline 0.15.0: native `main.rs` reads one source in check mode; the Node router delegates
+  directory arguments but the native checker returns a file-read error.
+- Gap: the published baseline cannot check a selected source tree in one operation.
+- Action: [[features/024-project-check/checklist]] adds native filesystem orchestration
+  around unchanged `check_mate` validation and CheckResult records. Preserve grammar,
+  single-file/WASM/editor behavior and independent validation rather than import resolution.
+- Implementation: native `project.rs`, directory CLI and repeatable exclusions pass
+  local native/facade/WASM parity and existing editor/browser gates. Publication and
+  project-enabled public matrix verification are pending; see [[docs/release/project-check-validation]].
+
 Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]], [[docs/tooling/static-check]], [[features/022-static-check/checklist]]

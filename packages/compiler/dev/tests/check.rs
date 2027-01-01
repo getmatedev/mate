@@ -167,7 +167,8 @@ fn native_read_failures_have_json_and_exit_two() {
     let directory = TestDirectory::new();
     let invalid_utf8 = directory.0.join("bytes.mate");
     fs::write(&invalid_utf8, [0xff, 0xfe]).unwrap();
-    for input in [directory.0.join("missing.mate"), directory.0.clone(), invalid_utf8] {
+    // Existing directories now use the project report; project_check.rs covers them.
+    for input in [directory.0.join("missing.mate"), invalid_utf8] {
         let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(["--check", "--json"]).output().unwrap();
         assert_eq!(result.status.code(), Some(2));
         assert!(result.stderr.is_empty());

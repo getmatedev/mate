@@ -7,6 +7,11 @@ pub use strategies::lit_strategy::analysis::{analyze_mate, Analysis};
 pub use strategies::lit_strategy::manifest::{manifest_mate, ComponentManifest};
 pub use strategies::lit_strategy::check::{check_mate, CheckResult};
 
+#[cfg(not(target_arch = "wasm32"))]
+mod project;
+#[cfg(not(target_arch = "wasm32"))]
+pub use project::{check_project, ProjectCheckResult};
+
 #[cfg(target_arch = "wasm32")]
 mod wasm;
 

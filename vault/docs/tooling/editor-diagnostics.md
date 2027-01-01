@@ -94,4 +94,4 @@ marker/list invalidation, empty ranges, remounts and readable 320/390/768px layo
 Installed Monaco 0.52.2 types confirm marker code/version and range-selection APIs.
 Existing CI runs the unit, packaging, both editor-host and complete browser suites.
 
-Related: [[docs/tooling/static-check]], [[docs/tooling/playground-manifest]], [[features/023-editor-diagnostics/checklist]], [[docs/release/editor-diagnostics-validation]].
+Related: [[docs/tooling/static-check]], [[docs/tooling/playground-manifest]], [[features/023-editor-diagnostics/checklist]], [[docs/release/editor-diagnostics-validation]], [[docs/tooling/project-check]].

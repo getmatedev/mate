@@ -7,6 +7,7 @@ import { tmpdir, release } from 'node:os';
 import path from 'node:path';
 import { artifactNames, detectTarget, installEnvironment, parseChecksums } from './helpers.js';
 import { run, startServer, stopServer } from './processes.js';
+import { verifyProjectChecks } from './project-checks.js';
 
 async function download(url) {
   const response = await fetch(url);
@@ -58,6 +59,9 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
         const output = path.join(root, 'public-counter.js');
         run(binary, [fixturePath, '--output', output], root, env);
         assert.ok(readFileSync(output, 'utf8').includes('<strong>${this.count}</strong>'));
+        if (process.env.MATE_VERIFY_PROJECT_CHECK === '1') {
+          report.projectCheck = { native: verifyProjectChecks({ command: binary, root, env }) };
+        }
       } else {
         const ast = run(binary, [fixturePath], root, env);
         assert.match(ast, /^\(program/);
@@ -77,6 +81,9 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
     const bootstrapRequire = createRequire(path.join(bootstrap, 'package.json'));
     const cli = path.join(path.dirname(bootstrapRequire.resolve('@getmate/mate')), 'bin', 'mate.js');
     assert.equal(run('node', [cli, '--version'], root, env), version);
+    if (process.env.MATE_VERIFY_PROJECT_CHECK === '1') {
+      report.projectCheck.facade = verifyProjectChecks({ command: 'node', args: [cli], root, env });
+    }
     const delegatedOutput = path.join(root, 'delegated-counter.js');
     run('node', [cli, fixturePath, '--output', delegatedOutput], root, env);
     assert.ok(readFileSync(delegatedOutput, 'utf8').includes('<strong>${this.count}</strong>'));
