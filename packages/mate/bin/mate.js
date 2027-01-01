@@ -107,7 +107,7 @@ if (!exePath || !hasExecutableAccess(exePath, accessSync)) {
   process.exit(1);
 }
 
-const child = spawn(exePath, process.argv.slice(2), {
+const child = spawn(exePath, parsedArgs.args, {
   stdio: 'inherit',
 });
 

@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync, existsSync, cpSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import { Matec, version } from '../dist/artifacts/wasm/index.js';
+import { detectTarget } from '../../mate/bin/runtime-delegate.js';
 
 test('Mate runtime exposes package version', () => {
   assert.equal(typeof version, 'string');
@@ -105,4 +106,73 @@ test('native and WASM snippet output agree and diagnostics preserve the last val
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+});
+
+test('manifest JSON agrees across WASM, native CLI and the packaged mate facade', async () => {
+  const runtime = await Matec();
+  const directory = mkdtempSync(path.join(tmpdir(), 'mate-manifest-parity-'));
+  const input = path.join(directory, 'manifest-card.mate');
+  const output = path.join(directory, 'metadata.json');
+  const cli = fileURLToPath(new URL('../dist/bin/matec.js', import.meta.url));
+  const facadeRoot = path.join(directory, 'mate');
+  const facade = path.join(facadeRoot, 'bin/mate.js');
+  const source = "<!-- mate:shadow=closed -->\nimport Card from './unresolved-card.mate'\nconst never = (() => { throw new Error('must not execute') })()\nconst greeting = '👋'; let { имя = 'Ada', children } = props()\n{#snippet heading(value)}<h2>{value}</h2>{/snippet}<Card>{@render heading(имя)}{@render children?.()}</Card>";
+  try {
+    writeFileSync(input, source);
+    const expected = runtime.manifest(source, 'manifest-card', input);
+    assert.equal(expected.schemaVersion, 1);
+    assert.equal(expected.component.shadow, 'closed');
+    assert.deepEqual(expected.publicApi.props.map(prop => prop.name), ['имя', 'children']);
+    assert.equal(expected.publicApi.emittedEvents, null);
+    assert.equal(expected.state[0].initializer.typeHint.kind, 'unknown');
+    const native = spawnSync(process.execPath, [cli, input, '--manifest'], { encoding: 'utf8' });
+    assert.equal(native.status, 0, native.stderr);
+    assert.deepEqual(JSON.parse(native.stdout), expected);
+    assert.equal(existsSync(input.replace(/\.mate$/, '.js')), false);
+
+    // Exercise the shipped facade with the freshly built native artifact, isolated
+    // from any stale workspace vendor binary or installed registry version.
+    cpSync(new URL('../../mate/bin', import.meta.url), path.join(facadeRoot, 'bin'), { recursive: true });
+    cpSync(new URL('../../mate/package.json', import.meta.url), path.join(facadeRoot, 'package.json'));
+    const nativeName = process.platform === 'win32' ? 'matec.exe' : 'matec';
+    const vendor = path.join('vendor', detectTarget(), nativeName);
+    mkdirSync(path.dirname(path.join(facadeRoot, vendor)), { recursive: true });
+    cpSync(fileURLToPath(new URL(`../dist/artifacts/${vendor.replaceAll('\\', '/')}`, import.meta.url)), path.join(facadeRoot, vendor));
+    const saved = spawnSync(process.execPath, [facade, 'manifest', input, '--output', output], { encoding: 'utf8' });
+    assert.equal(saved.status, 0, saved.stderr);
+    assert.equal(saved.stdout, '');
+    assert.deepEqual(JSON.parse(readFileSync(output, 'utf8')), expected);
+    const stdout = spawnSync(process.execPath, [facade, 'manifest', input], { encoding: 'utf8' });
+    assert.equal(stdout.status, 0, stdout.stderr);
+    assert.deepEqual(JSON.parse(stdout.stdout), expected);
+    const compiled = spawnSync(process.execPath, [facade, input], { encoding: 'utf8' });
+    assert.equal(compiled.status, 0, compiled.stderr);
+    assert.equal(readFileSync(input.replace(/\.mate$/, '.js'), 'utf8'), runtime.compile(source, 'manifest-card'));
+    writeFileSync(input, 'let { count } = props()\n<button onclick={count++}>Bad</button>');
+    const failed = spawnSync(process.execPath, [facade, 'manifest', input, '--output', output], { encoding: 'utf8' });
+    assert.notEqual(failed.status, 0);
+    assert.equal(failed.stdout, '');
+    assert.match(failed.stderr, /read-only/);
+    assert.deepEqual(JSON.parse(readFileSync(output, 'utf8')), expected);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('manifest rejects invalid inputs without executing JavaScript or poisoning the WASM instance', async () => {
+  const runtime = await Matec();
+  for (const source of ['{#snippet row()}', '<main>{@render missing()}</main>', '<!-- mate:shadow=invalid -->\n<p />']) {
+    assert.throws(() => runtime.manifest(source, 'invalid'), { name: 'SyntaxError', message: /^Mate \d+:\d+:/ });
+  }
+  for (const args of [['<p>\0</p>', 'valid'], ['<p />', 'nul\0name'], ['<p />', 'valid', 'bad\0file']]) {
+    assert.throws(() => runtime.manifest(...args), { name: 'SyntaxError', message: /NUL/ });
+  }
+  for (const args of [[null, 'valid'], ['<p />'], ['<p />', 'valid', {}]]) {
+    assert.throws(() => runtime.manifest(...args), TypeError);
+  }
+  assert.equal(runtime.manifest('<p />', 'valid').source.file, null);
+  assert.equal(runtime.manifest('<p />', 'valid', null).source.file, null);
+  assert.equal(runtime.manifest('<p />', 'valid', '').source.file, '');
+  assert.ok(runtime.analyze('{#snippet row()}').diagnostics.length > 0);
+  assert.ok(runtime.compile('<p>After manifest</p>', 'after-manifest').includes('after-manifest'));
 });

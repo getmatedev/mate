@@ -7,9 +7,13 @@ struct Args {
     /// Input .mate file
     input: String,
 
-    /// Optional output file (if not specified, it uses the same name as the input)
+    /// Output file (manifest defaults to stdout; compilation to a sibling .js file)
     #[arg(short, long)]
     output: Option<String>,
+
+    /// Emit component metadata as JSON instead of compiling JavaScript
+    #[arg(long)]
+    manifest: bool,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -29,11 +33,22 @@ fn main() -> anyhow::Result<()> {
         .to_str()
         .unwrap();
 
-    println!("📄 Input file: {}", args.input);
-
     // Convert the name to kebab-case for Web Components
     let kebab_case_name = input_stem.replace("_", "-").to_lowercase();
     let component_name = format!("{}", kebab_case_name);
+
+    let source_code = fs::read_to_string(&args.input)?;
+    if args.manifest {
+        let manifest = mate::manifest_mate(&source_code, &component_name, Some(&args.input))?;
+        let json = serde_json::to_string_pretty(&manifest)?;
+        match &args.output {
+            Some(output) => fs::write(output, format!("{json}\n"))?,
+            None => println!("{json}"),
+        }
+        return Ok(());
+    }
+
+    println!("📄 Input file: {}", args.input);
 
     // Determine the output file
     let output_file = match &args.output {
@@ -46,9 +61,6 @@ fn main() -> anyhow::Result<()> {
         }
     };
 
-    // Read the content of the file
-    let source_code = fs::read_to_string(&args.input)?;
-    
     // Generate the Web Component code
     let result = mate::try_compile_mate(&source_code, &component_name)?;
     
