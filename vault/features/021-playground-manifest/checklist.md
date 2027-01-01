@@ -30,14 +30,22 @@ syntax or manifest schema is needed. Publication must precede website adoption.
     browser scenarios passed, including the final text-wrapping adjustment. Browser
     coverage found legacy debug-highlighting null dereferences during invalid edits;
     node guards and revision-matched cursor highlighting address the cause.
-- [~] F2. Verify browser behavior, accessibility and responsive layout.
+- [x] F2. Verify browser behavior, accessibility and responsive layout.
   - Created: 2027-01-01T13:38:20Z
+  - Commits: `9155c64`.
   - Cover initial invalid source, edits/recovery, rapid edits, copy, source text
     escaping, metadata-only startup, view switching and mobile sizes.
   - Verify existing Focus/Debug/Codegen behavior and wire all tests into CI.
-- [ ] F3. Document the public Playground API and validate publication readiness.
+- [~] F3. Document the public Playground API and validate publication readiness.
   - Created: 2027-01-01T13:38:20Z
   - Run required local gates and package/browser checks; open a governed PR to beta.
+  - Verified: targeted Playground build and 10 units; full Playwright suite 22/22
+    (including recreation), root `test:ci` 37 units/12 snapshots/16 Storybook cases,
+    grammar runtime 9/9 and highlighter 2/2. Frozen installation and npm pack dry-run
+    pass; published files include the new runtime, README and Apache license.
+  - CI coverage: existing Playground-unit and Playwright workflow steps run all new
+    cases after setup. The test workspace now declares its Playground dependency;
+    Bun normalized existing workspace ranges without changing external versions.
 
 ## Delivery follow-through
 
@@ -56,5 +64,10 @@ Record durable release/website evidence before completion.
   compiler initialization, metadata-only startup, responsive structured facts and
   literal JSON rendering. Invalid initial source remains editable; debug highlighting
   no longer dereferences missing nodes during edits. Ten unit tests pass.
+- 2027-01-01 — F2 — `9155c64` — All 21 Playwright scenarios pass, including seven
+  new inspector cases and 320/390/768px layouts. The tests consume the built package
+  via an explicit workspace dependency and use the pinned installed Monaco assets.
+  CI already runs the unit glob and browser suite after setup. Desktop/mobile
+  screenshots were inspected; no page-wide overflow was observed.
 
 Related: [[docs/tooling/playground-manifest]], [[docs/language/component-manifest]], [[features/019-component-manifest/checklist]], [[docs/release/component-manifest-validation]].

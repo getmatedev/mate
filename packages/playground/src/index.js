@@ -164,6 +164,7 @@ export const createPlayground = async(playgroundId, snippet, options = {}) => {
           if (disposed || !iframe.isConnected) return;
           const monaco = iframeWin.monaco;
           await registerMateLanguage(monaco, iframeWin);
+          if (disposed || !iframe.isConnected) return;
           
           const mateEditorContainer = iframeDoc.getElementById('mate-editor');
           const webComponentEditorContainer = iframeDoc.getElementById('web-component-editor');

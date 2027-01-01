@@ -123,3 +123,20 @@ for (const width of [320, 390, 768]) {
     await page.screenshot({ path: testInfo.outputPath(`manifest-${width}.png`), fullPage: true });
   });
 }
+
+test('recreating a container discards previous editors and pending source results', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  await open(page);
+  await page.evaluate(async () => {
+    await Promise.all([
+      window.remountPlayground('{#snippet obsolete()}', { view: 'manifest' }),
+      window.remountPlayground("let { current = 12 } = props()\n<p>{current}</p>", { view: 'manifest' }),
+    ]);
+  });
+  await expect(page.locator('#playground > iframe')).toHaveCount(1);
+  const frame = frameFor(page);
+  await expect(frame.locator('#manifest')).toHaveAttribute('data-state', 'ready');
+  expect(JSON.parse(await frame.locator('#manifest-json').inputValue()).publicApi.props.map(prop => prop.name)).toEqual(['current']);
+  expect(errors).toEqual([]);
+});

@@ -11,6 +11,7 @@
     <script type="module">
       import { createPlayground } from '@getmate/playground';
       const params = new URLSearchParams(location.search);
+      window.remountPlayground = (source, options) => createPlayground('playground', source, options);
       createPlayground('playground', params.get('source') || undefined, { view: params.get('view') || 'manifest' });
     </script>
   </body>
