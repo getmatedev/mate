@@ -7,3 +7,4 @@ pub mod expression;
 pub mod model;
 pub mod snippets;
 pub mod analysis;
+pub mod manifest;

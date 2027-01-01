@@ -8,7 +8,7 @@ use super::model::{ComponentModel, Diagnostic, is_client_declarator, is_props_ca
 use super::snippets::{has_content, loop_binding};
 use super::strategy::resolve_shadow_mode;
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, Serialize)]
 pub struct Position { pub line: usize, pub character: usize }
 
 #[derive(Clone, Debug, Serialize)]
@@ -84,10 +84,10 @@ pub struct Analysis {
     pub diagnostics: Vec<AnalysisDiagnostic>,
 }
 
-struct SourceMap<'a> { source: &'a str, lines: Vec<usize> }
+pub(super) struct SourceMap<'a> { source: &'a str, lines: Vec<usize> }
 
 impl<'a> SourceMap<'a> {
-    fn new(source: &'a str) -> Self {
+    pub(super) fn new(source: &'a str) -> Self {
         let mut lines = vec![0];
         lines.extend(source.bytes().enumerate().filter_map(|(index, byte)| (byte == b'\n').then_some(index + 1)));
         Self { source, lines }
@@ -100,7 +100,7 @@ impl<'a> SourceMap<'a> {
         Position { line, character: self.source[self.lines[line]..byte].encode_utf16().count() }
     }
 
-    fn range(&self, bytes: ByteRange<usize>) -> SourceRange {
+    pub(super) fn range(&self, bytes: ByteRange<usize>) -> SourceRange {
         SourceRange { start: self.position(bytes.start), end: self.position(bytes.end) }
     }
 
@@ -184,23 +184,11 @@ impl<'a> Collector<'a> {
         if node.kind() == "import_statement" {
             if let Some(path) = node.child_by_field_name("source") {
                 let module = text(path, source).trim_matches(['\'', '"']);
-                for clause in node.named_children(&mut node.walk()).filter(|child| child.kind() == "import_clause") {
-                    for child in clause.named_children(&mut clause.walk()) {
-                        let names: Vec<_> = match child.kind() {
-                            "identifier" => vec![child],
-                            "named_imports" => child.named_children(&mut child.walk())
-                                .filter(|entry| entry.kind() == "import_specifier")
-                                .filter_map(|entry| entry.child_by_field_name("alias").or_else(|| entry.child_by_field_name("name"))).collect(),
-                            "namespace_import" => child.named_children(&mut child.walk()).filter(|name| name.kind() == "identifier").collect(),
-                            _ => vec![],
-                        };
-                        for name in names {
-                            self.symbol(name, if module.ends_with(".mate") { "component" } else { "import" }, global.clone(), vec![]);
-                            if module.ends_with(".mate") {
-                                self.output.imports.push(Import { name: text(name, source).into(), source: module.into(),
-                                    range: self.map.range(name.byte_range()), source_range: self.map.range(path.byte_range()) });
-                            }
-                        }
+                for name in import_binding_nodes(node) {
+                    self.symbol(name, if module.ends_with(".mate") { "component" } else { "import" }, global.clone(), vec![]);
+                    if module.ends_with(".mate") {
+                        self.output.imports.push(Import { name: text(name, source).into(), source: module.into(),
+                            range: self.map.range(name.byte_range()), source_range: self.map.range(path.byte_range()) });
                     }
                 }
             }
@@ -281,17 +269,43 @@ impl<'a> Collector<'a> {
     }
 }
 
-pub fn analyze_mate(source: &str) -> Analysis {
+pub(super) fn import_binding_nodes(node: Node) -> Vec<Node> {
+    let mut names = Vec::new();
+    for clause in node.named_children(&mut node.walk()).filter(|child| child.kind() == "import_clause") {
+        for child in clause.named_children(&mut clause.walk()) {
+            match child.kind() {
+                "identifier" => names.push(child),
+                "named_imports" => names.extend(child.named_children(&mut child.walk())
+                    .filter(|entry| entry.kind() == "import_specifier")
+                    .filter_map(|entry| entry.child_by_field_name("alias").or_else(|| entry.child_by_field_name("name")))),
+                "namespace_import" => names.extend(child.named_children(&mut child.walk()).filter(|name| name.kind() == "identifier")),
+                _ => {}
+            }
+        }
+    }
+    names
+}
+
+pub(super) fn parse_source(source: &str) -> tree_sitter::Tree {
     let mut parser = tree_sitter::Parser::new();
     parser.set_language(&tree_sitter_mate::LANGUAGE.into()).expect("Mate grammar must load");
-    let tree = parser.parse(source, None).expect("Mate parser must return a tree");
-    let root = tree.root_node();
+    parser.parse(source, None).expect("Mate parser must return a tree")
+}
+
+pub(super) fn source_facts(root: Node, source: &str) -> Analysis {
     let mut collector = Collector::new(source);
     collector.collect(root);
     let globals = collector.globals.iter().map(|(name, index)| (name.clone(), Some(*index))).collect();
     collector.uses(root, &globals);
-    if let Err(error) = ComponentModel::analyze(root, source).and_then(|_| resolve_shadow_mode(root, source)) {
-        collector.output.diagnostics.push(collector.map.diagnostic(error));
-    }
     collector.output
+}
+
+pub fn analyze_mate(source: &str) -> Analysis {
+    let tree = parse_source(source);
+    let root = tree.root_node();
+    let mut output = source_facts(root, source);
+    if let Err(error) = ComponentModel::analyze(root, source).and_then(|_| resolve_shadow_mode(root, source)) {
+        output.diagnostics.push(SourceMap::new(source).diagnostic(error));
+    }
+    output
 }

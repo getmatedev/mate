@@ -20,11 +20,12 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
 - [x] F0. Initialize scope, branch and traceability.
   - Created: 2027-01-01T08:04:10Z
   - Commits: `d5cc811`.
-- [~] F1. Define the schema/compatibility contract and update the research baseline.
+- [x] F1. Define the schema/compatibility contract and update the research baseline.
   - Created: 2027-01-01T08:04:10Z
+  - Commits: `a846c98`.
   - Record current data availability, uncertainty boundaries and prototype scope;
     create the implementation follow-up after documenting the design decisions.
-- [ ] F2. Implement manifest collection in the native compiler.
+- [~] F2. Implement manifest collection in the native compiler.
   - Created: 2027-01-01T08:04:10Z
   - Tests first: identity/shadow, public versus private bindings, default hints,
     local snippets/renderable usage, dependencies, template facts and UTF-16 ranges.
@@ -45,5 +46,7 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
 - 2027-01-01T08:04:10Z — F0 — Authorized implementation and validation in Mate only.
   Started from beta and fast-forwarded main history to `fc22790` with identical
   contents. Existing component model and source-analysis facts are the foundation.
+- 2027-01-01 — F1 — `a846c98` — Updated #87's obsolete baseline, defined schema 1
+  and strict manifest versus tolerant analysis behavior, and opened implementation #158.
 
 Related: [[docs/language/component-manifest]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[features/016-snippet-composition/checklist]].
