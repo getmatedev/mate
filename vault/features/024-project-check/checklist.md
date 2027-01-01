@@ -40,8 +40,9 @@ reuse existing source diagnostics, and keep a separate aggregate report shape.
     failed before integration/regeneration. All 67 native tests pass; full setup then
     passed all 11 compiler API and 42 Mate CLI tests. The former directory-as-file-error fixture
     now belongs to the aggregate contract; missing/invalid-UTF-8 file checks remain.
-- [~] F3. Regenerate affected artifacts and validate the delivery candidate.
+- [x] F3. Regenerate affected artifacts and validate the delivery candidate.
   - Created: 2027-01-01T22:53:58Z
+  - Commits: `6622252`.
   - Run native/API/editor/browser/packaging and mandatory PR gates. Ensure directory
     checks run in CI and in the exact-version public native platform matrix.
   - Validation: full setup, 67 native tests, 11 compiler API, 42 CLI, 29 browser,
@@ -69,5 +70,8 @@ and close only the implementation follow-up; research #90/#72/#86 remains open.
 - 2027-01-01 — F2 — `efd0e72` — CLI directory/JSON/human modes and repeatable path
   exclusions pass 67 native tests. Full setup regenerated native/WASM/Playground/editor
   assets; 11 real compiler API and 42 Mate CLI tests pass, preserving file behavior.
+- 2027-01-01 — F3 — `6622252` — Mandatory gates, native/API/browser/editor/VSIX checks
+  passed. Shared project verification is covered in CI and wired to an explicit
+  project-enabled public matrix. Candidate is ready for protected integration.
 
 Related: [[docs/tooling/project-check]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]], [[docs/release/project-check-validation]].
