@@ -43,16 +43,20 @@ Related: [snippet #89](https://github.com/getmatedev/mate/issues/89),
     `53092607151` and Release `53092607197` pass; tag v1.3.0 matches d8a4e8f.
     All eight scenarios pass on https://getmate.dev (7.5s), including the snippet
     guide's reactive example/editor and the mobile onboarding route.
-- [~] F3. Synchronize Mate normal-release and adoption records.
+- [x] F3. Synchronize Mate normal-release and adoption records.
   - Created: 2027-01-01T04:14:00Z
+  - Commits: `d868eb8`.
   - Persist the exact normal-version publisher, public consumer/provenance and
     platform matrix, then website release/deployment evidence with bidirectional links.
   - Update normal onboarding/version guidance without changing source manifest versions.
-- [ ] F4. Validate and integrate the documentation closure.
+- [~] F4. Validate the documentation closure for integration.
   - Created: 2027-01-01T04:14:00Z
   - Run the three mandatory Mate pre-PR gates and review commit/checklist traceability.
-  - Integrate documentation through beta/main PRs with green checks; verify release
-    planning skips publication for the documentation-only closure.
+  - Verified locally: 37 Jest tests, 12 snapshots, 16 Chromium Storybook interactions,
+    9 grammar runtime tests and 2 highlighter tests pass. Release-tag documentation
+    targets and bidirectional vault links were reviewed.
+  - Follow-through: integrate documentation through beta/main PRs with green checks;
+    verify release planning skips publication for the documentation-only closure.
 
 ## Progress Log
 
@@ -67,5 +71,11 @@ Related: [snippet #89](https://github.com/getmatedev/mate/issues/89),
 - 2027-01-01 — F2 — Website `d8a4e8f` — Integrated #24, verified the website's
   v1.3.0 release identity and post-main CI, and passed all eight deployed-site
   browser scenarios against the public Mate 0.11.0 runtime.
+- 2027-01-01 — F3 — `d868eb8` — Recorded the normal 0.11.0 publisher, main provenance,
+  public snippet consumer and platform matrix alongside the completed website
+  deployment. Root/compiler onboarding and language status now describe the normal release.
+- 2027-01-01 — F4 — Working tree — Mandatory Mate pre-PR gates pass with the
+  documentation closure. The source/runtime code remains the publicly verified
+  normal-release implementation; the delivery record includes the live website proof.
 
 Related: [[features/016-snippet-composition/checklist]], [[features/017-snippet-stable-promotion/checklist]], [[docs/release/snippets-beta-validation]], [[docs/language/mate-spec/05-snippets]], [[docs/release/stable-publication]].
