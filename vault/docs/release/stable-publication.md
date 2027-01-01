@@ -164,3 +164,9 @@ normal promotion completed through #161 at `f6fa88f`, publishing `0.12.0` on lat
 The isolated manifest consumer, six-package main provenance and exact-version
 three-platform matrix passed; [[features/020-manifest-stable-promotion/checklist]]
 records the completed promotion.
+
+The next consumer shipped in normal `0.13.0`: the Playground Manifest inspector
+and website #26/v1.5.0 manifest guide. Package/source provenance, the exact-version
+platform matrix and all 16 deployed website scenarios are verified in
+[[docs/release/playground-manifest-validation]], with execution in
+[[features/021-playground-manifest/checklist]].
