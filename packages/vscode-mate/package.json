@@ -33,8 +33,9 @@
     "build": "node scripts/build-runtime.cjs",
     "test": "bun run build && node --test test/unit/*.test.cjs",
     "test:host": "bun run build && node scripts/test-host.cjs",
+    "test:package": "node scripts/test-package.cjs",
     "vscode:prepublish": "bun run build",
-    "package": "bunx @vscode/vsce package --no-dependencies"
+    "package": "bunx @vscode/vsce package --no-dependencies && bun run test:package"
   },
   "contributes": {
     "languages": [

@@ -2,11 +2,12 @@
 
 const assert = require('node:assert/strict');
 const { test, before } = require('node:test');
-const { loadAnalyzer } = require('../../load-analyzer.cjs');
-const { completions, definition, hover, diagnostics } = require('../../language-service.cjs');
+const { loadCompiler } = require('../../load-compiler.cjs');
+const { completions, definition, hover, diagnostics, diagnosticPresentation } = require('../../language-service.cjs');
 
 let analyze;
-before(async () => { analyze = await loadAnalyzer(); });
+let check;
+before(async () => { ({ analyze, check } = await loadCompiler()); });
 
 function cursor(marked) {
   const offset = marked.indexOf('|');
@@ -73,15 +74,61 @@ test('unknown renderable inputs warn only for known valid Mate contracts', () =>
   const source = `import Card from './card.mate'\n${snippet}<Card footer={heading} />`;
   const info = analyze(source);
   const imported = { Card: { uri: 'file:///card.mate', analysis: analyze('let { heading } = props()\n<article>{@render heading?.()}</article>') } };
-  assert.ok(diagnostics(info, imported).some(item => item.severity === 'warning' && /footer/.test(item.message)));
-  assert.equal(diagnostics(info, {}).length, 0);
+  const report = check(source);
+  assert.ok(diagnostics(info, imported, report).some(item => item.severity === 'warning' && /footer/.test(item.message)));
+  assert.equal(diagnostics(info, {}, report).length, 0);
   imported.Card.analysis = analyze('let { heading } = props()');
-  assert.equal(diagnostics(info, imported).length, 0);
+  assert.equal(diagnostics(info, imported, report).length, 0);
 });
 
 test('compiler diagnostics retain errors and optional render inputs remain ordinary props', () => {
-  const result = diagnostics(analyze('<main>{@render missing()}</main>'), {});
+  const source = '<main>{@render missing()}</main>';
+  const result = diagnostics(analyze(source), {}, check(source));
   assert.equal(result[0].severity, 'error');
+  assert.equal(result[0].code, 'MATE_RENDER_UNKNOWN');
   assert.match(result[0].message, /unknown/);
-  assert.deepEqual(diagnostics(analyze('let { children } = props()\n<main>{@render children?.()}</main>'), {}), []);
+  const valid = 'let { children } = props()\n<main>{@render children?.()}</main>';
+  assert.deepEqual(diagnostics(analyze(valid), {}, check(valid)), []);
+});
+
+test('compiler errors use checker codes and full UTF-16 spans without legacy duplicates', () => {
+  for (const newline of ['\n', '\r\n']) {
+    const source = `let { value } = props()${newline}<button data-label="👋" onclick={value++}>{value}</button>`;
+    const report = check(source, 'card.mate');
+    const items = diagnostics(analyze(source), {}, report);
+    assert.deepEqual(items, report.diagnostics);
+    assert.equal(items.length, 1);
+    assert.equal(items[0].code, 'MATE_PROP_READONLY');
+    assert.deepEqual(items[0].range, { start: { line: 1, character: 33 }, end: { line: 1, character: 38 } });
+  }
+});
+
+test('missing tokens and operational diagnostics preserve empty or absent ranges', () => {
+  for (const [source, file] of [['', undefined], ['<p />', 'bad\0file'], ['<p>\0</p>', undefined]]) {
+    const report = check(source, file);
+    assert.deepEqual(diagnostics(analyze(source), {}, report), report.diagnostics);
+  }
+});
+
+test('document-level Problems anchors do not claim a source location or mutate the report', () => {
+  const item = check('<p />', 'bad\0file').diagnostics[0];
+  const value = diagnosticPresentation(item);
+  assert.equal(item.range, null);
+  assert.equal(value.code, 'MATE_INPUT_FILE');
+  assert.deepEqual(value.range, { start: { line: 0, character: 0 }, end: { line: 0, character: 0 } });
+  assert.equal(value.message, `${item.message} (no source location)`);
+  const empty = check('').diagnostics[0];
+  assert.deepEqual(diagnosticPresentation(empty), empty);
+});
+
+test('compiler errors coexist with independent editorial warnings without assigning warning codes', () => {
+  const source = `import Card from './card.mate'\n${snippet}<main><Card footer={heading} />{@render missing()}</main>`;
+  const child = 'let { heading } = props()\n<article>{@render heading?.()}</article>';
+  const imported = { Card: { uri: 'file:///card.mate', analysis: analyze(child) } };
+  const items = diagnostics(analyze(source), imported, check(source));
+  assert.equal(items.filter(item => item.severity === 'error').length, 1);
+  assert.equal(items[0].code, 'MATE_RENDER_UNKNOWN');
+  const warning = items.find(item => item.severity === 'warning');
+  assert.match(warning.message, /footer/);
+  assert.equal(warning.code, undefined);
 });

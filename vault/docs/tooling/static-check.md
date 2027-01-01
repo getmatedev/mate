@@ -144,4 +144,4 @@ may be preceded by `MATE_SYNTAX_INVALID` when parsing fails first.
 | `MATE_INPUT_REQUEST` | Malformed JSON transport request |
 | `MATE_IO_READ` | CLI file-read or UTF-8 decoding failure |
 
-Related: [[features/022-static-check/checklist]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]], [[docs/release/static-check-validation]].
+Related: [[features/022-static-check/checklist]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]], [[docs/release/static-check-validation]], [[docs/tooling/editor-diagnostics]].

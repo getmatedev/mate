@@ -39,4 +39,4 @@ The website guide adopts the published inspector package set and links into its
 Manifest view. It explains conservative hints, unknown contracts, CLI/API usage and
 an editable example. Tests share the displayed source with actual compiler checks.
 
-Related: [[features/021-playground-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/component-manifest-validation]], [[docs/release/playground-manifest-validation]].
+Related: [[features/021-playground-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/component-manifest-validation]], [[docs/release/playground-manifest-validation]], [[docs/tooling/editor-diagnostics]].

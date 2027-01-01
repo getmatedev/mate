@@ -57,12 +57,51 @@ async function run() {
   await waitForDiagnostics(fixture.uri, items => items.length === 0);
 
   const bad = await vscode.workspace.openTextDocument({ language: 'mate', content: '<main>{@render missing()}</main>' });
-  await waitForDiagnostics(bad.uri, items => items.some(item => /unknown/.test(item.message)));
+  const initial = await waitForDiagnostics(bad.uri, items => items.some(item => /unknown/.test(item.message)));
+  assert.equal(initial.length, 1, 'no analyzer/checker duplicate');
+  assert.equal(initial[0].code, 'MATE_RENDER_UNKNOWN');
   const edit = new vscode.WorkspaceEdit();
   edit.replace(bad.uri, new vscode.Range(bad.positionAt(0), bad.positionAt(bad.getText().length)), '<main>Valid</main>');
   await vscode.workspace.applyEdit(edit);
   await waitForDiagnostics(bad.uri, items => items.length === 0);
-  console.log('Mate Extension Host: completion, local/imported definitions, unsaved contract changes, hover and live diagnostics passed');
+
+  const unicodeSource = 'let { value } = props()\r\n<button data-label="👋" onclick={value++}>{value}</button>';
+  const unicode = await vscode.workspace.openTextDocument({ language: 'mate', content: unicodeSource });
+  const errors = await waitForDiagnostics(unicode.uri, items => items.some(item => item.code === 'MATE_PROP_READONLY'));
+  assert.equal(errors.length, 1);
+  assert.equal(unicode.getText(errors[0].range), 'value');
+  assert.deepEqual([errors[0].range.start.line, errors[0].range.start.character, errors[0].range.end.character], [1, 33, 38]);
+  assert.equal(errors[0].severity, vscode.DiagnosticSeverity.Error);
+
+  // Keep another provider's diagnostics when invalidating our own collection.
+  const other = vscode.languages.createDiagnosticCollection('mate-host-test');
+  const foreign = new vscode.Diagnostic(new vscode.Range(0, 0, 0, 0), 'Other provider');
+  foreign.source = 'Other';
+  other.set(unicode.uri, [foreign]);
+  let clearedOnChange = false;
+  const listener = vscode.workspace.onDidChangeTextDocument(event => {
+    if (event.document.uri.toString() === unicode.uri.toString()) {
+      clearedOnChange = vscode.languages.getDiagnostics(unicode.uri).every(item => item.source !== 'Mate');
+    }
+  });
+  try {
+    for (const content of ['<main>{@render obsolete()}</main>', '<main>Recovered</main>']) {
+      const change = new vscode.WorkspaceEdit();
+      change.replace(unicode.uri, new vscode.Range(unicode.positionAt(0), unicode.positionAt(unicode.getText().length)), content);
+      await vscode.workspace.applyEdit(change);
+      assert.ok(clearedOnChange, 'diagnostics clear during the edit, before debounce');
+    }
+    await new Promise(resolve => setTimeout(resolve, 350));
+    assert.deepEqual(vscode.languages.getDiagnostics(unicode.uri).map(item => item.source), ['Other']);
+  } finally {
+    listener.dispose();
+    other.dispose();
+  }
+
+  const empty = await vscode.workspace.openTextDocument({ language: 'mate', content: '' });
+  const missing = await waitForDiagnostics(empty.uri, items => items.some(item => item.code === 'MATE_SYNTAX_INVALID'));
+  assert.ok(missing[0].range.isEmpty, 'missing-token range stays empty');
+  console.log('Mate Extension Host: tolerant assistance, unsaved imports, coded UTF-16 diagnostics, immediate clearing and recovery passed');
 }
 
 module.exports = { run };
