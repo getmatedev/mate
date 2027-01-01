@@ -108,3 +108,97 @@ fn empty_and_nul_source_and_invalid_file_metadata_have_precise_reports() {
     assert_eq!(value["diagnostics"][0]["code"], "MATE_INPUT_FILE");
     assert!(value["diagnostics"][0]["range"].is_null());
 }
+
+struct TestDirectory(std::path::PathBuf);
+impl TestDirectory {
+    fn new() -> Self {
+        use std::time::{SystemTime, UNIX_EPOCH};
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        static NEXT: AtomicUsize = AtomicUsize::new(0);
+        let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let path = std::env::temp_dir().join(format!("mate-check-{}-{nonce}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+        std::fs::create_dir(&path).unwrap();
+        Self(path)
+    }
+}
+impl Drop for TestDirectory {
+    fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.0); }
+}
+
+#[test]
+fn native_check_reports_json_and_human_results_without_writing_files() {
+    use std::{fs, process::Command};
+    let directory = TestDirectory::new();
+    let input = directory.0.join("card with spaces.mate");
+    let generated = input.with_extension("js");
+    fs::write(&generated, "last valid output").unwrap();
+    for (source, code) in [
+        ("let count = 0\n<p>{count}</p>", 0),
+        ("let { count } = props()\n<button onclick={count++}>Bad</button>", 1),
+        ("<p>\0</p>", 1),
+    ] {
+        fs::write(&input, source).unwrap();
+        let json = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(["--check", "--json"]).output().unwrap();
+        assert_eq!(json.status.code(), Some(code), "{}", String::from_utf8_lossy(&json.stderr));
+        assert!(json.stderr.is_empty());
+        assert_eq!(serde_json::from_slice::<Value>(&json.stdout).unwrap(),
+            serde_json::to_value(check_mate(source, input.to_str())).unwrap());
+        let human = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).arg("--check").output().unwrap();
+        assert_eq!(human.status.code(), Some(code));
+        if code == 0 {
+            assert_eq!(String::from_utf8(human.stdout).unwrap(), format!("{}: OK\n", input.display()));
+            assert!(human.stderr.is_empty());
+        } else {
+            assert!(human.stdout.is_empty());
+            assert!(String::from_utf8_lossy(&human.stderr).contains("error [MATE_"));
+        }
+        assert_eq!(fs::read_to_string(&generated).unwrap(), "last valid output");
+        assert_eq!(fs::read_to_string(&input).unwrap(), source);
+    }
+    fs::remove_file(&generated).unwrap();
+    fs::write(&input, "<p />").unwrap();
+    assert!(Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).arg("--check").output().unwrap().status.success());
+    assert!(!generated.exists());
+}
+
+#[test]
+fn native_read_failures_have_json_and_exit_two() {
+    use std::{fs, process::Command};
+    let directory = TestDirectory::new();
+    let invalid_utf8 = directory.0.join("bytes.mate");
+    fs::write(&invalid_utf8, [0xff, 0xfe]).unwrap();
+    for input in [directory.0.join("missing.mate"), directory.0.clone(), invalid_utf8] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(["--check", "--json"]).output().unwrap();
+        assert_eq!(result.status.code(), Some(2));
+        assert!(result.stderr.is_empty());
+        let value: Value = serde_json::from_slice(&result.stdout).unwrap();
+        assert_eq!(value["ok"], false);
+        assert_eq!(value["source"]["file"], input.to_str().unwrap());
+        assert_eq!(value["diagnostics"][0]["code"], "MATE_IO_READ");
+        assert!(value["diagnostics"][0]["range"].is_null());
+        let human = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).arg("--check").output().unwrap();
+        assert_eq!(human.status.code(), Some(2));
+        assert!(human.stdout.is_empty());
+        assert!(String::from_utf8_lossy(&human.stderr).contains("MATE_IO_READ"));
+    }
+}
+
+#[test]
+fn cli_rejects_conflicts_and_json_without_check_before_touching_outputs() {
+    use std::{fs, process::Command};
+    let directory = TestDirectory::new();
+    let input = directory.0.join("card.mate");
+    let output = directory.0.join("kept.js");
+    fs::write(&input, "<p />").unwrap();
+    fs::write(&output, "kept").unwrap();
+    let output_arg = output.to_str().unwrap();
+    for flags in [vec!["--json"], vec!["--check", "--manifest"], vec!["--check", "--output", output_arg],
+        vec!["--check", "--json", "-o", output_arg], vec!["--check", "another.mate"]] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(flags).output().unwrap();
+        assert_eq!(result.status.code(), Some(2));
+        assert!(result.stdout.is_empty());
+        assert!(!result.stderr.is_empty());
+        assert_eq!(fs::read_to_string(&output).unwrap(), "kept");
+        assert!(!input.with_extension("js").exists());
+    }
+}

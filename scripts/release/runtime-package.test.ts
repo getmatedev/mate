@@ -46,6 +46,13 @@ test('fresh compiler packages contain an importable API, executable launcher, an
           strings.set(++pointer, result);
           return pointer;
         },
+        _check_component: (address) => {
+          if (strings.size !== 1) throw new Error('Check leaked an allocation');
+          const request = JSON.parse(strings.get(address));
+          const result = request.source === 'broken-json' ? 'not json' : JSON.stringify({ source: request.source, file: request.file });
+          strings.set(++pointer, result);
+          return pointer;
+        },
         UTF8ToString: (address) => strings.get(address),
         _free: (address) => strings.delete(address),
         _free_string: (address) => strings.delete(address)
@@ -76,6 +83,14 @@ test('fresh compiler packages contain an importable API, executable launcher, an
     assert.deepEqual(JSON.parse(run('node', ['verify-manifest.mjs'])), {
       schemaVersion: 1, source: { name: 'component', file: 'src/card.mate' },
     });
+    writeFileSync(path.join(packageRoot, 'verify-check.mjs'), `import assert from 'node:assert/strict';
+      import { Matec } from '@getmate/compiler';
+      const runtime = await Matec();
+      assert.deepEqual(runtime.check('a\\0b'), { source: 'a\\0b', file: null });
+      assert.throws(() => runtime.check('broken-json'), SyntaxError);
+      assert.throws(() => runtime.check(null), TypeError);
+      console.log(JSON.stringify(runtime.check('source', 'src/card.mate')));`);
+    assert.deepEqual(JSON.parse(run('node', ['verify-check.mjs'])), { source: 'source', file: 'src/card.mate' });
     for (const target of targets) {
       const executable = target.startsWith('win32') ? 'matec.exe' : 'matec';
       accessSync(path.join(packageRoot, 'dist/artifacts/vendor', target, executable), constants.X_OK);

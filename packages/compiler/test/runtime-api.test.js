@@ -154,6 +154,18 @@ test('manifest JSON agrees across WASM, native CLI and the packaged mate facade'
     assert.equal(failed.stdout, '');
     assert.match(failed.stderr, /read-only/);
     assert.deepEqual(JSON.parse(readFileSync(output, 'utf8')), expected);
+    const checked = spawnSync(process.execPath, [facade, input, '--check', '--json'], { encoding: 'utf8' });
+    assert.equal(checked.status, 1);
+    assert.equal(checked.stderr, '');
+    assert.deepEqual(JSON.parse(checked.stdout), runtime.check(readFileSync(input, 'utf8'), input));
+    writeFileSync(input, source);
+    const validCheck = spawnSync(process.execPath, [facade, input, '--check', '--json'], { encoding: 'utf8' });
+    assert.equal(validCheck.status, 0, validCheck.stderr);
+    assert.equal(JSON.parse(validCheck.stdout).ok, true);
+    const missing = spawnSync(process.execPath, [facade, path.join(directory, 'missing.mate'), '--check', '--json'], { encoding: 'utf8' });
+    assert.equal(missing.status, 2);
+    assert.equal(JSON.parse(missing.stdout).diagnostics[0].code, 'MATE_IO_READ');
+    assert.equal(readFileSync(input.replace(/\.mate$/, '.js'), 'utf8'), runtime.compile(source, 'manifest-card'));
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -175,4 +187,49 @@ test('manifest rejects invalid inputs without executing JavaScript or poisoning 
   assert.equal(runtime.manifest('<p />', 'valid', '').source.file, '');
   assert.ok(runtime.analyze('{#snippet row()}').diagnostics.length > 0);
   assert.ok(runtime.compile('<p>After manifest</p>', 'after-manifest').includes('after-manifest'));
+});
+
+test('check has identical native/WASM reports and preserves source/output files', async () => {
+  const runtime = await Matec();
+  const directory = mkdtempSync(path.join(tmpdir(), 'mate-check-parity-'));
+  const input = path.join(directory, 'card with spaces.mate');
+  const output = path.join(directory, 'card with spaces.js');
+  const cli = fileURLToPath(new URL('../dist/bin/matec.js', import.meta.url));
+  try {
+    writeFileSync(output, 'last valid output');
+    for (const [source, expectedCode] of [
+      ["import Card from './not-resolved.mate'\nconst value = (() => { throw new Error('must not execute') })()\n<Card />", null],
+      ['let { value } = props()\n<button data-label="👋" onclick={value++}>{value}</button>', 'MATE_PROP_READONLY'],
+      ['{#snippet row(value)}<p>{value}</p>{/snippet}<main>{@render row()}</main>', 'MATE_RENDER_ARITY'],
+      ['<!-- mate:shadow=invalid -->\n<p />', 'MATE_SHADOW_MODE'],
+      ['', 'MATE_SYNTAX_INVALID'],
+      ["const emoji = '👋'\n<p>\0</p>", 'MATE_SOURCE_NUL'],
+    ]) {
+      writeFileSync(input, source);
+      const expected = runtime.check(source, input);
+      assert.equal(expected.schemaVersion, 1);
+      assert.equal(expected.ok, expectedCode === null);
+      if (expectedCode) assert.equal(expected.diagnostics[0].code, expectedCode);
+      const native = spawnSync(process.execPath, [cli, input, '--check', '--json'], { encoding: 'utf8' });
+      assert.equal(native.status, expectedCode ? 1 : 0, native.stderr);
+      assert.equal(native.stderr, '');
+      assert.deepEqual(JSON.parse(native.stdout), expected);
+      assert.equal(readFileSync(input, 'utf8'), source);
+      assert.equal(readFileSync(output, 'utf8'), 'last valid output');
+    }
+    assert.equal(runtime.check('<p />').source.file, null);
+    assert.equal(runtime.check('<p />', null).source.file, null);
+    assert.equal(runtime.check('<p />', '').source.file, '');
+    assert.equal(runtime.check('<p />', 'bad\0file').diagnostics[0].code, 'MATE_INPUT_FILE');
+    for (const args of [[null], [42], ['<p />', {}]]) assert.throws(() => runtime.check(...args), TypeError);
+    for (let index = 0; index < 50; index++) {
+      assert.equal(runtime.check('<p>\0</p>').diagnostics[0].code, 'MATE_SOURCE_NUL');
+      assert.equal(runtime.check('<p />').ok, true);
+    }
+    assert.ok(runtime.analyze('{#snippet row()}').diagnostics.length > 0);
+    assert.equal(runtime.manifest('<p />', 'valid').schemaVersion, 1);
+    assert.ok(runtime.compile('<p>After check</p>', 'after-check').includes('after-check'));
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
