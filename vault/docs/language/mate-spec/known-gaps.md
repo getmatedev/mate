@@ -115,5 +115,9 @@ This document tracks language behavior that is expected by design but not fully 
 - Publication status: normal 0.14.0 verified after 0.14.0-beta.1, including isolated
   native/WASM/facade/browser consumers and the exact-version platform matrix. See
   [[docs/release/static-check-validation]].
+- Consumer status: normal 0.15.0 adds VSCode and Playground structured diagnostics,
+  exact-range navigation and current-source invalidation. Website #27/v1.6.0 adopts
+  it with a public check/JSON guide; 20 deployed browser scenarios pass. See
+  [[docs/tooling/editor-diagnostics]] and [[docs/release/editor-diagnostics-validation]].
 
 Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]], [[docs/tooling/static-check]], [[features/022-static-check/checklist]]

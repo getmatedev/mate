@@ -3,7 +3,9 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), strategy #86.
 Implementation: [#174](https://github.com/getmatedev/mate/issues/174).
 Execution: [[features/023-editor-diagnostics/checklist]].
-Status: implemented and locally validated; protected integration/public delivery pending.
+Status: published in normal 0.15.0 after 0.15.0-beta.1. The public
+[check/JSON guide](https://getmate.dev/docs/check) and deployed editor integration are
+verified in [[docs/release/editor-diagnostics-validation]].
 
 ## Decision
 
