@@ -36,9 +36,10 @@ syntax or manifest schema is needed. Publication must precede website adoption.
   - Cover initial invalid source, edits/recovery, rapid edits, copy, source text
     escaping, metadata-only startup, view switching and mobile sizes.
   - Verify existing Focus/Debug/Codegen behavior and wire all tests into CI.
-- [~] F3. Document the public Playground API and validate publication readiness.
+- [x] F3. Document the public Playground API and validate publication readiness.
   - Created: 2027-01-01T13:38:20Z
-  - Run required local gates and package/browser checks; open a governed PR to beta.
+  - Commits: `2844852`.
+  - Run required local gates and package/browser checks; record governed PR readiness.
   - Verified: targeted Playground build and 10 units; full Playwright suite 22/22
     (including recreation), root `test:ci` 37 units/12 snapshots/16 Storybook cases,
     grammar runtime 9/9 and highlighter 2/2. Frozen installation and npm pack dry-run
@@ -49,7 +50,8 @@ syntax or manifest schema is needed. Publication must precede website adoption.
 
 ## Delivery follow-through
 
-Follow beta/main publication through successful checks and verify the actual
+Open the governed PR to beta after implementation checklist completion. Follow
+beta/main publication through successful checks and verify the actual
 published version. Adopt that exact package set in the isolated website worktree,
 add `/docs/manifest` with shared tested examples and an inspector link, verify
 desktop/mobile and production preview, then merge and verify public deployment.
@@ -69,5 +71,9 @@ Record durable release/website evidence before completion.
   via an explicit workspace dependency and use the pinned installed Monaco assets.
   CI already runs the unit glob and browser suite after setup. Desktop/mobile
   screenshots were inspected; no page-wide overflow was observed.
+- 2027-01-01 — F3 — `2844852` — Documented the optional initial view and metadata/
+  preview boundary, added contributor/license files, and verified all mandatory
+  local gates plus the 22-case browser suite. Core implementation is ready for PR;
+  publication and website delivery remain in the authorized follow-through.
 
 Related: [[docs/tooling/playground-manifest]], [[docs/language/component-manifest]], [[features/019-component-manifest/checklist]], [[docs/release/component-manifest-validation]].
