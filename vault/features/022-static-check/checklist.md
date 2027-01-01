@@ -32,8 +32,9 @@ tolerant editor analysis; no new lint/type rules or automatic repairs are introd
   - Commits: `f87fb66`.
   - Test stdout/stderr, exit codes, file/argument errors, option conflicts, untouched
     outputs, NUL-safe transport, native/WASM parity and instance recovery.
-- [~] F3. Document and validate the delivery candidate.
+- [x] F3. Document and validate the delivery candidate.
   - Created: 2027-01-01T18:37:40Z
+  - Commits: `5ebc076`.
   - Regenerate affected assets, run native/API/editor/browser and mandatory PR gates,
     verify packaging and that CI runs the new tests, then complete commit references.
   - Verified locally: full setup; 53 Cargo tests, 10 compiler API tests, 23 Playwright
@@ -63,5 +64,9 @@ evidence and current usage guidance. Publication planning remains authoritative.
   WASM API pass 53 Cargo tests and 10 real compiler API cases after full setup.
   Facade checks use a fresh isolated native binary; package assembly tests cover
   request preservation and allocation cleanup, including malformed response handling.
+- 2027-01-01 — F3 — `5ebc076` — Documented the stable code catalog, CLI/JS contracts
+  and scoped limitations. Setup and all listed native/API/browser/editor/PR gates
+  passed; existing CI covers every new test. Implementation is ready for protected
+  integration, publication and public-package verification.
 
 Related: [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]].
