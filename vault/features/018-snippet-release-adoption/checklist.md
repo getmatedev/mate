@@ -25,7 +25,7 @@ Related: [snippet #89](https://github.com/getmatedev/mate/issues/89),
   - Commits: `812ba0f`.
 - [x] F1. Update the website runtime and add verified snippet documentation.
   - Created: 2027-01-01T04:14:00Z
-  - Commits: website `a178cc5`.
+  - Commits: website `a178cc5`; Mate `8046e8d`.
   - Tests first: compile the displayed examples with the selected public runtime;
     exercise guide navigation, shared reactive captures and playground editing.
   - Keep the six resolved Mate packages aligned at 0.11.0 and preserve unrelated
@@ -49,8 +49,9 @@ Related: [snippet #89](https://github.com/getmatedev/mate/issues/89),
   - Persist the exact normal-version publisher, public consumer/provenance and
     platform matrix, then website release/deployment evidence with bidirectional links.
   - Update normal onboarding/version guidance without changing source manifest versions.
-- [~] F4. Validate the documentation closure for integration.
+- [x] F4. Validate the documentation closure for integration.
   - Created: 2027-01-01T04:14:00Z
+  - Commits: `badcbe2`.
   - Run the three mandatory Mate pre-PR gates and review commit/checklist traceability.
   - Verified locally: 37 Jest tests, 12 snapshots, 16 Chromium Storybook interactions,
     9 grammar runtime tests and 2 highlighter tests pass. Release-tag documentation
@@ -74,7 +75,7 @@ Related: [snippet #89](https://github.com/getmatedev/mate/issues/89),
 - 2027-01-01 — F3 — `d868eb8` — Recorded the normal 0.11.0 publisher, main provenance,
   public snippet consumer and platform matrix alongside the completed website
   deployment. Root/compiler onboarding and language status now describe the normal release.
-- 2027-01-01 — F4 — Working tree — Mandatory Mate pre-PR gates pass with the
+- 2027-01-01 — F4 — `badcbe2` — Mandatory Mate pre-PR gates pass with the
   documentation closure. The source/runtime code remains the publicly verified
   normal-release implementation; the delivery record includes the live website proof.
 
