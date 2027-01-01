@@ -155,4 +155,4 @@ PR: [#153](https://github.com/getmatedev/mate/pull/153), merged to `beta` at `25
   evidence is in [[docs/release/snippets-beta-validation]], with normal-promotion
   preparation in [[features/017-snippet-stable-promotion/checklist]].
 
-Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/012-props-v1/checklist]].
+Related: [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/02-props]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]], [[features/012-props-v1/checklist]].

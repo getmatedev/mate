@@ -3,6 +3,7 @@
 Source feature: [#89](https://github.com/getmatedev/mate/issues/89)
 Implementation PR: [#153](https://github.com/getmatedev/mate/pull/153), merged to beta
 Branch: `feature/snippet-stable-promotion`
+Promotion PR: [#155](https://github.com/getmatedev/mate/pull/155), merged at `4c4b36a`.
 
 ## Scope
 
@@ -11,9 +12,10 @@ documentation and prepare the governed `beta` to `main` promotion. Documentation
 first follows the feature-to-beta route. The expected normal candidate is `0.11.0`;
 the release preflight remains authoritative for the actual version.
 
-The preparation checkpoint ends with a validated promotion PR ready for review.
-Normal publication verification and website adoption follow the approved main
-integration; this checklist does not record them as already delivered.
+This checklist records promotion preparation. Subsequent normal publication,
+public verification and website adoption are recorded in
+[[features/018-snippet-release-adoption/checklist]] and
+[[docs/release/snippets-beta-validation]].
 
 ## Checklist
 
@@ -63,5 +65,9 @@ integration; this checklist does not record them as already delivered.
   fixture hit its five-second timeout while browser validation ran concurrently;
   rerunning the unchanged release suite alone passed all 38 tests. Main guard and
   branch protection were verified, with no policy changes.
+- 2026-12-31 — Promotion follow-through — `4c4b36a` — #155 merged to main and
+  published normal 0.11.0. The exact-version public matrix and isolated consumer
+  passed. Website adoption was completed on 2027-01-01 through website #24;
+  [[features/018-snippet-release-adoption/checklist]] holds the delivery closure.
 
-Related: [[features/016-snippet-composition/checklist]], [[docs/language/mate-spec/05-snippets]], [[docs/release/snippets-beta-validation]], [[docs/release/stable-publication]].
+Related: [[features/016-snippet-composition/checklist]], [[features/018-snippet-release-adoption/checklist]], [[docs/language/mate-spec/05-snippets]], [[docs/release/snippets-beta-validation]], [[docs/release/stable-publication]].

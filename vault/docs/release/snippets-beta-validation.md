@@ -1,6 +1,6 @@
-# Snippet Beta Validation
+# Snippet Release Validation
 
-## Delivery checkpoint
+## Beta delivery checkpoint
 
 What: Mate-to-Mate snippet composition and the additive source-analysis API were
 published in [0.11.0-beta.1](https://github.com/getmatedev/mate/releases/tag/v0.11.0-beta.1)
@@ -14,7 +14,8 @@ Where: Source and tag `25299042834720fb863b331f4b53bb732cde04ac`, native-beta pu
 The beta branch pointed to that source at publication; subsequent documentation
 commits do not change the immutable release source.
 
-All six registry packages were verified at `beta=0.11.0-beta.1` and `latest=0.10.0`:
+At beta delivery, all six registry packages were verified at `beta=0.11.0-beta.1`
+and `latest=0.10.0`:
 
 - `@getmate/mate`
 - `@getmate/compiler`
@@ -93,26 +94,64 @@ VSIX assembly is tested, while Marketplace publication follows its separate opt-
 workflow. The six npm packages and native release assets do not constitute a
 Marketplace extension publication.
 
-## Promotion checkpoint
+## Verified normal publication
 
-The beta delivery and public validation are complete. Promotion preparation is
-tracked in [[features/017-snippet-stable-promotion/checklist]]. The expected normal
-candidate is `0.11.0`, subject to release preflight. Normal publication, exact-version
-consumer/provenance checks and website adoption require their own evidence after
-the main integration.
+Promotion [#155](https://github.com/getmatedev/mate/pull/155) merged beta into main at
+`4c4b36a55bc9a1a05a471ec447980e42d4423651`. Native-main
+[53056476130](https://github.com/getmatedev/mate/actions/runs/53056476130), attempt 1,
+published [0.11.0](https://github.com/getmatedev/mate/releases/tag/v0.11.0) on
+2026-12-31 at 23:41:22Z. The tag and main matched that tested source at publication.
+Post-main Tests [53055949554](https://github.com/getmatedev/mate/actions/runs/53055949554)
+and dispatcher [53056449857](https://github.com/getmatedev/mate/actions/runs/53056449857)
+also passed.
 
-The promotion PR should carry the implementation and this delivery record together.
-Its source guard and all protected checks must pass. After main integration:
+All six packages were verified at `latest=0.11.0`, with `beta=0.11.0-beta.1` retained,
+and their manifests pin internal Mate dependencies to the same exact normal version.
+The inventory records the normal version/channel, all native artifacts and the same
+canonical starter 0.1.1 provenance.
 
-1. Follow the successful main push through its dispatcher and native-main publisher.
-   Record the planned version, tested/source SHA and publisher run; verify the tag
-   against that source rather than against the older beta merge.
-2. Verify the exact normal version across all six npm packages and `latest`, while
-   confirming the existing beta tag separately. Inspect inventory, native archives,
-   dependency pins and main/workflow/source/package provenance.
-3. Run exact-version public installation on all three targets and rerun the isolated
-   consumer with snippets enabled and `MATE_RELEASE_BRANCH=main`.
-4. Adopt the verified normal package set on the website and check production preview
-   and deployed behavior. Record that evidence before closing the delivery rollout.
+The isolated normal-version consumer passed in 32.3 seconds with snippets enabled.
+It repeated native/WASM parity, source analysis, readonly diagnostics, captured
+reactivity/forwarding, receiver arguments, events, implicit/native children,
+optional-call side effects, focus/selection, HMR, props and Shadow DOM checks.
+There were no browser errors. Signature auditing verified 21 entries with zero
+invalid/missing entries; all six Mate attestations match `refs/heads/main`,
+`workflow_dispatch`, the release workflow, source `4c4b36a`, package digests and
+`53056476130/attempts/1`.
 
-Related: [[features/016-snippet-composition/checklist]], [[features/017-snippet-stable-promotion/checklist]], [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/known-gaps]], [[docs/release/stable-publication]].
+The exact-version [0.11.0 matrix 53057489606](https://github.com/getmatedev/mate/actions/runs/53057489606)
+passed in attempt 1 on Darwin ARM64, Linux x64 GNU and Windows x64 MSVC. Downloaded
+reports verify all six native archive checksums/executions plus public create,
+dev/HMR and production build/preview. Raw normal evidence is retained under
+`.release-validation/snippets-0.11.0/` and `.release-validation/ci-53057489606/`.
+The public completion record is on
+[#155](https://github.com/getmatedev/mate/pull/155#issuecomment-8268440969).
+
+## Website adoption and guidance
+
+Website [#24](https://github.com/getmatedev/website/pull/24) adopted the exact
+0.11.0 Mate/Playground package set and matching six-package lockfile, with other
+dependency versions preserved. Main and website tag
+[v1.3.0](https://github.com/getmatedev/website/releases/tag/v1.3.0) point to
+`d8a4e8fb90405930c4cd5354c86d10cd427dabb5`.
+
+The deployed [snippet guide](https://getmate.dev/docs/snippets) explains declarations,
+renderable props, implicit children, ownership, optional calls/fallback and v1
+boundaries. Its displayed sources are shared with four public-compiler checks;
+browser tests follow the runnable example into the playground and verify shared
+reactivity and editing. Mobile testing also covers navigation from Get Started
+without page-wide code-block overflow.
+
+- Local production preview: all eight browser scenarios passed (13.3s).
+- PR [CI 53092289590](https://github.com/getmatedev/website/actions/runs/53092289590):
+  example compilation, preview and Docker browser checks passed.
+- Post-main [CI 53092607151](https://github.com/getmatedev/website/actions/runs/53092607151)
+  and [Release 53092607197](https://github.com/getmatedev/website/actions/runs/53092607197) passed.
+- `PLAYWRIGHT_BASE_URL=https://getmate.dev CI=1 bun run test:e2e`: all eight scenarios
+  passed against the deployed site (7.5s), displaying Mate 0.11.0.
+
+Normal publication, public-package verification and website adoption are complete.
+Preparation is tracked in [[features/017-snippet-stable-promotion/checklist]] and
+delivery closure in [[features/018-snippet-release-adoption/checklist]].
+
+Related: [[features/016-snippet-composition/checklist]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]], [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/known-gaps]], [[docs/release/stable-publication]].
