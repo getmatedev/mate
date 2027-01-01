@@ -44,8 +44,10 @@ declared facts, inferred hints and unknown contracts remain distinguishable.
 
 ## Delivery
 
-After commit-linked checklist completion, open a conventional, labeled PR to beta
-and follow its checks until green or an evidenced blocker.
+[#159](https://github.com/getmatedev/mate/pull/159) merged into beta at `ae5338f`.
+The exact `0.12.0-beta.1` public consumer, signed provenance and platform matrix
+passed; see [[docs/release/component-manifest-validation]]. Normal promotion is
+tracked in [[features/020-manifest-stable-promotion/checklist]].
 
 ## Validation evidence
 
@@ -91,4 +93,4 @@ refactor. No new tests depend on unpublished registry packages.
   completed the local gates above and confirmed existing CI covers every new test.
   The implementation checklist is complete; PR delivery and CI verification follow.
 
-Related: [[docs/language/component-manifest]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[features/016-snippet-composition/checklist]].
+Related: [[docs/language/component-manifest]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[features/016-snippet-composition/checklist]], [[docs/release/component-manifest-validation]], [[features/020-manifest-stable-promotion/checklist]].

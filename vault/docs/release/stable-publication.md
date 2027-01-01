@@ -156,3 +156,8 @@ adoption are verified in [[docs/release/snippets-beta-validation]]. The deployed
 website displays 0.11.0 and includes the tested snippet guide. Preparation and
 delivery closure are tracked in [[features/017-snippet-stable-promotion/checklist]]
 and [[features/018-snippet-release-adoption/checklist]].
+
+The component manifest MVP subsequently shipped in `0.12.0-beta.1` from `ae5338f`.
+Its public CLI/Node/browser consumer, package provenance and exact-version platform
+matrix are verified in [[docs/release/component-manifest-validation]]. Authorized
+normal promotion is tracked in [[features/020-manifest-stable-promotion/checklist]].

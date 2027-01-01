@@ -3,6 +3,10 @@
 Research: [#87](https://github.com/getmatedev/mate/issues/87), strategy [#86](https://github.com/getmatedev/mate/issues/86).
 Implementation: [#158](https://github.com/getmatedev/mate/issues/158).
 
+Availability: implemented in [[features/019-component-manifest/checklist]] and
+published in `0.12.0-beta.1`. Native/WASM/facade parity, browser use and signed public
+package evidence are recorded in [[docs/release/component-manifest-validation]].
+
 ## Decision and current baseline
 
 What: Add an opt-in, compiler-owned single-file manifest using the existing parser,
@@ -101,4 +105,4 @@ side-effect imports, optional/forwarded snippets, handled versus emitted events,
 string/comment lookalikes, invalid source and output preservation. Native and WASM
 must return equivalent JSON for identical inputs, including optional source metadata.
 
-Related: [[features/019-component-manifest/checklist]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/known-gaps]].
+Related: [[features/019-component-manifest/checklist]], [[features/020-manifest-stable-promotion/checklist]], [[docs/release/component-manifest-validation]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/05-snippets]], [[docs/language/mate-spec/known-gaps]].

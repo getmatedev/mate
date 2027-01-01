@@ -14,14 +14,9 @@ Published runtime artifacts are distributed from `dist/`.
 bun add @getmate/compiler
 ```
 
-Snippet composition and the `analyze` API are included in the verified `0.11.0`
-normal release. To pin that version:
-
-```bash
-bun add --exact @getmate/compiler@0.11.0
-```
-
-Keep directly installed Mate tooling on the same release version.
+Snippet composition and `analyze` were introduced in `0.11.0`; component manifests
+are available from `0.12.0-beta.1`. Keep directly installed Mate tooling on the same
+release version.
 
 ## Usage
 
@@ -35,7 +30,7 @@ const js = compile('<h1>Hello</h1>', 'hello-world');
 ## API
 
 - `Matec()` asynchronously creates a compiler with `compile`, `analyze` and
-  `manifest` methods (`manifest` is unreleased; see below).
+  `manifest` methods (`manifest` requires `0.12.0-beta.1` or later).
 - `compile(source: string, name: string): string`
 - `compile` throws `SyntaxError` with a source line and column for invalid syntax
   or unsupported props declarations/writes. The same compiler instance remains
@@ -55,9 +50,14 @@ Analysis schema version 1 includes `symbols`, `references`, `imports`, `renders`
 not establish full cross-component types. Use `manifest` for the separate component
 contract described below.
 
-## Component manifests (unreleased)
+## Component manifests
 
-This additive API is implemented for the next release; it is not in `0.11.0`.
+This additive API was introduced in `0.12.0-beta.1`. To pin that first manifest release:
+
+```bash
+bun add --exact @getmate/compiler@0.12.0-beta.1
+```
+
 `manifest(source: string, name: string, file?: string | null): ComponentManifest`
 returns deterministic schema-version-1 metadata without evaluating JavaScript or
 following imports:
@@ -87,7 +87,7 @@ All ranges use zero-based UTF-16 positions with exclusive ends.
 Invalid syntax/semantics or embedded NUL characters throw `SyntaxError`. Incorrect
 argument types throw `TypeError`. The instance remains usable after errors.
 Unlike tolerant editor `analyze()`, `manifest()` requires valid source.
-See the [schema contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/language/component-manifest.md).
+See the [schema contract](https://github.com/getmatedev/mate/blob/v0.12.0-beta.1/vault/docs/language/component-manifest.md).
 
 ## Snippet composition
 
@@ -152,7 +152,7 @@ Write output to a file:
 matec src/app.mate --output src/app.js
 ```
 
-Extract a component manifest (unreleased):
+Extract a component manifest (requires `0.12.0-beta.1` or later):
 
 ```bash
 matec src/app.mate --manifest

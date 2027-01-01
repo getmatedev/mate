@@ -38,10 +38,10 @@ mate ./component.mate
 mate ./component.mate --output ./component.js
 ```
 
-## Component manifests (unreleased)
+## Component manifests
 
-The next release adds compiler-owned component metadata; these commands are not
-available in `0.11.0`:
+Compiler-owned component metadata is available from `0.12.0-beta.1`. To pin that
+first manifest release, use `bun add -d --exact @getmate/mate@0.12.0-beta.1`.
 
 ```bash
 mate manifest ./component.mate

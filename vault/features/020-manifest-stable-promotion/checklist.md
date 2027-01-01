@@ -18,10 +18,11 @@ the release preflight remains authoritative. Source package versions are not edi
 
 ## Preparation checklist
 
-- [~] F0. Initialize the promotion branch and traceability.
+- [x] F0. Initialize the promotion branch and traceability.
   - Created: 2027-01-01T09:24:00Z
+  - Commits: `6974edd`.
   - Verify clean source, public beta evidence and absence of an existing promotion PR.
-- [ ] F1. Record verified beta evidence and update availability documentation.
+- [~] F1. Record verified beta evidence and update availability documentation.
   - Created: 2027-01-01T09:24:00Z
   - Remove obsolete unreleased wording using the verified beta, retain conservative
     schema boundaries, and link implementation, release evidence and preparation.
@@ -42,8 +43,8 @@ Persist the observed normal release after publication and synchronize latest gui
 
 ## Progress Log
 
-- 2027-01-01T09:24:00Z — F0 — Started from verified beta `ae5338f`; main remains
+- 2027-01-01T09:24:00Z — F0 — `6974edd` — Started from verified beta `ae5338f`; main remains
   `fc22790`. #159, post-merge validation, publication and the exact beta matrix all
   passed. Main requires five app-bound checks, fresh results and beta-only promotion.
 
-Related: [[features/019-component-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/stable-publication]].
+Related: [[features/019-component-manifest/checklist]], [[docs/language/component-manifest]], [[docs/release/component-manifest-validation]], [[docs/release/stable-publication]].
