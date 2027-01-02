@@ -141,10 +141,11 @@ This document tracks language behavior that is expected by design but not fully 
 - Expected: [[docs/tooling/component-graph]] defines source/snapshot fingerprints,
   deterministic opaque IDs and explicit links among known declarations and uses.
 - Current: native CLI and Rust/JS/WASM graph interfaces project shared source facts
-  into deterministic nodes/edges with exact-source and graph fingerprints. Local
-  native/facade/browser/editor gates pass; see [[docs/release/component-graph-validation]].
-- Gap: public release/platform verification and guide delivery remain pending.
-  Cross-file relationships, full data flow and patch/repair are separate research.
+  into deterministic nodes/edges with exact-source and graph fingerprints. Normal
+  0.17.0 passes graph-enabled native/facade/browser checks on all three platforms;
+  website #29/v1.8.0 adopts it with 24 passing production scenarios. See
+  [[docs/release/component-graph-validation]].
+- Gap: cross-file relationships, full data flow and patch/repair are separate research.
 - Action: [[features/025-component-graph/checklist]] projects shared source facts only
   after existing source checks pass. Keep grammar, validators, current API schemas
   and lexical-scope behavior intact; represent conservative coverage explicitly.

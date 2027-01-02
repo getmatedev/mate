@@ -3,7 +3,8 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), related strategy #86.
 Implementation: [#184](https://github.com/getmatedev/mate/issues/184).
 Execution: [[features/025-component-graph/checklist]].
-Status: implemented and locally verified; publication and website delivery pending.
+Status: published in normal 0.17.0, verified on all three native targets and adopted
+by website #29/v1.8.0 with all 24 production browser scenarios passing.
 
 ## Decision
 
@@ -23,8 +24,8 @@ documentation and public package adoption on the website.
 - Current: `graph.rs` exposes a versioned binding projection through Rust, native
   CLI and JS/WASM, reusing scoped symbols and resolved definition ranges from
   `analysis.rs`. Existing analysis and manifest schemas retain their own contracts.
-- Gap: public package/platform verification and the published guide remain pending.
-  Cross-file graphs, complete data flow and edits/repair remain separate research.
+- Gap: cross-file graphs, complete data flow and edits/repair remain separate research.
+  The v1 public package/platform and guide delivery is verified.
 - Action: project existing source facts after the same validation used by `check()`.
   Keep check/manifest/analyze schemas, grammar and language rules unchanged.
   The internal validation helper returns the validated tree for graph projection,
