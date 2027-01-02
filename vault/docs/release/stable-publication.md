@@ -190,3 +190,10 @@ explicitly project-enabled three-platform matrix are verified in
 [[docs/release/project-check-validation]]. Website #28/v1.7.0 adopts the normal
 packages and directory/CI guide; all 20 production browser scenarios pass after
 the maintainer relaunched deployment. Execution: [[features/024-project-check/checklist]].
+
+ComponentGraph subsequently shipped in normal `0.17.0` from `2414b28`, after
+`0.17.0-beta.1` from `5e58ed8`. Both isolated consumers, package provenance and the
+explicitly graph/project-enabled matrix pass on all three native targets; see
+[[docs/release/component-graph-validation]]. Website #29/v1.8.0 adopts 0.17.0 and
+the graph guide, with all 24 production scenarios passing. Execution:
+[[features/025-component-graph/checklist]].
