@@ -13,6 +13,9 @@ records VSCode/Playground codes, full-range markers and source navigation. The p
 Directory aggregation is available in 0.16.0; [[docs/tooling/project-check]] defines
 its separate report, nesting these single-file results without changing this schema.
 
+[[docs/tooling/component-graph]] defines a read-only graph projection using these
+same source diagnostics before exposing snapshot-scoped node identities and edges.
+
 ## Decision
 
 What: Add a read-only single-file check using the compiler's existing parser,
@@ -95,8 +98,9 @@ follows imports, resolves project configuration, generates JavaScript or writes 
 | Invalid CLI usage | 2 | Clap usage diagnostic on stderr before checking begins |
 
 JSON mode writes one JSON value and no informational logs; stderr is empty for
-reported check/read failures. `--json` requires `--check`; checking conflicts with
-`--manifest` and `--output`. The operation accepts one input file. Existing output
+reported check/read failures. `--json` requires `--check` or graph inspection's
+`--graph`; checking conflicts with `--graph`, `--manifest` and `--output`. The
+single-file operation accepts one input file. Existing output
 files must remain untouched on both success and failure.
 
 Legacy compile/manifest option behavior, error text and analysis schema stay intact.

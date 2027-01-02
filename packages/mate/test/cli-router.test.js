@@ -70,3 +70,8 @@ test('project checks preserve directory paths and repeated exclusions for native
     type: 'js-command', command: 'build', args: ['--mode', 'production'],
   });
 });
+
+test('graph inspection preserves file-first flags and filenames for native delegation', () => {
+  const args = ['src/graph with spaces.mate', '--graph', '--json'];
+  assert.deepEqual(parseCliArgs(args), { type: 'delegate', args });
+});

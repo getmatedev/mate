@@ -26,7 +26,7 @@ pub struct CheckResult {
 }
 
 impl CheckResult {
-    fn failure(file: Option<&str>, code: DiagnosticCode, message: impl Into<String>, range: Option<SourceRange>) -> Self {
+    pub(super) fn failure(file: Option<&str>, code: DiagnosticCode, message: impl Into<String>, range: Option<SourceRange>) -> Self {
         Self { schema_version: 1, source: CheckSource { file: file.map(String::from) }, ok: false,
             diagnostics: vec![CheckDiagnostic { code: code.as_str(), severity: "error", message: message.into(), range }] }
     }
@@ -36,25 +36,36 @@ impl CheckResult {
     }
 
     pub fn exit_code(&self) -> u8 {
-        if self.ok { return 0; }
-        if self.diagnostics.iter().any(|diagnostic| matches!(diagnostic.code, "MATE_IO_READ" | "MATE_INPUT_FILE" | "MATE_INPUT_REQUEST")) { 2 } else { 1 }
+        diagnostic_exit_code(self.ok, &self.diagnostics)
     }
 }
 
+pub(super) fn diagnostic_exit_code(ok: bool, diagnostics: &[CheckDiagnostic]) -> u8 {
+    if ok { return 0; }
+    if diagnostics.iter().any(|diagnostic| matches!(diagnostic.code, "MATE_IO_READ" | "MATE_INPUT_FILE" | "MATE_INPUT_REQUEST")) { 2 } else { 1 }
+}
+
 pub fn check_mate(source: &str, file: Option<&str>) -> CheckResult {
+    checked_tree(source, file).0
+}
+
+// Graph projection can reuse the exact validated tree without parsing a second time.
+pub(super) fn checked_tree(source: &str, file: Option<&str>) -> (CheckResult, Option<tree_sitter::Tree>) {
     if file.is_some_and(|file| file.contains('\0')) {
-        return CheckResult::failure(file, DiagnosticCode::InputFile, "check filename metadata must not contain NUL characters", None);
+        return (CheckResult::failure(file, DiagnosticCode::InputFile, "check filename metadata must not contain NUL characters", None), None);
     }
     let map = SourceMap::new(source);
     if let Some(offset) = source.find('\0') {
-        return CheckResult::failure(file, DiagnosticCode::SourceNul, "check source must not contain NUL characters", Some(map.range(offset..offset + 1)));
+        return (CheckResult::failure(file, DiagnosticCode::SourceNul, "check source must not contain NUL characters", Some(map.range(offset..offset + 1))), None);
     }
     let tree = parse_source(source);
     let root = tree.root_node();
-    match ComponentModel::analyze(root, source).and_then(|_| resolve_shadow_mode(root, source)) {
+    let result = match ComponentModel::analyze(root, source).and_then(|_| resolve_shadow_mode(root, source)) {
         Ok(_) => CheckResult { schema_version: 1, source: CheckSource { file: file.map(String::from) }, ok: true, diagnostics: vec![] },
         Err(error) => CheckResult::failure(file, error.code, error.legacy.message, Some(map.range(error.span))),
-    }
+    };
+    let tree = if result.ok { Some(tree) } else { None };
+    (result, tree)
 }
 
 #[cfg(any(target_arch = "wasm32", test))]

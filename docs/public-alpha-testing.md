@@ -65,6 +65,15 @@ environment flag alongside an exact `MATE_VERSION`. Inspect each report's
 `projectCheck.native` and `projectCheck.facade` results. Historical compatibility
 runs leave the flag off; new project-check delivery verification must enable it.
 
+For ComponentGraph releases, also enable the manual input `component_graph` (local
+equivalent: `MATE_VERIFY_GRAPH=1`). The shared probe requires native and facade
+graphs, independent source/snapshot fingerprints, resolved edge integrity, exact
+checker/UTF-16 diagnostics, operational exits and preserved source/output files.
+It compares the facade with the installed Node/WASM API and both package APIs in
+the browser, including recovery after invalid source. Inspect `componentGraph.native`,
+`.facade` and `.browser` in every platform report. Keep this flag off for historical
+versions without graph support; new graph delivery validation must enable it.
+
 Run the deployed-site suite from the website repository:
 
 ```bash

@@ -6,6 +6,7 @@ pub use strategies::lit_strategy::model::Diagnostic;
 pub use strategies::lit_strategy::analysis::{analyze_mate, Analysis};
 pub use strategies::lit_strategy::manifest::{manifest_mate, ComponentManifest};
 pub use strategies::lit_strategy::check::{check_mate, CheckResult};
+pub use strategies::lit_strategy::graph::{graph_mate, GraphResult};
 
 #[cfg(not(target_arch = "wasm32"))]
 mod project;

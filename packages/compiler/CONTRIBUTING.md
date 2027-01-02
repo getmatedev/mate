@@ -34,6 +34,14 @@ defaults, requiredness or emitted-event declarations from incomplete information
 inferred from message text. The WASM check request is JSON-encoded to preserve NUL
 for native validation; test both the real runtime and package-assembly cleanup paths.
 
+`graph.rs` projects the same validated source tree into a conservative binding graph.
+Source/snapshot fingerprints use the standard sha2 implementation; IDs are scoped
+to a snapshot, not persistent identities across edits. Keep the graph schema in
+`vault/docs/tooling/component-graph.md` synchronized. Test deterministic nodes/edges,
+lexical shadowing, UTF-16 ranges, exact checker failures, NUL-safe transport and
+native/Node/WASM/browser equality. The JS bridge shares allocation cleanup between
+`check` and `graph`; native graph mode emits JSON only and never writes files.
+
 The source-analysis API shares the parser and semantic diagnostics with compilation;
 editor ranges are UTF-16, while compile diagnostics retain the existing source
 coordinate contract. Partial editor facts must not be presented as complete types.

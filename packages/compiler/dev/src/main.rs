@@ -4,6 +4,7 @@ use std::process::ExitCode;
 use clap::{CommandFactory, Parser};
 #[derive(Parser)]
 #[command(name = "mate", about = "Compiler for .mate files to Web Components")]
+#[command(group(clap::ArgGroup::new("inspection").args(["check", "graph"])))]
 struct Args {
     /// Input .mate file (or a directory with --check)
     input: String,
@@ -20,8 +21,12 @@ struct Args {
     #[arg(long, conflicts_with_all = ["manifest", "output"])]
     check: bool,
 
-    /// Print a structured check report on stdout
-    #[arg(long, requires = "check")]
+    /// Inspect one source file as a read-only component binding graph (JSON)
+    #[arg(long, conflicts_with_all = ["manifest", "output", "exclude"])]
+    graph: bool,
+
+    /// Print a structured check or graph report on stdout
+    #[arg(long, requires = "inspection")]
     json: bool,
 
     /// Additional root-relative path to skip in directory checks (repeatable; / separators)
@@ -39,6 +44,15 @@ fn print_file_errors(result: &mate::CheckResult, input: &str) {
 
 fn main() -> anyhow::Result<ExitCode> {
     let args = Args::parse();
+
+    if args.graph {
+        let result = match fs::read_to_string(&args.input) {
+            Ok(source) => mate::graph_mate(&source, Some(&args.input)),
+            Err(error) => mate::GraphResult::read_error(&args.input, format!("could not read source: {error}")),
+        };
+        println!("{}", serde_json::to_string_pretty(&result)?);
+        return Ok(ExitCode::from(result.exit_code()));
+    }
 
     if args.check {
         if Path::new(&args.input).is_dir() {

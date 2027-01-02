@@ -10,3 +10,4 @@ pub mod analysis;
 pub mod manifest;
 pub mod diagnostics;
 pub mod check;
+pub mod graph;

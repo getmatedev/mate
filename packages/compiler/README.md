@@ -29,8 +29,8 @@ const js = compile('<h1>Hello</h1>', 'hello-world');
 
 ## API
 
-- `Matec()` asynchronously creates a compiler with `compile`, `analyze`, `manifest`
-  and `check` methods (`manifest` requires `0.12.0-beta.1` or later).
+- `Matec()` asynchronously creates a compiler with `compile`, `analyze`, `manifest`,
+  `check` and `graph` methods (`manifest` requires `0.12.0-beta.1` or later).
 - `compile(source: string, name: string): string`
 - `compile` throws `SyntaxError` with a source line and column for invalid syntax
   or unsupported props declarations/writes. The same compiler instance remains
@@ -115,6 +115,42 @@ cross-file contracts. Imports are not resolved. Unknown manifest facts do not be
 check errors. Invalid argument types throw `TypeError`; the instance remains usable
 after check failures. Embedded NUL reaches Rust through JSON transport and is reported
 without truncating the source. See the [check contract and code catalog](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/static-check.md).
+
+## ComponentGraph snapshots
+
+`graph(source: string, file?: string | null): GraphResult` inspects known binding
+relationships after the existing source checks pass:
+
+```js
+const compiler = await Matec();
+const result = compiler.graph('let count = 0\n<p>{count}</p>', 'src/counter.mate');
+console.log(result.source.hash);
+if (result.ok) console.log(result.graph.nodes, result.graph.edges);
+else console.log(result.diagnostics);
+```
+
+Schema 1 has `kind: 'graph'`, `source: { file, hash }`, `ok`, `graph` and `diagnostics`.
+A valid graph has its own `hash`, `nodes` and `edges`. Nodes describe declarations,
+resolved references, render calls and imported Mate component uses. Edges are
+`references`, `renderTarget` and `componentImport`, linking a use site to a known
+declaration. Ranges/scopes are zero-based UTF-16 with exclusive ends.
+
+The source fingerprint uses the exact UTF-8 bytes. The graph fingerprint also binds
+the ordered facts to that source. Both use `sha256:`-prefixed digests. Node IDs are
+opaque and scoped to the chosen file/snapshot: retain both hashes with IDs, and
+inspect again after source or compiler changes. Filename metadata does not affect hashes.
+
+Invalid source returns the exact checker diagnostics with `graph: null`; it does
+not throw a source SyntaxError or expose partial graph facts. Input/read failures
+without a decoded source have a null source hash. Wrong JS argument types throw
+TypeError. The instance remains usable after failures, including NUL input.
+
+This is a conservative binding projection. Optional calls do not prove execution,
+and a render-target edge to a prop/parameter does not identify a concrete runtime
+callee. Generic `variable` declarations do not assert a new type/reactivity contract.
+Side-effect-only imports, unresolved names, full DOM/data-flow/effect analysis and
+cross-file resolution are outside this projection. Source and imports are never
+executed. See the [graph schema and identity contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/component-graph.md).
 
 ## Snippet composition
 
@@ -202,8 +238,8 @@ matec src/app.mate --check
 matec src/app.mate --check --json
 ```
 
-Checking writes no files and conflicts with `--manifest` / `--output`. `--json`
-requires `--check`. Exit 0 means checks passed, 1 means invalid source, and 2 means
+Checking writes no files and conflicts with `--manifest` / `--output` / `--graph`.
+`--json` requires `--check` or `--graph`. Exit 0 means checks passed, 1 means invalid source, and 2 means
 usage or file-read failure. Human success goes to stdout and diagnostics to stderr.
 JSON mode puts one report on stdout, including file-read failures, with empty stderr.
 Invalid command-line usage is reported by the argument parser on stderr before
@@ -242,6 +278,18 @@ Selection is independent of `.gitignore` and executable project configuration.
 Files are checked independently, without resolving imports or establishing cross-file
 contracts. Directory discovery is native-only: JS/WASM `check()` still accepts a
 source string. See the [project schema and codes](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/project-check.md).
+
+### Graph inspection
+
+```bash
+matec src/counter.mate --graph --json
+```
+
+Graph mode always emits one JSON report to stdout, including failures; `--json` is
+optional. Exit codes are 0 for a checked graph, 1 for invalid source and 2 for
+input/read/usage errors. Reported failures leave stderr empty; CLI usage errors
+use stderr without JSON. Graph inspection accepts one file and conflicts with
+`--check`, `--manifest`, `--output` and project `--exclude`. It never writes files.
 
 ## WASM Runtime
 
