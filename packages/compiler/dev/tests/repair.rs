@@ -126,3 +126,78 @@ fn plans_are_deterministic_and_source_identity_is_independent_of_filename_metada
     }
     assert_ne!(report(&format!("{source}\n"))["source"]["hash"], initial["source"]["hash"]);
 }
+
+struct TestDirectory(std::path::PathBuf);
+impl TestDirectory {
+    fn new() -> Self {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        static NEXT: AtomicUsize = AtomicUsize::new(0);
+        let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
+        let path = std::env::temp_dir().join(format!("mate-repair-{}-{nonce}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+        std::fs::create_dir(&path).unwrap();
+        Self(path)
+    }
+}
+impl Drop for TestDirectory { fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.0); } }
+
+#[test]
+fn cli_reports_plans_and_source_failures_as_json_without_writing_any_output() {
+    use std::{fs, process::Command};
+    let directory = TestDirectory::new();
+    let input = directory.0.join("repair café.mate");
+    let output = input.with_extension("js");
+    fs::write(&output, "preserve output").unwrap();
+    for source in ["<p />", "let { value } = props()\n<button onclick={value++}>Change</button>",
+        "{#snippet row(value)}<p>{value}</p>{/snippet}<main>{@render row()}</main>",
+        "<!-- mate:shadow=invalid -->\n<p />", "", "<p>\0</p>"] {
+        fs::write(&input, source).unwrap();
+        let expected = repair_plan_mate(source, input.to_str());
+        for flags in [vec!["--repair-plan"], vec!["--repair-plan", "--json"]] {
+            let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(flags).output().unwrap();
+            assert_eq!(result.status.code(), Some(expected.exit_code() as i32));
+            assert!(result.stderr.is_empty());
+            assert_eq!(serde_json::from_slice::<Value>(&result.stdout).unwrap(), serde_json::to_value(&expected).unwrap());
+        }
+        assert_eq!(fs::read_to_string(&input).unwrap(), source);
+        assert_eq!(fs::read_to_string(&output).unwrap(), "preserve output");
+    }
+}
+
+#[test]
+fn cli_read_errors_are_unavailable_with_no_fabricated_source_hash() {
+    use std::{fs, process::Command};
+    let directory = TestDirectory::new();
+    let bytes = directory.0.join("bytes.mate");
+    fs::write(&bytes, [0xff]).unwrap();
+    for input in [directory.0.join("missing.mate"), directory.0.clone(), bytes] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(["--repair-plan", "--json"]).output().unwrap();
+        assert_eq!(result.status.code(), Some(2));
+        assert!(result.stderr.is_empty());
+        let result: Value = serde_json::from_slice(&result.stdout).unwrap();
+        assert_eq!(result["status"], "unavailable");
+        assert_eq!(result["source"]["file"], input.to_str().unwrap());
+        assert!(result["source"]["hash"].is_null());
+        assert_eq!(result["diagnostics"][0]["code"], "MATE_IO_READ");
+        assert!(result["diagnostics"][0]["range"].is_null());
+        assert_eq!(result["plans"], json!([]));
+    }
+}
+
+#[test]
+fn cli_rejects_mixed_operations_before_reading_or_writing() {
+    use std::{fs, process::Command};
+    let directory = TestDirectory::new();
+    let input = directory.0.join("app.mate");
+    let output = directory.0.join("kept.json");
+    fs::write(&input, "<p />").unwrap();
+    fs::write(&output, "preserve output").unwrap();
+    for flags in [vec!["--check"], vec!["--graph"], vec!["--manifest"], vec!["--skills"], vec!["--skill", "language"],
+        vec!["--exclude", "src"], vec!["--output", output.to_str().unwrap()]] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).arg("--repair-plan").args(&flags).output().unwrap();
+        assert_eq!(result.status.code(), Some(2), "{flags:?}");
+        assert!(result.stdout.is_empty());
+        assert!(!result.stderr.is_empty());
+    }
+    assert_eq!(fs::read_to_string(input).unwrap(), "<p />");
+    assert_eq!(fs::read_to_string(output).unwrap(), "preserve output");
+}

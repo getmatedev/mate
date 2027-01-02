@@ -18,18 +18,22 @@ Preserve the original website checkout's unrelated changes; use the isolated che
 - [x] F0. Record scope, schema, decision boundaries and implementation follow-up.
   - Created: 2027-01-02T11:17:07Z
   - Commits: `eea79ca`.
-- [~] F1. Retain typed validator facts and implement native decision plans.
+- [x] F1. Retain typed validator facts and implement native decision plans.
   - Created: 2027-01-02T11:17:07Z
+  - Commits: `8f8c6cd`.
   - Tests first: three supported contexts, exact checker parity/first-error order,
     valid/unsupported/operational states, scopes/member writes, arity/spreads,
     shadow normalization, UTF-16/CRLF, identity and non-execution.
   - Validation: the initial native test failed on the missing API. Seven plan
     regressions and two internal context/transport tests pass; the complete native
     suite passes 94 tests. Existing check/graph/compile diagnostics remain compatible.
-- [ ] F2. Expose CLI/JS/WASM plans and update canonical bundled guidance.
+- [~] F2. Expose CLI/JS/WASM plans and update canonical bundled guidance.
   - Created: 2027-01-02T11:17:07Z
   - Tests first: flag conflicts, stdout/stderr/exits, I/O errors, unchanged files,
     type/NUL handling, cleanup/recovery and native/facade/Node/browser equality.
+  - Validation: missing CLI/API/assembly interfaces failed first. After full setup,
+    all 97 native, 16 API, 45 CLI, 32 browser (21.5s) and four assembly tests pass.
+    Bundled diagnostics include canonical repair-plan rules without changing guide IDs.
 - [ ] F3. Add shared public probes and complete candidate validation.
   - Created: 2027-01-02T11:17:07Z
   - Wire probes into API/CI and exact-version platform dispatch; preserve older
@@ -48,5 +52,8 @@ Close only the implementation follow-up; research #90 remains open.
 - 2027-01-02T11:17:07Z — F0 — `eea79ca` — Full delivery approved. Plans require typed facts
   from validator error sites because invalid source has no validated graph. Existing
   diagnostic results, validation order and source rules remain the compatibility baseline.
+- 2027-01-02 — F1 — `8f8c6cd` — Validators retain owned repair facts; deterministic
+  native plans preserve checker diagnostics and exact source identity. All 94 native
+  tests pass, including a proof that plan generation does not parse human messages.
 
 Related: [[docs/tooling/repair-plans]], [[docs/tooling/static-check]], [[docs/tooling/bundled-skills]], [[docs/language/mate-spec/known-gaps]].

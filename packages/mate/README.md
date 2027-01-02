@@ -58,9 +58,9 @@ UTF-16 range. It does not resolve imports, type-check JavaScript or execute sour
 Exit codes are 0 for checks passed, 1 for invalid source and 2 for usage/file-read
 failure. Human errors go to stderr. `--check --json` returns one schema-1 report on
 stdout (including read failures), with `ok` and `diagnostics`; invalid CLI usage is
-reported on stderr before checking starts. `--json` requires `--check`, `--graph`,
+reported on stderr before checking starts. `--json` requires `--check`, `--graph`, `--repair-plan`,
 `--skills` or `--skill`.
-Checking cannot be combined with `--graph`, `--manifest` or `--output`, and leaves
+Checking cannot be combined with `--graph`, `--repair-plan`, `--manifest`, `--output` or guidance modes, and leaves
 input/output files untouched.
 
 The programmatic equivalent is `(await Matec()).check(source, file?)`, using the
@@ -123,6 +123,29 @@ This graph describes compiler-known local bindings, not complete JavaScript type
 runtime callees, effects or cross-file dependencies. A render target can be a prop
 or parameter with an unknown runtime value. Source/imports are never executed, and
 inspection performs no edits. See the [graph contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/component-graph.md).
+
+## Read-only repair plans
+
+```bash
+mate src/card.mate --repair-plan --json
+```
+
+The compiler explains decision alternatives for the first existing diagnostic:
+readonly props, known snippet arity and invalid shadow modes. Schema 1 includes
+exact checker diagnostics, source identity, `ok`, `status` and ordered `plans`.
+Statuses distinguish `notNeeded`, `requiresDecision`, `unsupported` and `unavailable`.
+Plans use typed facts and UTF-16 source ranges; they require decisions about ownership,
+argument values or encapsulation and do not write changes.
+
+JSON is the output even without `--json`. Exits remain 0 for valid source, 1 for
+source errors and 2 for input/read/usage errors. A generated plan is not a successful
+source check. Reported failures use stdout; usage errors use stderr without JSON.
+Planning is single-file and cannot combine with other inspection, output, exclusion
+or guidance operations.
+
+The API is `(await Matec()).repairPlan(source, file?)`. Invalid source returns a
+report; wrong argument types throw `TypeError`. See the [plan contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/repair-plans.md)
+or use `mate --skill diagnostics` for the version-matched decision guidance.
 
 ## Offline compiler guidance
 

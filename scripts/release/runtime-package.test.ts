@@ -61,6 +61,13 @@ test('fresh compiler packages contain an importable API, executable launcher, an
           strings.set(++pointer, result);
           return pointer;
         },
+        _repair_plan_component: (address) => {
+          if (strings.size !== 1) throw new Error('Repair plan leaked an allocation');
+          const request = JSON.parse(strings.get(address));
+          if (request.source === 'native-throw') throw new Error('Repair native failure');
+          strings.set(++pointer, request.source === 'broken-json' ? 'not json' : JSON.stringify(request));
+          return pointer;
+        },
         _skills_catalog: () => {
           if (strings.size !== 0) throw new Error('Skills leaked an allocation');
           strings.set(++pointer, JSON.stringify({ schemaVersion: 1, version: '5.6.7', development: false, skills: [{ id: 'language' }] }));
@@ -134,6 +141,16 @@ test('fresh compiler packages contain an importable API, executable launcher, an
       assert.equal(runtime.skills().version, '5.6.7');
       console.log(runtime.skill('language').version);`);
     assert.equal(run('node', ['verify-skills.mjs']), '5.6.7');
+    writeFileSync(path.join(packageRoot, 'verify-repair.mjs'), `import assert from 'node:assert/strict';
+      import { Matec } from '@getmate/compiler';
+      const runtime = await Matec();
+      assert.deepEqual(runtime.repairPlan('a\\0b'), { source: 'a\\0b', file: null });
+      assert.throws(() => runtime.repairPlan('broken-json'), SyntaxError);
+      assert.throws(() => runtime.repairPlan('native-throw'), /Repair native failure/);
+      assert.throws(() => runtime.repairPlan(null), TypeError);
+      assert.throws(() => runtime.repairPlan('source', {}), TypeError);
+      console.log(JSON.stringify(runtime.repairPlan('source', 'src/card.mate')));`);
+    assert.deepEqual(JSON.parse(run('node', ['verify-repair.mjs'])), { source: 'source', file: 'src/card.mate' });
     for (const target of targets) {
       const executable = target.startsWith('win32') ? 'matec.exe' : 'matec';
       accessSync(path.join(packageRoot, 'dist/artifacts/vendor', target, executable), constants.X_OK);
