@@ -11,13 +11,13 @@ This monorepo contains:
 ## Try Mate
 
 Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
-The verified package set is `0.18.0` on the latest channel. The public API continues
+The verified package set is `0.19.0` on the latest channel. The public API continues
 to evolve during 0.x development.
 
 ```bash
-bunx --package @getmate/mate@0.18.0 mate create my-app
+bunx --package @getmate/mate@0.19.0 mate create my-app
 cd my-app
-bun add -d --exact @getmate/mate@0.18.0
+bun add -d --exact @getmate/mate@0.19.0
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev
 ```
@@ -138,6 +138,21 @@ is embedded in native/WASM artifacts with explicit release/development metadata.
 Follow the [offline guidance guide](https://getmate.dev/docs/skills),
 [contract](vault/docs/tooling/bundled-skills.md) and
 [public verification](vault/docs/release/bundled-skills-validation.md).
+
+### Read-only repair plans
+
+Mate `0.19.0` explains decision alternatives for readonly props, known snippet arity
+and invalid shadow modes through the CLI and `Matec().repairPlan(source, file?)`:
+
+```bash
+bunx mate src/app.mate --repair-plan --json
+```
+
+Reports retain exact checker diagnostics and source identity, with typed facts and
+explicit decisions. A plan does not make invalid source valid or apply changes.
+Follow the [repair-plan guide](https://getmate.dev/docs/repair-plans),
+[contract](vault/docs/tooling/repair-plans.md) and
+[public delivery verification](vault/docs/release/repair-plans-validation.md).
 
 ## Requirements for Compiler Development
 
