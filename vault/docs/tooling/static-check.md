@@ -13,6 +13,9 @@ records VSCode/Playground codes, full-range markers and source navigation. The p
 Directory aggregation is available in 0.16.0; [[docs/tooling/project-check]] defines
 its separate report, nesting these single-file results without changing this schema.
 
+[[docs/tooling/component-graph]] defines a read-only graph projection using these
+same source diagnostics before exposing snapshot-scoped node identities and edges.
+
 ## Decision
 
 What: Add a read-only single-file check using the compiler's existing parser,

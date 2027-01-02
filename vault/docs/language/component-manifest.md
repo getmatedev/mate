@@ -74,6 +74,8 @@ lookalikes. Generic JavaScript implementation details are not exported as public
 
 Structured validation errors and the dedicated read-only checker are defined in
 [[docs/tooling/static-check]], sharing these validators without changing schema 1.
+The separate [[docs/tooling/component-graph]] projection adds snapshot-scoped links
+between known source declarations and uses while retaining this manifest contract.
 
 - Rust: `manifest_mate(source, name, file: Option<&str>) -> Result<ComponentManifest, Diagnostic>`.
 - WASM/JS: `Matec().manifest(source, name, file?) -> ComponentManifest`.

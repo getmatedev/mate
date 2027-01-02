@@ -1,0 +1,49 @@
+# ComponentGraph v1
+
+Branch: `feature/component-graph`.
+Research: [#90](https://github.com/getmatedev/mate/issues/90), related #86/#87.
+Implementation: [#184](https://github.com/getmatedev/mate/issues/184).
+
+## Authorized scope
+
+The maintainer approved full delivery on 2027-01-02: native/WASM/dependent builds,
+tests, commits/PRs, protected merges, npm publication, public graph guide/adoption
+and production verification. Global build exception 11 records the scope.
+Baseline: Mate main `ba65fd3`, public 0.16.0; website main `c287023`, v1.7.0.
+Use the isolated website checkout and preserve unrelated local changes.
+
+Contract: [[docs/tooling/component-graph]]. Reuse validated source facts; preserve
+existing check/manifest/analyze behavior. IDs belong to a source/graph snapshot.
+
+## Implementation checklist
+
+- [~] F0. Record the schema, identity/coverage boundaries, authorization and issue links.
+  - Created: 2027-01-02T01:46:37Z
+- [ ] F1. Add native graph projection and deterministic fingerprints.
+  - Created: 2027-01-02T01:46:37Z
+  - Tests first: node/edge integrity, lexical scopes/shadowing, Unicode/CRLF, imports,
+    optional renders, source/metadata identity, non-execution and strict invalid input.
+- [ ] F2. Expose native CLI and JS/WASM graph interfaces.
+  - Created: 2027-01-02T01:46:37Z
+  - Tests first: mode conflicts, stdout/stderr/exits, file errors, NUL-safe transport,
+    allocation cleanup/recovery and native/facade/Node/browser report equality.
+- [ ] F3. Document, regenerate and validate the delivery candidate.
+  - Created: 2027-01-02T01:46:37Z
+  - Required native/API/browser/editor/packaging/PR gates; shared public graph probe
+    exercised in CI and enabled for the exact-version native platform matrix.
+
+## Delivery follow-through
+
+Verify a published beta consumer before normal promotion. Verify normal packages,
+provenance and graph-enabled native platform reports. Add a shared-source, compiler-
+verified graph guide, adopt the actual normal package set and run production tests.
+Record immutable evidence and close only the implementation follow-up; keep research
+#90/#86/#87 open. Hosting deployment success must be observed on the public site.
+
+## Progress Log
+
+- 2027-01-02T01:46:37Z — F0 — Full delivery approved. Existing source facts provide
+  scoped declarations and resolved definition ranges; graph v1 adds explicit links
+  and snapshot-scoped identities without introducing new language/type rules.
+
+Related: [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]].
