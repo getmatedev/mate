@@ -52,6 +52,11 @@ Verify normal packages/provenance and repair-enabled platform reports, then publ
 the compiler-verified web guide with actual normal dependencies and production checks.
 Close only the implementation follow-up; research #90 remains open.
 
+Verified: beta/normal 0.19.0 packages and isolated consumers/provenance; repair-enabled
+matrix `53298480183` on all three native targets; website #31/v1.10.0 and 32 passing
+production scenarios. Core PRs #195/#196 are merged. Evidence:
+[[docs/release/repair-plans-validation]].
+
 ## Progress Log
 
 - 2027-01-02T11:17:07Z — F0 — `eea79ca` — Full delivery approved. Plans require typed facts
@@ -65,5 +70,8 @@ Close only the implementation follow-up; research #90 remains open.
 - 2027-01-02 — F3 — `ba7e260` — Shared public repair probes run in API tests and
   opt-in platform verification. All local native/browser/editor/package/pre-PR
   gates pass; publication and deployed-guide verification follow protected PRs.
+- 2027-01-02 — Delivery — `e83414a` (Mate), `fbab390` (website) — Normal 0.19.0 and
+  website v1.10.0 are verified through actual packages, repair-enabled platforms and
+  production browsers. Main push required a hosted-runner acquisition retry only.
 
 Related: [[docs/tooling/repair-plans]], [[docs/tooling/static-check]], [[docs/tooling/bundled-skills]], [[docs/language/mate-spec/known-gaps]].

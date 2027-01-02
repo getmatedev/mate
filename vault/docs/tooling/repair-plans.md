@@ -3,7 +3,8 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), phase 4.
 Implementation: [#194](https://github.com/getmatedev/mate/issues/194).
 Execution: [[features/027-repair-plans/checklist]].
-Status: implemented and locally verified; public publication and website delivery pending.
+Status: published in normal 0.19.0, verified on all three native targets and adopted
+by website #31/v1.10.0 with all 32 production browser scenarios passing.
 
 ## Decision
 
@@ -26,7 +27,8 @@ the bundled diagnostics guide, public tests and website documentation.
   message and byte span, but no typed repair facts. Invalid source has `graph: null`.
 - Current: the three validators retain typed context and native/CLI/JS/WASM plans
   project deterministic decisions while preserving checker output and first-error order.
-- Gap: public package/platform and deployed-guide verification remains pending.
+- Gap: resolved for the three read-only decision families. Applying checked patches
+  remains a separately scoped phase-5 capability.
 - Action: retain owned facts at the three validators' error sites. Reuse validation
   order and source mapping; generate plans from typed context, never parsed messages.
   Check/compile/manifest/analyze/graph outputs and language rules remain compatible.

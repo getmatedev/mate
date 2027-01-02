@@ -174,9 +174,11 @@ This document tracks language behavior that is expected by design but not fully 
 - Baseline: 0.18.0 has coded checks, source graphs and bundled guidance, but validators
   do not retain structured repair facts. Invalid source has no validated graph.
 - Current: typed validator context feeds native/CLI/JS/WASM decision reports;
-  supported/unsupported/operational states and exact check parity pass local gates.
-- Gap: public package/platform and website verification remains pending. Evidence:
+  normal 0.19.0 passes repair-enabled checks on all three native platforms. Website
+  #31/v1.10.0 adopts it with 32 passing production scenarios. Evidence:
   [[docs/release/repair-plans-validation]].
+- Gap: resolved for readonly props, known snippet arity and invalid shadow modes;
+  executable checked patches remain a separate phase-5 scope.
 - Action: [[features/027-repair-plans/checklist]] retains typed error-site context,
   preserves checker schemas/order and exposes read-only native/CLI/JS/WASM plans.
 
