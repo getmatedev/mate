@@ -3,6 +3,9 @@
 Branch: `feature/project-check`.
 Research: [#90](https://github.com/getmatedev/mate/issues/90), related #72/#86.
 Implementation: [#179](https://github.com/getmatedev/mate/issues/179).
+Core: [#180](https://github.com/getmatedev/mate/pull/180); normal promotion:
+[#181](https://github.com/getmatedev/mate/pull/181); website:
+[#28](https://github.com/getmatedev/website/pull/28).
 
 ## Authorized scope
 
@@ -53,11 +56,12 @@ reuse existing source diagnostics, and keep a separate aggregate report shape.
 
 ## Delivery follow-through
 
-Validate a published beta consumer before normal promotion. Verify normal public
-packages, provenance and all three native targets, then adopt the published normal
-version on the website. Extend the existing check guide with compiler-verified
-project reports, CLI selection/exit examples and tests. Record production evidence
-and close only the implementation follow-up; research #90/#72/#86 remains open.
+Completed: #180/#181 published beta 0.16.0-beta.1 and normal 0.16.0; isolated consumers,
+provenance and project-enabled matrix `53222347185` passed. Website commits `1837b91`
+and `d79c0d0`, merged/tagged v1.7.0 at `c287023`, adopt normal packages and the guide;
+CI/Release passed. After a maintainer deployment relaunch, production serves 0.16.0
+and all 20 live browser scenarios pass (13.4s). Details and resolved interruptions:
+[[docs/release/project-check-validation]]. Close only #179; research #90/#72/#86 stays open.
 
 ## Progress Log
 
@@ -73,5 +77,9 @@ and close only the implementation follow-up; research #90/#72/#86 remains open.
 - 2027-01-01 — F3 — `6622252` — Mandatory gates, native/API/browser/editor/VSIX checks
   passed. Shared project verification is covered in CI and wired to an explicit
   project-enabled public matrix. Candidate is ready for protected integration.
+- 2027-01-02 — Delivery — `02b65c2`, `c8daf7a`, website `1837b91`/`d79c0d0`/`c287023` —
+  Beta/normal package consumers and provenance passed. All three exact-version
+  reports include successful native/facade project probes. Website v1.7.0 deploys
+  the 0.16.0 guide/runtime; all 20 production browser scenarios passed after relaunch.
 
 Related: [[docs/tooling/project-check]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]], [[docs/release/project-check-validation]].
