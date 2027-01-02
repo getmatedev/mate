@@ -61,6 +61,11 @@ verified graph guide, adopt the actual normal package set and run production tes
 Record immutable evidence and close only the implementation follow-up; keep research
 #90/#86/#87 open. Hosting deployment success must be observed on the public site.
 
+Verified: beta/normal 0.17.0 packages, source/tag/run provenance and isolated consumers;
+graph/project-enabled matrix `53240118277` on all three native targets; website
+#29/v1.8.0 with 24 passing production scenarios. Core PRs #185/#186 are merged.
+Immutable evidence: [[docs/release/component-graph-validation]].
+
 ## Progress Log
 
 - 2027-01-02T01:46:37Z — F0 — `7aa2eca` — Full delivery approved. Existing source facts provide
@@ -75,5 +80,7 @@ Record immutable evidence and close only the implementation follow-up; keep rese
 - 2027-01-02 — F3 — `1b24235` — Local native/API/browser/editor/VSIX and pre-PR
   gates pass. Shared public graph probes run in compiler API tests; exact-version
   public matrices require explicit `component_graph=true` after publication.
+- 2027-01-02 — Delivery — `2414b28` (Mate), `0933c5f` (website) — Normal 0.17.0 and
+  website v1.8.0 are verified with public graph/platform and production tests.
 
-Related: [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]].
+Related: [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]], [[docs/release/component-graph-validation]].
