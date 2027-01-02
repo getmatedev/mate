@@ -42,9 +42,11 @@ documentation and public package adoption on the website.
 - Graph mode always emits one JSON report on stdout, including validation/read
   failures, with empty stderr. Exit 0 means existing checks passed and a graph was
   produced; 1 means invalid source; 2 means input/read/transport or CLI usage failure.
-  Usage errors stay on stderr without JSON. `--json` requires `--check` or `--graph`.
+  Usage errors stay on stderr without JSON. `--json` requires `--check`, `--graph`,
+  or the global `--skills`/`--skill` guidance operations.
 - `--graph` conflicts with `--check`, `--manifest`, `--output` and project `--exclude`.
-  Graph inspection accepts a file, not a directory. It never writes generated files.
+  It also conflicts with global guidance operations. Graph inspection accepts a file,
+  not a directory. It never writes generated files.
 - Invalid source uses the exact checker diagnostics and produces `graph: null`.
   It does not expose a partially validated graph. Tolerant editor analysis remains
   available through `analyze()`.
@@ -134,5 +136,8 @@ guide with normal package adoption and production checks. Graph patches and repa
 commands belong to later research; #90/#86 stay open.
 
 Local results and publication evidence: [[docs/release/component-graph-validation]].
+
+Installed-version, offline guidance for this contract is scoped in
+[[docs/tooling/bundled-skills]] and [[features/026-bundled-skills/checklist]].
 
 Related: [[docs/tooling/static-check]], [[docs/tooling/project-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]], [[features/025-component-graph/checklist]], [[docs/release/component-graph-validation]].

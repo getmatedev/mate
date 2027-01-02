@@ -74,6 +74,14 @@ the browser, including recovery after invalid source. Inspect `componentGraph.na
 `.facade` and `.browser` in every platform report. Keep this flag off for historical
 versions without graph support; new graph delivery validation must enable it.
 
+For releases with bundled compiler guidance, enable `bundled_skills` (local:
+`MATE_VERIFY_SKILLS=1`) alongside the exact version. Inspect `bundledSkills.native`,
+`.facade` and `.browser` on all three platforms: catalog and complete guides must
+match the published version with `development: false`, preserve files, reject
+unknown IDs/mixed operations and remain available offline. The Node and browser
+reports must match native output; runtime environment overrides must not alter the
+compiled identity. Leave the flag off for historical releases without guidance.
+
 Run the deployed-site suite from the website repository:
 
 ```bash

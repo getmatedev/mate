@@ -101,11 +101,33 @@ export async function Matec() {
   const check = sourceReport('check', '_check_component');
   const graph = sourceReport('graph', '_graph_component');
 
+  const guidance = (exportName, id) => {
+    let requestPtr = 0;
+    let resultPtr = 0;
+    try {
+      if (id !== undefined) requestPtr = parseVariable(JSON.stringify(id));
+      resultPtr = id === undefined ? module[exportName]() : module[exportName](requestPtr);
+      return JSON.parse(module.UTF8ToString(resultPtr));
+    } finally {
+      if (requestPtr) module._free(requestPtr);
+      if (resultPtr) module._free_string(resultPtr);
+    }
+  };
+  const skills = () => guidance('_skills_catalog');
+  const skill = (id) => {
+    if (typeof id !== 'string') throw new TypeError('skill expects a guide ID string');
+    const result = guidance('_skill_guide', id);
+    if (result === null) throw new RangeError(`Unknown Mate skill: ${JSON.stringify(id)}`);
+    return result;
+  };
+
   return {
     compile,
     analyze,
     manifest,
     check,
     graph,
+    skills,
+    skill,
   };
 }

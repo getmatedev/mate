@@ -61,6 +61,19 @@ test('fresh compiler packages contain an importable API, executable launcher, an
           strings.set(++pointer, result);
           return pointer;
         },
+        _skills_catalog: () => {
+          if (strings.size !== 0) throw new Error('Skills leaked an allocation');
+          strings.set(++pointer, JSON.stringify({ schemaVersion: 1, version: '5.6.7', development: false, skills: [{ id: 'language' }] }));
+          return pointer;
+        },
+        _skill_guide: (address) => {
+          if (strings.size !== 1) throw new Error('Skill leaked an allocation');
+          const id = JSON.parse(strings.get(address));
+          if (id === 'native-throw') throw new Error('Skill native failure');
+          strings.set(++pointer, id === 'broken-json' ? 'not json' : JSON.stringify(id === 'language'
+            ? { schemaVersion: 1, version: '5.6.7', development: false, skill: { id, content: 'Guide text' } } : null));
+          return pointer;
+        },
         UTF8ToString: (address) => strings.get(address),
         _free: (address) => strings.delete(address),
         _free_string: (address) => strings.delete(address)
@@ -109,6 +122,18 @@ test('fresh compiler packages contain an importable API, executable launcher, an
       assert.throws(() => runtime.graph('source', {}), TypeError);
       console.log(JSON.stringify(runtime.graph('source', 'src/card.mate')));`);
     assert.deepEqual(JSON.parse(run('node', ['verify-graph.mjs'])), { source: 'source', file: 'src/card.mate' });
+    writeFileSync(path.join(packageRoot, 'verify-skills.mjs'), `import assert from 'node:assert/strict';
+      import { Matec } from '@getmate/compiler';
+      const runtime = await Matec();
+      assert.equal(runtime.skills().version, '5.6.7');
+      assert.equal(runtime.skill('language').skill.content, 'Guide text');
+      assert.throws(() => runtime.skill('broken-json'), SyntaxError);
+      assert.throws(() => runtime.skill('native-throw'), /Skill native failure/);
+      assert.throws(() => runtime.skill('language\\0graph'), RangeError);
+      assert.throws(() => runtime.skill(null), TypeError);
+      assert.equal(runtime.skills().version, '5.6.7');
+      console.log(runtime.skill('language').version);`);
+    assert.equal(run('node', ['verify-skills.mjs']), '5.6.7');
     for (const target of targets) {
       const executable = target.startsWith('win32') ? 'matec.exe' : 'matec';
       accessSync(path.join(packageRoot, 'dist/artifacts/vendor', target, executable), constants.X_OK);

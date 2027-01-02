@@ -75,3 +75,9 @@ test('graph inspection preserves file-first flags and filenames for native deleg
   const args = ['src/graph with spaces.mate', '--graph', '--json'];
   assert.deepEqual(parseCliArgs(args), { type: 'delegate', args });
 });
+
+test('global guidance flags delegate to the compiler without introducing workflow commands', () => {
+  for (const args of [['--skills'], ['--skills', '--json'], ['--skill', 'language'], ['--skill', 'graph', '--json']]) {
+    assert.deepEqual(parseCliArgs(args), { type: 'delegate', args });
+  }
+});

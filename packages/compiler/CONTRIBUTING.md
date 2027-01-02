@@ -42,6 +42,17 @@ lexical shadowing, UTF-16 ranges, exact checker failures, NUL-safe transport and
 native/Node/WASM/browser equality. The JS bridge shares allocation cleanup between
 `check` and `graph`; native graph mode emits JSON only and never writes files.
 
+`src/skills.json` selects canonical documentation sections; `src/build.rs` embeds
+them using the pure `skills_bundle.rs` projection. Do not edit generated guidance
+under Cargo's output directory. Tests compare complete sections, check embedded Mate
+examples and require every current diagnostic code to be documented. Changes to
+selected Markdown affect runtime artifacts and require regeneration/full CI.
+Release builders stamp `MATE_RELEASE_VERSION` from preflight before native/WASM
+compilation. Local builds without it are explicitly marked as development builds;
+runtime environment variables and JS wrappers must not rewrite that identity.
+Use a release-producing conventional commit when changed bundled content must ship;
+ordinary release-record Markdown keeps the existing no-candidate publication policy.
+
 The source-analysis API shares the parser and semantic diagnostics with compilation;
 editor ranges are UTF-16, while compile diagnostics retain the existing source
 coordinate contract. Partial editor facts must not be presented as complete types.

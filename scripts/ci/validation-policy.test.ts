@@ -5,6 +5,14 @@ import { requiresFullValidation, comparisonForEvent, assertClassification } from
 const base = 'a'.repeat(40);
 const head = 'b'.repeat(40);
 
+test('canonical guidance Markdown changes require full runtime validation', async () => {
+  const { default: guides } = await import('../../packages/compiler/dev/src/skills.json');
+  for (const guide of guides) {
+    for (const source of guide.sources) assert.equal(requiresFullValidation([source.path]), true, source.path);
+  }
+  assert.equal(requiresFullValidation(['vault/docs/release/bundled-skills-validation.md']), false);
+});
+
 test('only a nonempty allowlisted Markdown change set gets lightweight validation', () => {
   assert.equal(requiresFullValidation(['README.md', 'CONTRIBUTING.md', 'docs/release notes.md', 'vault/features/010-ci-efficiency/checklist.md']), false);
   for (const file of ['package.json', 'bun.lock', '.releaserc.json', '.github/workflows/tests.yml', 'scripts/ci/detect-changes.ts', 'packages/mate/README.md', 'docs/example.mate', 'docs/runtime.js', 'src/main.rs']) {
