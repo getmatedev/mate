@@ -27,6 +27,11 @@ on:
         type: boolean
         required: false
         default: false
+      repair_plans:
+        description: Require read-only repair plans in the exact public version
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   changes:
@@ -245,6 +250,7 @@ jobs:
           MATE_VERIFY_PROJECT_CHECK: ${{ inputs.project_check && '1' || '0' }}
           MATE_VERIFY_GRAPH: ${{ inputs.component_graph && '1' || '0' }}
           MATE_VERIFY_SKILLS: ${{ inputs.bundled_skills && '1' || '0' }}
+          MATE_VERIFY_REPAIR_PLANS: ${{ inputs.repair_plans && '1' || '0' }}
         run: bun run test:public-install
       - name: Upload installation evidence
         if: always()
@@ -280,6 +286,7 @@ jobs:
           MATE_VERIFY_PROJECT_CHECK: ${{ inputs.project_check && '1' || '0' }}
           MATE_VERIFY_GRAPH: ${{ inputs.component_graph && '1' || '0' }}
           MATE_VERIFY_SKILLS: ${{ inputs.bundled_skills && '1' || '0' }}
+          MATE_VERIFY_REPAIR_PLANS: ${{ inputs.repair_plans && '1' || '0' }}
         run: bun run test:public-install
       - name: Upload installation evidence
         if: always()
@@ -315,6 +322,7 @@ jobs:
           MATE_VERIFY_PROJECT_CHECK: ${{ inputs.project_check && '1' || '0' }}
           MATE_VERIFY_GRAPH: ${{ inputs.component_graph && '1' || '0' }}
           MATE_VERIFY_SKILLS: ${{ inputs.bundled_skills && '1' || '0' }}
+          MATE_VERIFY_REPAIR_PLANS: ${{ inputs.repair_plans && '1' || '0' }}
         run: bun run test:public-install
       - name: Upload installation evidence
         if: always()

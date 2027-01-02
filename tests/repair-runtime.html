@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><title>Repair Plans Runtime</title></head>
+  <body>
+    <p>Read-only repair planning fixture</p>
+    <script type="module">
+      import { Matec as compiler } from '@getmate/compiler';
+      import { Matec as facade } from '@getmate/mate';
+      window.repairCompilers = Promise.all([compiler(), facade()]);
+    </script>
+  </body>
+</html>

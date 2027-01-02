@@ -12,6 +12,7 @@ import { detectTarget } from '../../mate/bin/runtime-delegate.js';
 import { verifyProjectChecks } from '../../../tests/public-install/project-checks.js';
 import { verifyGraphChecks } from '../../../tests/public-install/graph-checks.js';
 import { verifyBundledSkills } from '../../../tests/public-install/skills-checks.js';
+import { verifyRepairPlans } from '../../../tests/public-install/repair-checks.js';
 
 test('Mate runtime exposes package version', () => {
   assert.equal(typeof version, 'string');
@@ -412,4 +413,65 @@ test('guidance catalogs and complete Markdown agree across native and JS/WASM wi
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+});
+
+test('repair plans agree across native, isolated facade and Node/WASM without source writes', async () => {
+  const runtime = await Matec();
+  const directory = mkdtempSync(path.join(tmpdir(), 'mate-repair-parity-'));
+  const input = path.join(directory, 'repair café.mate');
+  const output = input.replace(/\.mate$/, '.js');
+  const cli = fileURLToPath(new URL('../dist/bin/matec.js', import.meta.url));
+  const facadeRoot = path.join(directory, 'mate');
+  const facade = path.join(facadeRoot, 'bin/mate.js');
+  const sources = [
+    '<p />',
+    'let { value } = props()\r\n<button data-label="👋" onclick={value++}>{value}</button>',
+    '{#snippet row(value)}<p>{value}</p>{/snippet}<main>{@render row()}</main>',
+    '<!-- mate:shadow=invalid -->\n<p />', '', '<p>\0</p>',
+  ];
+  try {
+    cpSync(new URL('../../mate/bin', import.meta.url), path.join(facadeRoot, 'bin'), { recursive: true });
+    cpSync(new URL('../../mate/package.json', import.meta.url), path.join(facadeRoot, 'package.json'));
+    const nativeName = process.platform === 'win32' ? 'matec.exe' : 'matec';
+    const vendor = path.join('vendor', detectTarget(), nativeName);
+    mkdirSync(path.dirname(path.join(facadeRoot, vendor)), { recursive: true });
+    cpSync(fileURLToPath(new URL(`../dist/artifacts/${vendor.replaceAll('\\', '/')}`, import.meta.url)), path.join(facadeRoot, vendor));
+    writeFileSync(output, 'preserve output');
+    for (const source of sources) {
+      writeFileSync(input, source);
+      const expected = runtime.repairPlan(source, input);
+      assert.equal(expected.source.hash, `sha256:${createHash('sha256').update(source).digest('hex')}`);
+      assert.deepEqual(expected.diagnostics, runtime.check(source, input).diagnostics);
+      for (const entry of [cli, facade]) {
+        const result = spawnSync(process.execPath, [entry, input, '--repair-plan', '--json'], { encoding: 'utf8' });
+        assert.equal(result.status, expected.ok ? 0 : 1, result.stderr);
+        assert.equal(result.stderr, '');
+        assert.deepEqual(JSON.parse(result.stdout), expected);
+      }
+      assert.equal(readFileSync(input, 'utf8'), source);
+      assert.equal(readFileSync(output, 'utf8'), 'preserve output');
+    }
+    assert.ok(runtime.skill('diagnostics').skill.content.includes('--repair-plan'));
+    for (const entry of [cli, facade]) {
+      assert.equal(verifyRepairPlans({ command: process.execPath, args: [entry], root: directory, runtime }).status, 'passed');
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('repair API preserves metadata, validates types and recovers after unsupported/operational inputs', async () => {
+  const runtime = await Matec();
+  for (const args of [[null], [42], ['<p />', {}]]) assert.throws(() => runtime.repairPlan(...args), TypeError);
+  for (let index = 0; index < 20; index++) {
+    assert.equal(runtime.repairPlan('<p>\0</p>').status, 'unsupported');
+    assert.equal(runtime.repairPlan('<p />', 'bad\0file').status, 'unavailable');
+    assert.equal(runtime.repairPlan('<p />').status, 'notNeeded');
+  }
+  assert.equal(runtime.repairPlan('<p />', '').source.file, '');
+  assert.equal(runtime.repairPlan('<p />', null).source.file, null);
+  assert.equal(runtime.check('<p />').ok, true);
+  assert.equal(runtime.graph('<p />').ok, true);
+  assert.equal(runtime.manifest('<p />', 'after-plan').schemaVersion, 1);
+  assert.ok(runtime.compile('<p />', 'after-plan').includes('after-plan'));
 });

@@ -11,6 +11,7 @@ import { run, startServer, stopServer } from './processes.js';
 import { verifyProjectChecks } from './project-checks.js';
 import { graphSources, verifyGraphChecks } from './graph-checks.js';
 import { verifyBundledSkills } from './skills-checks.js';
+import { repairCases, verifyRepairPlans } from './repair-checks.js';
 
 async function download(url) {
   const response = await fetch(url);
@@ -71,6 +72,9 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
         if (process.env.MATE_VERIFY_SKILLS === '1') {
           report.bundledSkills = { native: verifyBundledSkills({ command: binary, root, env, version }) };
         }
+        if (process.env.MATE_VERIFY_REPAIR_PLANS === '1') {
+          report.repairPlans = { native: verifyRepairPlans({ command: binary, root, env }) };
+        }
       } else {
         const ast = run(binary, [fixturePath], root, env);
         assert.match(ast, /^\(program/);
@@ -107,6 +111,12 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
       skillsRuntime = graphRuntime ?? await Matec();
       report.bundledSkills.facade = verifyBundledSkills({ command: 'node', args: [cli], root, env, version, runtime: skillsRuntime });
     }
+    let repairRuntime;
+    if (process.env.MATE_VERIFY_REPAIR_PLANS === '1') {
+      const { Matec } = await import(pathToFileURL(bootstrapRequire.resolve('@getmate/mate')).href);
+      repairRuntime = skillsRuntime ?? graphRuntime ?? await Matec();
+      report.repairPlans.facade = verifyRepairPlans({ command: 'node', args: [cli], root, env, runtime: repairRuntime });
+    }
     const delegatedOutput = path.join(root, 'delegated-counter.js');
     run('node', [cli, fixturePath, '--output', delegatedOutput], root, env);
     assert.ok(readFileSync(delegatedOutput, 'utf8').includes('<strong>${this.count}</strong>'));
@@ -119,7 +129,7 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
     report.template = JSON.parse(readFileSync(path.join(app, 'source.json'), 'utf8'));
     assert.equal(report.template.revision, inventory.template.revision);
     metadata.devDependencies['@getmate/mate'] = version;
-    if (graphRuntime || skillsRuntime) metadata.devDependencies['@getmate/compiler'] = version;
+    if (graphRuntime || skillsRuntime || repairRuntime) metadata.devDependencies['@getmate/compiler'] = version;
     writeFileSync(packageFile, JSON.stringify(metadata));
     run('bun', ['install'], app, env);
     run('bun', ['pm', 'trust', '@getmate/mate'], app, env);
@@ -153,6 +163,14 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
           import { Matec as compiler } from '@getmate/compiler';
           import { Matec as facade } from '@getmate/mate';
           window.skillsCompilers = Promise.all([compiler(), facade()]);
+        </script>`);
+    }
+    if (repairRuntime) {
+      writeFileSync(path.join(app, 'repair-runtime.html'), `<!doctype html><title>Repair verification</title>
+        <script type="module">
+          import { Matec as compiler } from '@getmate/compiler';
+          import { Matec as facade } from '@getmate/mate';
+          window.repairCompilers = Promise.all([compiler(), facade()]);
         </script>`);
     }
     server = await startServer('dev', app, env);
@@ -189,6 +207,15 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
         assert.equal(result.failure, 'RangeError');
       }
       report.bundledSkills.browser = { status: 'passed', version, packages: ['compiler', 'mate'], offline: true };
+    }
+    if (repairRuntime) {
+      await page.goto(`${server.url}/repair-runtime.html`);
+      await page.waitForFunction(() => Boolean(window.repairCompilers));
+      const sources = [...repairCases.map(example => example.source), '<p />'];
+      const reports = await page.evaluate(async sources => (await window.repairCompilers)
+        .map(compiler => sources.map(source => compiler.repairPlan(source, 'src/repair.mate'))), sources);
+      for (const result of reports) assert.deepEqual(result, sources.map(source => repairRuntime.repairPlan(source, 'src/repair.mate')));
+      report.repairPlans.browser = { status: 'passed', packages: ['compiler', 'mate'], cases: sources.length };
     }
     const devClient = await fetch(`${server.url}/@vite/client`, { headers: { 'sec-fetch-dest': 'script' } });
     assert.equal(devClient.status, 200, 'Vite development client must be served');
