@@ -63,6 +63,17 @@ Use the isolated website checkout and preserve unrelated local work.
 
 ## Delivery follow-through
 
+- [~] F5. Prepare public browser probe entries before Vite startup.
+  - Created: 2027-01-02T05:37:35Z
+  - Red evidence: matrix `53254638630` passed Linux/Windows and Darwin native/API
+    probes, but Darwin's browser failed fetching WASM after offline activation.
+    Vite logged a reload for the newly created skills HTML entry at that point.
+  - Fix and verification: create all inspection pages before starting the dev
+    server; retain every assertion and the real offline check. Repeat cold public
+    installation locally and the complete exact-version matrix on the fixed source.
+  - Local validation: two fresh public 0.18.0 installations passed all enabled
+    probes and dev/HMR/preview in 15.5s and 9.9s. Mandatory pre-push gates pass.
+
 Verify the public beta before normal promotion. Verify normal packages, provenance
 and skills-enabled platform reports. Deliver a shared-source, compiler-verified
 web guide, adopt the actual normal package set and verify production. Close only
