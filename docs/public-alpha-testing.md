@@ -46,7 +46,7 @@ MATE_VERSION=0.9.0 bun run test:public-install
 ```
 
 Set `MATE_REPORT_DIR` to retain separate results when validating more than one
-version. The current onboarding set is normal release 0.9.0 with canonical starter
+version. The default compatibility baseline is normal release 0.9.0 with canonical starter
 0.1.1. Earlier beta.3/beta.5 reports remain historical evidence for those versions.
 
 The command copies its test harness to a temporary directory, installs the public
@@ -55,6 +55,15 @@ create/install, dev/HMR, production build, preview, and the exact nested-counter
 regression. It writes JSON/JUnit evidence under `.release-validation/<target>/`.
 The existing Tests workflow runs the check on all three advertised targets; its
 manual `public_version` input selects an exact newer release for revalidation.
+
+For a release that includes directory checking, also enable the manual Tests input
+`project_check`. It sets `MATE_VERIFY_PROJECT_CHECK=1` on all three native targets
+and requires the downloaded compiler and installed Node facade to pass the shared
+project probe: recursive selection, exact exclusions, Unicode ranges, continued
+errors, exits 0/1/2, empty projects and untouched files. Local runs use the same
+environment flag alongside an exact `MATE_VERSION`. Inspect each report's
+`projectCheck.native` and `projectCheck.facade` results. Historical compatibility
+runs leave the flag off; new project-check delivery verification must enable it.
 
 Run the deployed-site suite from the website repository:
 

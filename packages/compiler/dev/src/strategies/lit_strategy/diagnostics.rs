@@ -33,6 +33,7 @@ pub enum DiagnosticCode {
     RenderArguments, RenderTarget, RenderUnknown, RenderNotSnippet, RenderArity,
     SnippetCall, InputReserved, ChildrenConflict, ShadowMode,
     SourceNul, InputFile, InputRequest, IoRead,
+    ProjectRoot, ProjectRead, ProjectPath, ProjectExclude, ProjectEmpty,
 }
 
 impl DiagnosticCode {
@@ -75,6 +76,11 @@ impl DiagnosticCode {
             Self::InputFile => "MATE_INPUT_FILE",
             Self::InputRequest => "MATE_INPUT_REQUEST",
             Self::IoRead => "MATE_IO_READ",
+            Self::ProjectRoot => "MATE_PROJECT_ROOT",
+            Self::ProjectRead => "MATE_PROJECT_READ",
+            Self::ProjectPath => "MATE_PROJECT_PATH",
+            Self::ProjectExclude => "MATE_PROJECT_EXCLUDE",
+            Self::ProjectEmpty => "MATE_PROJECT_EMPTY",
         }
     }
 }

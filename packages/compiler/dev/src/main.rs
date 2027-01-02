@@ -1,11 +1,11 @@
 use std::fs;
 use std::path::Path;
 use std::process::ExitCode;
-use clap::Parser;
+use clap::{CommandFactory, Parser};
 #[derive(Parser)]
 #[command(name = "mate", about = "Compiler for .mate files to Web Components")]
 struct Args {
-    /// Input .mate file
+    /// Input .mate file (or a directory with --check)
     input: String,
 
     /// Output file (manifest defaults to stdout; compilation to a sibling .js file)
@@ -16,19 +16,60 @@ struct Args {
     #[arg(long)]
     manifest: bool,
 
-    /// Check one source file without generating or writing JavaScript
+    /// Check a source file or directory without generating or writing JavaScript
     #[arg(long, conflicts_with_all = ["manifest", "output"])]
     check: bool,
 
     /// Print a structured check report on stdout
     #[arg(long, requires = "check")]
     json: bool,
+
+    /// Additional root-relative path to skip in directory checks (repeatable; / separators)
+    #[arg(long, requires = "check", value_name = "PATH")]
+    exclude: Vec<String>,
+}
+
+fn print_file_errors(result: &mate::CheckResult, input: &str) {
+    for diagnostic in &result.diagnostics {
+        let location = diagnostic.range.as_ref().map(|range|
+            format!(":{}:{}", range.start.line + 1, range.start.character + 1)).unwrap_or_default();
+        eprintln!("{input}{location}: {} [{}]: {}", diagnostic.severity, diagnostic.code, diagnostic.message);
+    }
 }
 
 fn main() -> anyhow::Result<ExitCode> {
     let args = Args::parse();
 
     if args.check {
+        if Path::new(&args.input).is_dir() {
+            let result = mate::check_project(&args.input, &args.exclude);
+            if args.json {
+                println!("{}", serde_json::to_string_pretty(&result)?);
+            } else {
+                let count = result.files.len();
+                let label = if count == 1 { "file" } else { "files" };
+                if result.ok {
+                    println!("{}: OK ({count} {label} checked)", args.input);
+                } else {
+                    for file in &result.files {
+                        let path = Path::new(&args.input).join(file.source.file.as_deref().unwrap_or("."));
+                        print_file_errors(file, &path.display().to_string());
+                    }
+                    for item in &result.diagnostics {
+                        let path = if item.path == "." { args.input.clone() }
+                            else { Path::new(&args.input).join(&item.path).display().to_string() };
+                        eprintln!("{path}: {} [{}]: {}", item.diagnostic.severity, item.diagnostic.code, item.diagnostic.message);
+                    }
+                    let failed = result.files.iter().filter(|file| !file.ok).count();
+                    eprintln!("{}: checked {count} {label}; failed files: {failed}; project errors: {}", args.input, result.diagnostics.len());
+                }
+            }
+            return Ok(ExitCode::from(result.exit_code()));
+        }
+        if !args.exclude.is_empty() {
+            Args::command().error(clap::error::ErrorKind::ArgumentConflict,
+                "--exclude requires a directory input with --check").exit();
+        }
         let result = match fs::read_to_string(&args.input) {
             Ok(source) => mate::check_mate(&source, Some(&args.input)),
             Err(error) => mate::CheckResult::read_error(&args.input, format!("could not read source: {error}")),
@@ -38,11 +79,7 @@ fn main() -> anyhow::Result<ExitCode> {
         } else if result.ok {
             println!("{}: OK", args.input);
         } else {
-            for diagnostic in &result.diagnostics {
-                let location = diagnostic.range.as_ref().map(|range|
-                    format!(":{}:{}", range.start.line + 1, range.start.character + 1)).unwrap_or_default();
-                eprintln!("{}{location}: {} [{}]: {}", args.input, diagnostic.severity, diagnostic.code, diagnostic.message);
-            }
+            print_file_errors(&result, &args.input);
         }
         return Ok(ExitCode::from(result.exit_code()));
     }
