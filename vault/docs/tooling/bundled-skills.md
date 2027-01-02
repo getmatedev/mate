@@ -3,7 +3,8 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), phase 3.
 Implementation: [#189](https://github.com/getmatedev/mate/issues/189).
 Execution: [[features/026-bundled-skills/checklist]].
-Status: implemented and locally verified; public release and website delivery pending.
+Status: published in normal 0.18.0, verified on all three native targets and adopted
+by website #30/v1.9.0 with all 28 production browser scenarios passing.
 
 ## Decision
 
@@ -29,6 +30,7 @@ verification, public package tests and website guide/adoption.
 - Current: native/JS/WASM guidance embeds canonical sections with explicit version/
   development metadata. Release builders stamp the planned version; the real
   native/WASM gate rejects development or mismatched output before publication.
+  Public package/platform and deployed-guide verification is complete.
 - Action: embed selected canonical documentation at Cargo build time. Stamp both
   release builders with the already validated preflight candidate; reject mismatched
   or development-marked guidance at the pre-publication boundary.

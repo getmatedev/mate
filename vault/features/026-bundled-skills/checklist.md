@@ -63,10 +63,56 @@ Use the isolated website checkout and preserve unrelated local work.
 
 ## Delivery follow-through
 
+- [x] F5. Prepare public browser probe entries before Vite startup.
+  - Created: 2027-01-02T05:37:35Z
+  - Commits: `8090186`.
+  - Red evidence: matrix `53254638630` passed Linux/Windows and Darwin native/API
+    probes, but Darwin's browser failed fetching WASM after offline activation.
+    Vite logged a reload for the newly created skills HTML entry at that point.
+  - Fix and verification: create all inspection pages before starting the dev
+    server; retain every assertion and the real offline check. Repeat cold public
+    installation locally and the complete exact-version matrix on the fixed source.
+  - Local validation: two fresh public 0.18.0 installations passed all enabled
+    probes and dev/HMR/preview in 15.5s and 9.9s. Mandatory pre-push gates pass.
+  - Hosted validation: complete matrix `53255637856` passed on the fixed source
+    with bundled_skills, component_graph and project_check enabled. All downloaded
+    Darwin/Linux/Windows reports contain passed native/facade/offline browser probes.
+
+- [x] F6. Make complete-source HMR fixture saves atomic.
+  - Created: 2027-01-02T06:03:27Z
+  - Commits: `11c7f02`.
+  - Red evidence: PR #192 run `53256867109` passed all native/API/editor checks and
+    30 browser cases, but nested-app HMR observed `Mate 1:1: invalid Mate syntax`
+    while an asynchronous fixture write truncated/replaced the app source.
+  - Use same-directory temporary writes followed by rename for complete valid
+    edits and restoration. Preserve the no-document-reload assertions and timeouts.
+    Verify repeated focused HMR scenarios, the full browser suite and protected CI.
+  - Local validation: 20 focused HMR repetitions pass (9.5s), all 31 browser cases
+    pass (20.2s), and mandatory pre-push gates pass. Fixtures are restored cleanly.
+  - Hosted validation: run `53259167251` passed the complete suite, including the
+    previously failing HMR scenario and the native fixture isolated by F7.
+
+- [x] F7. Serialize relocated-executable CLI fixtures.
+  - Created: 2027-01-02T06:15:23Z
+  - Commits: `9aecea6`.
+  - Red evidence: run `53258172143` failed with Linux `ExecutableFileBusy`/ETXTBSY
+    when executing the just-copied standalone binary alongside another test spawning
+    native processes. Pure guidance tests and the other CLI test passed.
+  - Serialize the two process/fixture cases with a test-local mutex, preserving the
+    standalone copy and all assertions. Verify repeated native runs and protected CI.
+  - Local validation: 20 repetitions of both CLI cases and the full 85-test native
+    suite pass, followed by all mandatory pre-push gates.
+  - Hosted validation: complete PR run `53259167251` passed on `9aecea6`.
+
 Verify the public beta before normal promotion. Verify normal packages, provenance
 and skills-enabled platform reports. Deliver a shared-source, compiler-verified
 web guide, adopt the actual normal package set and verify production. Close only
 the implementation follow-up; keep research #90 open.
+
+Verified: beta/normal 0.18.0 packages, actual pre-publication guidance gates, isolated
+consumers/signatures/provenance, fixed-source matrix `53255637856` on all three
+platforms and website #30/v1.9.0 with 28 passing production scenarios. Core PRs
+#190/#191 are merged. Evidence: [[docs/release/bundled-skills-validation]].
 
 ## Progress Log
 
@@ -86,5 +132,15 @@ the implementation follow-up; keep research #90 open.
 - 2027-01-02 — F4 — `376b378` — Native/API/browser/editor/VSIX, release/package and
   mandatory pre-PR gates pass; validation records document exact local evidence and
   the required skills-enabled public platform checks.
+- 2027-01-02 — F5 — `8090186` — Public probe entrypoints are written before Vite
+  startup. Two cold local installs and complete fixed-source matrix `53255637856`
+  pass; the original Darwin reload race remains recorded in `53254638630` evidence.
+- 2027-01-02 — Delivery — `d7a91cd` (Mate), `5db955e` (website) — Normal 0.18.0 and
+  website v1.9.0 are verified through public packages, exact-version platforms and
+  production browsers. The test-only F5 follow-up completes the platform harness.
+- 2027-01-02 — F6 — `11c7f02` — HMR fixtures publish complete files via atomic
+  replacement; focused repetitions, full browsers and hosted CI pass.
+- 2027-01-02 — F7 — `9aecea6` — Relocated-executable CLI fixtures serialize their
+  copy/spawn boundary; repeated native tests and complete hosted CI pass.
 
 Related: [[docs/tooling/bundled-skills]], [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].
