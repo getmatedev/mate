@@ -78,7 +78,7 @@ Use the isolated website checkout and preserve unrelated local work.
     with bundled_skills, component_graph and project_check enabled. All downloaded
     Darwin/Linux/Windows reports contain passed native/facade/offline browser probes.
 
-- [~] F6. Make complete-source HMR fixture saves atomic.
+- [ ] F6. Make complete-source HMR fixture saves atomic.
   - Created: 2027-01-02T06:03:27Z
   - Red evidence: PR #192 run `53256867109` passed all native/API/editor checks and
     30 browser cases, but nested-app HMR observed `Mate 1:1: invalid Mate syntax`
@@ -88,6 +88,18 @@ Use the isolated website checkout and preserve unrelated local work.
     Verify repeated focused HMR scenarios, the full browser suite and protected CI.
   - Local validation: 20 focused HMR repetitions pass (9.5s), all 31 browser cases
     pass (20.2s), and mandatory pre-push gates pass. Fixtures are restored cleanly.
+  - Implementation: `11c7f02`; hosted verification is pending because the next CI
+    run stopped earlier in the independent native fixture tracked by F7.
+
+- [~] F7. Serialize relocated-executable CLI fixtures.
+  - Created: 2027-01-02T06:15:23Z
+  - Red evidence: run `53258172143` failed with Linux `ExecutableFileBusy`/ETXTBSY
+    when executing the just-copied standalone binary alongside another test spawning
+    native processes. Pure guidance tests and the other CLI test passed.
+  - Serialize the two process/fixture cases with a test-local mutex, preserving the
+    standalone copy and all assertions. Verify repeated native runs and protected CI.
+  - Local validation: 20 repetitions of both CLI cases and the full 85-test native
+    suite pass, followed by all mandatory pre-push gates.
 
 Verify the public beta before normal promotion. Verify normal packages, provenance
 and skills-enabled platform reports. Deliver a shared-source, compiler-verified

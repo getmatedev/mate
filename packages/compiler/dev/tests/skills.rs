@@ -92,6 +92,10 @@ fn language_examples_pass_real_source_checks_and_all_diagnostic_codes_are_docume
 }
 
 struct TestDirectory(std::path::PathBuf);
+// A concurrently spawned child can briefly inherit the writable descriptor used
+// while copying a fixture executable, producing ETXTBSY on Linux. Keep these
+// process/fixture operations serial while the pure guidance tests stay parallel.
+static CLI_FIXTURES: std::sync::Mutex<()> = std::sync::Mutex::new(());
 impl TestDirectory {
     fn new() -> Self {
         use std::sync::atomic::{AtomicUsize, Ordering};
@@ -107,6 +111,7 @@ impl Drop for TestDirectory { fn drop(&mut self) { let _ = fs::remove_dir_all(&s
 #[test]
 fn guidance_cli_is_standalone_offline_and_keeps_its_compiled_identity() {
     use std::process::Command;
+    let _guard = CLI_FIXTURES.lock().unwrap();
     let directory = TestDirectory::new();
     let binary = directory.0.join(if cfg!(windows) { "standalone.exe" } else { "standalone" });
     fs::copy(env!("CARGO_BIN_EXE_matec"), &binary).unwrap();
@@ -145,6 +150,7 @@ fn guidance_cli_is_standalone_offline_and_keeps_its_compiled_identity() {
 #[test]
 fn guidance_rejects_unknown_ids_and_mixed_operations_without_writes() {
     use std::process::Command;
+    let _guard = CLI_FIXTURES.lock().unwrap();
     let directory = TestDirectory::new();
     fs::write(directory.0.join("app.mate"), "<p />").unwrap();
     fs::write(directory.0.join("kept.js"), "keep output").unwrap();
