@@ -35,8 +35,9 @@ Preserve the original website checkout's unrelated changes; use the isolated che
   - Validation: missing CLI/API/assembly interfaces failed first. After full setup,
     all 97 native, 16 API, 45 CLI, 32 browser (21.5s) and four assembly tests pass.
     Bundled diagnostics include canonical repair-plan rules without changing guide IDs.
-- [~] F3. Add shared public probes and complete candidate validation.
+- [x] F3. Add shared public probes and complete candidate validation.
   - Created: 2027-01-02T11:17:07Z
+  - Commits: `ba7e260`.
   - Wire probes into API/CI and exact-version platform dispatch; preserve older
     compatibility baselines. Run required native/API/CLI/unit/browser/editor/VSIX,
     package/release-policy and pre-PR gates. Record exact evidence.
@@ -61,5 +62,8 @@ Close only the implementation follow-up; research #90 remains open.
   tests pass, including a proof that plan generation does not parse human messages.
 - 2027-01-02 — F2 — `36f43ac` — CLI/JS/WASM reports and canonical diagnostics
   guidance pass native/facade/Node/browser and memory-boundary checks after setup.
+- 2027-01-02 — F3 — `ba7e260` — Shared public repair probes run in API tests and
+  opt-in platform verification. All local native/browser/editor/package/pre-PR
+  gates pass; publication and deployed-guide verification follow protected PRs.
 
 Related: [[docs/tooling/repair-plans]], [[docs/tooling/static-check]], [[docs/tooling/bundled-skills]], [[docs/language/mate-spec/known-gaps]].
