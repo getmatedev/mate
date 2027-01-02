@@ -5,9 +5,11 @@ import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSy
 import { createRequire } from 'node:module';
 import { tmpdir, release } from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { artifactNames, detectTarget, installEnvironment, parseChecksums } from './helpers.js';
 import { run, startServer, stopServer } from './processes.js';
 import { verifyProjectChecks } from './project-checks.js';
+import { graphSources, verifyGraphChecks } from './graph-checks.js';
 
 async function download(url) {
   const response = await fetch(url);
@@ -62,6 +64,9 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
         if (process.env.MATE_VERIFY_PROJECT_CHECK === '1') {
           report.projectCheck = { native: verifyProjectChecks({ command: binary, root, env }) };
         }
+        if (process.env.MATE_VERIFY_GRAPH === '1') {
+          report.componentGraph = { native: verifyGraphChecks({ command: binary, root, env }) };
+        }
       } else {
         const ast = run(binary, [fixturePath], root, env);
         assert.match(ast, /^\(program/);
@@ -84,6 +89,14 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
     if (process.env.MATE_VERIFY_PROJECT_CHECK === '1') {
       report.projectCheck.facade = verifyProjectChecks({ command: 'node', args: [cli], root, env });
     }
+    let graphRuntime;
+    if (process.env.MATE_VERIFY_GRAPH === '1') {
+      const { Matec } = await import(pathToFileURL(bootstrapRequire.resolve('@getmate/mate')).href);
+      graphRuntime = await Matec();
+      report.componentGraph.facade = verifyGraphChecks({ command: 'node', args: [cli], root, env,
+        graphSource: graphRuntime.graph, checkSource: graphRuntime.check });
+      assert.equal(report.componentGraph.native.graphHash, report.componentGraph.facade.graphHash);
+    }
     const delegatedOutput = path.join(root, 'delegated-counter.js');
     run('node', [cli, fixturePath, '--output', delegatedOutput], root, env);
     assert.ok(readFileSync(delegatedOutput, 'utf8').includes('<strong>${this.count}</strong>'));
@@ -96,6 +109,7 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
     report.template = JSON.parse(readFileSync(path.join(app, 'source.json'), 'utf8'));
     assert.equal(report.template.revision, inventory.template.revision);
     metadata.devDependencies['@getmate/mate'] = version;
+    if (graphRuntime) metadata.devDependencies['@getmate/compiler'] = version;
     writeFileSync(packageFile, JSON.stringify(metadata));
     run('bun', ['install'], app, env);
     run('bun', ['pm', 'trust', '@getmate/mate'], app, env);
@@ -114,6 +128,24 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
     const counter = path.join(app, 'src/counter.mate');
     writeFileSync(counter, fixture);
     server = await startServer('dev', app, env);
+    if (graphRuntime) {
+      writeFileSync(path.join(app, 'graph-runtime.html'), `<!doctype html><title>Graph verification</title>
+        <script type="module">
+          import { Matec as compiler } from '@getmate/compiler';
+          import { Matec as facade } from '@getmate/mate';
+          window.graphCompilers = Promise.all([compiler(), facade()]);
+        </script>`);
+      await page.goto(`${server.url}/graph-runtime.html`);
+      await page.waitForFunction(() => Boolean(window.graphCompilers));
+      const snapshots = await page.evaluate(async sources => {
+        const compilers = await window.graphCompilers;
+        return compilers.map(compiler => [...sources, '<p />'].map(source => compiler.graph(source, 'src/graph.mate')));
+      }, graphSources);
+      for (const snapshotsForPackage of snapshots) {
+        assert.deepEqual(snapshotsForPackage, [...graphSources, '<p />'].map(source => graphRuntime.graph(source, 'src/graph.mate')));
+      }
+      report.componentGraph.browser = { status: 'passed', packages: ['compiler', 'mate'], snapshots: graphSources.length + 1 };
+    }
     const devClient = await fetch(`${server.url}/@vite/client`, { headers: { 'sec-fetch-dest': 'script' } });
     assert.equal(devClient.status, 200, 'Vite development client must be served');
     assert.ok((await devClient.text()).includes('createHotContext'), 'Vite client response must be JavaScript, not an HTML fallback');

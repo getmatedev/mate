@@ -19,7 +19,7 @@ function run(args: string[]) {
 }
 
 try {
-  for (const file of ['package.json', 'playwright.config.js', 'public-install.spec.js', 'helpers.js', 'processes.js', 'project-checks.js', 'nested-counter.mate']) {
+  for (const file of ['package.json', 'playwright.config.js', 'public-install.spec.js', 'helpers.js', 'processes.js', 'project-checks.js', 'graph-checks.js', 'nested-counter.mate']) {
     cpSync(path.join(source, file), path.join(workspace, file));
   }
   run(['install']);

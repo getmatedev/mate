@@ -134,3 +134,6 @@ alongside its exact `public_version`; historical 0.9.0 baseline runs leave it of
 Evidence: [[docs/release/project-check-validation]].
 
 Related: [[docs/tooling/static-check]], [[docs/tooling/editor-diagnostics]], [[docs/language/mate-spec/known-gaps]], [[features/024-project-check/checklist]], [[docs/release/project-check-validation]].
+
+Single-file graph inspection is tracked separately in [[docs/tooling/component-graph]];
+directory checking continues to aggregate only the established source-check reports.

@@ -4,11 +4,13 @@ import { readFileSync, mkdtempSync, writeFileSync, rmSync, existsSync, cpSync, m
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 import { Matec, version } from '../dist/artifacts/wasm/index.js';
 import { detectTarget } from '../../mate/bin/runtime-delegate.js';
 import { verifyProjectChecks } from '../../../tests/public-install/project-checks.js';
+import { verifyGraphChecks } from '../../../tests/public-install/graph-checks.js';
 
 test('Mate runtime exposes package version', () => {
   assert.equal(typeof version, 'string');
@@ -295,4 +297,69 @@ test('directory checks agree across the native launcher and isolated facade with
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
+});
+
+test('graph reports and fingerprints agree across native, Node/WASM and the isolated facade', async () => {
+  const runtime = await Matec();
+  const directory = mkdtempSync(path.join(tmpdir(), 'mate-graph-parity-'));
+  const input = path.join(directory, 'graph with spaces.mate');
+  const cli = fileURLToPath(new URL('../dist/bin/matec.js', import.meta.url));
+  const facadeRoot = path.join(directory, 'mate');
+  const facade = path.join(facadeRoot, 'bin/mate.js');
+  const source = "import Card from './unresolved.mate'\nconst greeting = '👋'\nlet { имя = 'Ada', children } = props()\n{#snippet row(value)}<p>{value} {имя}</p>{/snippet}\n<Card>{@render row(greeting)}{@render children?.()}</Card>";
+  try {
+    cpSync(new URL('../../mate/bin', import.meta.url), path.join(facadeRoot, 'bin'), { recursive: true });
+    cpSync(new URL('../../mate/package.json', import.meta.url), path.join(facadeRoot, 'package.json'));
+    const nativeName = process.platform === 'win32' ? 'matec.exe' : 'matec';
+    const vendor = path.join('vendor', detectTarget(), nativeName);
+    mkdirSync(path.dirname(path.join(facadeRoot, vendor)), { recursive: true });
+    cpSync(fileURLToPath(new URL(`../dist/artifacts/${vendor.replaceAll('\\', '/')}`, import.meta.url)), path.join(facadeRoot, vendor));
+    for (const value of [source, source.replaceAll('\n', '\r\n'), '<p />', '{#snippet broken()}', '<p>\0</p>']) {
+      writeFileSync(input, value);
+      const expected = runtime.graph(value, input);
+      assert.equal(expected.source.hash, `sha256:${createHash('sha256').update(value).digest('hex')}`);
+      assert.deepEqual(expected.diagnostics, runtime.check(value, input).diagnostics);
+      for (const entry of [cli, facade]) {
+        const result = spawnSync(process.execPath, [entry, input, '--graph', '--json'], { encoding: 'utf8' });
+        assert.equal(result.status, expected.ok ? 0 : 1, result.stderr);
+        assert.equal(result.stderr, '');
+        assert.deepEqual(JSON.parse(result.stdout), expected);
+      }
+      assert.equal(readFileSync(input, 'utf8'), value);
+      assert.equal(existsSync(input.replace(/\.mate$/, '.js')), false);
+    }
+    const result = runtime.graph(source);
+    const facts = JSON.stringify({ nodes: result.graph.nodes, edges: result.graph.edges });
+    const hash = createHash('sha256').update('mate.component-graph.v1\0').update(result.source.hash).update('\0').update(facts).digest('hex');
+    assert.equal(result.graph.hash, `sha256:${hash}`);
+    assert.deepEqual(runtime.graph(source, '').graph, result.graph);
+    for (const entry of [cli, facade]) {
+      assert.equal(verifyGraphChecks({ command: process.execPath, args: [entry], root: directory,
+        graphSource: runtime.graph, checkSource: runtime.check }).status, 'passed');
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test('graph API validates argument types, preserves NUL and recovers on the same instance', async () => {
+  const runtime = await Matec();
+  assert.equal(typeof runtime.graph, 'function');
+  for (const args of [[null], [42], ['<p />', {}]]) assert.throws(() => runtime.graph(...args), TypeError);
+  for (let index = 0; index < 20; index++) {
+    const invalid = runtime.graph('<p>\0</p>');
+    assert.equal(invalid.ok, false);
+    assert.equal(invalid.graph, null);
+    assert.equal(invalid.diagnostics[0].code, 'MATE_SOURCE_NUL');
+    assert.equal(runtime.graph('<p />').ok, true);
+  }
+  const metadata = runtime.graph('<p />', 'bad\0file');
+  assert.equal(metadata.graph, null);
+  assert.equal(metadata.diagnostics[0].code, 'MATE_INPUT_FILE');
+  assert.equal(runtime.graph('<p />', '').source.file, '');
+  assert.equal(runtime.graph('<p />', null).source.file, null);
+  assert.equal(runtime.check('<p />').ok, true);
+  assert.equal(runtime.manifest('<p />', 'after-graph').schemaVersion, 1);
+  assert.ok(runtime.analyze('{#snippet broken()}').diagnostics.length);
+  assert.ok(runtime.compile('<p />', 'after-graph').includes('after-graph'));
 });

@@ -136,4 +136,17 @@ This document tracks language behavior that is expected by design but not fully 
   verified on all three native targets with `project_check=true`; website #28/v1.7.0
   adopts it and all 20 production browser scenarios pass. See [[docs/release/project-check-validation]].
 
+## Gap 010 - Snapshot-scoped component binding graphs (#90)
+
+- Expected: [[docs/tooling/component-graph]] defines source/snapshot fingerprints,
+  deterministic opaque IDs and explicit links among known declarations and uses.
+- Current: native CLI and Rust/JS/WASM graph interfaces project shared source facts
+  into deterministic nodes/edges with exact-source and graph fingerprints. Local
+  native/facade/browser/editor gates pass; see [[docs/release/component-graph-validation]].
+- Gap: public release/platform verification and guide delivery remain pending.
+  Cross-file relationships, full data flow and patch/repair are separate research.
+- Action: [[features/025-component-graph/checklist]] projects shared source facts only
+  after existing source checks pass. Keep grammar, validators, current API schemas
+  and lexical-scope behavior intact; represent conservative coverage explicitly.
+
 Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]], [[docs/tooling/static-check]], [[features/022-static-check/checklist]]

@@ -44,6 +44,9 @@ mate ./component.mate --check --json
 # Directory-wide validation
 mate . --check --json
 mate src --check --exclude fixtures --exclude generated
+
+# Read-only source relationships
+mate ./component.mate --graph --json
 ```
 
 ## Static checks
@@ -55,8 +58,9 @@ UTF-16 range. It does not resolve imports, type-check JavaScript or execute sour
 Exit codes are 0 for checks passed, 1 for invalid source and 2 for usage/file-read
 failure. Human errors go to stderr. `--check --json` returns one schema-1 report on
 stdout (including read failures), with `ok` and `diagnostics`; invalid CLI usage is
-reported on stderr before checking starts. `--json` requires `--check`, which cannot
-be combined with `--manifest` or `--output`. Checking leaves input and output files untouched.
+reported on stderr before checking starts. `--json` requires `--check` or `--graph`.
+Checking cannot be combined with `--graph`, `--manifest` or `--output`, and leaves
+input/output files untouched.
 
 The programmatic equivalent is `(await Matec()).check(source, file?)`, using the
 `Matec` re-export below. Source failures return reports; wrong argument types throw
@@ -90,6 +94,34 @@ not evaluate `mate.config.mjs` or `.gitignore`, resolve imports, generate files 
 perform cross-component type checking. Directory checking is owned by the native
 compiler; the JS/WASM `check()` API continues to validate supplied source strings.
 See the [project contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/project-check.md).
+
+## ComponentGraph inspection
+
+Inspect one file's known declarations and uses:
+
+```bash
+mate ./component.mate --graph --json
+```
+
+Graph mode always prints one JSON report, even without `--json`. Schema 1 has
+`kind: 'graph'`, `source: { file, hash }`, `ok`, nullable `graph`, and `diagnostics`.
+The graph contains a snapshot hash, nodes and explicit `references`, `renderTarget`
+and `componentImport` edges. Ranges and scopes use zero-based UTF-16 coordinates.
+Invalid source returns the same checker diagnostics and no partial graph.
+
+Exit 0 means a graph was produced, 1 means source errors, and 2 means input/read/usage
+failure. Reported failures stay on stdout with empty stderr; usage errors emit stderr
+only. This operation is single-file and conflicts with `--check`, `--manifest`,
+`--output` and `--exclude`. It does not write source or generated files.
+
+The API is `(await Matec()).graph(source, file?)`. Filename metadata is optional and
+does not affect hashes. Node IDs are opaque and meaningful only with the chosen file
+and graph snapshot: retain the source/graph fingerprints and inspect again after edits.
+
+This graph describes compiler-known local bindings, not complete JavaScript types,
+runtime callees, effects or cross-file dependencies. A render target can be a prop
+or parameter with an unknown runtime value. Source/imports are never executed, and
+inspection performs no edits. See the [graph contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/component-graph.md).
 
 ## Component manifests
 

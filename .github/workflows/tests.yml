@@ -17,6 +17,11 @@ on:
         type: boolean
         required: false
         default: false
+      component_graph:
+        description: Require ComponentGraph support in the exact public version
+        type: boolean
+        required: false
+        default: false
 
 jobs:
   changes:
@@ -233,6 +238,7 @@ jobs:
           MATE_VERSION: ${{ inputs.public_version || '0.9.0' }}
           MATE_INSTALL_TARGET: darwin-arm64
           MATE_VERIFY_PROJECT_CHECK: ${{ inputs.project_check && '1' || '0' }}
+          MATE_VERIFY_GRAPH: ${{ inputs.component_graph && '1' || '0' }}
         run: bun run test:public-install
       - name: Upload installation evidence
         if: always()
@@ -266,6 +272,7 @@ jobs:
           MATE_VERSION: ${{ inputs.public_version || '0.9.0' }}
           MATE_INSTALL_TARGET: linux-x64-gnu
           MATE_VERIFY_PROJECT_CHECK: ${{ inputs.project_check && '1' || '0' }}
+          MATE_VERIFY_GRAPH: ${{ inputs.component_graph && '1' || '0' }}
         run: bun run test:public-install
       - name: Upload installation evidence
         if: always()
@@ -299,6 +306,7 @@ jobs:
           MATE_VERSION: ${{ inputs.public_version || '0.9.0' }}
           MATE_INSTALL_TARGET: win32-x64-msvc
           MATE_VERIFY_PROJECT_CHECK: ${{ inputs.project_check && '1' || '0' }}
+          MATE_VERIFY_GRAPH: ${{ inputs.component_graph && '1' || '0' }}
         run: bun run test:public-install
       - name: Upload installation evidence
         if: always()
