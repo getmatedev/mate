@@ -17,12 +17,18 @@ existing check/manifest/analyze behavior. IDs belong to a source/graph snapshot.
 
 ## Implementation checklist
 
-- [~] F0. Record the schema, identity/coverage boundaries, authorization and issue links.
+- [x] F0. Record the schema, identity/coverage boundaries, authorization and issue links.
   - Created: 2027-01-02T01:46:37Z
-- [ ] F1. Add native graph projection and deterministic fingerprints.
+  - Commits: `7aa2eca`.
+- [~] F1. Add native graph projection and deterministic fingerprints.
   - Created: 2027-01-02T01:46:37Z
   - Tests first: node/edge integrity, lexical scopes/shadowing, Unicode/CRLF, imports,
     optional renders, source/metadata identity, non-execution and strict invalid input.
+  - Validation: the initial native graph test failed on the missing API. All 75
+    existing/new native tests passed, then the focused graph suite passed eight
+    cases after adding alias/raw-specifier/unknown-arity coverage.
+  - Implementation: checker and graph share a validated tree internally, preserving
+    check reports while avoiding duplicate parsing. SHA-256 fingerprints use sha2 0.10.9.
 - [ ] F2. Expose native CLI and JS/WASM graph interfaces.
   - Created: 2027-01-02T01:46:37Z
   - Tests first: mode conflicts, stdout/stderr/exits, file errors, NUL-safe transport,
@@ -42,7 +48,7 @@ Record immutable evidence and close only the implementation follow-up; keep rese
 
 ## Progress Log
 
-- 2027-01-02T01:46:37Z — F0 — Full delivery approved. Existing source facts provide
+- 2027-01-02T01:46:37Z — F0 — `7aa2eca` — Full delivery approved. Existing source facts provide
   scoped declarations and resolved definition ranges; graph v1 adds explicit links
   and snapshot-scoped identities without introducing new language/type rules.
 

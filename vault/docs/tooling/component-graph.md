@@ -26,6 +26,8 @@ documentation and public package adoption on the website.
 - Gap: callers must reconstruct relationships and cannot identify a graph snapshot.
 - Action: project existing source facts after the same validation used by `check()`.
   Keep check/manifest/analyze schemas, grammar and language rules unchanged.
+  The internal validation helper returns the validated tree for graph projection,
+  so the graph does not need to parse the source twice.
 - Evidence: `analysis.rs`, `manifest.rs`, `check.rs`, `model.rs`, `snippets.rs`,
   `packages/compiler/dev/tests/{analysis,check,props,snippets}.rs`, and the props/snippet
   grammar/spec referenced by [[docs/tooling/static-check]].
