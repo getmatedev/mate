@@ -8,7 +8,9 @@ events. It classifies the change set before selecting expensive steps.
 A nonempty change set is documentation-only when every changed path is:
 
 - root `README.md` or `CONTRIBUTING.md`;
-- a `.md` file below `docs/` or `vault/`.
+- a `.md` file below `docs/` or `vault/`, except canonical sections bundled into
+  compiler guidance. Paths selected by `packages/compiler/dev/src/skills.json`
+  are runtime build inputs and always require full validation.
 
 This route checks the Git diff for whitespace errors and runs the dependency-free
 CI policy suite. It does not install workspace dependencies, bootstrap native/WASM
@@ -24,7 +26,9 @@ required checks pending.
 
 Product files, package metadata/lockfiles, workflow/scripts changes, and unknown
 paths run the existing core suite and all three public-install targets. Markdown
-inside packages is deliberately not in the documentation allowlist.
+inside packages is deliberately not in the documentation allowlist. Canonical
+guidance documents also use this route, even when only Markdown changed. The
+classifier reads their path list from the checked-in catalog without dependencies.
 
 Manual validation always uses the full route, including the selected
 `public_version`. Missing/invalid event data, initial pushes, empty diffs,

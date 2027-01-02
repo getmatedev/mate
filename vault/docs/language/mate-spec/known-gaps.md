@@ -150,4 +150,19 @@ This document tracks language behavior that is expected by design but not fully 
   after existing source checks pass. Keep grammar, validators, current API schemas
   and lexical-scope behavior intact; represent conservative coverage explicitly.
 
+## Gap 011 - Installed-version compiler guidance (#90)
+
+- Expected: [[docs/tooling/bundled-skills]] defines offline language/diagnostics/graph
+  guides, a versioned catalog and matching native/JS/WASM output.
+- Baseline: 0.17.0 has inspection APIs but no `--skills` or `--skill` flags. Native
+  builds precede package version synchronization, so Cargo/source versions cannot
+  identify the published release automatically.
+- Current: canonical guidance is embedded with build-time version metadata, exposed
+  through native/CLI/JS/WASM and checked before publication. Local gates pass;
+  see [[docs/release/bundled-skills-validation]].
+- Gap: actual public packages/platform checks and website delivery remain pending.
+- Action: [[features/026-bundled-skills/checklist]] embeds canonical sections, stamps
+  the release candidate before builds and validates actual runtime guidance before
+  publication. Keep language rules and file-operation contracts intact.
+
 Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]], [[docs/tooling/static-check]], [[features/022-static-check/checklist]]

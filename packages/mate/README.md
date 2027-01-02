@@ -58,7 +58,8 @@ UTF-16 range. It does not resolve imports, type-check JavaScript or execute sour
 Exit codes are 0 for checks passed, 1 for invalid source and 2 for usage/file-read
 failure. Human errors go to stderr. `--check --json` returns one schema-1 report on
 stdout (including read failures), with `ok` and `diagnostics`; invalid CLI usage is
-reported on stderr before checking starts. `--json` requires `--check` or `--graph`.
+reported on stderr before checking starts. `--json` requires `--check`, `--graph`,
+`--skills` or `--skill`.
 Checking cannot be combined with `--graph`, `--manifest` or `--output`, and leaves
 input/output files untouched.
 
@@ -122,6 +123,30 @@ This graph describes compiler-known local bindings, not complete JavaScript type
 runtime callees, effects or cross-file dependencies. A render target can be a prop
 or parameter with an unknown runtime value. Source/imports are never executed, and
 inspection performs no edits. See the [graph contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/component-graph.md).
+
+## Offline compiler guidance
+
+Read the guidance bundled with the installed compiler:
+
+```bash
+mate --skills
+mate --skill language
+mate --skill diagnostics --json
+mate --skill graph
+```
+
+These global flags need no file or network access. The catalog and guides identify
+their compiled Mate version; local source builds are explicitly marked as development
+builds. `--json` returns schema 1 with `version`, `development` and either a `skills`
+catalog or one `skill` with canonical source references and Markdown `content`.
+
+The programmatic equivalents are `(await Matec()).skills()` and `.skill(id)`.
+Non-string IDs throw `TypeError`; unknown IDs throw `RangeError`. IDs are exact,
+case-sensitive catalog keys, not paths. CLI usage errors exit 2 with stderr only;
+success exits 0 with text/Markdown or JSON stdout. Guidance cannot combine with file
+input or file-operation flags, and never executes config or writes files.
+
+See the [versioned guidance contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/bundled-skills.md).
 
 ## Component manifests
 

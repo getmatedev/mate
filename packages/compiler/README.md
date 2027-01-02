@@ -30,7 +30,7 @@ const js = compile('<h1>Hello</h1>', 'hello-world');
 ## API
 
 - `Matec()` asynchronously creates a compiler with `compile`, `analyze`, `manifest`,
-  `check` and `graph` methods (`manifest` requires `0.12.0-beta.1` or later).
+  `check`, `graph`, `skills` and `skill` methods (`manifest` requires `0.12.0-beta.1` or later).
 - `compile(source: string, name: string): string`
 - `compile` throws `SyntaxError` with a source line and column for invalid syntax
   or unsupported props declarations/writes. The same compiler instance remains
@@ -152,6 +152,40 @@ Side-effect-only imports, unresolved names, full DOM/data-flow/effect analysis a
 cross-file resolution are outside this projection. Source and imports are never
 executed. See the [graph schema and identity contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/component-graph.md).
 
+## Offline version-matched guidance
+
+The compiler bundles `language`, `diagnostics` and `graph` guides. Read them without
+a source file, network connection or repository documentation checkout:
+
+```bash
+matec --skills
+matec --skills --json
+matec --skill language
+matec --skill diagnostics --json
+matec --skill graph
+```
+
+The default output is catalog text or Markdown with the compiled Mate version.
+JSON schema 1 includes `version` and `development`; local source builds are explicitly
+marked as development builds, while published packages report their exact release.
+The catalog has `skills: [{ id, title, description }]`. A guide has
+`skill: { id, title, description, sources, content }`, where sources identify the
+canonical repository sections embedded in that build.
+
+```js
+const compiler = await Matec();
+console.log(compiler.skills());
+console.log(compiler.skill('language').skill.content);
+```
+
+Native and JS/WASM reports match. Wrong JS ID types throw `TypeError`; unknown,
+case-mismatched or path-shaped IDs throw `RangeError`. The instance remains usable.
+CLI success exits 0 with stdout only; invalid IDs/options exit 2 with stderr and no
+JSON. Guidance flags cannot combine with file input, check/graph/manifest/output or
+exclusions. They do not execute source/config, install anything or write files.
+
+See the [bundled-guidance contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/bundled-skills.md).
+
 ## Snippet composition
 
 ```mate
@@ -239,7 +273,7 @@ matec src/app.mate --check --json
 ```
 
 Checking writes no files and conflicts with `--manifest` / `--output` / `--graph`.
-`--json` requires `--check` or `--graph`. Exit 0 means checks passed, 1 means invalid source, and 2 means
+`--json` requires `--check`, `--graph`, `--skills` or `--skill`. Exit 0 means checks passed, 1 means invalid source, and 2 means
 usage or file-read failure. Human success goes to stdout and diagnostics to stderr.
 JSON mode puts one report on stdout, including file-read failures, with empty stderr.
 Invalid command-line usage is reported by the argument parser on stderr before

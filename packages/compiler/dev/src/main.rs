@@ -4,10 +4,11 @@ use std::process::ExitCode;
 use clap::{CommandFactory, Parser};
 #[derive(Parser)]
 #[command(name = "mate", about = "Compiler for .mate files to Web Components")]
-#[command(group(clap::ArgGroup::new("inspection").args(["check", "graph"])))]
+#[command(group(clap::ArgGroup::new("inspection").args(["check", "graph", "skills", "skill"])))]
 struct Args {
     /// Input .mate file (or a directory with --check)
-    input: String,
+    #[arg(required_unless_present_any = ["skills", "skill"], conflicts_with_all = ["skills", "skill"])]
+    input: Option<String>,
 
     /// Output file (manifest defaults to stdout; compilation to a sibling .js file)
     #[arg(short, long)]
@@ -25,7 +26,15 @@ struct Args {
     #[arg(long, conflicts_with_all = ["manifest", "output", "exclude"])]
     graph: bool,
 
-    /// Print a structured check or graph report on stdout
+    /// List offline guidance bundled with this compiler version
+    #[arg(long, conflicts_with_all = ["input", "manifest", "output", "exclude"])]
+    skills: bool,
+
+    /// Read one bundled guide: language, diagnostics, or graph
+    #[arg(long, value_name = "ID", conflicts_with_all = ["input", "manifest", "output", "exclude"])]
+    skill: Option<String>,
+
+    /// Print a structured check, graph, or guidance report on stdout
     #[arg(long, requires = "inspection")]
     json: bool,
 
@@ -45,37 +54,64 @@ fn print_file_errors(result: &mate::CheckResult, input: &str) {
 fn main() -> anyhow::Result<ExitCode> {
     let args = Args::parse();
 
+    if args.skills {
+        let catalog = mate::skill_catalog();
+        if args.json {
+            println!("{}", serde_json::to_string_pretty(&catalog)?);
+        } else {
+            println!("Mate {}{}\n", catalog.version, if catalog.development { " (development build)" } else { "" });
+            for skill in catalog.skills { println!("{} — {}\n  {}", skill.id, skill.title, skill.description); }
+            println!("\nRead a guide with --skill <id>; add --json for structured output.");
+        }
+        return Ok(ExitCode::SUCCESS);
+    }
+    if let Some(id) = args.skill.as_deref() {
+        let Some(guide) = mate::skill_guide(id) else {
+            Args::command().error(clap::error::ErrorKind::InvalidValue,
+                format!("unknown skill {id:?}; choose language, diagnostics, or graph")).exit();
+        };
+        if args.json {
+            println!("{}", serde_json::to_string_pretty(&guide)?);
+        } else {
+            println!("# {}\n\nMate {}{}\n", guide.skill.title, guide.version,
+                if guide.development { " (development build)" } else { "" });
+            print!("{}", guide.skill.content);
+        }
+        return Ok(ExitCode::SUCCESS);
+    }
+    let input = args.input.as_deref().expect("file operations require an input");
+
     if args.graph {
-        let result = match fs::read_to_string(&args.input) {
-            Ok(source) => mate::graph_mate(&source, Some(&args.input)),
-            Err(error) => mate::GraphResult::read_error(&args.input, format!("could not read source: {error}")),
+        let result = match fs::read_to_string(input) {
+            Ok(source) => mate::graph_mate(&source, Some(input)),
+            Err(error) => mate::GraphResult::read_error(input, format!("could not read source: {error}")),
         };
         println!("{}", serde_json::to_string_pretty(&result)?);
         return Ok(ExitCode::from(result.exit_code()));
     }
 
     if args.check {
-        if Path::new(&args.input).is_dir() {
-            let result = mate::check_project(&args.input, &args.exclude);
+        if Path::new(input).is_dir() {
+            let result = mate::check_project(input, &args.exclude);
             if args.json {
                 println!("{}", serde_json::to_string_pretty(&result)?);
             } else {
                 let count = result.files.len();
                 let label = if count == 1 { "file" } else { "files" };
                 if result.ok {
-                    println!("{}: OK ({count} {label} checked)", args.input);
+                    println!("{input}: OK ({count} {label} checked)");
                 } else {
                     for file in &result.files {
-                        let path = Path::new(&args.input).join(file.source.file.as_deref().unwrap_or("."));
+                        let path = Path::new(input).join(file.source.file.as_deref().unwrap_or("."));
                         print_file_errors(file, &path.display().to_string());
                     }
                     for item in &result.diagnostics {
-                        let path = if item.path == "." { args.input.clone() }
-                            else { Path::new(&args.input).join(&item.path).display().to_string() };
+                        let path = if item.path == "." { input.to_string() }
+                            else { Path::new(input).join(&item.path).display().to_string() };
                         eprintln!("{path}: {} [{}]: {}", item.diagnostic.severity, item.diagnostic.code, item.diagnostic.message);
                     }
                     let failed = result.files.iter().filter(|file| !file.ok).count();
-                    eprintln!("{}: checked {count} {label}; failed files: {failed}; project errors: {}", args.input, result.diagnostics.len());
+                    eprintln!("{input}: checked {count} {label}; failed files: {failed}; project errors: {}", result.diagnostics.len());
                 }
             }
             return Ok(ExitCode::from(result.exit_code()));
@@ -84,25 +120,25 @@ fn main() -> anyhow::Result<ExitCode> {
             Args::command().error(clap::error::ErrorKind::ArgumentConflict,
                 "--exclude requires a directory input with --check").exit();
         }
-        let result = match fs::read_to_string(&args.input) {
-            Ok(source) => mate::check_mate(&source, Some(&args.input)),
-            Err(error) => mate::CheckResult::read_error(&args.input, format!("could not read source: {error}")),
+        let result = match fs::read_to_string(input) {
+            Ok(source) => mate::check_mate(&source, Some(input)),
+            Err(error) => mate::CheckResult::read_error(input, format!("could not read source: {error}")),
         };
         if args.json {
             println!("{}", serde_json::to_string_pretty(&result)?);
         } else if result.ok {
-            println!("{}: OK", args.input);
+            println!("{input}: OK");
         } else {
-            print_file_errors(&result, &args.input);
+            print_file_errors(&result, input);
         }
         return Ok(ExitCode::from(result.exit_code()));
     }
 
-    let input_path = Path::new(&args.input);
+    let input_path = Path::new(input);
     
     // If the input file does not exist, return an error
     if !input_path.exists() {
-        eprintln!("Error: The input file {} does not exist.", args.input);
+        eprintln!("Error: The input file {input} does not exist.");
         std::process::exit(1);
     }
 
@@ -116,9 +152,9 @@ fn main() -> anyhow::Result<ExitCode> {
     let kebab_case_name = input_stem.replace("_", "-").to_lowercase();
     let component_name = format!("{}", kebab_case_name);
 
-    let source_code = fs::read_to_string(&args.input)?;
+    let source_code = fs::read_to_string(input)?;
     if args.manifest {
-        let manifest = mate::manifest_mate(&source_code, &component_name, Some(&args.input))?;
+        let manifest = mate::manifest_mate(&source_code, &component_name, Some(input))?;
         let json = serde_json::to_string_pretty(&manifest)?;
         match &args.output {
             Some(output) => fs::write(output, format!("{json}\n"))?,
@@ -127,7 +163,7 @@ fn main() -> anyhow::Result<ExitCode> {
         return Ok(ExitCode::SUCCESS);
     }
 
-    println!("📄 Input file: {}", args.input);
+    println!("📄 Input file: {input}");
 
     // Determine the output file
     let output_file = match &args.output {

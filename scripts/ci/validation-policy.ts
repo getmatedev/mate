@@ -1,3 +1,7 @@
+import skills from '../../packages/compiler/dev/src/skills.json';
+
+const bundledSources = new Set(skills.flatMap(skill => skill.sources.map(source => source.path)));
+
 export type Comparison = { base: string; head: string; mergeBase: boolean };
 
 export function isCommit(value: unknown): value is string {
@@ -7,6 +11,7 @@ export function isCommit(value: unknown): value is string {
 export function requiresFullValidation(files: readonly string[]): boolean {
   return files.length === 0 || files.some((file) => {
     if (!file || /[\\\x00-\x1f\x7f]/.test(file) || file.split('/').some((part) => !part || part === '.' || part === '..')) return true;
+    if (bundledSources.has(file)) return true;
     return !(['README.md', 'CONTRIBUTING.md'].includes(file) || /^(docs|vault)\/.+\.md$/.test(file));
   });
 }

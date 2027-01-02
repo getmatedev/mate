@@ -70,3 +70,19 @@ pub extern "C" fn free_string(s: *mut c_char) {
         drop(CString::from_raw(s));
     }
 }
+
+#[no_mangle]
+pub extern "C" fn skills_catalog() -> *mut c_char {
+    let result = serde_json::to_string(&crate::skill_catalog()).expect("guidance catalog is serializable");
+    CString::new(result).expect("JSON escapes NUL characters").into_raw()
+}
+
+#[no_mangle]
+pub extern "C" fn skill_guide(request: *const c_char) -> *mut c_char {
+    let id = if request.is_null() { None } else {
+        unsafe { CStr::from_ptr(request) }.to_str().ok().and_then(|request| serde_json::from_str::<String>(request).ok())
+    };
+    let guide = id.as_deref().and_then(crate::skill_guide);
+    let result = serde_json::to_string(&guide).expect("guidance is serializable");
+    CString::new(result).expect("JSON escapes NUL characters").into_raw()
+}

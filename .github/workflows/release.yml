@@ -157,6 +157,8 @@ jobs:
         uses: dtolnay/rust-toolchain@stable
 
       - name: Build Rust CLI binary
+        env:
+          MATE_RELEASE_VERSION: ${{ needs.release-preflight.outputs.next_version }}
         run: cargo build --release --bin matec
         working-directory: packages/compiler/dev
 
@@ -205,6 +207,8 @@ jobs:
         run: bun run doctor -- --yes
 
       - name: Build compiler WASM
+        env:
+          MATE_RELEASE_VERSION: ${{ needs.release-preflight.outputs.next_version }}
         run: bun run --filter @getmate/compiler make:wasm
 
       - name: Build tree-sitter WASM
@@ -297,6 +301,11 @@ jobs:
 
       - name: Build playground package
         run: bun run --filter @getmate/playground build
+
+      - name: Verify compiled guidance version and parity
+        env:
+          EXPECTED_RELEASE_VERSION: ${{ needs.release-preflight.outputs.next_version }}
+        run: node scripts/release/verify-bundled-skills.mjs "$EXPECTED_RELEASE_VERSION"
 
       - name: Run semantic-release
         env:

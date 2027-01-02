@@ -1,0 +1,32 @@
+[
+  {
+    "id": "language",
+    "title": "Mate language",
+    "description": "Write supported state, props, templates, shadow directives and snippets.",
+    "sources": [
+      { "path": "vault/docs/language/mate-spec/01-state.md", "start": "## Overview", "end": "## Evidence" },
+      { "path": "vault/docs/language/mate-spec/02-props.md", "start": "## Declaration and ownership", "end": "## Implementation record" },
+      { "path": "vault/docs/language/mate-spec/03-template.md", "start": "## Overview", "end": "## JavaScript/template boundary" },
+      { "path": "vault/docs/language/mate-spec/03-template.md", "start": "## Expressions", "end": "## Evidence" },
+      { "path": "vault/docs/language/mate-spec/04-shadow-dom.md", "start": "## Directive contract", "end": "## Implementation record" },
+      { "path": "vault/docs/language/mate-spec/05-snippets.md", "start": "## Declarations and values", "end": "## Compiler and tooling boundary" }
+    ]
+  },
+  {
+    "id": "diagnostics",
+    "title": "Mate diagnostics",
+    "description": "Check source and projects using stable codes, UTF-16 ranges and explicit exit statuses.",
+    "sources": [
+      { "path": "vault/docs/tooling/static-check.md", "start": "## Check schema 1", "end": "Related:" },
+      { "path": "vault/docs/tooling/project-check.md", "start": "## Selection contract", "end": "## Verification and delivery" }
+    ]
+  },
+  {
+    "id": "graph",
+    "title": "Mate component graphs",
+    "description": "Inspect known bindings with snapshot-scoped IDs and conservative graph coverage.",
+    "sources": [
+      { "path": "vault/docs/tooling/component-graph.md", "start": "## Interfaces", "end": "## Verification and delivery" }
+    ]
+  }
+]
