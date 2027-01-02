@@ -16,6 +16,9 @@ its separate report, nesting these single-file results without changing this sch
 [[docs/tooling/component-graph]] defines a read-only graph projection using these
 same source diagnostics before exposing snapshot-scoped node identities and edges.
 
+[[docs/tooling/repair-plans]] defines read-only decisions for selected diagnostics,
+retaining exact checker results and requiring explicit choices about source changes.
+
 ## Decision
 
 What: Add a read-only single-file check using the compiler's existing parser,

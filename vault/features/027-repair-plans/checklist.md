@@ -1,0 +1,48 @@
+# Repair Plans v1
+
+Branch: `feature/repair-plans`.
+Research: [#90](https://github.com/getmatedev/mate/issues/90), phase 4.
+Implementation: [#194](https://github.com/getmatedev/mate/issues/194).
+Contract: [[docs/tooling/repair-plans]].
+
+## Authorized scope
+
+The maintainer approved full delivery on 2027-01-02: required native/WASM/dependent
+builds/tests, protected PRs/merges, beta/stable publication, public package/platform
+verification and website guide/adoption/production checks. Build exception 13 is saved.
+Baseline: main `7d5506d`, public 0.18.0; website main `5db955e`, v1.9.0.
+Preserve the original website checkout's unrelated changes; use the isolated checkout.
+
+## Implementation checklist
+
+- [~] F0. Record scope, schema, decision boundaries and implementation follow-up.
+  - Created: 2027-01-02T11:17:07Z
+- [ ] F1. Retain typed validator facts and implement native decision plans.
+  - Created: 2027-01-02T11:17:07Z
+  - Tests first: three supported contexts, exact checker parity/first-error order,
+    valid/unsupported/operational states, scopes/member writes, arity/spreads,
+    shadow normalization, UTF-16/CRLF, identity and non-execution.
+- [ ] F2. Expose CLI/JS/WASM plans and update canonical bundled guidance.
+  - Created: 2027-01-02T11:17:07Z
+  - Tests first: flag conflicts, stdout/stderr/exits, I/O errors, unchanged files,
+    type/NUL handling, cleanup/recovery and native/facade/Node/browser equality.
+- [ ] F3. Add shared public probes and complete candidate validation.
+  - Created: 2027-01-02T11:17:07Z
+  - Wire probes into API/CI and exact-version platform dispatch; preserve older
+    compatibility baselines. Run required native/API/CLI/unit/browser/editor/VSIX,
+    package/release-policy and pre-PR gates. Record exact evidence.
+
+## Delivery follow-through
+
+Verify beta package identity/content and isolated consumers before normal promotion.
+Verify normal packages/provenance and repair-enabled platform reports, then publish
+the compiler-verified web guide with actual normal dependencies and production checks.
+Close only the implementation follow-up; research #90 remains open.
+
+## Progress Log
+
+- 2027-01-02T11:17:07Z — F0 — Full delivery approved. Plans require typed facts
+  from validator error sites because invalid source has no validated graph. Existing
+  diagnostic results, validation order and source rules remain the compatibility baseline.
+
+Related: [[docs/tooling/repair-plans]], [[docs/tooling/static-check]], [[docs/tooling/bundled-skills]], [[docs/language/mate-spec/known-gaps]].
