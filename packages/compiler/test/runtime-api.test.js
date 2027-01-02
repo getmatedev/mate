@@ -363,3 +363,48 @@ test('graph API validates argument types, preserves NUL and recovers on the same
   assert.ok(runtime.analyze('{#snippet broken()}').diagnostics.length);
   assert.ok(runtime.compile('<p />', 'after-graph').includes('after-graph'));
 });
+
+test('guidance catalogs and complete Markdown agree across native and JS/WASM without source input', async () => {
+  const runtime = await Matec();
+  const cli = fileURLToPath(new URL('../dist/bin/matec.js', import.meta.url));
+  const directory = mkdtempSync(path.join(tmpdir(), 'mate-guidance-api-'));
+  const facadeRoot = path.join(directory, 'mate');
+  const facade = path.join(facadeRoot, 'bin/mate.js');
+  try {
+    cpSync(new URL('../../mate/bin', import.meta.url), path.join(facadeRoot, 'bin'), { recursive: true });
+    cpSync(new URL('../../mate/package.json', import.meta.url), path.join(facadeRoot, 'package.json'));
+    const nativeName = process.platform === 'win32' ? 'matec.exe' : 'matec';
+    const vendor = path.join('vendor', detectTarget(), nativeName);
+    mkdirSync(path.dirname(path.join(facadeRoot, vendor)), { recursive: true });
+    cpSync(fileURLToPath(new URL(`../dist/artifacts/${vendor.replaceAll('\\', '/')}`, import.meta.url)), path.join(facadeRoot, vendor));
+    const catalog = runtime.skills();
+    assert.equal(catalog.schemaVersion, 1);
+    assert.deepEqual(catalog.skills.map(skill => skill.id), ['language', 'diagnostics', 'graph']);
+    for (const [flags, expected] of [[['--skills', '--json'], catalog],
+      ...catalog.skills.map(skill => [['--skill', skill.id, '--json'], runtime.skill(skill.id)])]) {
+      for (const entry of [cli, facade]) {
+        const result = spawnSync(process.execPath, [entry, ...flags], { cwd: directory, encoding: 'utf8',
+          env: { ...process.env, MATE_RELEASE_VERSION: '99.99.99' } });
+        assert.equal(result.status, 0, result.stderr);
+        assert.equal(result.stderr, '');
+        assert.deepEqual(JSON.parse(result.stdout), expected);
+      }
+    }
+    for (const id of ['', 'Language', 'unknown', '../language', 'language\0graph']) {
+      assert.throws(() => runtime.skill(id), RangeError);
+      assert.equal(runtime.skill('language').version, catalog.version);
+    }
+    for (const id of [null, 42, {}, undefined]) assert.throws(() => runtime.skill(id), TypeError);
+    for (let index = 0; index < 20; index++) {
+      const changed = runtime.skill('graph');
+      changed.skill.content = '';
+      assert.ok(runtime.skill('graph').skill.content.includes('renderTarget'));
+      assert.deepEqual(runtime.skills(), catalog);
+    }
+    assert.equal(runtime.check('<p />').ok, true);
+    assert.equal(runtime.graph('<p />').ok, true);
+    assert.equal(runtime.manifest('<p />', 'after-skills').schemaVersion, 1);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});

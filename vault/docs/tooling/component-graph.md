@@ -42,9 +42,11 @@ documentation and public package adoption on the website.
 - Graph mode always emits one JSON report on stdout, including validation/read
   failures, with empty stderr. Exit 0 means existing checks passed and a graph was
   produced; 1 means invalid source; 2 means input/read/transport or CLI usage failure.
-  Usage errors stay on stderr without JSON. `--json` requires `--check` or `--graph`.
+  Usage errors stay on stderr without JSON. `--json` requires `--check`, `--graph`,
+  or the global `--skills`/`--skill` guidance operations.
 - `--graph` conflicts with `--check`, `--manifest`, `--output` and project `--exclude`.
-  Graph inspection accepts a file, not a directory. It never writes generated files.
+  It also conflicts with global guidance operations. Graph inspection accepts a file,
+  not a directory. It never writes generated files.
 - Invalid source uses the exact checker diagnostics and produces `graph: null`.
   It does not expose a partially validated graph. Tolerant editor analysis remains
   available through `analyze()`.

@@ -18,8 +18,9 @@ Use the isolated website checkout and preserve unrelated local work.
 - [x] F0. Record the contract, source/version boundaries, authorization and follow-up issue.
   - Created: 2027-01-02T04:23:08Z
   - Commits: `47accb6`.
-- [~] F1. Embed canonical guidance with deterministic catalog and build metadata.
+- [x] F1. Embed canonical guidance with deterministic catalog and build metadata.
   - Created: 2027-01-02T04:23:08Z
+  - Commits: `bc07e16`.
   - Tests first: missing/ambiguous source sections, line-ending normalization,
     catalog completeness/order, canonical content parity, diagnostic-code coverage,
     executable language examples and immutable development/release metadata.
@@ -27,11 +28,14 @@ Use the isolated website checkout and preserve unrelated local work.
     examples then caught a preexisting two-root template example. Canonical examples
     now use a single root; stale pre-manifest wording in the props spec is corrected.
     All four guidance tests and the full 83-test native suite pass.
-- [ ] F2. Expose native CLI and JS/WASM guidance interfaces.
+- [~] F2. Expose native CLI and JS/WASM guidance interfaces.
   - Created: 2027-01-02T04:23:08Z
   - Tests first: no-file/offline access, text/JSON output and exit codes, all mode
     conflicts, existing file behavior, invalid/NUL IDs, cleanup/recovery and
     native/facade/Node/browser equality.
+  - Validation: native/API/assembly tests first failed on absent guidance flags/
+    methods. Full setup and all 85 native, 14 API, 44 CLI, 31 browser and four
+    runtime-package tests pass. Browser guidance remains available after going offline.
 - [ ] F3. Integrate release stamping, pre-publication validation and public probes.
   - Created: 2027-01-02T04:23:08Z
   - Tests first: mismatched/development version rejection, native/WASM guide parity,
@@ -55,5 +59,8 @@ the implementation follow-up; keep research #90 open.
 - 2027-01-02T04:23:08Z — F0 — `47accb6` — Full delivery approved. Canonical sections will be
   embedded at build time; release metadata must be supplied before native/WASM
   builds because source package/Cargo versions are development placeholders.
+- 2027-01-02 — F1 — `bc07e16` — Canonical sections are embedded with explicit
+  build metadata. Drift/example tests exposed and repaired outdated documentation;
+  the full native suite passes 83 cases.
 
 Related: [[docs/tooling/bundled-skills]], [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].

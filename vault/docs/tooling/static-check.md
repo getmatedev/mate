@@ -98,8 +98,9 @@ follows imports, resolves project configuration, generates JavaScript or writes 
 | Invalid CLI usage | 2 | Clap usage diagnostic on stderr before checking begins |
 
 JSON mode writes one JSON value and no informational logs; stderr is empty for
-reported check/read failures. `--json` requires `--check` or graph inspection's
-`--graph`; checking conflicts with `--graph`, `--manifest` and `--output`. The
+reported check/read failures. `--json` requires `--check`, graph inspection's
+`--graph`, or global guidance's `--skills`/`--skill`. Checking conflicts with
+guidance operations, `--graph`, `--manifest` and `--output`. The
 single-file operation accepts one input file. Existing output
 files must remain untouched on both success and failure.
 

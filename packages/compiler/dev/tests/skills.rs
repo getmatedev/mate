@@ -88,3 +88,82 @@ fn language_examples_pass_real_source_checks_and_all_diagnostic_codes_are_docume
     assert!(graph["skill"]["content"].as_str().unwrap().contains("renderTarget"));
     assert!(graph["skill"]["content"].as_str().unwrap().contains("cross-file resolution"));
 }
+
+struct TestDirectory(std::path::PathBuf);
+impl TestDirectory {
+    fn new() -> Self {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        static NEXT: AtomicUsize = AtomicUsize::new(0);
+        let nonce = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos();
+        let path = std::env::temp_dir().join(format!("mate-skills-{}-{nonce}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+        fs::create_dir(&path).unwrap();
+        Self(path)
+    }
+}
+impl Drop for TestDirectory { fn drop(&mut self) { let _ = fs::remove_dir_all(&self.0); } }
+
+#[test]
+fn guidance_cli_is_standalone_offline_and_keeps_its_compiled_identity() {
+    use std::process::Command;
+    let directory = TestDirectory::new();
+    let binary = directory.0.join(if cfg!(windows) { "standalone.exe" } else { "standalone" });
+    fs::copy(env!("CARGO_BIN_EXE_matec"), &binary).unwrap();
+    let config = directory.0.join("mate.config.mjs");
+    fs::write(&config, "throw new Error('must not read config')").unwrap();
+    let invoke = |args: &[&str]| Command::new(&binary).args(args).current_dir(&directory.0)
+        .env("MATE_RELEASE_VERSION", "99.99.99").env("HTTPS_PROXY", "http://127.0.0.1:1").output().unwrap();
+    let catalog = invoke(&["--skills", "--json"]);
+    assert_eq!(catalog.status.code(), Some(0));
+    assert!(catalog.stderr.is_empty());
+    assert_eq!(serde_json::from_slice::<Value>(&catalog.stdout).unwrap(), serde_json::to_value(skill_catalog()).unwrap());
+    let text = invoke(&["--skills"]);
+    assert_eq!(text.status.code(), Some(0));
+    assert!(text.stderr.is_empty());
+    let text = String::from_utf8(text.stdout).unwrap();
+    assert!(text.contains(&skill_catalog().version));
+    for id in ["language", "diagnostics", "graph"] {
+        assert!(text.contains(id));
+        let json = invoke(&["--skill", id, "--json"]);
+        assert_eq!(json.status.code(), Some(0));
+        assert!(json.stderr.is_empty());
+        let expected = skill_guide(id).unwrap();
+        assert_eq!(serde_json::from_slice::<Value>(&json.stdout).unwrap(), serde_json::to_value(&expected).unwrap());
+        let markdown = invoke(&["--skill", id]);
+        assert_eq!(markdown.status.code(), Some(0));
+        assert!(markdown.stderr.is_empty());
+        let markdown = String::from_utf8(markdown.stdout).unwrap();
+        assert!(markdown.contains(&expected.version));
+        assert!(markdown.ends_with(&expected.skill.content));
+        assert_eq!(markdown.contains("development build"), expected.development);
+    }
+    assert_eq!(fs::read_to_string(config).unwrap(), "throw new Error('must not read config')");
+    assert_eq!(fs::read_dir(&directory.0).unwrap().count(), 2);
+}
+
+#[test]
+fn guidance_rejects_unknown_ids_and_mixed_operations_without_writes() {
+    use std::process::Command;
+    let directory = TestDirectory::new();
+    fs::write(directory.0.join("app.mate"), "<p />").unwrap();
+    fs::write(directory.0.join("kept.js"), "keep output").unwrap();
+    for flags in [vec![], vec!["--json"], vec!["--skill"], vec!["--skill", ""],
+        vec!["--skill", "Language"], vec!["--skill", "../language"], vec!["--skill", "unknown", "--json"],
+        vec!["--skills", "app.mate"], vec!["--skill", "graph", "app.mate"],
+        vec!["--skills", "--skill", "graph"], vec!["--skills", "--check"], vec!["--skills", "--graph"],
+        vec!["--skill", "language", "--manifest"], vec!["--skills", "--output", "kept.js"],
+        vec!["--skills", "--exclude", "src"], vec!["--skill", "graph", "--check"]] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).args(&flags).current_dir(&directory.0).output().unwrap();
+        assert_eq!(result.status.code(), Some(2), "{flags:?}");
+        assert!(result.stdout.is_empty(), "{flags:?}");
+        assert!(!result.stderr.is_empty(), "{flags:?}");
+    }
+    for flag in ["--check", "--graph"] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).args(["app.mate", flag, "--json"]).current_dir(&directory.0).output().unwrap();
+        assert_eq!(result.status.code(), Some(0));
+        assert!(result.stderr.is_empty());
+        assert_eq!(serde_json::from_slice::<Value>(&result.stdout).unwrap()["ok"], true);
+    }
+    assert_eq!(fs::read_to_string(directory.0.join("kept.js")).unwrap(), "keep output");
+    assert_eq!(fs::read_to_string(directory.0.join("app.mate")).unwrap(), "<p />");
+    assert!(!directory.0.join("app.js").exists());
+}
