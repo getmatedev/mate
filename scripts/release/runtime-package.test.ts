@@ -53,6 +53,14 @@ test('fresh compiler packages contain an importable API, executable launcher, an
           strings.set(++pointer, result);
           return pointer;
         },
+        _graph_component: (address) => {
+          if (strings.size !== 1) throw new Error('Graph leaked an allocation');
+          const request = JSON.parse(strings.get(address));
+          if (request.source === 'native-throw') throw new Error('Graph native failure');
+          const result = request.source === 'broken-json' ? 'not json' : JSON.stringify({ source: request.source, file: request.file });
+          strings.set(++pointer, result);
+          return pointer;
+        },
         UTF8ToString: (address) => strings.get(address),
         _free: (address) => strings.delete(address),
         _free_string: (address) => strings.delete(address)
@@ -91,6 +99,16 @@ test('fresh compiler packages contain an importable API, executable launcher, an
       assert.throws(() => runtime.check(null), TypeError);
       console.log(JSON.stringify(runtime.check('source', 'src/card.mate')));`);
     assert.deepEqual(JSON.parse(run('node', ['verify-check.mjs'])), { source: 'source', file: 'src/card.mate' });
+    writeFileSync(path.join(packageRoot, 'verify-graph.mjs'), `import assert from 'node:assert/strict';
+      import { Matec } from '@getmate/compiler';
+      const runtime = await Matec();
+      assert.deepEqual(runtime.graph('a\\0b'), { source: 'a\\0b', file: null });
+      assert.throws(() => runtime.graph('broken-json'), SyntaxError);
+      assert.throws(() => runtime.graph('native-throw'), /Graph native failure/);
+      assert.throws(() => runtime.graph(null), TypeError);
+      assert.throws(() => runtime.graph('source', {}), TypeError);
+      console.log(JSON.stringify(runtime.graph('source', 'src/card.mate')));`);
+    assert.deepEqual(JSON.parse(run('node', ['verify-graph.mjs'])), { source: 'source', file: 'src/card.mate' });
     for (const target of targets) {
       const executable = target.startsWith('win32') ? 'matec.exe' : 'matec';
       accessSync(path.join(packageRoot, 'dist/artifacts/vendor', target, executable), constants.X_OK);

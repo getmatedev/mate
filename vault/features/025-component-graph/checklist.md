@@ -20,8 +20,9 @@ existing check/manifest/analyze behavior. IDs belong to a source/graph snapshot.
 - [x] F0. Record the schema, identity/coverage boundaries, authorization and issue links.
   - Created: 2027-01-02T01:46:37Z
   - Commits: `7aa2eca`.
-- [~] F1. Add native graph projection and deterministic fingerprints.
+- [x] F1. Add native graph projection and deterministic fingerprints.
   - Created: 2027-01-02T01:46:37Z
+  - Commits: `0933252`.
   - Tests first: node/edge integrity, lexical scopes/shadowing, Unicode/CRLF, imports,
     optional renders, source/metadata identity, non-execution and strict invalid input.
   - Validation: the initial native graph test failed on the missing API. All 75
@@ -29,10 +30,15 @@ existing check/manifest/analyze behavior. IDs belong to a source/graph snapshot.
     cases after adding alias/raw-specifier/unknown-arity coverage.
   - Implementation: checker and graph share a validated tree internally, preserving
     check reports while avoiding duplicate parsing. SHA-256 fingerprints use sha2 0.10.9.
-- [ ] F2. Expose native CLI and JS/WASM graph interfaces.
+- [~] F2. Expose native CLI and JS/WASM graph interfaces.
   - Created: 2027-01-02T01:46:37Z
   - Tests first: mode conflicts, stdout/stderr/exits, file errors, NUL-safe transport,
     allocation cleanup/recovery and native/facade/Node/browser report equality.
+  - Validation: CLI/API/package tests failed before integration. After full setup,
+    all 79 native, 13 compiler API, 43 Mate CLI, 30 browser and four runtime-package
+    tests pass. Node standard-library digests independently match both fingerprints.
+  - CLI boundary: `--graph` explicitly conflicts with `--exclude`; relying only on
+    that option's `requires=check` allowed a conflicting inspection mode through.
 - [ ] F3. Document, regenerate and validate the delivery candidate.
   - Created: 2027-01-02T01:46:37Z
   - Required native/API/browser/editor/packaging/PR gates; shared public graph probe
@@ -51,5 +57,8 @@ Record immutable evidence and close only the implementation follow-up; keep rese
 - 2027-01-02T01:46:37Z — F0 — `7aa2eca` — Full delivery approved. Existing source facts provide
   scoped declarations and resolved definition ranges; graph v1 adds explicit links
   and snapshot-scoped identities without introducing new language/type rules.
+- 2027-01-02 — F1 — `0933252` — Native projection and standard SHA-256 fingerprints
+  pass graph/scope/hash/diagnostic tests. Validation returns its tree internally for
+  source-fact reuse while keeping existing check reports and source rules intact.
 
 Related: [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]].

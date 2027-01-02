@@ -82,27 +82,30 @@ export async function Matec() {
     }
   };
 
-  const check = (source, file = null) => {
+  const sourceReport = (method, exportName) => (source, file = null) => {
     if (typeof source !== 'string' || (file !== null && typeof file !== 'string')) {
-      throw new TypeError('check expects a source string and an optional file string');
+      throw new TypeError(`${method} expects a source string and an optional file string`);
     }
     let requestPtr = 0;
     let resultPtr = 0;
     try {
       // JSON preserves embedded NUL through the C string boundary; Rust owns diagnostics.
       requestPtr = parseVariable(JSON.stringify({ source, file }));
-      resultPtr = module._check_component(requestPtr);
+      resultPtr = module[exportName](requestPtr);
       return JSON.parse(module.UTF8ToString(resultPtr));
     } finally {
       if (requestPtr) module._free(requestPtr);
       if (resultPtr) module._free_string(resultPtr);
     }
   };
+  const check = sourceReport('check', '_check_component');
+  const graph = sourceReport('graph', '_graph_component');
 
   return {
     compile,
     analyze,
     manifest,
     check,
+    graph,
   };
 }

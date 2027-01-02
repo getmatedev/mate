@@ -17,7 +17,7 @@ wasm:
 	cargo build --lib --release --target wasm32-unknown-emscripten
 	emcc ./target/wasm32-unknown-emscripten/release/libmate.a \
 		-o ./wasm/mate.js \
-		-s EXPORTED_FUNCTIONS="['_malloc','_free','_parse_component','_analyze_component','_manifest_component','_check_component','_free_string']" \
+		-s EXPORTED_FUNCTIONS="['_malloc','_free','_parse_component','_analyze_component','_manifest_component','_check_component','_graph_component','_free_string']" \
 		-s EXPORTED_RUNTIME_METHODS="['stringToUTF8','lengthBytesUTF8','UTF8ToString']" \
 		-s MODULARIZE=1 \
 		-s EXPORT_NAME=MateModule \

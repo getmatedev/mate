@@ -173,3 +173,80 @@ fn bound_import_aliases_and_unknown_render_arity_remain_explicit() {
     assert!(render["argumentCount"].is_null());
     assert_eq!(target(&report, render, "renderTarget")["declarationKind"], "prop");
 }
+
+struct TestDirectory(std::path::PathBuf);
+impl TestDirectory {
+    fn new() -> Self {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use std::time::{SystemTime, UNIX_EPOCH};
+        static NEXT: AtomicUsize = AtomicUsize::new(0);
+        let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let path = std::env::temp_dir().join(format!("mate-graph-{}-{nonce}-{}", std::process::id(), NEXT.fetch_add(1, Ordering::Relaxed)));
+        std::fs::create_dir(&path).unwrap();
+        Self(path)
+    }
+}
+impl Drop for TestDirectory {
+    fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.0); }
+}
+
+#[test]
+fn graph_cli_emits_only_the_library_report_and_never_replaces_source_or_outputs() {
+    use std::{fs, process::Command};
+    let directory = TestDirectory::new();
+    let input = directory.0.join("graph with spaces.mate");
+    let output = input.with_extension("js");
+    fs::write(&output, "keep generated output").unwrap();
+    for source in ["let count = 0\n<p>{count}</p>", "<main>{@render missing()}</main>", "<p>\0</p>"] {
+        fs::write(&input, source).unwrap();
+        let expected = graph_mate(source, input.to_str());
+        for flags in [vec!["--graph"], vec!["--graph", "--json"]] {
+            let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(flags).output().unwrap();
+            assert_eq!(result.status.code(), Some(expected.exit_code() as i32));
+            assert!(result.stderr.is_empty());
+            assert_eq!(serde_json::from_slice::<Value>(&result.stdout).unwrap(), serde_json::to_value(&expected).unwrap());
+        }
+        assert_eq!(fs::read_to_string(&input).unwrap(), source);
+        assert_eq!(fs::read_to_string(&output).unwrap(), "keep generated output");
+    }
+}
+
+#[test]
+fn graph_read_failures_have_no_source_hash_or_partial_graph() {
+    use std::{fs, process::Command};
+    let directory = TestDirectory::new();
+    let bytes = directory.0.join("bytes.mate");
+    fs::write(&bytes, [0xff, 0xfe]).unwrap();
+    for input in [directory.0.join("missing.mate"), directory.0.clone(), bytes] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(["--graph", "--json"]).output().unwrap();
+        assert_eq!(result.status.code(), Some(2));
+        assert!(result.stderr.is_empty());
+        let report: Value = serde_json::from_slice(&result.stdout).unwrap();
+        assert_eq!(report["kind"], "graph");
+        assert_eq!(report["source"]["file"], input.to_str().unwrap());
+        assert!(report["source"]["hash"].is_null());
+        assert!(report["graph"].is_null());
+        assert_eq!(report["diagnostics"][0]["code"], "MATE_IO_READ");
+    }
+}
+
+#[test]
+fn graph_mode_rejects_conflicts_before_reading_or_writing_files() {
+    use std::{fs, process::Command};
+    let directory = TestDirectory::new();
+    let input = directory.0.join("app.mate");
+    let output = directory.0.join("kept.json");
+    fs::write(&input, "<p />").unwrap();
+    fs::write(&output, "keep output").unwrap();
+    for flags in [vec!["--graph", "--check"], vec!["--graph", "--manifest"],
+        vec!["--graph", "--output", output.to_str().unwrap()], vec!["--graph", "--exclude", "src"], vec!["--json"]] {
+        let result = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(&flags).output().unwrap();
+        assert_eq!(result.status.code(), Some(2), "{flags:?}");
+        assert!(result.stdout.is_empty());
+        assert!(!result.stderr.is_empty());
+        assert_eq!(fs::read_to_string(&output).unwrap(), "keep output");
+    }
+    let checked = Command::new(env!("CARGO_BIN_EXE_matec")).arg(&input).args(["--check", "--json"]).output().unwrap();
+    assert_eq!(checked.status.code(), Some(0));
+    assert_eq!(serde_json::from_slice::<Value>(&checked.stdout).unwrap(), serde_json::to_value(check_mate("<p />", input.to_str())).unwrap());
+}
