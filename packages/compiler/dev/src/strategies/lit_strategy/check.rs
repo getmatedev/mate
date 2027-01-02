@@ -2,6 +2,7 @@
 use serde::Serialize;
 use super::analysis::{parse_source, SourceMap, SourceRange};
 use super::diagnostics::DiagnosticCode;
+use super::diagnostics::RepairContext;
 use super::model::ComponentModel;
 use super::strategy::resolve_shadow_mode;
 
@@ -51,21 +52,30 @@ pub fn check_mate(source: &str, file: Option<&str>) -> CheckResult {
 
 // Graph projection can reuse the exact validated tree without parsing a second time.
 pub(super) fn checked_tree(source: &str, file: Option<&str>) -> (CheckResult, Option<tree_sitter::Tree>) {
+    let checked = checked_source(source, file);
+    (checked.result, checked.tree)
+}
+
+pub(super) struct CheckedSource {
+    pub result: CheckResult,
+    pub tree: Option<tree_sitter::Tree>,
+    pub repair: Option<RepairContext>,
+}
+
+pub(super) fn checked_source(source: &str, file: Option<&str>) -> CheckedSource {
     if file.is_some_and(|file| file.contains('\0')) {
-        return (CheckResult::failure(file, DiagnosticCode::InputFile, "check filename metadata must not contain NUL characters", None), None);
+        return CheckedSource { result: CheckResult::failure(file, DiagnosticCode::InputFile, "check filename metadata must not contain NUL characters", None), tree: None, repair: None };
     }
     let map = SourceMap::new(source);
     if let Some(offset) = source.find('\0') {
-        return (CheckResult::failure(file, DiagnosticCode::SourceNul, "check source must not contain NUL characters", Some(map.range(offset..offset + 1))), None);
+        return CheckedSource { result: CheckResult::failure(file, DiagnosticCode::SourceNul, "check source must not contain NUL characters", Some(map.range(offset..offset + 1))), tree: None, repair: None };
     }
     let tree = parse_source(source);
     let root = tree.root_node();
-    let result = match ComponentModel::analyze(root, source).and_then(|_| resolve_shadow_mode(root, source)) {
-        Ok(_) => CheckResult { schema_version: 1, source: CheckSource { file: file.map(String::from) }, ok: true, diagnostics: vec![] },
-        Err(error) => CheckResult::failure(file, error.code, error.legacy.message, Some(map.range(error.span))),
-    };
-    let tree = if result.ok { Some(tree) } else { None };
-    (result, tree)
+    match ComponentModel::analyze(root, source).and_then(|_| resolve_shadow_mode(root, source)) {
+        Ok(_) => CheckedSource { result: CheckResult { schema_version: 1, source: CheckSource { file: file.map(String::from) }, ok: true, diagnostics: vec![] }, tree: Some(tree), repair: None },
+        Err(error) => CheckedSource { result: CheckResult::failure(file, error.code, error.legacy.message, Some(map.range(error.span))), tree: None, repair: error.repair },
+    }
 }
 
 #[cfg(any(target_arch = "wasm32", test))]

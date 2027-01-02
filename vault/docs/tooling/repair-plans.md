@@ -38,14 +38,14 @@ the bundled diagnostics guide, public tests and website documentation.
 {
   "schemaVersion": 1,
   "source": { "file": "src/card.mate", "hash": "sha256:<hex>" },
-  "ok": false,
-  "status": "requiresDecision",
+  "ok": true,
+  "status": "notNeeded",
   "diagnostics": [],
   "plans": []
 }
 ```
 
-This is a shape illustration; an actual invalid-source result retains the first
+This illustrates a valid-source result. An invalid-source result retains the first
 checker diagnostic, and a supported diagnostic has one populated plan.
 
 - `ok` means existing source checks passed. A plan never changes that result.

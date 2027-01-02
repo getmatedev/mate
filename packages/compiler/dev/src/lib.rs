@@ -7,6 +7,7 @@ pub use strategies::lit_strategy::analysis::{analyze_mate, Analysis};
 pub use strategies::lit_strategy::manifest::{manifest_mate, ComponentManifest};
 pub use strategies::lit_strategy::check::{check_mate, CheckResult};
 pub use strategies::lit_strategy::graph::{graph_mate, GraphResult};
+pub use strategies::lit_strategy::repair::{repair_plan_mate, RepairPlanResult, RepairStatus, RepairSource, RepairPlan, RepairFacts, RepairAlternative};
 mod skills;
 pub use skills::{skill_catalog, skill_guide, Skill, SkillCatalog, SkillGuide, SkillSource, SkillSummary};
 

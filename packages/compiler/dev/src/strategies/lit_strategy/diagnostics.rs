@@ -86,15 +86,28 @@ impl DiagnosticCode {
 }
 
 #[derive(Debug, Clone)]
+pub enum RepairContext {
+    ReadonlyProp { name: String },
+    RenderArity { name: String, parameters: Vec<String>, actual_count: usize, declaration: Range<usize> },
+    ShadowMode { actual: String },
+}
+
+#[derive(Debug, Clone)]
 pub struct ValidationDiagnostic {
     pub legacy: Diagnostic,
     pub code: DiagnosticCode,
     pub span: Range<usize>,
+    pub repair: Option<RepairContext>,
 }
 
 impl ValidationDiagnostic {
     pub fn at(node: Node, code: DiagnosticCode, message: impl Into<String>) -> Self {
-        Self { legacy: Diagnostic::at(node, message), code, span: node.byte_range() }
+        Self { legacy: Diagnostic::at(node, message), code, span: node.byte_range(), repair: None }
+    }
+
+    pub fn with_repair(mut self, context: RepairContext) -> Self {
+        self.repair = Some(context);
+        self
     }
 }
 

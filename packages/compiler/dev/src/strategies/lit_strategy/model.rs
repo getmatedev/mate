@@ -287,7 +287,10 @@ pub(crate) fn validate_readonly(node: Node, source: &str, active: &HashSet<Strin
     };
     if let Some(target) = target {
         if let Some(name) = written_prop(target, source, &active, all) {
-            return Err(ValidationDiagnostic::at(target, code, format!("{kind} '{name}' is read-only; pass a callback to request a parent update")));
+            let diagnostic = ValidationDiagnostic::at(target, code, format!("{kind} '{name}' is read-only; pass a callback to request a parent update"));
+            return Err(if matches!(code, Code::PropReadonly) {
+                diagnostic.with_repair(super::diagnostics::RepairContext::ReadonlyProp { name })
+            } else { diagnostic });
         }
     }
     let mut body_bindings = active.clone();

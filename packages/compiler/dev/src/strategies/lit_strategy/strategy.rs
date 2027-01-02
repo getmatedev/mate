@@ -25,7 +25,8 @@ pub fn resolve_shadow_mode(root: Node, source_code: &str) -> Result<&'static str
       "closed" => selected_mode = "closed",
       "none" => selected_mode = "none",
       _ => return Err(ValidationDiagnostic::at(directive, Code::ShadowMode,
-        format!("unsupported shadow mode '{mode}'; expected none, open or closed"))),
+        format!("unsupported shadow mode '{mode}'; expected none, open or closed"))
+        .with_repair(super::diagnostics::RepairContext::ShadowMode { actual: mode })),
     }
   }
 
