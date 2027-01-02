@@ -78,6 +78,17 @@ Use the isolated website checkout and preserve unrelated local work.
     with bundled_skills, component_graph and project_check enabled. All downloaded
     Darwin/Linux/Windows reports contain passed native/facade/offline browser probes.
 
+- [~] F6. Make complete-source HMR fixture saves atomic.
+  - Created: 2027-01-02T06:03:27Z
+  - Red evidence: PR #192 run `53256867109` passed all native/API/editor checks and
+    30 browser cases, but nested-app HMR observed `Mate 1:1: invalid Mate syntax`
+    while an asynchronous fixture write truncated/replaced the app source.
+  - Use same-directory temporary writes followed by rename for complete valid
+    edits and restoration. Preserve the no-document-reload assertions and timeouts.
+    Verify repeated focused HMR scenarios, the full browser suite and protected CI.
+  - Local validation: 20 focused HMR repetitions pass (9.5s), all 31 browser cases
+    pass (20.2s), and mandatory pre-push gates pass. Fixtures are restored cleanly.
+
 Verify the public beta before normal promotion. Verify normal packages, provenance
 and skills-enabled platform reports. Deliver a shared-source, compiler-verified
 web guide, adopt the actual normal package set and verify production. Close only
