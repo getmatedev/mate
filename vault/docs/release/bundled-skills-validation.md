@@ -124,6 +124,27 @@ passed native/facade/offline-browser guidance, version 0.18.0, development=false
 matching guide lengths and successful previous probes. All core regression checks
 also passed. This fixes test setup; no runtime package change or new version is needed.
 
+### Final CI fixture follow-ups
+
+PR #192 run `53256867109` passed native/API/editor checks and 30 browser cases, but
+the preexisting nested-app HMR test observed invalid/empty source during its async
+truncate/write. Commit `11c7f02` publishes complete editor-style replacements with
+same-directory temporary files and rename, including restoration. Twenty focused
+HMR repetitions pass (9.5s), followed by all 31 browser cases (20.2s).
+
+The next run, `53258172143`, stopped earlier with Linux `ExecutableFileBusy`/ETXTBSY
+when a new standalone-binary fixture was copied/executed concurrently with another
+CLI test spawning processes. Commit `9aecea6` serializes these two process/fixture
+cases with a test-local mutex to avoid inherited writable-copy descriptors. It keeps
+the standalone binary and all assertions; pure tests remain parallel. Twenty repeated
+CLI runs, the full 85-test native suite and mandatory local gates pass.
+
+Complete [PR run 53259167251](https://github.com/getmatedev/mate/actions/runs/53259167251)
+passed on `9aecea6`, including both follow-ups and all browser/editor checks. These
+changes stabilize complete-source test fixtures, without changing published runtime
+packages, relaxing assertions or increasing retries/timeouts. Failure logs remain
+in the delivery evidence directory.
+
 ## Website integration and production verification
 
 Guide commit `9c637c2` on `feature/bundled-skills-guide` starts at website main

@@ -78,8 +78,9 @@ Use the isolated website checkout and preserve unrelated local work.
     with bundled_skills, component_graph and project_check enabled. All downloaded
     Darwin/Linux/Windows reports contain passed native/facade/offline browser probes.
 
-- [ ] F6. Make complete-source HMR fixture saves atomic.
+- [x] F6. Make complete-source HMR fixture saves atomic.
   - Created: 2027-01-02T06:03:27Z
+  - Commits: `11c7f02`.
   - Red evidence: PR #192 run `53256867109` passed all native/API/editor checks and
     30 browser cases, but nested-app HMR observed `Mate 1:1: invalid Mate syntax`
     while an asynchronous fixture write truncated/replaced the app source.
@@ -88,11 +89,12 @@ Use the isolated website checkout and preserve unrelated local work.
     Verify repeated focused HMR scenarios, the full browser suite and protected CI.
   - Local validation: 20 focused HMR repetitions pass (9.5s), all 31 browser cases
     pass (20.2s), and mandatory pre-push gates pass. Fixtures are restored cleanly.
-  - Implementation: `11c7f02`; hosted verification is pending because the next CI
-    run stopped earlier in the independent native fixture tracked by F7.
+  - Hosted validation: run `53259167251` passed the complete suite, including the
+    previously failing HMR scenario and the native fixture isolated by F7.
 
-- [~] F7. Serialize relocated-executable CLI fixtures.
+- [x] F7. Serialize relocated-executable CLI fixtures.
   - Created: 2027-01-02T06:15:23Z
+  - Commits: `9aecea6`.
   - Red evidence: run `53258172143` failed with Linux `ExecutableFileBusy`/ETXTBSY
     when executing the just-copied standalone binary alongside another test spawning
     native processes. Pure guidance tests and the other CLI test passed.
@@ -100,6 +102,7 @@ Use the isolated website checkout and preserve unrelated local work.
     standalone copy and all assertions. Verify repeated native runs and protected CI.
   - Local validation: 20 repetitions of both CLI cases and the full 85-test native
     suite pass, followed by all mandatory pre-push gates.
+  - Hosted validation: complete PR run `53259167251` passed on `9aecea6`.
 
 Verify the public beta before normal promotion. Verify normal packages, provenance
 and skills-enabled platform reports. Deliver a shared-source, compiler-verified
@@ -135,5 +138,9 @@ platforms and website #30/v1.9.0 with 28 passing production scenarios. Core PRs
 - 2027-01-02 — Delivery — `d7a91cd` (Mate), `5db955e` (website) — Normal 0.18.0 and
   website v1.9.0 are verified through public packages, exact-version platforms and
   production browsers. The test-only F5 follow-up completes the platform harness.
+- 2027-01-02 — F6 — `11c7f02` — HMR fixtures publish complete files via atomic
+  replacement; focused repetitions, full browsers and hosted CI pass.
+- 2027-01-02 — F7 — `9aecea6` — Relocated-executable CLI fixtures serialize their
+  copy/spawn boundary; repeated native tests and complete hosted CI pass.
 
 Related: [[docs/tooling/bundled-skills]], [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].
