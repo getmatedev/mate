@@ -135,4 +135,7 @@ commands belong to later research; #90/#86 stay open.
 
 Local results and publication evidence: [[docs/release/component-graph-validation]].
 
+Installed-version, offline guidance for this contract is scoped in
+[[docs/tooling/bundled-skills]] and [[features/026-bundled-skills/checklist]].
+
 Related: [[docs/tooling/static-check]], [[docs/tooling/project-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]], [[features/025-component-graph/checklist]], [[docs/release/component-graph-validation]].

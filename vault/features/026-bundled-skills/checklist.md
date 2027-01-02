@@ -1,0 +1,52 @@
+# Compiler-bundled Skills v1
+
+Branch: `feature/bundled-skills`.
+Research: [#90](https://github.com/getmatedev/mate/issues/90), phase 3.
+Implementation: [#189](https://github.com/getmatedev/mate/issues/189).
+Contract: [[docs/tooling/bundled-skills]].
+
+## Authorized scope
+
+The maintainer approved full delivery on 2027-01-02: native/WASM/dependent builds,
+tests, commits/PRs, protected merges, beta/stable publication, public guide/adoption
+and production verification. Global build exception 12 records this scope.
+Baseline: Mate main `cbe0097`, public 0.17.0; website main `0933c5f`, v1.8.0.
+Use the isolated website checkout and preserve unrelated local work.
+
+## Implementation checklist
+
+- [~] F0. Record the contract, source/version boundaries, authorization and follow-up issue.
+  - Created: 2027-01-02T04:23:08Z
+- [ ] F1. Embed canonical guidance with deterministic catalog and build metadata.
+  - Created: 2027-01-02T04:23:08Z
+  - Tests first: missing/ambiguous source sections, line-ending normalization,
+    catalog completeness/order, canonical content parity, diagnostic-code coverage,
+    executable language examples and immutable development/release metadata.
+- [ ] F2. Expose native CLI and JS/WASM guidance interfaces.
+  - Created: 2027-01-02T04:23:08Z
+  - Tests first: no-file/offline access, text/JSON output and exit codes, all mode
+    conflicts, existing file behavior, invalid/NUL IDs, cleanup/recovery and
+    native/facade/Node/browser equality.
+- [ ] F3. Integrate release stamping, pre-publication validation and public probes.
+  - Created: 2027-01-02T04:23:08Z
+  - Tests first: mismatched/development version rejection, native/WASM guide parity,
+    isolated public probes and compatibility-baseline opt-in behavior.
+- [ ] F4. Document, regenerate and pass all required delivery gates.
+  - Created: 2027-01-02T04:23:08Z
+  - Required native/API/CLI/unit/browser/editor/VSIX/packaging/PR gates; all new
+    tests must be included in CI. Record exact commands and immutable evidence.
+
+## Delivery follow-through
+
+Verify the public beta before normal promotion. Verify normal packages, provenance
+and skills-enabled platform reports. Deliver a shared-source, compiler-verified
+web guide, adopt the actual normal package set and verify production. Close only
+the implementation follow-up; keep research #90 open.
+
+## Progress Log
+
+- 2027-01-02T04:23:08Z — F0 — Full delivery approved. Canonical sections will be
+  embedded at build time; release metadata must be supplied before native/WASM
+  builds because source package/Cargo versions are development placeholders.
+
+Related: [[docs/tooling/bundled-skills]], [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].
