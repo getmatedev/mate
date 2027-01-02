@@ -11,13 +11,13 @@ This monorepo contains:
 ## Try Mate
 
 Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
-The verified package set is `0.17.0` on the latest channel. The public API continues
+The verified package set is `0.18.0` on the latest channel. The public API continues
 to evolve during 0.x development.
 
 ```bash
-bunx --package @getmate/mate@0.17.0 mate create my-app
+bunx --package @getmate/mate@0.18.0 mate create my-app
 cd my-app
-bun add -d --exact @getmate/mate@0.17.0
+bun add -d --exact @getmate/mate@0.18.0
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev
 ```
@@ -120,6 +120,24 @@ targets and component imports. Node IDs belong to the chosen source/graph snapsh
 invalid source returns checker diagnostics and no partial graph. Follow the
 [graph guide](https://getmate.dev/docs/graph), [schema and identity contract](vault/docs/tooling/component-graph.md)
 and [public delivery verification](vault/docs/release/component-graph-validation.md).
+
+### Compiler-bundled skills
+
+Mate `0.18.0` includes offline language, diagnostics and graph guidance from the
+installed compiler version:
+
+```bash
+bunx mate --skills
+bunx mate --skill language
+bunx mate --skill diagnostics --json
+bunx mate --skill graph
+```
+
+The matching APIs are `Matec().skills()` and `Matec().skill(id)`. Canonical guidance
+is embedded in native/WASM artifacts with explicit release/development metadata.
+Follow the [offline guidance guide](https://getmate.dev/docs/skills),
+[contract](vault/docs/tooling/bundled-skills.md) and
+[public verification](vault/docs/release/bundled-skills-validation.md).
 
 ## Requirements for Compiler Development
 

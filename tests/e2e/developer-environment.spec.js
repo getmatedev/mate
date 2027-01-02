@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, writeFile, rename, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -7,6 +7,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const helloWorldMatePath = path.resolve(__dirname, '../src/hello-world/hello-world.mate');
 const counterMatePath = path.resolve(__dirname, '../src/dev-counter/counter.mate');
 const appMatePath = path.resolve(__dirname, '../src/dev-counter/app.mate');
+
+let saveSequence = 0;
+async function saveFixture(file, source) {
+  // These scenarios test complete valid edits. An atomic editor-style save keeps
+  // Vite from compiling the transient empty file produced by truncate/write.
+  const temporary = path.join(path.dirname(file), `.${path.basename(file)}.${process.pid}.${saveSequence++}.tmp`);
+  try {
+    await writeFile(temporary, source, 'utf8');
+    await rename(temporary, file);
+  } finally {
+    await rm(temporary, { force: true });
+  }
+}
 
 test('unchanged canonical starter renders and its imported counter updates', async ({ page }) => {
   await page.goto('/starter-preview.html');
@@ -41,7 +54,7 @@ test('hmr updates component without full page reload', async ({ page }) => {
   const updatedSource = originalSource.replace('Hello, World!', 'Hello, HMR!');
 
   try {
-    await writeFile(helloWorldMatePath, updatedSource, 'utf8');
+    await saveFixture(helloWorldMatePath, updatedSource);
 
     await expect
       .poll(async () => page.locator('#target-component').evaluate((element) => {
@@ -53,7 +66,7 @@ test('hmr updates component without full page reload', async ({ page }) => {
     const loadCountAfterUpdate = await page.evaluate(() => sessionStorage.getItem('mate-dev-preview-load-count'));
     expect(loadCountAfterUpdate).toBe('1');
   } finally {
-    await writeFile(helloWorldMatePath, originalSource, 'utf8');
+    await saveFixture(helloWorldMatePath, originalSource);
   }
 });
 
@@ -107,13 +120,13 @@ test('hmr updates nested components from counter and app changes', async ({ page
     const updatedCounterSource = originalCounterSource
       .replace('Clicks:', 'Taps:')
       .replace('Increment', 'Add');
-    await writeFile(counterMatePath, updatedCounterSource, 'utf8');
+    await saveFixture(counterMatePath, updatedCounterSource);
 
     await expect.poll(getCounterText).toContain('Taps: 0');
     await expect.poll(getCounterText).toContain('Add');
 
     const updatedAppSource = originalAppSource.replace('Mate Counter Demo', 'Mate Counter HMR');
-    await writeFile(appMatePath, updatedAppSource, 'utf8');
+    await saveFixture(appMatePath, updatedAppSource);
 
     await expect
       .poll(async () => page.locator('#target-app').evaluate((host) => {
@@ -125,7 +138,7 @@ test('hmr updates nested components from counter and app changes', async ({ page
     const loadCountAfterUpdates = await page.evaluate(() => sessionStorage.getItem('mate-dev-counter-load-count'));
     expect(loadCountAfterUpdates).toBe('1');
   } finally {
-    await writeFile(appMatePath, originalAppSource, 'utf8');
-    await writeFile(counterMatePath, originalCounterSource, 'utf8');
+    await saveFixture(appMatePath, originalAppSource);
+    await saveFixture(counterMatePath, originalCounterSource);
   }
 });

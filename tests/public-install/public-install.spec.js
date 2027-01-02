@@ -137,7 +137,8 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
 
     const counter = path.join(app, 'src/counter.mate');
     writeFileSync(counter, fixture);
-    server = await startServer('dev', app, env);
+    // Creating entries on a running Vite server can reload the page between WASM
+    // initialization and the offline check. Finish fixture writes before startup.
     if (graphRuntime) {
       writeFileSync(path.join(app, 'graph-runtime.html'), `<!doctype html><title>Graph verification</title>
         <script type="module">
@@ -145,6 +146,17 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
           import { Matec as facade } from '@getmate/mate';
           window.graphCompilers = Promise.all([compiler(), facade()]);
         </script>`);
+    }
+    if (skillsRuntime) {
+      writeFileSync(path.join(app, 'skills-runtime.html'), `<!doctype html><title>Skills verification</title>
+        <script type="module">
+          import { Matec as compiler } from '@getmate/compiler';
+          import { Matec as facade } from '@getmate/mate';
+          window.skillsCompilers = Promise.all([compiler(), facade()]);
+        </script>`);
+    }
+    server = await startServer('dev', app, env);
+    if (graphRuntime) {
       await page.goto(`${server.url}/graph-runtime.html`);
       await page.waitForFunction(() => Boolean(window.graphCompilers));
       const snapshots = await page.evaluate(async sources => {
@@ -157,12 +169,6 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
       report.componentGraph.browser = { status: 'passed', packages: ['compiler', 'mate'], snapshots: graphSources.length + 1 };
     }
     if (skillsRuntime) {
-      writeFileSync(path.join(app, 'skills-runtime.html'), `<!doctype html><title>Skills verification</title>
-        <script type="module">
-          import { Matec as compiler } from '@getmate/compiler';
-          import { Matec as facade } from '@getmate/mate';
-          window.skillsCompilers = Promise.all([compiler(), facade()]);
-        </script>`);
       await page.goto(`${server.url}/skills-runtime.html`);
       await page.waitForFunction(async () => window.skillsCompilers && (await window.skillsCompilers).length === 2);
       await page.context().setOffline(true);

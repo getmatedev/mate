@@ -197,3 +197,12 @@ explicitly graph/project-enabled matrix pass on all three native targets; see
 [[docs/release/component-graph-validation]]. Website #29/v1.8.0 adopts 0.17.0 and
 the graph guide, with all 24 production scenarios passing. Execution:
 [[features/025-component-graph/checklist]].
+
+Compiler-bundled skills shipped in normal `0.18.0` from `d7a91cd`, after
+`0.18.0-beta.1` from `da0b279`. Native/WASM release stamping, actual pre-publication
+guide parity, both isolated consumers and all six attestations are verified in
+[[docs/release/bundled-skills-validation]]. The initial Darwin offline browser probe
+exposed a test-fixture reload race; `8090186` prepares entries before Vite startup,
+and the complete skills/graph/project-enabled matrix passes on all three targets.
+Website #30/v1.9.0 adopts the normal packages and offline-guide page, with 28 passing
+production scenarios. Execution: [[features/026-bundled-skills/checklist]].

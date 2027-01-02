@@ -158,9 +158,11 @@ This document tracks language behavior that is expected by design but not fully 
   builds precede package version synchronization, so Cargo/source versions cannot
   identify the published release automatically.
 - Current: canonical guidance is embedded with build-time version metadata, exposed
-  through native/CLI/JS/WASM and checked before publication. Local gates pass;
-  see [[docs/release/bundled-skills-validation]].
-- Gap: actual public packages/platform checks and website delivery remain pending.
+  through native/CLI/JS/WASM and checked before publication. Normal 0.18.0 and its
+  skills-enabled three-platform matrix are verified. Website #30/v1.9.0 adopts it
+  with 28 passing production scenarios; see [[docs/release/bundled-skills-validation]].
+- Gap: resolved for language/diagnostics/graph guidance; repair plans and checked
+  patches remain separate research under #90.
 - Action: [[features/026-bundled-skills/checklist]] embeds canonical sections, stamps
   the release candidate before builds and validates actual runtime guidance before
   publication. Keep language rules and file-operation contracts intact.
