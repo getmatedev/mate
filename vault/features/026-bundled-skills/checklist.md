@@ -63,8 +63,9 @@ Use the isolated website checkout and preserve unrelated local work.
 
 ## Delivery follow-through
 
-- [~] F5. Prepare public browser probe entries before Vite startup.
+- [x] F5. Prepare public browser probe entries before Vite startup.
   - Created: 2027-01-02T05:37:35Z
+  - Commits: `8090186`.
   - Red evidence: matrix `53254638630` passed Linux/Windows and Darwin native/API
     probes, but Darwin's browser failed fetching WASM after offline activation.
     Vite logged a reload for the newly created skills HTML entry at that point.
@@ -73,11 +74,19 @@ Use the isolated website checkout and preserve unrelated local work.
     installation locally and the complete exact-version matrix on the fixed source.
   - Local validation: two fresh public 0.18.0 installations passed all enabled
     probes and dev/HMR/preview in 15.5s and 9.9s. Mandatory pre-push gates pass.
+  - Hosted validation: complete matrix `53255637856` passed on the fixed source
+    with bundled_skills, component_graph and project_check enabled. All downloaded
+    Darwin/Linux/Windows reports contain passed native/facade/offline browser probes.
 
 Verify the public beta before normal promotion. Verify normal packages, provenance
 and skills-enabled platform reports. Deliver a shared-source, compiler-verified
 web guide, adopt the actual normal package set and verify production. Close only
 the implementation follow-up; keep research #90 open.
+
+Verified: beta/normal 0.18.0 packages, actual pre-publication guidance gates, isolated
+consumers/signatures/provenance, fixed-source matrix `53255637856` on all three
+platforms and website #30/v1.9.0 with 28 passing production scenarios. Core PRs
+#190/#191 are merged. Evidence: [[docs/release/bundled-skills-validation]].
 
 ## Progress Log
 
@@ -97,5 +106,11 @@ the implementation follow-up; keep research #90 open.
 - 2027-01-02 — F4 — `376b378` — Native/API/browser/editor/VSIX, release/package and
   mandatory pre-PR gates pass; validation records document exact local evidence and
   the required skills-enabled public platform checks.
+- 2027-01-02 — F5 — `8090186` — Public probe entrypoints are written before Vite
+  startup. Two cold local installs and complete fixed-source matrix `53255637856`
+  pass; the original Darwin reload race remains recorded in `53254638630` evidence.
+- 2027-01-02 — Delivery — `d7a91cd` (Mate), `5db955e` (website) — Normal 0.18.0 and
+  website v1.9.0 are verified through public packages, exact-version platforms and
+  production browsers. The test-only F5 follow-up completes the platform harness.
 
 Related: [[docs/tooling/bundled-skills]], [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].
