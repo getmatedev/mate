@@ -183,3 +183,10 @@ markers/navigation, six-package provenance and the exact-version platform matrix
 are verified in [[docs/release/editor-diagnostics-validation]]. Website #27/v1.6.0
 adopts 0.15.0 and its check/JSON guide; all 20 production browser scenarios pass.
 Execution is tracked in [[features/023-editor-diagnostics/checklist]].
+
+Project checking subsequently shipped in normal `0.16.0` from `c8daf7a`, after
+`0.16.0-beta.1` from `02b65c2`. Isolated native/facade/WASM parity, provenance and the
+explicitly project-enabled three-platform matrix are verified in
+[[docs/release/project-check-validation]]. Website #28/v1.7.0 adopts the normal
+packages and directory/CI guide; all 20 production browser scenarios pass after
+the maintainer relaunched deployment. Execution: [[features/024-project-check/checklist]].
