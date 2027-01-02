@@ -3,7 +3,8 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), related project work #72.
 Implementation: [#179](https://github.com/getmatedev/mate/issues/179).
 Execution: [[features/024-project-check/checklist]].
-Status: implemented and locally validated; publication and website delivery pending.
+Status: published in normal 0.16.0 after 0.16.0-beta.1. Public native/facade/platform
+and deployed-guide evidence is in [[docs/release/project-check-validation]].
 
 ## Decision
 
@@ -33,7 +34,8 @@ single-source API; native Rust exposes `check_project(directory, exclusions)`.
 ## Selection contract
 
 - An existing directory switches `--check` to project mode. An ordinary file keeps
-  the existing report/exit/output contract. Missing input retains the file-read error.
+  the existing report/exit/output contract. Missing input without project-only flags
+  retains the file-read error; `--exclude` requires an existing directory input.
   Qualify directories named after workflow commands (for example `./build`) so the
   Node CLI delegates the path instead of invoking the `build` workflow.
 - Recursively discover regular files with the exact `.mate` extension. Include

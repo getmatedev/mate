@@ -11,13 +11,13 @@ This monorepo contains:
 ## Try Mate
 
 Use Bun 1.3.13 or newer and Node.js 22 (the development baseline is in `.nvmrc`).
-The verified package set is `0.15.0` on the latest channel. The public API continues
+The verified package set is `0.16.0` on the latest channel. The public API continues
 to evolve during 0.x development.
 
 ```bash
-bunx --package @getmate/mate@0.15.0 mate create my-app
+bunx --package @getmate/mate@0.16.0 mate create my-app
 cd my-app
-bun add -d --exact @getmate/mate@0.15.0
+bun add -d --exact @getmate/mate@0.16.0
 bun pm trust @getmate/mate @getmate/compiler
 bun run dev
 ```
@@ -91,6 +91,20 @@ markers, with keyboard source navigation, immediate stale-result clearing and
 recovery. Follow the [check/JSON guide and live example](https://getmate.dev/docs/check),
 the [VSCode extension guide](packages/vscode-mate/README.md), and
 [editor delivery verification](vault/docs/release/editor-diagnostics-validation.md).
+
+Mate `0.16.0` adds directory-wide independent checking with deterministic discovery,
+exact path exclusions and structured project reports:
+
+```bash
+bunx mate . --check --json
+bunx mate . --check --exclude tests/fixtures --exclude src/generated
+```
+
+Checking continues after individual failures. Empty selections and operational errors
+exit 2; source errors exit 1. File diagnostics retain their codes and UTF-16 ranges.
+See the [directory/CI guide](https://getmate.dev/docs/check#project-check),
+[project contract](vault/docs/tooling/project-check.md) and
+[public project-check verification](vault/docs/release/project-check-validation.md).
 
 ## Requirements for Compiler Development
 
