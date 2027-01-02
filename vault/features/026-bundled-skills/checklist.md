@@ -37,8 +37,9 @@ Use the isolated website checkout and preserve unrelated local work.
   - Validation: native/API/assembly tests first failed on absent guidance flags/
     methods. Full setup and all 85 native, 14 API, 44 CLI, 31 browser and four
     runtime-package tests pass. Browser guidance remains available after going offline.
-- [~] F3. Integrate release stamping, pre-publication validation and public probes.
+- [x] F3. Integrate release stamping, pre-publication validation and public probes.
   - Created: 2027-01-02T04:23:08Z
+  - Commits: `12af35b`.
   - Tests first: mismatched/development version rejection, native/WASM guide parity,
     isolated public probes and compatibility-baseline opt-in behavior.
   - Bundled canonical Markdown is now a runtime build input: CI classification must
@@ -51,10 +52,13 @@ Use the isolated website checkout and preserve unrelated local work.
     normal development artifacts were then regenerated and their identity verified.
     No synthetic release was published. The shared public probe also passes in the
     14-test real API suite after first failing on its missing module.
-- [ ] F4. Document, regenerate and pass all required delivery gates.
+- [~] F4. Document, regenerate and pass all required delivery gates.
   - Created: 2027-01-02T04:23:08Z
   - Required native/API/CLI/unit/browser/editor/VSIX/packaging/PR gates; all new
     tests must be included in CI. Record exact commands and immutable evidence.
+  - Validation: all mandatory local gates and supported editor hosts pass; bundled
+    language examples pass both checking and compilation. Exact commands/results
+    and public opt-in requirements: [[docs/release/bundled-skills-validation]].
 
 ## Delivery follow-through
 
@@ -74,5 +78,9 @@ the implementation follow-up; keep research #90 open.
 - 2027-01-02 — F2 — `05244d0` — Standalone native CLI and JS/WASM guides pass
   exact-output, offline, argument/error and transport-cleanup tests; full setup,
   85 native, 14 API, 44 CLI and 31 browser cases pass.
+- 2027-01-02 — F3 — `12af35b` — Release builders stamp the planned version and
+  pre-publication native/WASM checks reject development/mismatched guidance. The
+  real local stamped-build fixture passes and development artifacts are restored.
+  Canonical docs force full CI; public matrices opt into bundled-skills probes.
 
 Related: [[docs/tooling/bundled-skills]], [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].

@@ -154,10 +154,13 @@ This document tracks language behavior that is expected by design but not fully 
 
 - Expected: [[docs/tooling/bundled-skills]] defines offline language/diagnostics/graph
   guides, a versioned catalog and matching native/JS/WASM output.
-- Current: 0.17.0 has inspection APIs but no `--skills` or `--skill` flags. Native
+- Baseline: 0.17.0 has inspection APIs but no `--skills` or `--skill` flags. Native
   builds precede package version synchronization, so Cargo/source versions cannot
   identify the published release automatically.
-- Gap: external agents must reconstruct rules from separately retrieved documentation.
+- Current: canonical guidance is embedded with build-time version metadata, exposed
+  through native/CLI/JS/WASM and checked before publication. Local gates pass;
+  see [[docs/release/bundled-skills-validation]].
+- Gap: actual public packages/platform checks and website delivery remain pending.
 - Action: [[features/026-bundled-skills/checklist]] embeds canonical sections, stamps
   the release candidate before builds and validates actual runtime guidance before
   publication. Keep language rules and file-operation contracts intact.

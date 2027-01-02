@@ -76,6 +76,8 @@ fn language_examples_pass_real_source_checks_and_all_diagnostic_codes_are_docume
     for capture in examples.captures_iter(&language.skill.content) {
         let result = check_mate(&capture[1], None);
         assert!(result.ok, "{}\n{}", &capture[1], serde_json::to_string_pretty(&result).unwrap());
+        let compiled = mate::try_compile_mate(&capture[1], &format!("skill-example-{checked}"));
+        assert!(compiled.is_ok(), "{}\n{compiled:?}", &capture[1]);
         checked += 1;
     }
     assert!(checked >= 5, "language guidance must retain executable examples");

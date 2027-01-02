@@ -3,7 +3,7 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), phase 3.
 Implementation: [#189](https://github.com/getmatedev/mate/issues/189).
 Execution: [[features/026-bundled-skills/checklist]].
-Status: approved contract; implementation pending.
+Status: implemented and locally verified; public release and website delivery pending.
 
 ## Decision
 
@@ -21,11 +21,14 @@ verification, public package tests and website guide/adoption.
 
 - Expected: installed native and JS/WASM runtimes return the same versioned guidance
   without network access, source input, config execution or runtime documentation files.
-- Current: 0.17.0 exposes check/manifest/graph APIs. Native `Args` requires an input
+- Baseline: 0.17.0 exposes check/manifest/graph APIs. Native `Args` requires an input
   file; neither native nor the Node facade exposes `--skills` or `--skill`.
-- Gap: source package versions remain development placeholders, and release native/
+- Baseline gap: source package versions remain development placeholders, and release native/
   WASM builds currently happen before package metadata is synchronized. Cargo's
   internal 0.1.0 cannot identify a published Mate release.
+- Current: native/JS/WASM guidance embeds canonical sections with explicit version/
+  development metadata. Release builders stamp the planned version; the real
+  native/WASM gate rejects development or mismatched output before publication.
 - Action: embed selected canonical documentation at Cargo build time. Stamp both
   release builders with the already validated preflight candidate; reject mismatched
   or development-marked guidance at the pre-publication boundary.
@@ -114,3 +117,5 @@ and public guide/package adoption with production browser checks. Research #90 r
 open; repair plans and checked patches are separate future scopes.
 
 Related: [[docs/tooling/static-check]], [[docs/tooling/project-check]], [[docs/tooling/component-graph]], [[docs/language/mate-spec/README]], [[features/026-bundled-skills/checklist]].
+
+Validation and public-delivery evidence: [[docs/release/bundled-skills-validation]].
