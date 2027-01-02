@@ -40,8 +40,9 @@ existing check/manifest/analyze behavior. IDs belong to a source/graph snapshot.
     tests pass. Node standard-library digests independently match both fingerprints.
   - CLI boundary: `--graph` explicitly conflicts with `--exclude`; relying only on
     that option's `requires=check` allowed a conflicting inspection mode through.
-- [~] F3. Document, regenerate and validate the delivery candidate.
+- [x] F3. Document, regenerate and validate the delivery candidate.
   - Created: 2027-01-02T01:46:37Z
+  - Commits: `1b24235`.
   - Required native/API/browser/editor/packaging/PR gates; shared public graph probe
     exercised in CI and enabled for the exact-version native platform matrix.
   - Test plan: exercise one shared black-box graph probe against workspace native
@@ -71,5 +72,8 @@ Record immutable evidence and close only the implementation follow-up; keep rese
 - 2027-01-02 — F2 — `1cd786c` — CLI and NUL-safe JS/WASM graph interfaces pass
   native/facade/Node/browser parity and independent fingerprint checks. Shared
   transport cleanup preserves checker behavior and recovers from failures.
+- 2027-01-02 — F3 — `1b24235` — Local native/API/browser/editor/VSIX and pre-PR
+  gates pass. Shared public graph probes run in compiler API tests; exact-version
+  public matrices require explicit `component_graph=true` after publication.
 
 Related: [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]].
