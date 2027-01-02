@@ -71,9 +71,10 @@ attributes would contradict this policy, so static inputs also use property bind
 TypeScript annotations/type declarations are not supported by the current Mate
 grammar (contrary to the original issue's research assumption). Type checking and
 syntax expansion belong to #84. Renaming, rest/spread, bindable props, attribute
-reflection/coercion, kebab-case aliases, and full cross-component manifests (#87)
-remain outside v1. Compiler metadata distinguishes public props from internal state
-without introducing a public manifest API.
+reflection/coercion, kebab-case aliases and cross-component type/contract validation
+remain outside v1. The public component manifest exposes conservative source facts;
+it does not introduce required props, enforced types or cross-file validation. See
+[[docs/language/component-manifest]].
 
 ## Implementation record
 

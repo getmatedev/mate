@@ -7,6 +7,8 @@ pub use strategies::lit_strategy::analysis::{analyze_mate, Analysis};
 pub use strategies::lit_strategy::manifest::{manifest_mate, ComponentManifest};
 pub use strategies::lit_strategy::check::{check_mate, CheckResult};
 pub use strategies::lit_strategy::graph::{graph_mate, GraphResult};
+mod skills;
+pub use skills::{skill_catalog, skill_guide, Skill, SkillCatalog, SkillGuide, SkillSource, SkillSummary};
 
 #[cfg(not(target_arch = "wasm32"))]
 mod project;

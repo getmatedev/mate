@@ -3,6 +3,8 @@
 ## Overview
 
 Mate templates are HTML-like with embedded mustache expressions and control blocks.
+Component-level JavaScript declarations precede one rendered root element. Put
+multiple sibling elements inside that root; snippet declarations precede it too.
 
 ## JavaScript/template boundary
 
@@ -25,8 +27,13 @@ Mate templates are HTML-like with embedded mustache expressions and control bloc
 Example:
 
 ```mate
-<h1>Hello {name}</h1>
-<img src={pokemon?.sprites?.front_default} />
+const name = 'Ada'
+const pokemon = { sprites: { front_default: '/pokemon.png' } }
+
+<section>
+  <h1>Hello {name}</h1>
+  <img src={pokemon?.sprites?.front_default} />
+</section>
 ```
 
 ## Conditional Blocks
@@ -39,9 +46,10 @@ Nested conditionals are supported.
 
 ## Loop Blocks
 
-- Grammar includes `for-of` block syntax:
+- Templates support `for-of` block syntax:
   - `{#for item of items} ... {/for}`
-- Current implementation status is tracked in `known-gaps.md`.
+- Loop bindings are scoped to the body; nested elements and expressions retain
+  their normal rendering semantics. The existing loop fixtures verify lowering.
 
 ## Event Bindings
 
@@ -50,8 +58,14 @@ Nested conditionals are supported.
 Example:
 
 ```mate
-<button onclick={count++}>Click</button>
-<button onclick={() => selected = 'ditto'}>Ditto</button>
+let count = 0
+let selected = 'pikachu'
+
+<section>
+  <button onclick={count++}>Clicks: {count}</button>
+  <button onclick={() => selected = 'ditto'}>Ditto</button>
+  <p>{selected}</p>
+</section>
 ```
 
 ## Evidence

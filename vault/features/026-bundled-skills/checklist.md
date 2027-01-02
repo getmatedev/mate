@@ -15,13 +15,18 @@ Use the isolated website checkout and preserve unrelated local work.
 
 ## Implementation checklist
 
-- [~] F0. Record the contract, source/version boundaries, authorization and follow-up issue.
+- [x] F0. Record the contract, source/version boundaries, authorization and follow-up issue.
   - Created: 2027-01-02T04:23:08Z
-- [ ] F1. Embed canonical guidance with deterministic catalog and build metadata.
+  - Commits: `47accb6`.
+- [~] F1. Embed canonical guidance with deterministic catalog and build metadata.
   - Created: 2027-01-02T04:23:08Z
   - Tests first: missing/ambiguous source sections, line-ending normalization,
     catalog completeness/order, canonical content parity, diagnostic-code coverage,
     executable language examples and immutable development/release metadata.
+  - Validation: the initial test failed on the missing bundle/API. The executable
+    examples then caught a preexisting two-root template example. Canonical examples
+    now use a single root; stale pre-manifest wording in the props spec is corrected.
+    All four guidance tests and the full 83-test native suite pass.
 - [ ] F2. Expose native CLI and JS/WASM guidance interfaces.
   - Created: 2027-01-02T04:23:08Z
   - Tests first: no-file/offline access, text/JSON output and exit codes, all mode
@@ -31,6 +36,8 @@ Use the isolated website checkout and preserve unrelated local work.
   - Created: 2027-01-02T04:23:08Z
   - Tests first: mismatched/development version rejection, native/WASM guide parity,
     isolated public probes and compatibility-baseline opt-in behavior.
+  - Bundled canonical Markdown is now a runtime build input: CI classification must
+    require full validation for those source paths instead of treating them as docs-only.
 - [ ] F4. Document, regenerate and pass all required delivery gates.
   - Created: 2027-01-02T04:23:08Z
   - Required native/API/CLI/unit/browser/editor/VSIX/packaging/PR gates; all new
@@ -45,7 +52,7 @@ the implementation follow-up; keep research #90 open.
 
 ## Progress Log
 
-- 2027-01-02T04:23:08Z — F0 — Full delivery approved. Canonical sections will be
+- 2027-01-02T04:23:08Z — F0 — `47accb6` — Full delivery approved. Canonical sections will be
   embedded at build time; release metadata must be supplied before native/WASM
   builds because source package/Cargo versions are development placeholders.
 
