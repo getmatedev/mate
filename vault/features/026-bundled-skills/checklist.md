@@ -52,8 +52,9 @@ Use the isolated website checkout and preserve unrelated local work.
     normal development artifacts were then regenerated and their identity verified.
     No synthetic release was published. The shared public probe also passes in the
     14-test real API suite after first failing on its missing module.
-- [~] F4. Document, regenerate and pass all required delivery gates.
+- [x] F4. Document, regenerate and pass all required delivery gates.
   - Created: 2027-01-02T04:23:08Z
+  - Commits: `376b378`.
   - Required native/API/CLI/unit/browser/editor/VSIX/packaging/PR gates; all new
     tests must be included in CI. Record exact commands and immutable evidence.
   - Validation: all mandatory local gates and supported editor hosts pass; bundled
@@ -82,5 +83,8 @@ the implementation follow-up; keep research #90 open.
   pre-publication native/WASM checks reject development/mismatched guidance. The
   real local stamped-build fixture passes and development artifacts are restored.
   Canonical docs force full CI; public matrices opt into bundled-skills probes.
+- 2027-01-02 — F4 — `376b378` — Native/API/browser/editor/VSIX, release/package and
+  mandatory pre-PR gates pass; validation records document exact local evidence and
+  the required skills-enabled public platform checks.
 
 Related: [[docs/tooling/bundled-skills]], [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].
