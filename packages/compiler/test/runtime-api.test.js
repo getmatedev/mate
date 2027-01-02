@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { Matec, version } from '../dist/artifacts/wasm/index.js';
 import { detectTarget } from '../../mate/bin/runtime-delegate.js';
 import { verifyProjectChecks } from '../../../tests/public-install/project-checks.js';
+import { verifyGraphChecks } from '../../../tests/public-install/graph-checks.js';
 
 test('Mate runtime exposes package version', () => {
   assert.equal(typeof version, 'string');
@@ -332,6 +333,10 @@ test('graph reports and fingerprints agree across native, Node/WASM and the isol
     const hash = createHash('sha256').update('mate.component-graph.v1\0').update(result.source.hash).update('\0').update(facts).digest('hex');
     assert.equal(result.graph.hash, `sha256:${hash}`);
     assert.deepEqual(runtime.graph(source, '').graph, result.graph);
+    for (const entry of [cli, facade]) {
+      assert.equal(verifyGraphChecks({ command: process.execPath, args: [entry], root: directory,
+        graphSource: runtime.graph, checkSource: runtime.check }).status, 'passed');
+    }
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

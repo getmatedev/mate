@@ -3,7 +3,7 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), related strategy #86.
 Implementation: [#184](https://github.com/getmatedev/mate/issues/184).
 Execution: [[features/025-component-graph/checklist]].
-Status: approved contract; implementation pending.
+Status: implemented and locally verified; publication and website delivery pending.
 
 ## Decision
 
@@ -20,16 +20,17 @@ documentation and public package adoption on the website.
 
 - Expected: a versioned graph connects known use sites to declarations and identifies
   the exact source/snapshot to which node IDs belong.
-- Current: `analysis.rs` exposes symbols with scopes and references with definition
-  ranges; manifests expose public/private facts and static dependencies. Neither
-  contract has graph node IDs, typed edges or source/snapshot fingerprints.
-- Gap: callers must reconstruct relationships and cannot identify a graph snapshot.
+- Current: `graph.rs` exposes a versioned binding projection through Rust, native
+  CLI and JS/WASM, reusing scoped symbols and resolved definition ranges from
+  `analysis.rs`. Existing analysis and manifest schemas retain their own contracts.
+- Gap: public package/platform verification and the published guide remain pending.
+  Cross-file graphs, complete data flow and edits/repair remain separate research.
 - Action: project existing source facts after the same validation used by `check()`.
   Keep check/manifest/analyze schemas, grammar and language rules unchanged.
   The internal validation helper returns the validated tree for graph projection,
   so the graph does not need to parse the source twice.
 - Evidence: `analysis.rs`, `manifest.rs`, `check.rs`, `model.rs`, `snippets.rs`,
-  `packages/compiler/dev/tests/{analysis,check,props,snippets}.rs`, and the props/snippet
+  `packages/compiler/dev/tests/{analysis,check,graph,props,snippets}.rs`, and the props/snippet
   grammar/spec referenced by [[docs/tooling/static-check]].
 
 ## Interfaces
@@ -131,4 +132,6 @@ public package/provenance/platform verification and a compiler-verified public g
 guide with normal package adoption and production checks. Graph patches and repair
 commands belong to later research; #90/#86 stay open.
 
-Related: [[docs/tooling/static-check]], [[docs/tooling/project-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]], [[features/025-component-graph/checklist]].
+Local results and publication evidence: [[docs/release/component-graph-validation]].
+
+Related: [[docs/tooling/static-check]], [[docs/tooling/project-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]], [[features/025-component-graph/checklist]], [[docs/release/component-graph-validation]].

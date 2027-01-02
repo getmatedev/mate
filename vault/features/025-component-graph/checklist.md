@@ -30,8 +30,9 @@ existing check/manifest/analyze behavior. IDs belong to a source/graph snapshot.
     cases after adding alias/raw-specifier/unknown-arity coverage.
   - Implementation: checker and graph share a validated tree internally, preserving
     check reports while avoiding duplicate parsing. SHA-256 fingerprints use sha2 0.10.9.
-- [~] F2. Expose native CLI and JS/WASM graph interfaces.
+- [x] F2. Expose native CLI and JS/WASM graph interfaces.
   - Created: 2027-01-02T01:46:37Z
+  - Commits: `1cd786c`.
   - Tests first: mode conflicts, stdout/stderr/exits, file errors, NUL-safe transport,
     allocation cleanup/recovery and native/facade/Node/browser report equality.
   - Validation: CLI/API/package tests failed before integration. After full setup,
@@ -39,10 +40,17 @@ existing check/manifest/analyze behavior. IDs belong to a source/graph snapshot.
     tests pass. Node standard-library digests independently match both fingerprints.
   - CLI boundary: `--graph` explicitly conflicts with `--exclude`; relying only on
     that option's `requires=check` allowed a conflicting inspection mode through.
-- [ ] F3. Document, regenerate and validate the delivery candidate.
+- [~] F3. Document, regenerate and validate the delivery candidate.
   - Created: 2027-01-02T01:46:37Z
   - Required native/API/browser/editor/packaging/PR gates; shared public graph probe
     exercised in CI and enabled for the exact-version native platform matrix.
+  - Test plan: exercise one shared black-box graph probe against workspace native
+    and facade entrypoints before enabling it for public packages. Verify exact
+    UTF-8 fingerprints, edge integrity/targets, checker diagnostics, no execution
+    or writes, recovery and operational exits; retain the legacy public baseline.
+  - Validation: shared probe first failed on the missing module, then passed against
+    real native/facade/WASM entrypoints. All required local gates and both editor
+    hosts pass; results and exact CI commands are in [[docs/release/component-graph-validation]].
 
 ## Delivery follow-through
 
@@ -60,5 +68,8 @@ Record immutable evidence and close only the implementation follow-up; keep rese
 - 2027-01-02 — F1 — `0933252` — Native projection and standard SHA-256 fingerprints
   pass graph/scope/hash/diagnostic tests. Validation returns its tree internally for
   source-fact reuse while keeping existing check reports and source rules intact.
+- 2027-01-02 — F2 — `1cd786c` — CLI and NUL-safe JS/WASM graph interfaces pass
+  native/facade/Node/browser parity and independent fingerprint checks. Shared
+  transport cleanup preserves checker behavior and recovers from failures.
 
 Related: [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/component-manifest]], [[docs/language/mate-spec/known-gaps]].

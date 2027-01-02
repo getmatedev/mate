@@ -140,9 +140,11 @@ This document tracks language behavior that is expected by design but not fully 
 
 - Expected: [[docs/tooling/component-graph]] defines source/snapshot fingerprints,
   deterministic opaque IDs and explicit links among known declarations and uses.
-- Current: `analysis.rs` exposes scoped symbols and resolved definition ranges;
-  `manifest.rs` exposes conservative contracts and dependencies. There is no graph API.
-- Gap: tooling reconstructs relations and has no graph snapshot identity.
+- Current: native CLI and Rust/JS/WASM graph interfaces project shared source facts
+  into deterministic nodes/edges with exact-source and graph fingerprints. Local
+  native/facade/browser/editor gates pass; see [[docs/release/component-graph-validation]].
+- Gap: public release/platform verification and guide delivery remain pending.
+  Cross-file relationships, full data flow and patch/repair are separate research.
 - Action: [[features/025-component-graph/checklist]] projects shared source facts only
   after existing source checks pass. Keep grammar, validators, current API schemas
   and lexical-scope behavior intact; represent conservative coverage explicitly.
