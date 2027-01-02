@@ -206,3 +206,10 @@ exposed a test-fixture reload race; `8090186` prepares entries before Vite start
 and the complete skills/graph/project-enabled matrix passes on all three targets.
 Website #30/v1.9.0 adopts the normal packages and offline-guide page, with 28 passing
 production scenarios. Execution: [[features/026-bundled-skills/checklist]].
+
+Read-only repair plans shipped in normal `0.19.0` from `e83414a`, after beta
+`0.19.0-beta.1` from `a38383b`. Native/facade/Node/browser decisions, exact checker
+parity, source identity, signatures/provenance and the repair-enabled platform matrix
+are verified in [[docs/release/repair-plans-validation]]. Website #31/v1.10.0 adopts
+the public guide and normal packages with 32 passing production scenarios.
+Execution: [[features/027-repair-plans/checklist]].

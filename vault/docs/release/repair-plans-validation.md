@@ -1,7 +1,8 @@
 # Repair Plans Delivery Validation
 
 Implementation: [#194](https://github.com/getmatedev/mate/issues/194).
-Status: local candidate verified; public publication/platform and website checks pending.
+Status: normal 0.19.0, repair-enabled platform checks and website #31/v1.10.0
+production adoption are verified.
 
 ## Implementation and local evidence
 
@@ -61,13 +62,83 @@ The canonical diagnostics guide includes the repair schema/decisions. Existing
 release stamping and native/WASM guidance parity gates verify its installed-version
 identity before publication; canonical-source changes remain full CI build inputs.
 
-## Remaining delivery evidence
+## Verified beta and promotion
 
-Record protected beta/main PRs, exact source/tag/run/attempt, registry and tarball
-readiness, isolated public consumers/signatures/provenance, the repair-enabled
-platform matrix and website normal adoption/production verification. Close only
-#194 after full delivery; research #90 stays open for checked-patch work.
+Core [#195](https://github.com/getmatedev/mate/pull/195) passed Tests `53292203839`
+and merged at 2027-01-02T11:47:29Z as beta
+`a38383b38ef18636a95f48c40ace6f0ac13b1235`. Beta push Tests `53292994501` passed,
+followed by dispatcher `53294100995` and native publisher
+[53294118685, attempt 1](https://github.com/getmatedev/mate/actions/runs/53294118685/attempts/1).
 
-Local logs and checkpoint: `.release-validation/repair-plans-delivery/`.
+Beta **0.19.0-beta.1** was published at **12:02:59Z**, with matching source/tag;
+native/WASM guidance parity passed at 12:01:58Z. All six metadata entries and
+tarballs were ready at 12:05:38Z. The isolated consumer passed in **49.3s**, including
+repair native/facade/Node/browser dev+preview, all previous probes and guidance.
+All six source/ref/run/digest attestations match; 21 verified signatures, zero
+invalid/missing. Its first local launch stopped before tests on an incomplete
+retained Playwright install; a frozen-lockfile install restored the same tool versions,
+and unchanged public-package assertions passed.
+
+[Promotion #196](https://github.com/getmatedev/mate/pull/196) passed Tests
+`53293067840` and guard `53293067905`. After beta verification, it merged at
+**12:10:16Z** as main `e83414a44063471036cc8ecedd915512b630b90f`.
+Main push Tests `53295406960` passed in attempt 2. Attempt 1's Darwin job was
+cancelled before receiving a runner or executing any step; GitHub annotated hosted
+macOS ARM capacity exhaustion. Only that job was retried, with source and validation
+settings unchanged. This was runner acquisition, not a compiler/test failure.
+
+## Verified normal publication and platforms
+
+Dispatcher `53297270925` started native-main publisher
+[53297287079, attempt 1](https://github.com/getmatedev/mate/actions/runs/53297287079/attempts/1).
+Normal **0.19.0** was published at **2027-01-02T12:35:19Z**, matching source/tag
+`e83414a44063471036cc8ecedd915512b630b90f`. Native/WASM guidance parity passed at
+12:34:27Z. All six metadata entries and tarballs were ready at 12:37:34Z.
+The isolated normal consumer passed in **58.3s**, including repair decisions and all
+prior probes. All six source/ref/run/digest attestations match; 21 verified signatures,
+zero invalid/missing.
+
+Exact-version [matrix 53298480183](https://github.com/getmatedev/mate/actions/runs/53298480183)
+passed in attempt 1 with **public_version=0.19.0** and **repair_plans, bundled_skills,
+component_graph, project_check all true**. Downloaded Darwin ARM64, Linux x64 GNU and
+Windows x64 MSVC reports each contain passing `repairPlans.native`, `.facade` and
+`.browser`: typed facts/alternatives, exact checker parity, independent source hashes,
+all states/exits and unchanged files. Both browser package APIs match Node across
+nine source/recovery snapshots. Prior native/download/starter/HMR checks also pass.
+
+## Website integration and production verification
+
+Guide commit `90acebd` on `feature/repair-plans-guide` starts at website main
+`5db955e`. `/docs/repair-plans` renders actual reports and alternatives for three
+shared examples, labels explicit manual choices, and separately validates corrected
+source. New tests first failed on 0.18.0's missing API/flag. Public beta validation
+passes **15 example/native tests and 32 browser/mobile scenarios (18.8s)**.
+Normal adoption `7f4268e` pins 0.19.0; all 15 examples, frozen install and 32 browser
+cases pass again (18.3s).
+
+[Website #31](https://github.com/getmatedev/website/pull/31) merged at **12:48:04Z**
+as `fbab390c4287ed710e46c884f09214b0cfd17090`, also tag **v1.10.0**. PR CI
+[53298757590](https://github.com/getmatedev/website/actions/runs/53298757590), main CI
+[53299530602](https://github.com/getmatedev/website/actions/runs/53299530602) and Release
+[53299530549](https://github.com/getmatedev/website/actions/runs/53299530549) passed,
+including production-preview and Docker browser suites.
+
+A fresh cache-busted request at **12:49:07Z** confirmed `/docs/repair-plans` and
+**Available in Mate 0.19.0**. `PLAYWRIGHT_BASE_URL=https://getmate.dev CI=1 bun run
+test:e2e` passed **all 32 production scenarios in 18.0s**, covering exact report JSON,
+typed alternatives, explicit manual examples, unsupported states, keyboard/mobile
+reading and existing guide/Playground regressions. No manual hosting intervention
+was needed for this delivery.
+
+Public guide: https://getmate.dev/docs/repair-plans. Implementation delivery is verified;
+research #90 remains open for separately scoped checked-patch work.
+
+## Retained evidence
+
+- `.release-validation/repair-plans-delivery/`: local gates, publication/registry
+  readiness, runner-acquisition and local harness recovery records, production readiness.
+- `.release-validation/repair-plans-0.19.0-beta.1/` and `repair-plans-0.19.0/`:
+  isolated consumers, signatures/provenance, browser evidence and normal inventory.
+- `.release-validation/ci-53298480183/`: actual repair-enabled platform reports.
 
 Related: [[features/027-repair-plans/checklist]], [[docs/tooling/repair-plans]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]], [[docs/release/bundled-skills-validation]], [[docs/release/stable-publication]].
