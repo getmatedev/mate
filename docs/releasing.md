@@ -83,6 +83,15 @@ versions are recorded by tags, GitHub release notes, package metadata, and relea
 inventories. Source manifests and the historical CHANGELOG do not necessarily
 contain the newest published version. Tags point to the exact tested source.
 
+Compiler guidance is compiled before package metadata synchronization. Native and
+WASM builder steps receive `MATE_RELEASE_VERSION` from the validated preflight
+candidate. Before publication, `node scripts/release/verify-bundled-skills.mjs
+<expected-version>` compares actual native and WASM catalog/guide reports and rejects
+development builds, version mismatches, missing guides or divergent content. Runtime
+environment variables do not replace embedded metadata. Source builds without the
+release variable are explicitly marked as development builds; Cargo's internal crate
+version is not a published Mate version.
+
 `release-inventory.json` accompanies the release archives and `checksums.txt`.
 It records exact package versions, channel, native download URLs, and canonical
 starter provenance. Internal workspace package dependencies are pinned to the

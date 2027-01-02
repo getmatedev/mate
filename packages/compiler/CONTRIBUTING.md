@@ -50,6 +50,8 @@ selected Markdown affect runtime artifacts and require regeneration/full CI.
 Release builders stamp `MATE_RELEASE_VERSION` from preflight before native/WASM
 compilation. Local builds without it are explicitly marked as development builds;
 runtime environment variables and JS wrappers must not rewrite that identity.
+Use a release-producing conventional commit when changed bundled content must ship;
+ordinary release-record Markdown keeps the existing no-candidate publication policy.
 
 The source-analysis API shares the parser and semantic diagnostics with compilation;
 editor ranges are UTF-16, while compile diagnostics retain the existing source

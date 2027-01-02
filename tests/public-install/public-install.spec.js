@@ -10,6 +10,7 @@ import { artifactNames, detectTarget, installEnvironment, parseChecksums } from 
 import { run, startServer, stopServer } from './processes.js';
 import { verifyProjectChecks } from './project-checks.js';
 import { graphSources, verifyGraphChecks } from './graph-checks.js';
+import { verifyBundledSkills } from './skills-checks.js';
 
 async function download(url) {
   const response = await fetch(url);
@@ -67,6 +68,9 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
         if (process.env.MATE_VERIFY_GRAPH === '1') {
           report.componentGraph = { native: verifyGraphChecks({ command: binary, root, env }) };
         }
+        if (process.env.MATE_VERIFY_SKILLS === '1') {
+          report.bundledSkills = { native: verifyBundledSkills({ command: binary, root, env, version }) };
+        }
       } else {
         const ast = run(binary, [fixturePath], root, env);
         assert.match(ast, /^\(program/);
@@ -97,6 +101,12 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
         graphSource: graphRuntime.graph, checkSource: graphRuntime.check });
       assert.equal(report.componentGraph.native.graphHash, report.componentGraph.facade.graphHash);
     }
+    let skillsRuntime;
+    if (process.env.MATE_VERIFY_SKILLS === '1') {
+      const { Matec } = await import(pathToFileURL(bootstrapRequire.resolve('@getmate/mate')).href);
+      skillsRuntime = graphRuntime ?? await Matec();
+      report.bundledSkills.facade = verifyBundledSkills({ command: 'node', args: [cli], root, env, version, runtime: skillsRuntime });
+    }
     const delegatedOutput = path.join(root, 'delegated-counter.js');
     run('node', [cli, fixturePath, '--output', delegatedOutput], root, env);
     assert.ok(readFileSync(delegatedOutput, 'utf8').includes('<strong>${this.count}</strong>'));
@@ -109,7 +119,7 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
     report.template = JSON.parse(readFileSync(path.join(app, 'source.json'), 'utf8'));
     assert.equal(report.template.revision, inventory.template.revision);
     metadata.devDependencies['@getmate/mate'] = version;
-    if (graphRuntime) metadata.devDependencies['@getmate/compiler'] = version;
+    if (graphRuntime || skillsRuntime) metadata.devDependencies['@getmate/compiler'] = version;
     writeFileSync(packageFile, JSON.stringify(metadata));
     run('bun', ['install'], app, env);
     run('bun', ['pm', 'trust', '@getmate/mate'], app, env);
@@ -145,6 +155,34 @@ test('public CLI and native artifacts support create/dev/HMR/build/preview', asy
         assert.deepEqual(snapshotsForPackage, [...graphSources, '<p />'].map(source => graphRuntime.graph(source, 'src/graph.mate')));
       }
       report.componentGraph.browser = { status: 'passed', packages: ['compiler', 'mate'], snapshots: graphSources.length + 1 };
+    }
+    if (skillsRuntime) {
+      writeFileSync(path.join(app, 'skills-runtime.html'), `<!doctype html><title>Skills verification</title>
+        <script type="module">
+          import { Matec as compiler } from '@getmate/compiler';
+          import { Matec as facade } from '@getmate/mate';
+          window.skillsCompilers = Promise.all([compiler(), facade()]);
+        </script>`);
+      await page.goto(`${server.url}/skills-runtime.html`);
+      await page.waitForFunction(async () => window.skillsCompilers && (await window.skillsCompilers).length === 2);
+      await page.context().setOffline(true);
+      let results;
+      try {
+        results = await page.evaluate(async () => (await window.skillsCompilers).map(compiler => {
+          const catalog = compiler.skills();
+          let failure;
+          try { compiler.skill('language\0graph'); } catch (error) { failure = error.name; }
+          return { catalog, guides: catalog.skills.map(skill => compiler.skill(skill.id)), failure };
+        }));
+      } finally {
+        await page.context().setOffline(false);
+      }
+      for (const result of results) {
+        assert.deepEqual(result.catalog, skillsRuntime.skills());
+        assert.deepEqual(result.guides, skillsRuntime.skills().skills.map(skill => skillsRuntime.skill(skill.id)));
+        assert.equal(result.failure, 'RangeError');
+      }
+      report.bundledSkills.browser = { status: 'passed', version, packages: ['compiler', 'mate'], offline: true };
     }
     const devClient = await fetch(`${server.url}/@vite/client`, { headers: { 'sec-fetch-dest': 'script' } });
     assert.equal(devClient.status, 200, 'Vite development client must be served');

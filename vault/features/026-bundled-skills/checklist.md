@@ -28,20 +28,29 @@ Use the isolated website checkout and preserve unrelated local work.
     examples then caught a preexisting two-root template example. Canonical examples
     now use a single root; stale pre-manifest wording in the props spec is corrected.
     All four guidance tests and the full 83-test native suite pass.
-- [~] F2. Expose native CLI and JS/WASM guidance interfaces.
+- [x] F2. Expose native CLI and JS/WASM guidance interfaces.
   - Created: 2027-01-02T04:23:08Z
+  - Commits: `05244d0`.
   - Tests first: no-file/offline access, text/JSON output and exit codes, all mode
     conflicts, existing file behavior, invalid/NUL IDs, cleanup/recovery and
     native/facade/Node/browser equality.
   - Validation: native/API/assembly tests first failed on absent guidance flags/
     methods. Full setup and all 85 native, 14 API, 44 CLI, 31 browser and four
     runtime-package tests pass. Browser guidance remains available after going offline.
-- [ ] F3. Integrate release stamping, pre-publication validation and public probes.
+- [~] F3. Integrate release stamping, pre-publication validation and public probes.
   - Created: 2027-01-02T04:23:08Z
   - Tests first: mismatched/development version rejection, native/WASM guide parity,
     isolated public probes and compatibility-baseline opt-in behavior.
   - Bundled canonical Markdown is now a runtime build input: CI classification must
     require full validation for those source paths instead of treating them as docs-only.
+  - Validation: release/CI tests first failed on the missing verifier and docs-only
+    classification. The standalone policy fixture now includes the catalog while
+    still installing no dependencies. All nine CI-policy and 41 release tests pass.
+  - Actual local development artifacts are rejected before publication. Native and
+    WASM rebuilt with local fixture version `0.0.0-beta.999` pass the parity gate;
+    normal development artifacts were then regenerated and their identity verified.
+    No synthetic release was published. The shared public probe also passes in the
+    14-test real API suite after first failing on its missing module.
 - [ ] F4. Document, regenerate and pass all required delivery gates.
   - Created: 2027-01-02T04:23:08Z
   - Required native/API/CLI/unit/browser/editor/VSIX/packaging/PR gates; all new
@@ -62,5 +71,8 @@ the implementation follow-up; keep research #90 open.
 - 2027-01-02 — F1 — `bc07e16` — Canonical sections are embedded with explicit
   build metadata. Drift/example tests exposed and repaired outdated documentation;
   the full native suite passes 83 cases.
+- 2027-01-02 — F2 — `05244d0` — Standalone native CLI and JS/WASM guides pass
+  exact-output, offline, argument/error and transport-cleanup tests; full setup,
+  85 native, 14 API, 44 CLI and 31 browser cases pass.
 
 Related: [[docs/tooling/bundled-skills]], [[docs/tooling/component-graph]], [[docs/tooling/static-check]], [[docs/language/mate-spec/known-gaps]].

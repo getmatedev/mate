@@ -11,6 +11,7 @@ import { Matec, version } from '../dist/artifacts/wasm/index.js';
 import { detectTarget } from '../../mate/bin/runtime-delegate.js';
 import { verifyProjectChecks } from '../../../tests/public-install/project-checks.js';
 import { verifyGraphChecks } from '../../../tests/public-install/graph-checks.js';
+import { verifyBundledSkills } from '../../../tests/public-install/skills-checks.js';
 
 test('Mate runtime exposes package version', () => {
   assert.equal(typeof version, 'string');
@@ -404,6 +405,10 @@ test('guidance catalogs and complete Markdown agree across native and JS/WASM wi
     assert.equal(runtime.check('<p />').ok, true);
     assert.equal(runtime.graph('<p />').ok, true);
     assert.equal(runtime.manifest('<p />', 'after-skills').schemaVersion, 1);
+    for (const entry of [cli, facade]) {
+      assert.equal(verifyBundledSkills({ command: process.execPath, args: [entry], root: directory,
+        version: catalog.version, development: catalog.development, runtime }).status, 'passed');
+    }
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
