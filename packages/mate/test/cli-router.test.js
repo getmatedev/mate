@@ -81,3 +81,8 @@ test('global guidance flags delegate to the compiler without introducing workflo
     assert.deepEqual(parseCliArgs(args), { type: 'delegate', args });
   }
 });
+
+test('repair planning preserves file-first native arguments', () => {
+  const args = ['src/card with spaces.mate', '--repair-plan', '--json'];
+  assert.deepEqual(parseCliArgs(args), { type: 'delegate', args });
+});

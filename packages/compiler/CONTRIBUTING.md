@@ -53,6 +53,11 @@ runtime environment variables and JS wrappers must not rewrite that identity.
 Use a release-producing conventional commit when changed bundled content must ship;
 ordinary release-record Markdown keeps the existing no-candidate publication policy.
 
+`repair.rs` projects decisions from `ValidationDiagnostic`'s typed repair context.
+Attach facts at the rule's origin, never recover them from message text or a valid
+graph on invalid source. Preserve existing check/compile diagnostics and ordering.
+Read-only plans carry source identity and explicit decisions, with no edit application.
+
 The source-analysis API shares the parser and semantic diagnostics with compilation;
 editor ranges are UTF-16, while compile diagnostics retain the existing source
 coordinate contract. Partial editor facts must not be presented as complete types.

@@ -167,4 +167,17 @@ This document tracks language behavior that is expected by design but not fully 
   the release candidate before builds and validates actual runtime guidance before
   publication. Keep language rules and file-operation contracts intact.
 
+## Gap 012 - Read-only source repair decisions (#90)
+
+- Expected: [[docs/tooling/repair-plans]] defines first-diagnostic decision plans
+  for readonly props, known snippet arity and invalid shadow modes.
+- Baseline: 0.18.0 has coded checks, source graphs and bundled guidance, but validators
+  do not retain structured repair facts. Invalid source has no validated graph.
+- Current: typed validator context feeds native/CLI/JS/WASM decision reports;
+  supported/unsupported/operational states and exact check parity pass local gates.
+- Gap: public package/platform and website verification remains pending. Evidence:
+  [[docs/release/repair-plans-validation]].
+- Action: [[features/027-repair-plans/checklist]] retains typed error-site context,
+  preserves checker schemas/order and exposes read-only native/CLI/JS/WASM plans.
+
 Related: [[docs/release/public-alpha]], [[docs/release/stable-publication]], [[docs/language/mate-spec/02-props]], [[docs/language/mate-spec/04-shadow-dom]], [[docs/language/mate-spec/05-snippets]], [[docs/release/props-beta-validation]], [[docs/release/snippets-beta-validation]], [[features/017-snippet-stable-promotion/checklist]], [[features/018-snippet-release-adoption/checklist]], [[docs/tooling/static-check]], [[features/022-static-check/checklist]]

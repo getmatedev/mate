@@ -123,7 +123,11 @@ fn validate_tree(node: Node, source: &str, locals: &HashSet<String>, model: &mut
             if let Some(snippet) = model.snippets.iter().find(|snippet| snippet.name == name) {
                 let args: Vec<_> = arguments.named_children(&mut arguments.walk()).filter(|arg| arg.kind() != "comment").collect();
                 if !args.iter().any(|arg| arg.kind() == "spread_element") && args.len() != snippet.parameters.len() {
-                    return Err(ValidationDiagnostic::at(arguments, Code::RenderArity, format!("snippet '{name}' expects {} argument(s), received {}", snippet.parameters.len(), args.len())));
+                    return Err(ValidationDiagnostic::at(arguments, Code::RenderArity, format!("snippet '{name}' expects {} argument(s), received {}", snippet.parameters.len(), args.len()))
+                        .with_repair(super::diagnostics::RepairContext::RenderArity {
+                            name: name.to_string(), parameters: snippet.parameters.clone(),
+                            actual_count: args.len(), declaration: snippet.source.clone(),
+                        }));
                 }
             }
         }

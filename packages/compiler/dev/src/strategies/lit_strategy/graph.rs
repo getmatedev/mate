@@ -6,6 +6,7 @@ use tree_sitter::Node;
 use super::analysis::{import_binding_nodes, source_facts, SourceMap, SourceRange};
 use super::check::{checked_tree, diagnostic_exit_code, CheckDiagnostic, CheckResult};
 use super::expression::text;
+use super::source_identity::source_hash;
 
 #[derive(Debug, Serialize)]
 pub struct GraphSource { pub file: Option<String>, pub hash: Option<String> }
@@ -89,8 +90,6 @@ fn range_key(range: &SourceRange) -> RangeKey {
 fn symbol_key(name: &str, kind: &'static str, range: &SourceRange) -> SymbolKey {
     (name.into(), kind, range_key(range))
 }
-
-fn source_hash(source: &str) -> String { format!("sha256:{:x}", Sha256::digest(source.as_bytes())) }
 
 // Preserve authored static specifier text between its delimiters. No import is read.
 fn import_sources(node: Node, source: &str, map: &SourceMap, output: &mut BTreeMap<(String, RangeKey), String>) {

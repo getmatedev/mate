@@ -11,3 +11,5 @@ pub mod manifest;
 pub mod diagnostics;
 pub mod check;
 pub mod graph;
+mod source_identity;
+pub mod repair;

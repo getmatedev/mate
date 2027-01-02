@@ -72,6 +72,15 @@ pub extern "C" fn free_string(s: *mut c_char) {
 }
 
 #[no_mangle]
+pub extern "C" fn repair_plan_component(request: *const c_char) -> *mut c_char {
+    if request.is_null() { return std::ptr::null_mut(); }
+    let request = unsafe { CStr::from_ptr(request) }.to_str().unwrap_or("");
+    let report = crate::strategies::lit_strategy::repair::repair_request_json(request);
+    let result = serde_json::to_string(&report).expect("repair plans contain serializable values");
+    CString::new(result).expect("JSON escapes NUL characters").into_raw()
+}
+
+#[no_mangle]
 pub extern "C" fn skills_catalog() -> *mut c_char {
     let result = serde_json::to_string(&crate::skill_catalog()).expect("guidance catalog is serializable");
     CString::new(result).expect("JSON escapes NUL characters").into_raw()

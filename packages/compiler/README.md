@@ -30,7 +30,7 @@ const js = compile('<h1>Hello</h1>', 'hello-world');
 ## API
 
 - `Matec()` asynchronously creates a compiler with `compile`, `analyze`, `manifest`,
-  `check`, `graph`, `skills` and `skill` methods (`manifest` requires `0.12.0-beta.1` or later).
+  `check`, `graph`, `repairPlan`, `skills` and `skill` methods (`manifest` requires `0.12.0-beta.1` or later).
 - `compile(source: string, name: string): string`
 - `compile` throws `SyntaxError` with a source line and column for invalid syntax
   or unsupported props declarations/writes. The same compiler instance remains
@@ -152,6 +152,41 @@ Side-effect-only imports, unresolved names, full DOM/data-flow/effect analysis a
 cross-file resolution are outside this projection. Source and imports are never
 executed. See the [graph schema and identity contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/component-graph.md).
 
+## Read-only repair decisions
+
+`repairPlan(source: string, file?: string | null)` preserves the first checker
+diagnostic and explains supported decisions using validator-owned facts:
+
+```js
+const compiler = await Matec();
+const source = 'let { value } = props()\n<button onclick={value++}>{value}</button>';
+const report = compiler.repairPlan(source, 'src/card.mate');
+console.log(report.status, report.plans);
+```
+
+Schema 1 has `source: { file, hash }`, checker-validity `ok`, `status`, exact
+`diagnostics` and `plans`. Status is `notNeeded`, `requiresDecision`, `unsupported`
+or `unavailable`. Supported plans cover readonly props, known snippet arity and
+invalid shadow modes; each has a stable rule ID, UTF-16 range, typed facts and
+ordered alternatives with explicit decisions. Source hashes identify exact UTF-8
+bytes. A plan does not make invalid source pass checking.
+
+Plans contain no executable edits, guessed callback names or invented argument
+values. Source/imports/config are never executed and files are not modified.
+Unsupported diagnostics remain visible with an empty plan list. Wrong JS argument
+types throw `TypeError`; source/input failures return reports and the instance recovers.
+
+```bash
+matec src/card.mate --repair-plan --json
+```
+
+Plan mode always emits JSON, including without `--json`. Exit 0 means source checks
+passed, 1 means source errors whether or not a plan exists, and 2 means input/read/usage
+failure. Reported failures use stdout with empty stderr; CLI usage errors use stderr
+without JSON. File-only planning conflicts with other inspection/output/exclusion
+and global guidance modes. See the [repair-plan contract](https://github.com/getmatedev/mate/blob/beta/vault/docs/tooling/repair-plans.md)
+or read `matec --skill diagnostics` for the bundled guidance.
+
 ## Offline version-matched guidance
 
 The compiler bundles `language`, `diagnostics` and `graph` guides. Read them without
@@ -272,8 +307,8 @@ matec src/app.mate --check
 matec src/app.mate --check --json
 ```
 
-Checking writes no files and conflicts with `--manifest` / `--output` / `--graph`.
-`--json` requires `--check`, `--graph`, `--skills` or `--skill`. Exit 0 means checks passed, 1 means invalid source, and 2 means
+Checking writes no files and conflicts with `--manifest` / `--output` / `--graph` / `--repair-plan` and guidance modes.
+`--json` requires `--check`, `--graph`, `--repair-plan`, `--skills` or `--skill`. Exit 0 means checks passed, 1 means invalid source, and 2 means
 usage or file-read failure. Human success goes to stdout and diagnostics to stderr.
 JSON mode puts one report on stdout, including file-read failures, with empty stderr.
 Invalid command-line usage is reported by the argument parser on stderr before
@@ -323,7 +358,7 @@ Graph mode always emits one JSON report to stdout, including failures; `--json` 
 optional. Exit codes are 0 for a checked graph, 1 for invalid source and 2 for
 input/read/usage errors. Reported failures leave stderr empty; CLI usage errors
 use stderr without JSON. Graph inspection accepts one file and conflicts with
-`--check`, `--manifest`, `--output` and project `--exclude`. It never writes files.
+`--check`, `--repair-plan`, `--manifest`, `--output`, project `--exclude` and guidance modes. It never writes files.
 
 ## WASM Runtime
 

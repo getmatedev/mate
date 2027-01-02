@@ -18,7 +18,8 @@
     "description": "Check source and projects using stable codes, UTF-16 ranges and explicit exit statuses.",
     "sources": [
       { "path": "vault/docs/tooling/static-check.md", "start": "## Check schema 1", "end": "Related:" },
-      { "path": "vault/docs/tooling/project-check.md", "start": "## Selection contract", "end": "## Verification and delivery" }
+      { "path": "vault/docs/tooling/project-check.md", "start": "## Selection contract", "end": "## Verification and delivery" },
+      { "path": "vault/docs/tooling/repair-plans.md", "start": "## Repair plan schema 1", "end": "## Verification and delivery" }
     ]
   },
   {

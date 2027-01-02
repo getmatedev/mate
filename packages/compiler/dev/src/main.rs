@@ -4,7 +4,7 @@ use std::process::ExitCode;
 use clap::{CommandFactory, Parser};
 #[derive(Parser)]
 #[command(name = "mate", about = "Compiler for .mate files to Web Components")]
-#[command(group(clap::ArgGroup::new("inspection").args(["check", "graph", "skills", "skill"])))]
+#[command(group(clap::ArgGroup::new("inspection").args(["check", "graph", "repair_plan", "skills", "skill"])))]
 struct Args {
     /// Input .mate file (or a directory with --check)
     #[arg(required_unless_present_any = ["skills", "skill"], conflicts_with_all = ["skills", "skill"])]
@@ -26,6 +26,10 @@ struct Args {
     #[arg(long, conflicts_with_all = ["manifest", "output", "exclude"])]
     graph: bool,
 
+    /// Explain read-only repair decisions for the first source diagnostic (JSON)
+    #[arg(long, conflicts_with_all = ["manifest", "output", "exclude"])]
+    repair_plan: bool,
+
     /// List offline guidance bundled with this compiler version
     #[arg(long, conflicts_with_all = ["input", "manifest", "output", "exclude"])]
     skills: bool,
@@ -34,7 +38,7 @@ struct Args {
     #[arg(long, value_name = "ID", conflicts_with_all = ["input", "manifest", "output", "exclude"])]
     skill: Option<String>,
 
-    /// Print a structured check, graph, or guidance report on stdout
+    /// Print a structured check, graph, repair plan, or guidance report on stdout
     #[arg(long, requires = "inspection")]
     json: bool,
 
@@ -80,6 +84,15 @@ fn main() -> anyhow::Result<ExitCode> {
         return Ok(ExitCode::SUCCESS);
     }
     let input = args.input.as_deref().expect("file operations require an input");
+
+    if args.repair_plan {
+        let result = match fs::read_to_string(input) {
+            Ok(source) => mate::repair_plan_mate(&source, Some(input)),
+            Err(error) => mate::RepairPlanResult::read_error(input, format!("could not read source: {error}")),
+        };
+        println!("{}", serde_json::to_string_pretty(&result)?);
+        return Ok(ExitCode::from(result.exit_code()));
+    }
 
     if args.graph {
         let result = match fs::read_to_string(input) {

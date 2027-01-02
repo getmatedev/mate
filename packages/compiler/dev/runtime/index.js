@@ -100,6 +100,7 @@ export async function Matec() {
   };
   const check = sourceReport('check', '_check_component');
   const graph = sourceReport('graph', '_graph_component');
+  const repairPlan = sourceReport('repairPlan', '_repair_plan_component');
 
   const guidance = (exportName, id) => {
     let requestPtr = 0;
@@ -127,6 +128,7 @@ export async function Matec() {
     manifest,
     check,
     graph,
+    repairPlan,
     skills,
     skill,
   };
