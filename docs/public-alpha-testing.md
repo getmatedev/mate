@@ -82,6 +82,14 @@ unknown IDs/mixed operations and remain available offline. The Node and browser
 reports must match native output; runtime environment overrides must not alter the
 compiled identity. Leave the flag off for historical releases without guidance.
 
+For repair-plan releases, also enable `repair_plans` (local: `MATE_VERIFY_REPAIR_PLANS=1`).
+Inspect `repairPlans.native`, `.facade` and `.browser` on every target. The shared
+probe verifies the three typed decision cases, exact checker diagnostics/source
+identity, notNeeded/requiresDecision/unsupported/unavailable states, exits 0/1/2,
+manual-example recovery and untouched source/output files. The browser and Node
+reports must match native/facade results. Older compatibility versions leave this
+flag off; delivery verification of repair plans must enable it.
+
 Run the deployed-site suite from the website repository:
 
 ```bash

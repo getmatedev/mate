@@ -3,7 +3,7 @@
 Research: [#90](https://github.com/getmatedev/mate/issues/90), phase 4.
 Implementation: [#194](https://github.com/getmatedev/mate/issues/194).
 Execution: [[features/027-repair-plans/checklist]].
-Status: approved contract; implementation pending.
+Status: implemented and locally verified; public publication and website delivery pending.
 
 ## Decision
 
@@ -22,9 +22,11 @@ the bundled diagnostics guide, public tests and website documentation.
 
 - Expected: the same source yields deterministic plans and exact checker diagnostics,
   with source identity, precise ranges and explicit unsupported/operational states.
-- Current: 0.18.0 provides check/graph/guidance. `ValidationDiagnostic` stores code,
+- Baseline: 0.18.0 provides check/graph/guidance. `ValidationDiagnostic` stores code,
   message and byte span, but no typed repair facts. Invalid source has `graph: null`.
-- Gap: clients must infer actions from prose or invent facts unavailable in a valid graph.
+- Current: the three validators retain typed context and native/CLI/JS/WASM plans
+  project deterministic decisions while preserving checker output and first-error order.
+- Gap: public package/platform and deployed-guide verification remains pending.
 - Action: retain owned facts at the three validators' error sites. Reuse validation
   order and source mapping; generate plans from typed context, never parsed messages.
   Check/compile/manifest/analyze/graph outputs and language rules remain compatible.
@@ -116,3 +118,5 @@ Update bundled diagnostics from this canonical contract. Keep #90 open; checked
 patch application belongs to phase 5 and is not part of this read-only interface.
 
 Related: [[docs/tooling/static-check]], [[docs/tooling/component-graph]], [[docs/tooling/bundled-skills]], [[features/027-repair-plans/checklist]].
+
+Validation evidence: [[docs/release/repair-plans-validation]].

@@ -173,7 +173,10 @@ This document tracks language behavior that is expected by design but not fully 
   for readonly props, known snippet arity and invalid shadow modes.
 - Baseline: 0.18.0 has coded checks, source graphs and bundled guidance, but validators
   do not retain structured repair facts. Invalid source has no validated graph.
-- Gap: clients must infer alternatives from diagnostic prose or unavailable graph facts.
+- Current: typed validator context feeds native/CLI/JS/WASM decision reports;
+  supported/unsupported/operational states and exact check parity pass local gates.
+- Gap: public package/platform and website verification remains pending. Evidence:
+  [[docs/release/repair-plans-validation]].
 - Action: [[features/027-repair-plans/checklist]] retains typed error-site context,
   preserves checker schemas/order and exposes read-only native/CLI/JS/WASM plans.
 

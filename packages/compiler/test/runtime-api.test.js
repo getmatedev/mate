@@ -12,6 +12,7 @@ import { detectTarget } from '../../mate/bin/runtime-delegate.js';
 import { verifyProjectChecks } from '../../../tests/public-install/project-checks.js';
 import { verifyGraphChecks } from '../../../tests/public-install/graph-checks.js';
 import { verifyBundledSkills } from '../../../tests/public-install/skills-checks.js';
+import { verifyRepairPlans } from '../../../tests/public-install/repair-checks.js';
 
 test('Mate runtime exposes package version', () => {
   assert.equal(typeof version, 'string');
@@ -451,6 +452,9 @@ test('repair plans agree across native, isolated facade and Node/WASM without so
       assert.equal(readFileSync(output, 'utf8'), 'preserve output');
     }
     assert.ok(runtime.skill('diagnostics').skill.content.includes('--repair-plan'));
+    for (const entry of [cli, facade]) {
+      assert.equal(verifyRepairPlans({ command: process.execPath, args: [entry], root: directory, runtime }).status, 'passed');
+    }
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

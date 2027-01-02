@@ -27,18 +27,22 @@ Preserve the original website checkout's unrelated changes; use the isolated che
   - Validation: the initial native test failed on the missing API. Seven plan
     regressions and two internal context/transport tests pass; the complete native
     suite passes 94 tests. Existing check/graph/compile diagnostics remain compatible.
-- [~] F2. Expose CLI/JS/WASM plans and update canonical bundled guidance.
+- [x] F2. Expose CLI/JS/WASM plans and update canonical bundled guidance.
   - Created: 2027-01-02T11:17:07Z
+  - Commits: `36f43ac`.
   - Tests first: flag conflicts, stdout/stderr/exits, I/O errors, unchanged files,
     type/NUL handling, cleanup/recovery and native/facade/Node/browser equality.
   - Validation: missing CLI/API/assembly interfaces failed first. After full setup,
     all 97 native, 16 API, 45 CLI, 32 browser (21.5s) and four assembly tests pass.
     Bundled diagnostics include canonical repair-plan rules without changing guide IDs.
-- [ ] F3. Add shared public probes and complete candidate validation.
+- [~] F3. Add shared public probes and complete candidate validation.
   - Created: 2027-01-02T11:17:07Z
   - Wire probes into API/CI and exact-version platform dispatch; preserve older
     compatibility baselines. Run required native/API/CLI/unit/browser/editor/VSIX,
     package/release-policy and pre-PR gates. Record exact evidence.
+  - Validation: the shared probe failed before implementation, then passed against
+    actual native/facade/Node reports. All mandatory local/editor/VSIX/package gates
+    pass; exact commands and CI/public requirements are in [[docs/release/repair-plans-validation]].
 
 ## Delivery follow-through
 
@@ -55,5 +59,7 @@ Close only the implementation follow-up; research #90 remains open.
 - 2027-01-02 — F1 — `8f8c6cd` — Validators retain owned repair facts; deterministic
   native plans preserve checker diagnostics and exact source identity. All 94 native
   tests pass, including a proof that plan generation does not parse human messages.
+- 2027-01-02 — F2 — `36f43ac` — CLI/JS/WASM reports and canonical diagnostics
+  guidance pass native/facade/Node/browser and memory-boundary checks after setup.
 
 Related: [[docs/tooling/repair-plans]], [[docs/tooling/static-check]], [[docs/tooling/bundled-skills]], [[docs/language/mate-spec/known-gaps]].
